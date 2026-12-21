@@ -59,6 +59,10 @@ A pull request that passes all three merges automatically. Changes to the script
 
 Pull requests from forks run `validate` straight away. `verify` runs once a maintainer moves the branch into this repository.
 
+## How the site gets the guides
+
+When the checks finish on `main`, the **publish** workflow writes `guides.json` to the `published` branch: every guide on that commit, the commit itself and the result of the checks. It only runs for the current tip of `main`, never for a pull request, and never publishes a guide that fails `validate`. The site reads that file within a few minutes. It shows "current" statements only when the checks passed, and hides any statement whose review date has passed, whatever the file says.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections with a better source are the most useful contribution.
