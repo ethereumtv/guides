@@ -1,0 +1,75 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1' # Mondays: re-check claims due within a week
+  workflow_dispatch:
+    inputs:
+      claims:
+        description: 'Claim ids to re-check (space separated), or --all'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/validate.mjs
+
+  # Changes outside guides/ (scripts, rules, source list) are never merged automatically.
+  content-only:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Only guide files changed
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          other=$(git diff --name-only "origin/$BASE...HEAD" | grep -v '^guides/' || true)
+          if [ -n "$other" ]; then
+            echo "This change touches files outside guides/ and needs a maintainer to merge it:"
+            echo "$other"
+            exit 1
+          fi
+
+  verify:
+    needs: validate
+    # Pull requests from forks get no secrets, so their claims are checked once a maintainer
+    # pushes the branch to this repository.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      VERIFY_MODEL: ${{ vars.VERIFY_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Check claims against their sources
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          CLAIMS: ${{ inputs.claims }}
+        run: |
+          case "$EVENT" in
+            pull_request) node scripts/verify.mjs --changed "origin/$BASE" ;;
+            schedule)     node scripts/verify.mjs --due 7 ;;
+            workflow_dispatch) node scripts/verify.mjs ${CLAIMS:---due 7} ;;
+            *)            node scripts/verify.mjs --changed HEAD~1 ;;
+          esac
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: verify-report, path: verify-report.json, if-no-files-found: ignore }

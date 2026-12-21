@@ -1,0 +1,68 @@
+# Ethereum TV topic guides
+
+Short, dated guides that sit on top of the topic pages at [ethereumtv.co](https://ethereumtv.co). Each guide explains a topic, picks a few recordings to start with, and says what has changed since each was recorded.
+
+Ethereum changes quickly, and talks are records of their own day. So every guide separates three kinds of statement, and every statement cites the record it comes from.
+
+| Kind | Example | Re-checked at least every |
+|---|---|---|
+| `definition` | What account abstraction is | 180 days |
+| `history` | EIP-7702 went live on 7 May 2025 | 180 days |
+| `current` | EIP-8141 is a draft scheduled for Hegotá | 30 days |
+
+A statement that passes its review date is hidden on the site until it has been checked again. A guide never shows a stale "current" fact.
+
+## Guides
+
+| Topic | File |
+|---|---|
+| [Account abstraction](https://ethereumtv.co/topics/protocol/account-abstraction) | [guides/account-abstraction.yaml](guides/account-abstraction.yaml) |
+| [L1 scaling](https://ethereumtv.co/topics/protocol/l1-scaling) | [guides/l1-scaling.yaml](guides/l1-scaling.yaml) |
+
+## How a guide is written
+
+One YAML file per topic in `guides/`. Reader-facing text lives in `intro`, `start_here`, `timeline` and `status`. Every factual statement in that text points at one or more entries in `claims`, and each claim carries its source.
+
+```yaml
+claims:
+  aa.hist.01:
+    type: history                 # definition | history | current
+    text: EIP-7702 went live on Ethereum mainnet with the Pectra upgrade ...
+    source:
+      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7600.md   # pinned to a commit
+      passage: Activation table, Mainnet row ...
+    as_of: '2026-12-21'           # current claims: the day the statement describes
+    checked: '2026-12-21'
+    next_review: '2027-06-19'
+    status: verified              # verified | pending | held
+```
+
+Rules the checks enforce:
+
+- A source must be on the list in [sources.yaml](sources.yaml). GitHub sources are pinned to a commit, so a check always reads the same text.
+- A `current` claim needs a tier 1 source: the proposal itself, the specifications, the upgrade tracker or official release notes. News can date an event; it cannot establish the status of a protocol change.
+- `next_review` is at most 30 days after `checked` for current claims and 180 days for the rest.
+- A `held` claim is kept for the record but cannot be shown. Use it when no primary source states the fact.
+- Talk notes that rely on a current claim list it in `note_depends_on`. When that claim expires, the site keeps the talk and replaces the note with "Plans described may have changed since this recording."
+- Recording dates use the precision the archive has: `2025-06` with `recorded_precision: month` when the day is unknown.
+- Timestamps (`moments[].at`) are seconds into the recording.
+
+## How changes are checked and merged
+
+Every pull request runs:
+
+1. **validate**: the structure and the rules above (`npm run validate`).
+2. **verify**: for every claim the change adds or edits, an automated check fetches the cited source, decides whether it supports every part of the claim, and must quote the exact supporting passage. The quote is then matched character for character against the source. A missing quote, an ambiguous source or any error fails the check.
+3. **content-only**: confirms the change only touches `guides/`.
+
+A pull request that passes all three merges automatically. Changes to the scripts, the rules or the source list always need a maintainer. Every Monday the same check re-reads claims whose review date is within a week.
+
+Pull requests from forks run `validate` straight away. `verify` runs once a maintainer moves the branch into this repository.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections with a better source are the most useful contribution.
+
+## Licence
+
+The guides are licensed under [CC BY-SA 4.0](LICENSE). You may reuse and adapt them with credit to Ethereum TV and a link to this repository, and you must share adaptations under the same licence. Material quoted from sources keeps its own licence; [sources.yaml](sources.yaml) records which sources may be adapted.

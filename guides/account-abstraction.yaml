@@ -1,0 +1,258 @@
+# Account abstraction: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: account-abstraction
+path: /topics/protocol/account-abstraction
+name: Account abstraction
+title: Account abstraction, from first idea to mainnet
+checked: '2026-12-21'
+intro:
+  - text: >-
+      Account abstraction lets an Ethereum account set its own rules for approving actions, written
+      as smart contract code, instead of relying on a single private-key signature. That is what
+      makes batched actions, someone else paying the fee, and key recovery possible.
+    claims:
+      - aa.def.01
+  - text: >-
+      Two routes matter today. ERC-4337 does it without changing Ethereum’s core protocol: wallets
+      send “UserOperations” to bundlers, which submit them through a shared EntryPoint contract.
+      EIP-7702 lets an ordinary key-controlled account point to smart contract code, and pointing it
+      at the zero address removes that delegation again.
+    claims:
+      - aa.def.02
+      - aa.def.03
+start_here:
+  - talk: vitalik-buterin-history-account-abstraction
+    title: A history of account abstraction
+    speaker: Vitalik Buterin
+    event: EthCC 6
+    recorded: '2023-07-18'
+    why: >-
+      Starts with the problem, before any standard: Ethereum launched with one way to authorize a
+      transaction, and this walks through every attempt to change that.
+    moments:
+      - at: 605
+        label: The first attempt, EIP-86
+      - at: 2120
+        label: How ERC-4337 avoids protocol changes
+    note: >-
+      Recorded before EIP-7702 existed. Enshrining ERC-4337 “over time” (41:03) was a 2023 idea, not
+      a plan that shipped.
+    note_depends_on: []
+  - talk: eip-7702-technical-deep-dive-lightclient
+    title: 'EIP-7702: a technical deep dive'
+    speaker: lightclient
+    event: Devcon 7
+    recorded: '2024-11-12'
+    why: >-
+      A co-author explains how an ordinary account borrows a contract’s code, six months before it
+      went live.
+    moments:
+      - at: 427
+        label: The pointer in your account
+      - at: 599
+        label: Clearing a delegation
+    note: He calls the Prague fork upcoming. It went live on 7 May 2025.
+    note_depends_on:
+      - aa.hist.01
+  - talk: erc-4337-post-pectra-world-gazso
+    title: ERC-4337 in a post-Pectra world
+    speaker: Kristof Gazso
+    event: EthCC[8]
+    recorded: '2025-06-30'
+    why: Does EIP-7702 replace ERC-4337? His mid-2025 answer is that the two work together.
+    moments:
+      - at: 47
+        label: Competitors or partners?
+      - at: 560
+        label: Falling back on 4337 relaying
+    note: Product and adoption details reflect June 2025.
+    note_depends_on: []
+  - talk: promises-limitations-passkey-based-smart-accounts-sergey
+    title: Promises and limitations of passkey smart accounts
+    speaker: Sergey Potekhin
+    event: ETH Belgrade 2025
+    recorded: 2025-06
+    recorded_precision: month
+    why: An honest look at passkeys as account keys, including what breaks.
+    moments:
+      - at: 270
+        label: Why passkeys use another curve
+      - at: 490
+        label: If the passkey is lost
+    note: >-
+      At 5:59 he says the P-256 precompile is “not on the mainnet yet”. True then; mainnet added it
+      on 3 December 2025.
+    note_depends_on:
+      - aa.hist.02
+  - talk: oops-your-eoa-has-code-now-how-eip-7702-broke-ethereums-tsai
+    title: Oops, your EOA has code now
+    speaker: Louis Tsai
+    event: Devcon 8
+    recorded: '2026-11-05'
+    why: >-
+      The newest talk in the archive on what EIP-7702 changed for contract security, including old
+      checks that no longer hold.
+    moments:
+      - at: 506
+        label: Four broken assumptions
+      - at: 1018
+        label: Switching delegation safely
+    note: >-
+      The speaker’s analysis, not security advice from Ethereum TV. EIP-7702 has been live since May
+      2025.
+    note_depends_on:
+      - aa.hist.01
+timeline:
+  - date: '2025-05-07'
+    text: EIP-7702 goes live on mainnet with the Pectra upgrade
+    claims:
+      - aa.hist.01
+  - date: '2025-12-03'
+    text: Fusaka adds a P-256 precompile, the curve passkeys use
+    claims:
+      - aa.hist.02
+  - date: null
+    upcoming: true
+    text: EIP-8141 is scheduled for Hegotá, which has no mainnet date
+    claims:
+      - aa.cur.03
+status:
+  - name: ERC-4337
+    what: Smart accounts without protocol changes
+    status: Final
+    text: A document status, not a promise that every wallet or chain runs the same version.
+    link: https://eips.ethereum.org/EIPS/eip-4337
+    claims:
+      - aa.cur.01
+  - name: EIP-7701
+    what: Native account abstraction, first design
+    status: Withdrawn
+    text: Replaced by EIP-8141.
+    link: https://eips.ethereum.org/EIPS/eip-7701
+    claims:
+      - aa.cur.02
+  - name: EIP-8141
+    what: Frame transactions
+    status: Draft · Hegotá
+    text: Scheduled for a future upgrade with no mainnet date. Not live.
+    link: https://eips.ethereum.org/EIPS/eip-8141
+    claims:
+      - aa.cur.03
+sources:
+  - https://eips.ethereum.org/EIPS/eip-4337
+  - https://eips.ethereum.org/EIPS/eip-7702
+  - https://eips.ethereum.org/EIPS/eip-7600
+  - https://eips.ethereum.org/EIPS/eip-7607
+  - https://eips.ethereum.org/EIPS/eip-7951
+  - https://eips.ethereum.org/EIPS/eip-7701
+  - https://eips.ethereum.org/EIPS/eip-8141
+  - https://eips.ethereum.org/EIPS/eip-8081
+claims:
+  aa.def.01:
+    type: definition
+    text: >-
+      Account abstraction lets an account supply its own rules for authorizing actions, written as
+      smart contract code, instead of relying only on one fixed private-key signature check.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md
+      passage: >-
+        Abstract: "Account abstraction is an alternative model that allows each account to supply
+        its own validation logic executed as smart contract code, while the protocol provides only
+        minimal constraints."
+    as_of: '2026-12-21'
+    checked: '2026-12-21'
+    next_review: '2027-06-19'
+    status: verified
+  aa.def.02:
+    type: definition
+    text: >-
+      ERC-4337 brings account abstraction without consensus-layer changes: UserOperations go to
+      bundlers, which submit them through an EntryPoint contract.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md
+      passage: >-
+        Abstract: "completely avoids the need for consensus-layer protocol changes"; "Users send
+        UserOperation objects into a separate mempool"
+    as_of: '2026-12-21'
+    checked: '2026-12-21'
+    next_review: '2027-06-19'
+    status: verified
+  aa.def.03:
+    type: definition
+    text: >-
+      EIP-7702 lets a key-controlled account (EOA) write a delegation indicator (0xef0100 followed
+      by an address) so that the account runs the code at that address; authorizing the zero address
+      clears it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7702.md
+      passage: >-
+        Behavior step 8: "Set the code of authority to be 0xef0100 || address" / "If address is
+        0x0000…0000, do not write the delegation indicator. Clear the account's code"
+    as_of: '2026-12-21'
+    checked: '2026-12-21'
+    next_review: '2027-06-19'
+    status: verified
+  aa.hist.01:
+    type: history
+    text: >-
+      EIP-7702 went live on Ethereum mainnet with the Pectra upgrade at epoch 364032 on 7 May 2025,
+      10:05:11 UTC.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7600.md
+      passage: >-
+        Included EIPs (EIP-7702); Activation: Mainnet epoch 364032, timestamp 1746612311;
+        consensus-specs ELECTRA_FORK_EPOCH: 364032 # May 7 2025 10:05:11am UTC
+    as_of: '2025-05-07'
+    checked: '2026-12-21'
+    next_review: '2027-06-19'
+    status: verified
+  aa.hist.02:
+    type: history
+    text: >-
+      A precompile for P-256 (secp256r1) signatures, the curve used by FIDO2/WebAuthn credentials
+      (passkeys) and phone secure hardware, went live on mainnet with Fusaka on 3 December 2025 at
+      21:49:11 UTC (EIP-7951).
+    source:
+      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7607.md
+      passage: >-
+        EIP-7607 Included Core EIPs: EIP-7951; Mainnet epoch 411392, 2025-12-03 21:49:11. EIP-7951:
+        "Apple Secure Enclave, Android Keystore, and FIDO2/WebAuthn devices"
+    as_of: '2025-12-03'
+    checked: '2026-12-21'
+    next_review: '2027-06-19'
+    status: verified
+  aa.cur.01:
+    type: current
+    text: As of 21 December 2026, ERC-4337 is marked Final in the ERC repository.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md
+      passage: 'status: Final'
+    as_of: '2026-12-21'
+    checked: '2026-12-21'
+    next_review: '2027-01-20'
+    status: verified
+  aa.cur.02:
+    type: current
+    text: >-
+      As of 21 December 2026, EIP-7701 (native account abstraction) is Withdrawn and recorded as
+      superseded by EIP-8141.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7701.md
+      passage: 'status: Withdrawn; withdrawal-reason: Superseded by EIP-8141'
+    as_of: '2026-12-21'
+    checked: '2026-12-21'
+    next_review: '2027-01-20'
+    status: verified
+  aa.cur.03:
+    type: current
+    text: >-
+      As of 21 December 2026, EIP-8141 (Frame Transaction) is a Draft scheduled for inclusion in
+      Hegotá, an upgrade with no announced mainnet date; it is not live.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8081.md
+      passage: >-
+        EIP-8081 EIPs Scheduled for Inclusion: EIP-8141; eip-8141 status: Draft; Forkcast hegota
+        status Planning, activationDate 2027, tagline "Frame Tx sole headliner"
+    as_of: '2026-12-21'
+    checked: '2026-12-21'
+    next_review: '2027-01-20'
+    status: verified

@@ -1,0 +1,84 @@
+# Sources a claim may cite. A claim's source URL must start with one of these prefixes.
+# Tier 1 can establish any claim. Tier 2 can establish dated ecosystem events, and can only
+# support (never establish) the status of a protocol change.
+# "copy" says whether text may be adapted into a guide, given credit; otherwise facts only.
+
+tier1:
+  - name: Ethereum Improvement Proposals
+    prefixes: [https://github.com/ethereum/EIPs/, https://eips.ethereum.org/]
+    licence: CC0-1.0
+    copy: true
+  - name: Ethereum Request for Comments
+    prefixes: [https://github.com/ethereum/ERCs/]
+    licence: CC0-1.0
+    copy: true
+  - name: Consensus specifications
+    prefixes: [https://github.com/ethereum/consensus-specs/]
+    licence: CC0-1.0
+    copy: true
+  - name: Execution specifications
+    prefixes: [https://github.com/ethereum/execution-specs/, https://github.com/ethereum/execution-apis/]
+    licence: CC0-1.0
+    copy: true
+  - name: Forkcast (upgrade tracker and core developer call decisions)
+    prefixes: [https://github.com/ethereum/forkcast/, https://forkcast.org/]
+    licence: AGPL-3.0 (code); facts only
+    copy: false
+  - name: Core developer call notes
+    prefixes: [https://github.com/ethereum/pm/]
+    licence: CC-BY-SA-3.0
+    copy: true
+  - name: ethereum.org
+    prefixes: [https://github.com/ethereum/ethereum-org-website/, https://ethereum.org/]
+    licence: MIT
+    copy: true
+  - name: Ethereum Foundation blog
+    prefixes: [https://blog.ethereum.org/]
+    licence: all rights reserved; facts only
+    copy: false
+  - name: Devcon archive
+    prefixes: [https://github.com/efdevcon/, https://archive.devcon.org/]
+    licence: GPL-3.0 (code); facts only
+    copy: false
+  - name: Client release notes
+    prefixes:
+      - https://github.com/ethereum/go-ethereum/releases/
+      - https://github.com/NethermindEth/nethermind/releases/
+      - https://github.com/paradigmxyz/reth/releases/
+      - https://github.com/hyperledger/besu/releases/
+      - https://github.com/erigontech/erigon/releases/
+      - https://github.com/sigp/lighthouse/releases/
+      - https://github.com/prysmaticlabs/prysm/releases/
+      - https://github.com/ChainSafe/lodestar/releases/
+      - https://github.com/Consensys/teku/releases/
+      - https://github.com/status-im/nimbus-eth2/releases/
+      - https://github.com/grandinetech/grandine/releases/
+    licence: varies; facts only
+    copy: false
+
+tier2:
+  - name: EPF wiki (protocol studies)
+    prefixes: [https://github.com/eth-protocol-fellows/protocol-studies/, https://epf.wiki/]
+    licence: CC-BY-SA-4.0
+    copy: true
+  - name: Wikidata
+    prefixes: [https://www.wikidata.org/]
+    licence: CC0-1.0
+    copy: true
+  - name: Ethereum research forum
+    prefixes: [https://ethresear.ch/]
+    licence: facts only
+    copy: false
+  - name: Ethereum Magicians
+    prefixes: [https://ethereum-magicians.org/]
+    licence: facts only
+    copy: false
+  - name: Reputable news (two outlets must agree)
+    prefixes:
+      - https://www.coindesk.com/
+      - https://www.theblock.co/
+      - https://blockworks.co/
+      - https://decrypt.co/
+      - https://etherworld.co/
+    licence: all rights reserved; facts only
+    copy: false
