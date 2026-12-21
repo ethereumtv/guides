@@ -76,6 +76,9 @@ You receive one claim and the full text of the sources it cites. Decide whether 
 
 const { $schema, ...schema } = z.toJSONSchema(Verdict)
 const SCHEMA = JSON.stringify(schema)
+// A token copied from a narrow terminal can pick up line breaks; strip all whitespace.
+const env = { ...process.env }
+if (env.CLAUDE_CODE_OAUTH_TOKEN) env.CLAUDE_CODE_OAUTH_TOKEN = env.CLAUDE_CODE_OAUTH_TOKEN.replace(/\s+/g, '')
 
 function ask(user) {
   let out
@@ -84,7 +87,7 @@ function ask(user) {
     '--tools', '', '--strict-mcp-config', '--no-session-persistence',
     '--system-prompt', SYSTEM,
     '--output-format', 'json', '--json-schema', SCHEMA,
-  ], { input: user, cwd: os.tmpdir(), encoding: 'utf8', maxBuffer: 64 << 20, timeout: 15 * 60_000, stdio: ['pipe', 'pipe', 'pipe'] }) }
+  ], { input: user, env, cwd: os.tmpdir(), encoding: 'utf8', maxBuffer: 64 << 20, timeout: 15 * 60_000, stdio: ['pipe', 'pipe', 'pipe'] }) }
   catch (e) { throw new Error(`model call failed: ${String(e.stderr || e.stdout || e.message).trim().slice(-300)}`) }
   const res = JSON.parse(out)
   if (res.is_error) throw new Error(`check failed: ${res.result || res.subtype}`)
