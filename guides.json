@@ -1,0 +1,632 @@
+{
+  "source": {
+    "repo": "ethereumtv/guides",
+    "commit": "344b811106f05c9f97993f2adf727cb593d41a70",
+    "verify": {
+      "conclusion": "success",
+      "completed_at": "2026-12-21T15:59:57Z"
+    }
+  },
+  "guides": [
+    {
+      "file": "guides/account-abstraction.yaml",
+      "topic": "account-abstraction",
+      "path": "/topics/protocol/account-abstraction",
+      "name": "Account abstraction",
+      "title": "Account abstraction, from first idea to mainnet",
+      "checked": "2026-12-21",
+      "intro": [
+        {
+          "text": "Account abstraction lets an Ethereum account set its own rules for approving actions, written as smart contract code, instead of relying on a single private-key signature. That is what makes batched actions, someone else paying the fee, and key recovery possible.",
+          "claims": [
+            "aa.def.01"
+          ]
+        },
+        {
+          "text": "Two routes matter today. ERC-4337 does it without changing Ethereum’s core protocol: wallets send “UserOperations” to bundlers, which submit them through a shared EntryPoint contract. EIP-7702 lets an ordinary key-controlled account point to smart contract code, and pointing it at the zero address removes that delegation again.",
+          "claims": [
+            "aa.def.02",
+            "aa.def.03"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "vitalik-buterin-history-account-abstraction",
+          "title": "A history of account abstraction",
+          "speaker": "Vitalik Buterin",
+          "event": "EthCC 6",
+          "recorded": "2023-07-18",
+          "why": "Starts with the problem, before any standard: Ethereum launched with one way to authorize a transaction, and this walks through every attempt to change that.",
+          "moments": [
+            {
+              "at": 605,
+              "label": "The first attempt, EIP-86"
+            },
+            {
+              "at": 2120,
+              "label": "How ERC-4337 avoids protocol changes"
+            }
+          ],
+          "note": "Recorded before EIP-7702 existed. Enshrining ERC-4337 “over time” (41:03) was a 2023 idea, not a plan that shipped.",
+          "note_depends_on": []
+        },
+        {
+          "talk": "eip-7702-technical-deep-dive-lightclient",
+          "title": "EIP-7702: a technical deep dive",
+          "speaker": "lightclient",
+          "event": "Devcon 7",
+          "recorded": "2024-11-12",
+          "why": "A co-author explains how an ordinary account borrows a contract’s code, six months before it went live.",
+          "moments": [
+            {
+              "at": 427,
+              "label": "The pointer in your account"
+            },
+            {
+              "at": 599,
+              "label": "Clearing a delegation"
+            }
+          ],
+          "note": "He calls the Prague fork upcoming. It went live on 7 May 2025.",
+          "note_depends_on": [
+            "aa.hist.01"
+          ]
+        },
+        {
+          "talk": "erc-4337-post-pectra-world-gazso",
+          "title": "ERC-4337 in a post-Pectra world",
+          "speaker": "Kristof Gazso",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "Does EIP-7702 replace ERC-4337? His mid-2025 answer is that the two work together.",
+          "moments": [
+            {
+              "at": 47,
+              "label": "Competitors or partners?"
+            },
+            {
+              "at": 560,
+              "label": "Falling back on 4337 relaying"
+            }
+          ],
+          "note": "Product and adoption details reflect June 2025.",
+          "note_depends_on": []
+        },
+        {
+          "talk": "promises-limitations-passkey-based-smart-accounts-sergey",
+          "title": "Promises and limitations of passkey smart accounts",
+          "speaker": "Sergey Potekhin",
+          "event": "ETH Belgrade 2025",
+          "recorded": "2025-06",
+          "recorded_precision": "month",
+          "why": "An honest look at passkeys as account keys, including what breaks.",
+          "moments": [
+            {
+              "at": 270,
+              "label": "Why passkeys use another curve"
+            },
+            {
+              "at": 490,
+              "label": "If the passkey is lost"
+            }
+          ],
+          "note": "At 5:59 he says the P-256 precompile is “not on the mainnet yet”. True then; mainnet added it on 3 December 2025.",
+          "note_depends_on": [
+            "aa.hist.02"
+          ]
+        },
+        {
+          "talk": "oops-your-eoa-has-code-now-how-eip-7702-broke-ethereums-tsai",
+          "title": "Oops, your EOA has code now",
+          "speaker": "Louis Tsai",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "why": "The newest talk in the archive on what EIP-7702 changed for contract security, including old checks that no longer hold.",
+          "moments": [
+            {
+              "at": 506,
+              "label": "Four broken assumptions"
+            },
+            {
+              "at": 1018,
+              "label": "Switching delegation safely"
+            }
+          ],
+          "note": "The speaker’s analysis, not security advice from Ethereum TV. EIP-7702 has been live since May 2025.",
+          "note_depends_on": [
+            "aa.hist.01"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05-07",
+          "text": "EIP-7702 goes live on mainnet with the Pectra upgrade",
+          "claims": [
+            "aa.hist.01"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "Fusaka adds a P-256 precompile, the curve passkeys use",
+          "claims": [
+            "aa.hist.02"
+          ]
+        },
+        {
+          "date": null,
+          "upcoming": true,
+          "text": "EIP-8141 is scheduled for Hegotá, which has no mainnet date",
+          "claims": [
+            "aa.cur.03"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "ERC-4337",
+          "what": "Smart accounts without protocol changes",
+          "status": "Final",
+          "text": "A document status, not a promise that every wallet or chain runs the same version.",
+          "link": "https://eips.ethereum.org/EIPS/eip-4337",
+          "claims": [
+            "aa.cur.01"
+          ]
+        },
+        {
+          "name": "EIP-7701",
+          "what": "Native account abstraction, first design",
+          "status": "Withdrawn",
+          "text": "Replaced by EIP-8141.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7701",
+          "claims": [
+            "aa.cur.02"
+          ]
+        },
+        {
+          "name": "EIP-8141",
+          "what": "Frame transactions",
+          "status": "Draft · Hegotá",
+          "text": "Scheduled for a future upgrade with no mainnet date. Not live.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8141",
+          "claims": [
+            "aa.cur.03"
+          ]
+        }
+      ],
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-4337",
+        "https://eips.ethereum.org/EIPS/eip-7702",
+        "https://eips.ethereum.org/EIPS/eip-7600",
+        "https://eips.ethereum.org/EIPS/eip-7607",
+        "https://eips.ethereum.org/EIPS/eip-7951",
+        "https://eips.ethereum.org/EIPS/eip-7701",
+        "https://eips.ethereum.org/EIPS/eip-8141",
+        "https://eips.ethereum.org/EIPS/eip-8081"
+      ],
+      "claims": {
+        "aa.def.01": {
+          "type": "definition",
+          "text": "Account abstraction lets an account supply its own rules for authorizing actions, written as smart contract code, instead of relying only on one fixed private-key signature check.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md",
+            "passage": "Abstract: \"Account abstraction is an alternative model that allows each account to supply its own validation logic executed as smart contract code, while the protocol provides only minimal constraints.\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.def.02": {
+          "type": "definition",
+          "text": "ERC-4337 brings account abstraction without consensus-layer changes: UserOperations go to bundlers, which submit them through an EntryPoint contract.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md",
+            "passage": "Abstract: \"completely avoids the need for consensus-layer protocol changes\"; \"Users send UserOperation objects into a separate mempool\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.def.03": {
+          "type": "definition",
+          "text": "EIP-7702 lets a key-controlled account (EOA) write a delegation indicator (0xef0100 followed by an address) so that the account runs the code at that address; authorizing the zero address clears it.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7702.md",
+            "passage": "Behavior step 8: \"Set the code of authority to be 0xef0100 || address\" / \"If address is 0x0000…0000, do not write the delegation indicator. Clear the account's code\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.hist.01": {
+          "type": "history",
+          "text": "EIP-7702 went live on Ethereum mainnet with the Pectra upgrade at epoch 364032 on 7 May 2025, 10:05:11 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7600.md",
+            "passage": "Included EIPs (EIP-7702); Activation: Mainnet epoch 364032, timestamp 1746612311; consensus-specs ELECTRA_FORK_EPOCH: 364032 # May 7 2025 10:05:11am UTC"
+          },
+          "as_of": "2025-05-07",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.hist.02": {
+          "type": "history",
+          "text": "A precompile for P-256 (secp256r1) signatures, the curve used by FIDO2/WebAuthn credentials (passkeys) and phone secure hardware, went live on mainnet with Fusaka on 3 December 2025 at 21:49:11 UTC (EIP-7951).",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7607.md",
+            "passage": "EIP-7607 Included Core EIPs: EIP-7951; Mainnet epoch 411392, 2025-12-03 21:49:11. EIP-7951: \"Apple Secure Enclave, Android Keystore, and FIDO2/WebAuthn devices\""
+          },
+          "as_of": "2025-12-03",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.cur.01": {
+          "type": "current",
+          "text": "As of 21 December 2026, ERC-4337 is marked Final in the ERC repository.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md",
+            "passage": "status: Final"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "aa.cur.02": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-7701 (native account abstraction) is Withdrawn and recorded as superseded by EIP-8141.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7701.md",
+            "passage": "status: Withdrawn; withdrawal-reason: Superseded by EIP-8141"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "aa.cur.03": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-8141 (Frame Transaction) is a Draft scheduled for inclusion in Hegotá, an upgrade with no announced mainnet date; it is not live.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8081.md",
+            "passage": "EIP-8081 EIPs Scheduled for Inclusion: EIP-8141; eip-8141 status: Draft; Forkcast hegota status Planning, activationDate 2027, tagline \"Frame Tx sole headliner\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "file": "guides/l1-scaling.yaml",
+      "topic": "l1-scaling",
+      "path": "/topics/protocol/l1-scaling",
+      "name": "L1 scaling",
+      "title": "How Ethereum’s base layer grows",
+      "checked": "2026-12-21",
+      "intro": [
+        {
+          "text": "L1 scaling means raising how much Ethereum’s base layer can process by itself, instead of moving activity to rollups. Being able to run a node on modest hardware is critical for decentralization, and today the base layer can only process more by raising what that hardware must do.",
+          "claims": [
+            "l1.def.01"
+          ]
+        },
+        {
+          "text": "No single party sets the gas limit. Each block’s limit must differ from the previous one by less than 1/1024, so block producers move it step by step. Statelessness is the longer-term idea: nodes would check blocks without storing all of Ethereum’s state, either every node except block producers (“weak”) or every node (“strong”).",
+          "claims": [
+            "l1.def.02",
+            "l1.def.03"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "gas-limit-block-execution-by-marekm25-devcon-sea",
+          "title": "Gas limit and block execution",
+          "speaker": "Marek Moraczyński",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "A Nethermind client developer explains who really controls the gas limit, and why raising it is a trade-off rather than a dial.",
+          "moments": [
+            {
+              "at": 175,
+              "label": "Validators vote, 1/1024 per block"
+            },
+            {
+              "at": 262,
+              "label": "Builders have the final say"
+            }
+          ],
+          "note": "Recorded when the limit was 30 million.",
+          "note_depends_on": []
+        },
+        {
+          "talk": "30m-300m-engineering-behind-ethereums-gas-limit-wahrstatter",
+          "title": "From 30M to 300M: the engineering behind the gas limit leap",
+          "speaker": "Toni Wahrstätter",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "why": "How the limit went from 30 to 36 to 60 million, and why some increases stalled.",
+          "moments": [
+            {
+              "at": 261,
+              "label": "Past 39M, problems appear"
+            },
+            {
+              "at": 374,
+              "label": "A 60M client default"
+            },
+            {
+              "at": 566,
+              "label": "Headline changes for the next upgrade"
+            }
+          ],
+          "note": "“Where we are today” means April 2026. Glamsterdam had still not reached mainnet on 21 December 2026.",
+          "note_depends_on": [
+            "l1.cur.03"
+          ]
+        },
+        {
+          "talk": "gigagas-l1-drake",
+          "title": "Gigagas L1",
+          "speaker": "Justin Drake",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "The most ambitious version of the plan: a base layer verified with zero-knowledge proofs that processes a gigagas per second.",
+          "moments": [
+            {
+              "at": 7,
+              "label": "The gigagas goal"
+            },
+            {
+              "at": 77,
+              "label": "Tripling capacity each year"
+            },
+            {
+              "at": 244,
+              "label": "Real-time proving"
+            }
+          ],
+          "note": "A vision, not a schedule. The automatic growth proposal he cites at 2:00 has since stalled.",
+          "note_depends_on": [
+            "l1.cur.02"
+          ]
+        },
+        {
+          "talk": "completing-circle-transitioning-verkle-binary-trees-ballet",
+          "title": "Completing the circle: from Verkle to binary trees",
+          "speaker": "Guillaume Ballet",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "A Geth developer explains why the state-tree plan changed after years of Verkle work, the background to statelessness.",
+          "moments": [
+            {
+              "at": 0,
+              "label": "Leaving Verkle"
+            },
+            {
+              "at": 87,
+              "label": "Why binary trees suit proofs"
+            }
+          ],
+          "note": "Records a change of direction in mid-2025. The binary-tree proposals are still drafts.",
+          "note_depends_on": [
+            "l1.cur.01"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-12-03",
+          "text": "Fusaka caps a single transaction at 16,777,216 gas; clients are asked to default to a 60M block limit",
+          "claims": [
+            "l1.hist.01"
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "text": "Glamsterdam forks the Sepolia test network",
+          "claims": [
+            "l1.cur.03"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "text": "Glamsterdam forks the Hoodi test network",
+          "claims": [
+            "l1.cur.03"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "upcoming": true,
+          "text": "Target date for Glamsterdam on mainnet, if the Hoodi fork ran cleanly",
+          "claims": [
+            "l1.cur.04"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "Glamsterdam",
+          "what": "Next network upgrade",
+          "status": "Scheduled",
+          "text": "Brings enshrined proposer-builder separation (EIP-7732) and block-level access lists (EIP-7928), which let clients check a block’s transactions in parallel.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7773",
+          "claims": [
+            "l1.cur.03",
+            "l1.cur.04"
+          ]
+        },
+        {
+          "name": "EIP-8261",
+          "what": "Published gas-limit schedule",
+          "status": "Last call",
+          "text": "Lets consensus clients take their default gas limit from an optional schedule. Changes no consensus rule.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8261",
+          "claims": [
+            "l1.cur.06"
+          ]
+        },
+        {
+          "name": "EIP-8297",
+          "what": "Partitioned binary state tree",
+          "status": "Draft",
+          "text": "The current state-tree proposal named by ethereum.org. Verkle trees (EIP-6800) have stalled.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8297",
+          "claims": [
+            "l1.cur.01"
+          ]
+        },
+        {
+          "name": "EIP-7938",
+          "what": "Automatic exponential gas-limit growth",
+          "status": "Stagnant",
+          "text": "No longer moving.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7938",
+          "claims": [
+            "l1.cur.02"
+          ]
+        }
+      ],
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-1559",
+        "https://eips.ethereum.org/EIPS/eip-7607",
+        "https://eips.ethereum.org/EIPS/eip-7825",
+        "https://eips.ethereum.org/EIPS/eip-7935",
+        "https://eips.ethereum.org/EIPS/eip-7773",
+        "https://eips.ethereum.org/EIPS/eip-8261",
+        "https://eips.ethereum.org/EIPS/eip-8297",
+        "https://eips.ethereum.org/EIPS/eip-6800",
+        "https://eips.ethereum.org/EIPS/eip-7938",
+        "https://ethereum.org/roadmap/statelessness/"
+      ],
+      "claims": {
+        "l1.def.01": {
+          "type": "definition",
+          "text": "Being able to run an Ethereum node on modest hardware is critical for decentralization, and the amount Mainnet can process is limited without raising hardware requirements.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/651c0c202970/public/content/roadmap/statelessness/index.md",
+            "passage": "Intro: \"The ability to run Ethereum nodes on modest hardware is critical for true decentralization.\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.def.02": {
+          "type": "definition",
+          "text": "Each block's gas limit must differ from its parent's by less than 1/1024 of the parent's limit, so block producers can only move it gradually toward the value they prefer.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-1559.md",
+            "passage": "assert block.gas_limit < parent_gas_limit + parent_gas_limit // 1024 ... assert block.gas_limit > parent_gas_limit - parent_gas_limit // 1024"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.def.03": {
+          "type": "definition",
+          "text": "Statelessness means nodes could verify blocks without keeping the full state locally: weak statelessness needs only block producers to hold it, strong statelessness needs no node to.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/651c0c202970/public/content/roadmap/statelessness/index.md",
+            "passage": "\"Weak statelessness: only block producers need access to full state data… Strong statelessness: no nodes need access to the full state data.\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.hist.01": {
+          "type": "history",
+          "text": "Fusaka went live on mainnet on 3 December 2025 at 21:49:11 UTC. It added a per-transaction gas cap of 2^24 (16,777,216) gas (EIP-7825), and EIP-7935, listed alongside it, recommended that execution clients default to a 60M block gas limit.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7607.md",
+            "passage": "EIP-7607 Activation Mainnet 2025-12-03 21:49:11; EIP-7825 \"16,777,216 (2^24)\"; EIP-7935 \"This should be significantly increased to 60M by the time Fusaka is released by execution layer clients updating their default configurations\""
+          },
+          "as_of": "2025-12-03",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.cur.01": {
+          "type": "current",
+          "text": "As of 21 December 2026, the Verkle-tree proposal (EIP-6800) is Stagnant. ethereum.org names a partitioned binary tree (EIP-8297, Draft, created June 2026) as the current state-tree proposal; it is related to the earlier unified binary tree draft (EIP-7864).",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/651c0c202970/public/content/roadmap/statelessness/index.md",
+            "passage": "\"The current proposal is a partitioned binary tree (EIP-8297), which replaced an earlier Verkle tree design.\" EIP-8297 status Draft, references EIP-7864; EIP-6800 status Stagnant"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.02": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-7938 (an automatic exponential gas-limit schedule) is Stagnant.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7938.md",
+            "passage": "status: Stagnant"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.03": {
+          "type": "current",
+          "text": "As of 21 December 2026, the Glamsterdam upgrade lists enshrined proposer-builder separation (EIP-7732) and block-level access lists (EIP-7928) among its scheduled changes. Its meta EIP records test-network activation times for Sepolia (6 October 2026) and Hoodi (15 December 2026) and leaves the mainnet row blank; the consensus-specs mainnet config sets the fork for 26 January 2027.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7773.md",
+            "passage": "EIPs Scheduled for Inclusion (7732, 7928); Activation: Sepolia 2026-10-06 13:53:36 UTC, Hoodi 2026-12-15 19:12:24 UTC, Mainnet empty; status Last Call"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.04": {
+          "type": "current",
+          "text": "As of 21 December 2026, client teams target 26 January 2027 for Glamsterdam on mainnet, contingent on a clean Hoodi test-network fork; it is not live yet.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/518f3954360f/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/d441d7fa688f/src/data/upgrades.ts"
+            ],
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming, Jan 26, 2027; ACDE #250 \"contingent on clean Hoodi fork\"; ACDC #193 date unchanged"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.05": {
+          "type": "current",
+          "text": "Current mainnet block gas limit value.",
+          "status": "held",
+          "reason": "No primary source states this value."
+        },
+        "l1.cur.06": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-8261 (Last Call, Informational) recommends that, from Glamsterdam's consensus fork (Gloas), consensus-layer clients may take their default gas limit from an optional published schedule. It changes no consensus rule.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8261.md",
+            "passage": "\"recommends that, starting with Gloas, consensus layer clients source their gas limit preference from an optional GAS_LIMIT_SCHEDULE field… No consensus rules are changed\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        }
+      }
+    }
+  ]
+}
