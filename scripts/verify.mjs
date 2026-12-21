@@ -8,13 +8,15 @@
 //   node scripts/verify.mjs --due [days]           claims whose review date falls within N days (default 7)
 //   node scripts/verify.mjs --all
 //   node scripts/verify.mjs aa.cur.01 l1.def.02    named claims
-// Needs ANTHROPIC_API_KEY. VERIFY_MODEL picks the model.
+// Runs the check through the Claude Code CLI (`claude -p`), signed in with
+// CLAUDE_CODE_OAUTH_TOKEN, so it counts against a Claude subscription rather
+// than pay-as-you-go API billing. The model gets no tools: it only reads the
+// source text this script fetched. VERIFY_MODEL picks the model.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import * as yaml from 'js-yaml'
-import Anthropic from '@anthropic-ai/sdk'
+import os from 'node:os'
 import { z } from 'zod'
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { loadGuides, rawUrl, addDays } from './lib.mjs'
 
 const MODEL = process.env.VERIFY_MODEL || 'claude-opus-5-5'
@@ -72,7 +74,27 @@ You receive one claim and the full text of the sources it cites. Decide whether 
 - Copy each supporting quote exactly as it appears in the sources, without changing a character. Quotes are checked mechanically.
 - Answer "unclear" if the sources are ambiguous or contradict each other.`
 
-const client = new Anthropic()
+const { $schema, ...schema } = z.toJSONSchema(Verdict)
+const SCHEMA = JSON.stringify(schema)
+// A token copied from a narrow terminal can pick up line breaks; strip all whitespace.
+const env = { ...process.env }
+if (env.CLAUDE_CODE_OAUTH_TOKEN) env.CLAUDE_CODE_OAUTH_TOKEN = env.CLAUDE_CODE_OAUTH_TOKEN.replace(/\s+/g, '')
+
+function ask(user) {
+  let out
+  try { out = execFileSync('claude', [
+    '-p', '--model', MODEL, '--effort', 'high',
+    '--tools', '', '--strict-mcp-config', '--no-session-persistence',
+    '--system-prompt', SYSTEM,
+    '--output-format', 'json', '--json-schema', SCHEMA,
+  ], { input: user, env, cwd: os.tmpdir(), encoding: 'utf8', maxBuffer: 64 << 20, timeout: 15 * 60_000, stdio: ['pipe', 'pipe', 'pipe'] }) }
+  catch (e) { throw new Error(`model call failed: ${String(e.stderr || e.stdout || e.message).trim().slice(-300)}`) }
+  const res = JSON.parse(out)
+  if (res.is_error) throw new Error(`check failed: ${res.result || res.subtype}`)
+  const v = Verdict.safeParse(res.structured_output)
+  if (!v.success) throw new Error('no usable verdict')
+  return v.data
+}
 const results = []
 for (const { id, file, claim } of pick) {
   const urls = [claim.source.url, ...(claim.source.also ?? [])]
@@ -83,15 +105,7 @@ for (const { id, file, claim } of pick) {
       `Claim (${claim.type}${claim.as_of ? `, as of ${claim.as_of}` : ''}): ${claim.text}`,
       ...texts.map((t, i) => `<source url="${urls[i]}">\n${t}\n</source>`),
     ].join('\n\n')
-    const res = await client.messages.parse({
-      model: MODEL,
-      max_tokens: 16000,
-      output_config: { effort: 'high', format: zodOutputFormat(Verdict) },
-      system: SYSTEM,
-      messages: [{ role: 'user', content: user }],
-    })
-    if (res.stop_reason === 'refusal' || !res.parsed_output) throw new Error(`no verdict (stop reason ${res.stop_reason})`)
-    const v = res.parsed_output
+    const v = ask(user)
     const corpus = norm(texts.join('\n'))
     const missing = v.quotes.filter(q => !corpus.includes(norm(q)))
     const pass = v.verdict === 'supported' && v.quotes.length > 0 && missing.length === 0
