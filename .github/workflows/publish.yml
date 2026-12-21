@@ -1,0 +1,84 @@
+name: publish
+
+# Publishes guides.json to the "published" branch, which the site reads. It runs only after the
+# checks workflow finishes on main in this repository for a push or the weekly re-check, never for a
+# pull request or a manual run, and only for the commit that is still the tip of main, so an older
+# run can never replace newer guides.
+#
+# When the checks pass, the guides on that commit are published. When they fail, the guides already
+# published stay as they are and are only marked as failed, which hides every "current" statement
+# on the site until a later run passes. New content never goes live on a failed run.
+on:
+  workflow_run:
+    workflows: [checks]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.head_branch == 'main' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'schedule') &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Still the tip of main
+        id: tip
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          tip=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$tip" = "$SHA" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; else echo "main has moved on to $tip; skipping $SHA"; fi
+      # A malformed guide is never published; the site keeps the last good file.
+      - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'success'
+        run: node scripts/validate.mjs
+      - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'success'
+        env:
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: success
+          COMPLETED_AT: ${{ github.event.workflow_run.updated_at }}
+        run: node scripts/publish.mjs "$RUNNER_TEMP/guides.json"
+      - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'failure'
+        name: Mark the published guides as failed
+        env:
+          COMPLETED_AT: ${{ github.event.workflow_run.updated_at }}
+        run: |
+          if ! git ls-remote --exit-code origin refs/heads/published >/dev/null; then
+            echo "Nothing published yet"; echo "skip=true" >> "$GITHUB_ENV"; exit 0
+          fi
+          git fetch origin published
+          git show origin/published:guides.json > "$RUNNER_TEMP/previous.json"
+          node scripts/publish.mjs --mark-failed "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/guides.json"
+      - if: steps.tip.outputs.current == 'true' && env.skip != 'true'
+        name: Push to the published branch
+        run: |
+          git config user.name "Ethereum TV"
+          git config user.email "310494278+ethereumtv@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/published >/dev/null; then
+            git fetch origin published
+            git switch -C published origin/published
+          else
+            git switch --orphan published
+            git rm -rf --quiet . || true
+          fi
+          git clean -fdx --quiet
+          cp "$RUNNER_TEMP/guides.json" guides.json
+          git add guides.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit --quiet -m "Publish guides from ${{ github.event.workflow_run.head_sha }}"
+          git push origin published
