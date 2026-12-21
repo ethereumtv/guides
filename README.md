@@ -52,7 +52,7 @@ Rules the checks enforce:
 Every pull request runs:
 
 1. **validate**: the structure and the rules above (`npm run validate`).
-2. **verify**: for every claim the change adds or edits, an automated check fetches the cited source, decides whether it supports every part of the claim, and must quote the exact supporting passage. The quote is then matched character for character against the source. A missing quote, an ambiguous source or any error fails the check.
+2. **verify**: for every claim the change adds or edits, an automated check fetches the cited source, decides whether it supports every part of the claim, and must quote the exact supporting passage. The quote is then matched character for character against the source. A missing quote, an ambiguous source or any error fails the check. The quote is only evidence: the guide's own wording can paraphrase freely, as long as it means what the source says.
 3. **content-only**: confirms the change only touches `guides/`.
 
 A pull request that passes all three merges automatically. Changes to the scripts, the rules or the source list always need a maintainer. Every Monday the same check re-reads claims whose review date is within a week.

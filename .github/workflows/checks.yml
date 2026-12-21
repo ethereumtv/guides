@@ -50,7 +50,8 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Subscription token from `claude setup-token`; usage counts against the plan, not API billing.
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       VERIFY_MODEL: ${{ vars.VERIFY_MODEL }}
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +59,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm install -g @anthropic-ai/claude-code@2.1.353
       - name: Check claims against their sources
         env:
           EVENT: ${{ github.event_name }}
