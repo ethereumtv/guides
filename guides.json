@@ -3,8 +3,8 @@
     "repo": "ethereumtv/guides",
     "commit": "a520e37ae1ca565609b53fb53874e7f85085191d",
     "verify": {
-      "conclusion": "success",
-      "completed_at": "2026-12-23T01:27:54Z"
+      "conclusion": "failure",
+      "completed_at": "2026-12-23T02:21:41Z"
     }
   },
   "guides": [
