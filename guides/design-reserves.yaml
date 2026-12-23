@@ -10,9 +10,8 @@ seo:
   claims: [sc.def.01, sc.def.02, sc.def.03, sc.def.04, sc.def.05]
 intro:
   - text: >-
-      Stablecoins are cryptocurrencies designed to hold a steady value. They use different methods to
-      do that: most are backed by collateral held in reserve, while others rely on smart contract
-      algorithms.
+      Stablecoins use different methods to maintain a steady value. Most are backed by collateral
+      held in reserve, while others rely on smart contract algorithms.
     claims:
       - sc.def.01
   - text: >-
@@ -111,13 +110,12 @@ claims:
   sc.def.01:
     type: definition
     text: >-
-      Stablecoins are cryptocurrencies that hold a steady value. They use different methods to
-      maintain it: most are backed by collateral held in reserve, while others rely on smart
-      contract algorithms.
+      Stablecoins use different methods to maintain a steady value. Most are backed by collateral
+      held in reserve, while others rely on smart contract algorithms.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
       passage: >-
-        "Stablecoins are cryptocurrencies" / "hold a steady value" / "Stablecoins use different
+        "Stablecoins use different
         methods to maintain a steady value. While most are backed by collateral held in reserve,
         others rely on smart contract algorithms."
     as_of: '2026-12-23'
