@@ -199,17 +199,19 @@ claims:
   rw.def.05:
     type: definition
     text: >-
-      Two limitations of RWAs are proving that the project legally owns the assets backing the
-      tokens (proof of reserves), and whether legal systems recognise token ownership as ownership of
-      the real-life item.
+      One challenge of RWAs is ensuring the connection between real-life objects and their digital
+      representations; projects that supply proof of reserves, the guarantee that they legally own
+      the objects backing the tokens, are a good sign. Another limitation is whether legal systems
+      recognise token ownership as ownership of the real-life item.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md
       passage: >-
-        "A green flag is when RWA projects supply investors with proof of reserves–the guarantee that
-        they are the legal owners of the physical objects backing digital tokens." / "Another
-        limitation is whether token ownership is recognised by legal systems around the world. In
-        other words, are smart contracts enforceable in a court of law, or can the holder of a RWA
-        token claim ownership of the real-life item?"
+        "One of the challenges of RWAs, at this early stage, involves ensuring the connection between
+        real-life objects and their digital representations." / "A green flag is when RWA projects
+        supply investors with proof of reserves–the guarantee that they are the legal owners of the
+        physical objects backing digital tokens." / "Another limitation is whether token ownership is
+        recognised by legal systems around the world. In other words, are smart contracts enforceable
+        in a court of law, or can the holder of a RWA token claim ownership of the real-life item?"
     as_of: '2026-12-23'
     checked: '2026-12-23'
     next_review: '2027-06-21'
