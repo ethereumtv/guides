@@ -1,0 +1,301 @@
+# Zero-knowledge proofs: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-proofs
+path: /topics/privacy/zk-proofs
+name: Zero-knowledge proofs
+title: Zero-knowledge proofs on Ethereum, from zkSNARK precompiles to proving blocks
+checked: '2026-12-23'
+intro:
+  - text: >-
+      A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a
+      statement is true without revealing anything beyond the fact that it is true.
+    claims:
+      - zk.def.01
+  - text: >-
+      On Ethereum the idea matters twice over. It can keep details private, and because checking a
+      proof is cheaper than redoing the work, it helps Ethereum scale. ZK-rollups use it for scale:
+      they run batches of transactions off the main chain and post a validity proof that Ethereum
+      checks. That alone does not make a rollup's transactions private.
+    claims:
+      - zk.def.02
+start_here:
+  - talk: introduction-snarks
+    title: Introduction to SNARKs
+    speaker: Christian Reitwiessner
+    event: Devcon 3
+    recorded: '2017-11-03'
+    why: >-
+      The clearest starting point in the archive: zero knowledge explained with a Sudoku puzzle,
+      then the steps from that idea to a zkSNARK.
+    moments:
+      - at: 225
+        label: Proving a Sudoku without showing it
+      - at: 1105
+        label: Why a trusted setup is needed
+    note: >-
+      Recorded weeks after Byzantium (16 October 2017) added the precompiles that let contracts
+      verify zkSNARKs. Reitwiessner wrote EIP-196 and co-wrote EIP-197, the two proposals behind
+      them.
+    note_depends_on:
+      - zk.hist.01
+      - zk.hist.05
+  - talk: ethcc-2-alex-gluchowski
+    title: Scaling Ethereum with zero-knowledge rollups
+    speaker: Alex Gluchowski
+    event: EthCC 2
+    recorded: '2019-03-06'
+    why: >-
+      An early case for ZK-rollups: why a proof checked by an Ethereum contract removes the need to
+      trust the operator, and what it costs.
+    moments:
+      - at: 321
+        label: A proof verified by a smart contract
+      - at: 791
+        label: SNARKs and STARKs compared
+    note: >-
+      In this 2019 design the rollup's data goes on chain as ordinary transaction data (7:30). Since
+      13 March 2024 rollups can also post their data in blobs, which are usually cheaper.
+    note_depends_on:
+      - zk.hist.03
+  - talk: mary-maller-how-can-we-use-zero-knowledge-proofs-ethereum
+    title: How can we use zero-knowledge proofs in Ethereum?
+    speaker: Mary Maller
+    event: EthCC 6
+    recorded: '2023-07-18'
+    why: >-
+      A cryptographer's workshop on the gap between a research paper and safe code, and where proof
+      systems are used on Ethereum or being considered for it.
+    moments:
+      - at: 329
+        label: Reducing the risk of implementing ZK
+      - at: 1900
+        label: Polynomial commitments in EIP-4844
+    note: >-
+      Maller calls EIP-4844 a proposal (32:22). It went live on mainnet with Dencun on 13 March 2024.
+    note_depends_on:
+      - zk.hist.03
+  - talk: keynote-demo-zkevm-attesting-by-justin-drake-ethereum
+    title: 'Keynote and demo: zkEVM attesting'
+    speaker: Justin Drake
+    event: Ethproofs Day at Devconnect Argentina 2025
+    recorded: '2025-11-22'
+    why: >-
+      A live demo of Drake's own validator checking proofs of mainnet blocks instead of re-executing
+      them, with several proving teams taking part.
+    moments:
+      - at: 343
+        label: Proving mainnet blocks as they arrive
+      - at: 549
+        label: A beacon node waiting for three proofs
+    note: >-
+      An optional, experimental setup. The 2027 date for making proofs mandatory (23:02) is a hope
+      Drake states, not a decision.
+    note_depends_on: []
+timeline:
+  - date: '2017-10-16'
+    text: Byzantium adds precompiles for verifying zkSNARKs (EIP-196 and EIP-197)
+    claims:
+      - zk.hist.01
+  - date: '2019-12-08'
+    text: Istanbul makes those precompiles cheaper to use (EIP-1108)
+    claims:
+      - zk.hist.02
+  - date: '2024-03-13'
+    text: Dencun adds blobs, with KZG commitments and a precompile to check them (EIP-4844)
+    claims:
+      - zk.hist.03
+  - date: '2025-05-07'
+    text: Pectra adds precompiles for the BLS12-381 curve (EIP-2537)
+    claims:
+      - zk.hist.04
+status:
+  - name: EIP-196 and EIP-197
+    what: alt_bn128 curve precompiles for zkSNARK verification
+    status: Final
+    text: >-
+      EIP-196's precompile uses the BN254 curve, which the Ethereum Foundation said in December 2026
+      should now be treated as insecure.
+    link: https://eips.ethereum.org/EIPS/eip-196
+    claims:
+      - zk.cur.01
+      - zk.cur.03
+  - name: EIP-2537
+    what: BLS12-381 curve precompiles
+    status: Final
+    text: Offers more security than the older BN254 precompiles.
+    link: https://eips.ethereum.org/EIPS/eip-2537
+    claims:
+      - zk.cur.02
+      - zk.cur.03
+sources:
+  - https://ethereum.org/zero-knowledge-proofs/
+  - https://ethereum.org/developers/docs/scaling/zk-rollups/
+  - https://eips.ethereum.org/EIPS/eip-196
+  - https://eips.ethereum.org/EIPS/eip-197
+  - https://eips.ethereum.org/EIPS/eip-1108
+  - https://eips.ethereum.org/EIPS/eip-2537
+  - https://eips.ethereum.org/EIPS/eip-4844
+claims:
+  zk.def.01:
+    type: definition
+    text: >-
+      A zero-knowledge proof lets a prover show a verifier that a statement is true without
+      revealing any information apart from the fact that it is true.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/zero-knowledge-proofs/index.md
+      passage: >-
+        "A zero-knowledge protocol is a method by which one party (the prover) can prove to another
+        party (the verifier) that something is true, without revealing any information apart from
+        the fact that this specific statement is true."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.def.02:
+    type: definition
+    text: >-
+      ZK-rollups execute batches of transactions offchain and submit a validity proof that the
+      resulting state change is correct. Verifying the proof lets Ethereum check the change without
+      re-executing every transaction, but validity proofs alone do not make a rollup's transactions
+      confidential.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "Zero-knowledge rollups (ZK-rollups) bundle (or 'roll up') transactions into batches that
+        are executed offchain." / "To update this state, ZK-rollup nodes must submit a validity
+        proof for verification." / "allowing Ethereum to verify state transitions without
+        re-executing every transaction" / "using validity proofs for scaling does not, by itself,
+        make a rollup's transactions confidential"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.hist.01:
+    type: history
+    text: >-
+      The Byzantium upgrade, live on mainnet at block 4,370,000 on 16 October 2017, included EIP-196
+      and EIP-197, precompiles on the alt_bn128 curve that can be combined to verify zkSNARKs in
+      smart contracts.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-609.md
+      passage: >-
+        "Block >= 4,370,000 on Mainnet"; includes EIP-196 and EIP-197. EIP-196: "This can in turn be
+        combined with EIP-197 to verify zkSNARKs in Ethereum smart contracts." ethereum.org byzantium
+        dateTimeAsString "2017-10-16T05:22:11.000Z", blockNumber 4370000
+      also:
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-196.md
+        - https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/data/networkUpgradeSummaryData.ts
+    as_of: '2017-10-16'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.hist.02:
+    type: history
+    text: >-
+      The Istanbul upgrade, live on mainnet at block 9,069,000 on 8 December 2019, included
+      EIP-1108, which reduced the gas cost of the alt_bn128 precompiles.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-1679.md
+      passage: >-
+        "Block >= 9,069,000 on the Ethereum Mainnet"; "EIP-1108: Reduce alt_bn128 precompile gas
+        costs". ethereum.org istanbul dateTimeAsString "2019-12-08T00:25:09.000Z"
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/data/networkUpgradeSummaryData.ts
+    as_of: '2019-12-08'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.hist.03:
+    type: history
+    text: >-
+      EIP-4844 went live on mainnet with Dencun on 13 March 2024 (epoch 269568). It added
+      blob-carrying transactions and a precompile that verifies a KZG proof that a blob, represented
+      by a commitment, evaluates to a given value at a given point. Rollups can publish their data in
+      blobs, which are usually cheaper than calldata.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-7569.md
+      passage: >-
+        EIP-7569 includes EIP-4844; Mainnet epoch 269568, timestamp 1710338135. EIP-4844: "Add a
+        precompile at POINT_EVALUATION_PRECOMPILE_ADDRESS that verifies a KZG proof which claims that
+        a blob (represented by a commitment) evaluates to a given value at a given point."
+        ethereum.org: "rollups can also publish their data in blobs ... usually cheaper than calldata"
+      also:
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-4844.md
+        - https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/scaling/zk-rollups/index.md
+    as_of: '2024-03-13'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.hist.04:
+    type: history
+    text: >-
+      EIP-2537, precompiles for operations on the BLS12-381 curve, went live on mainnet with Pectra
+      on 7 May 2025 (epoch 364032).
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-7600.md
+      passage: >-
+        EIP-7600 includes "EIP-2537: Precompile for BLS12-381 curve operations"; Mainnet epoch
+        364032, timestamp 1746612311.
+    as_of: '2025-05-07'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.hist.05:
+    type: history
+    text: >-
+      EIP-196 was written by Christian Reitwiessner, and EIP-197 by Vitalik Buterin and Christian
+      Reitwiessner.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-196.md
+      passage: >-
+        EIP-196 "author: Christian Reitwiessner"; EIP-197 "author: Vitalik Buterin, Christian
+        Reitwiessner"
+      also:
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-197.md
+    as_of: '2017-02-06'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  zk.cur.01:
+    type: current
+    text: As of 23 December 2026, EIP-196 and EIP-197 are marked Final in the EIP repository.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-196.md
+      passage: 'status: Final (EIP-196 and EIP-197)'
+      also:
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-197.md
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  zk.cur.02:
+    type: current
+    text: As of 23 December 2026, EIP-2537 is marked Final in the EIP repository.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-2537.md
+      passage: 'status: Final'
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  zk.cur.03:
+    type: current
+    text: >-
+      As of 23 December 2026, ethereum.org reports that the Ethereum Foundation says BN254 should now
+      be treated as insecure. BN254 is the curve of the multiplication precompile introduced by
+      EIP-196. EIP-2537 describes the BN254 precompile as giving only 80 bits of security, against
+      120+ for BLS12-381.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/zero-knowledge-proofs/index.md
+      passage: >-
+        "December 2026: Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum
+        Foundation says should now be treated as insecure." EIP-1829: "The BN254 (aka alt_bn8)
+        multiplication operation introduced by the EIP-196 precompile". EIP-2537: "get 120+ bits of
+        security for operations over pairing friendly curve compared to the existing BN254
+        precompile that only provides 80 bits of security."
+      also:
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-1829.md
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-2537.md
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
