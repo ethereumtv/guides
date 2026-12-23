@@ -1,10 +1,10 @@
 {
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "9a0e88dcb0616d07413382393f21b8bdb6f33f55",
+    "commit": "7e3097849a84489d06bdf1050b504d10078627cc",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-23T12:02:57Z"
+      "completed_at": "2026-12-23T12:48:03Z"
     }
   },
   "guides": [
@@ -1574,7 +1574,7 @@
         {
           "date": "2027-01-26",
           "upcoming": true,
-          "text": "Target date for Glamsterdam on mainnet, if the Hoodi fork ran cleanly",
+          "text": "Date set for Glamsterdam on mainnet",
           "claims": [
             "l1.cur.04"
           ]
@@ -1722,13 +1722,13 @@
         },
         "l1.cur.04": {
           "type": "current",
-          "text": "As of 21 December 2026, client teams target 26 January 2027 for Glamsterdam on mainnet, contingent on a clean Hoodi test-network fork; it is not live yet.",
+          "text": "As of 21 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for 26 January 2027, and Forkcast lists the upgrade as upcoming; it is not live yet.",
           "source": {
             "url": "https://github.com/ethereum/consensus-specs/blob/518f3954360f/configs/mainnet.yaml",
             "also": [
               "https://github.com/ethereum/forkcast/blob/d441d7fa688f/src/data/upgrades.ts"
             ],
-            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming, Jan 26, 2027; ACDE #250 \"contingent on clean Hoodi fork\"; ACDC #193 date unchanged"
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming, Jan 26, 2027"
           },
           "as_of": "2026-12-21",
           "checked": "2026-12-21",
@@ -1970,6 +1970,408 @@
           "as_of": "2026-12-23",
           "checked": "2026-12-23",
           "next_review": "2027-06-21",
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "file": "guides/mev.yaml",
+      "topic": "mev",
+      "path": "/topics/protocol/mev",
+      "name": "MEV",
+      "title": "How MEV works on Ethereum, from searchers and builders to ePBS",
+      "checked": "2026-12-23",
+      "seo": {
+        "title": "What Is MEV? Searchers, Builders and PBS on Ethereum",
+        "description": "How maximal extractable value works on Ethereum: arbitrage, liquidations, sandwiches, builders, relays and proposer-builder separation, with dated talks.",
+        "claims": [
+          "mev.def.01",
+          "mev.def.03",
+          "mev.def.04",
+          "mev.def.05",
+          "mev.def.08"
+        ]
+      },
+      "intro": [
+        {
+          "text": "Maximal extractable value (MEV) is the value that can be taken from producing a block, on top of the normal block reward and gas fees, by choosing which transactions go in, which stay out and in what order. It was first called \"miner extractable value\", from the proof-of-work days; since The Merge, validators hold that role.",
+          "claims": [
+            "mev.def.01",
+            "mev.def.02"
+          ]
+        },
+        {
+          "text": "In practice much of it is captured by independent \"searchers\" who run bots to spot opportunities. Validators still get a share, because searchers pay high gas fees to get their transactions included.",
+          "claims": [
+            "mev.def.03"
+          ]
+        },
+        {
+          "text": "The best-known kinds are arbitrage between decentralized exchanges, liquidations on lending protocols and sandwich trades, where a searcher buys just before a large trade and sells just after it. Some MEV helps: arbitrage keeps prices correct and quick liquidations keep lenders whole. Some hurts: people who get sandwiched get a worse price, and if a block holds far more MEV than the block reward, validators may be tempted to reorganize the chain to take it.",
+          "claims": [
+            "mev.def.04",
+            "mev.def.05",
+            "mev.def.06",
+            "mev.def.07"
+          ]
+        },
+        {
+          "text": "Proposer-builder separation splits the job: specialized builders put blocks together and bid for them to be included, and the proposer picks the highest bid. Today this runs outside the protocol through MEV-Boost, with relays in the middle that check builders' blocks and show the proposer only the header until it has signed.",
+          "claims": [
+            "mev.def.08",
+            "mev.def.09"
+          ]
+        },
+        {
+          "text": "EIP-7732, enshrined proposer-builder separation (ePBS), moves this into the protocol. Builders become staked participants with their own registry, the block carries a builder's signed commitment to reveal its payload later, and the trusted middleman is no longer needed.",
+          "claims": [
+            "mev.def.10"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "can-we-fix-mev-burian",
+          "title": "Where MEV comes from and how it might be fixed",
+          "speaker": "Jonah Burian",
+          "event": "Devcon 7",
+          "recorded": "2024-11-15",
+          "why": "Traces MEV back to the proposer's monopoly on including and ordering transactions, then sorts the proposed fixes into two camps: sell that monopoly, or break it up with several proposers.",
+          "moments": [
+            {
+              "at": 86,
+              "label": "Where the value ends up"
+            },
+            {
+              "at": 215,
+              "label": "MEV comes from a monopoly on ordering"
+            },
+            {
+              "at": 431,
+              "label": "Selling the monopoly to builders"
+            },
+            {
+              "at": 851,
+              "label": "Breaking it up with more proposers"
+            }
+          ],
+          "note": "The speaker introduces himself as a researcher and investor at Blockchain Capital. A research overview: several of the designs were open proposals at the time."
+        },
+        {
+          "talk": "who-wins-ethereum-block-building-auctions-why-oz-sui",
+          "title": "Who wins the block building auctions, and why",
+          "speaker": "Burak Öz, Danning Sui",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "Data on the builder market: how a few builders came to build most blocks, why exclusive order flow decides who wins, and how transactions drifted away from the public mempool.",
+          "moments": [
+            {
+              "at": 219,
+              "label": "How builders win market share"
+            },
+            {
+              "at": 351,
+              "label": "Exclusive order flow"
+            },
+            {
+              "at": 566,
+              "label": "Latency and bid cancellations"
+            },
+            {
+              "at": 652,
+              "label": "The move to private order flow"
+            }
+          ],
+          "note": "The speakers say they work at Flashbots, which runs a relay and builds block building software. Market figures are as of recording."
+        },
+        {
+          "talk": "what-happens-if-mev-boost-relay-goes-rogue-sterling",
+          "title": "What if a MEV-Boost relay turned malicious",
+          "speaker": "Auston Sterling",
+          "event": "ETHDenver 2024",
+          "recorded": "2024-02-01",
+          "why": "A relay operator explains how much validators trust relays, reviews past relay incidents, and walks through what a compromised relay could do and what limits the damage.",
+          "moments": [
+            {
+              "at": 76,
+              "label": "How many blocks go through relays"
+            },
+            {
+              "at": 152,
+              "label": "Past relay incidents"
+            },
+            {
+              "at": 442,
+              "label": "Fake bids and withheld blocks"
+            },
+            {
+              "at": 1113,
+              "label": "Ways to limit the damage"
+            }
+          ],
+          "note": "The speaker works on the Aestus relay. He presents the attack timeline as a hypothetical thought experiment, not a prediction."
+        },
+        {
+          "talk": "mev-boost-epbs-protocolization-proposer-builder-tsao",
+          "title": "From MEV-Boost to ePBS",
+          "speaker": "Terence Tsao",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "why": "A Prysm core developer explains what EIP-7732 changes: the block and its payload travel separately, builders can bid peer to peer or through a staked relay, and payment to the proposer no longer depends on trust.",
+          "moments": [
+            {
+              "at": 251,
+              "label": "What ePBS changes"
+            },
+            {
+              "at": 376,
+              "label": "How the MEV-Boost auction works today"
+            },
+            {
+              "at": 493,
+              "label": "Two markets for bids"
+            },
+            {
+              "at": 807,
+              "label": "Trustless payment"
+            },
+            {
+              "at": 934,
+              "label": "The scaling benefit"
+            }
+          ],
+          "note": "The speaker introduces himself as a core developer at Offchain Labs working on the Prysm client. Recorded while Glamsterdam was still in development.",
+          "note_depends_on": [
+            "mev.cur.01"
+          ]
+        },
+        {
+          "talk": "right-audience-case-focil-mahmoodi",
+          "title": "The case for FOCIL, forced inclusion lists",
+          "speaker": "Sina Mahmoodi",
+          "event": "Berlin Ethereum Day 2026",
+          "recorded": "2026-06-15",
+          "why": "Starts from personal experience of internet censorship, shows how concentrated block building affected censorship on Ethereum in 2022, and explains how FOCIL lets a committee of validators force transactions in.",
+          "moments": [
+            {
+              "at": 272,
+              "label": "Censored blocks after the 2022 sanctions"
+            },
+            {
+              "at": 314,
+              "label": "How the builder ecosystem is shaped"
+            },
+            {
+              "at": 511,
+              "label": "How FOCIL works"
+            },
+            {
+              "at": 1031,
+              "label": "Where the proposal stands"
+            }
+          ],
+          "note": "An advocate's case for one proposal (EIP-7805). At the time, the speaker said it was planned for the upgrade after Glamsterdam. Plans described may have changed since this recording."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-06-28",
+          "text": "EIP-7732, enshrined proposer-builder separation, is created",
+          "claims": [
+            "mev.hist.01"
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "text": "Glamsterdam, which includes ePBS, forks the Sepolia test network",
+          "claims": [
+            "mev.cur.01"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "text": "Glamsterdam forks the Hoodi test network",
+          "claims": [
+            "mev.cur.01"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "ePBS (EIP-7732)",
+          "what": "Proposer-builder separation in the protocol",
+          "status": "Scheduled",
+          "text": "Part of the Glamsterdam upgrade, which the consensus specifications set for 26 January 2027 on mainnet.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7732",
+          "claims": [
+            "mev.cur.01",
+            "mev.cur.02"
+          ]
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/mev/",
+        "https://eips.ethereum.org/EIPS/eip-7732",
+        "https://eips.ethereum.org/EIPS/eip-7773"
+      ],
+      "claims": {
+        "mev.def.01": {
+          "type": "definition",
+          "text": "Maximal extractable value (MEV) is the maximum value that can be extracted from block production in excess of the standard block reward and gas fees by including, excluding and changing the order of transactions in a block.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"Maximal extractable value (MEV) refers to the maximum value that can be extracted from block production in excess of the standard block reward and gas fees by including, excluding, and changing the order of transactions in a block.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.02": {
+          "type": "definition",
+          "text": "MEV was first applied in proof-of-work and was initially called \"miner extractable value\", because miners controlled which transactions went in and in what order. Since the transition to proof-of-stake via The Merge, validators have been responsible for these roles.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"initially referred to as \"miner extractable value\"\" / \"in proof-of-work, miners control transaction inclusion, exclusion, and ordering\" / \"validators have been responsible for these roles\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.03": {
+          "type": "definition",
+          "text": "In practice, a large portion of MEV is extracted by independent network participants called searchers, who run algorithms and bots to find and act on opportunities. Validators still get a portion, because searchers are willing to pay high gas fees, which go to the validator.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"a large portion of MEV is extracted by independent network participants referred to as \"searchers.\"\" / \"Validators do get a portion of the full MEV amount anyway because searchers are willing to pay high gas fees (which go to the validator)\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.04": {
+          "type": "definition",
+          "text": "Well-known MEV opportunities include arbitrage between decentralized exchanges, which is the simplest and most competitive, liquidations on lending protocols, and sandwich trading.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"is the simplest and most well-known MEV opportunity. As a result, it is also the most competitive.\" / \"Lending protocol liquidations present another well-known MEV opportunity.\" / \"Sandwich trading is another common method of MEV extraction.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.05": {
+          "type": "definition",
+          "text": "In a sandwich, a searcher watches the mempool for a large trade on a decentralized exchange, buys immediately before it and sells immediately after it at the higher price the trade caused. Users who are sandwiched face increased slippage and worse execution.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"a searcher will watch the mempool for large DEX trades\" / \"execute an optimal buy order immediately _before_ the large trade, buying UNI cheaply, then execute a sell order immediately _after_ the large trade, selling it for the higher price caused by the large order.\" / \"Users who are sandwiched face increased slippage and worse execution on their trades.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.06": {
+          "type": "definition",
+          "text": "MEV is not all bad. DEX arbitrage helps users get the most correct prices, and lending protocols rely on quick liquidations so that lenders get paid back.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"MEV is not all bad\" / \"DEX arbitrage ensures that users get the best, most correct prices for their tokens, and lending protocols rely on speedy liquidations when borrowers fall below collateralization ratios to ensure lenders get paid back.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.07": {
+          "type": "definition",
+          "text": "If the MEV available in a block significantly exceeds the standard block reward, validators may be incentivized to reorganize blocks to capture the MEV for themselves.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"If the MEV available in a block significantly exceeds the standard block reward, validators may be incentivized to reorg blocks and capture the MEV for themselves\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.08": {
+          "type": "definition",
+          "text": "Under proposer-builder separation, a block builder creates a transaction bundle and bids for its inclusion in a block, and the validator chosen to propose the next block picks the bundle with the highest fee.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"Under PBS, a block builder creates a transaction bundle and places a bid for its inclusion in a Beacon Chain block (as the “execution payload”). The validator selected to propose the next block then checks the different bids and chooses the bundle with the highest fee.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.09": {
+          "type": "definition",
+          "text": "MEV-Boost is an example implementation of the Builder API. In it, relays validate builders' blocks before offering their headers to the proposer, hold each builder's full block, and show the proposer only the header until the proposer has signed it.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"An example implementation of the Builder API is\" / \"The relayer is still responsible for validating builders' blocks before offering their headers to the proposer.\" / \"they hold each builder's full block\" / \"show the proposer only its header until the proposer has signed it\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.10": {
+          "type": "definition",
+          "text": "EIP-7732, enshrined proposer-builder separation, introduces builders as new staked entities tracked in a separate registry, replaces the execution payload in the beacon block with a builder's signed commitment to reveal the payload later, and removes the need for trusted middleware to delegate block construction to a builder.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7732.md",
+            "passage": "\"Builders are new staked entities that do not validate the beacon chain. They are tracked in a separate registry in the beacon state\" / \"The `ExecutionPayload` field of the `BeaconBlockBody` is removed and instead it is replaced by a signed commitment\" / \"It removes the need to use trusted middleware in order to delegate block construction to a builder.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.hist.01": {
+          "type": "history",
+          "text": "EIP-7732, Enshrined Proposer-Builder Separation, was created on 28 June 2024.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7732.md",
+            "passage": "\"title: Enshrined Proposer-Builder Separation\" / \"created: 2024-06-28\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.cur.01": {
+          "type": "current",
+          "text": "As of 21 December 2026, the Glamsterdam upgrade lists enshrined proposer-builder separation (EIP-7732) among its scheduled changes. Its meta EIP records test-network activation times for Sepolia (6 October 2026) and Hoodi (15 December 2026) and leaves the mainnet row blank.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7773.md",
+            "passage": "EIPs Scheduled for Inclusion (7732); Activation: Sepolia 2026-10-06 13:53:36 UTC, Hoodi 2026-12-15 19:12:24 UTC, Mainnet empty"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "mev.cur.02": {
+          "type": "current",
+          "text": "As of 21 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for 26 January 2027, and Forkcast lists the upgrade as upcoming; it is not live yet.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/518f3954360f/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/d441d7fa688f/src/data/upgrades.ts"
+            ],
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming, Jan 26, 2027"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-20",
           "status": "verified"
         }
       }
