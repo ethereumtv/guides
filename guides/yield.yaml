@@ -2,12 +2,12 @@
 topic: yield
 path: /topics/defi/yield
 name: Yield & Vaults
-title: Where onchain yield comes from, with US interest rate history
+title: Where onchain yield comes from, from staking and lending to fees and vaults
 checked: '2026-12-23'
 seo:
   title: "Where DeFi Yield Comes From: Staking, Lending and Fees"
-  description: "Where onchain yield comes from on Ethereum: staking rewards, lending interest, trading fees and tokenized assets, with US rate history and dated talks."
-  claims: [yd.def.01, yd.def.02, yd.def.03, yd.def.04, yd.def.05, yd.def.06, yd.hist.01, yd.hist.02, yd.hist.03, yd.hist.04, yd.hist.05]
+  description: "Where onchain yield comes from on Ethereum: staking rewards, lending interest, trading fees, vaults and tokenized assets, with dated talks to watch."
+  claims: [yd.def.01, yd.def.02, yd.def.03, yd.def.04, yd.def.05, yd.def.06]
 intro:
   - text: >-
       Yield on Ethereum comes from a few different places. Home stakers receive rewards directly
@@ -30,14 +30,6 @@ intro:
       blockchain.
     claims:
       - yd.def.06
-  - text: >-
-      For context on rates outside the chain: in the US, the Federal Reserve's committee (the FOMC)
-      sets a target for the federal funds rate, the rate at which banks lend reserves to each other
-      overnight. It set a near-zero target range in late 2008. The timeline below shows selected
-      moves from 2020 to 2024, not the current rate.
-    claims:
-      - yd.def.07
-      - yd.hist.01
 start_here:
   - talk: rise-yield-bearing-stablecoins-hall
     title: The rise of yield-bearing stablecoins
@@ -92,29 +84,11 @@ start_here:
         label: Why staking vaults
     note: >-
       Presented by Lido, so this is the case for its products. Figures are as of recording.
-timeline:
-  - date: '2020-03-16'
-    text: Target range cut by a full point, to 0 to 0.25% (date as listed by the Federal Reserve)
-    claims:
-      - yd.hist.02
-  - date: '2022-03-17'
-    text: Target range raised by a quarter point, to 0.25 to 0.50% (date as listed by the Federal Reserve)
-    claims:
-      - yd.hist.03
-  - date: '2023-07-27'
-    text: Target range raised by a quarter point, to 5.25 to 5.50% (date as listed by the Federal Reserve)
-    claims:
-      - yd.hist.04
-  - date: '2024-09-19'
-    text: Target range cut by half a point, to 4.75 to 5.00% (date as listed by the Federal Reserve)
-    claims:
-      - yd.hist.05
 sources:
   - https://ethereum.org/staking/solo/
   - https://ethereum.org/staking/pools/
   - https://ethereum.org/defi/
   - https://eips.ethereum.org/EIPS/eip-4626
-  - https://www.federalreserve.gov/monetarypolicy/openmarket.htm
 claims:
   yd.def.01:
     type: definition
@@ -199,82 +173,6 @@ claims:
       passage: >-
         "Several projects bridge the world of traditional finance and decentralized finance (DeFi)
         by bringing securities, stocks, bonds and other financial instruments onto the blockchain."
-    as_of: '2026-12-23'
-    checked: '2026-12-23'
-    next_review: '2027-06-21'
-    status: verified
-  yd.def.07:
-    type: definition
-    text: >-
-      The federal funds rate is the interest rate at which depository institutions lend reserve
-      balances to other depository institutions overnight, and the FOMC establishes its target.
-    source:
-      url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
-      passage: >-
-        "the federal funds rate--the interest rate at which depository institutions lend reserve
-        balances to other depository institutions overnight--around the target established by the
-        FOMC."
-    as_of: '2026-12-23'
-    checked: '2026-12-23'
-    next_review: '2027-06-21'
-    status: verified
-  yd.hist.01:
-    type: history
-    text: >-
-      In late 2008, the FOMC established a near-zero target range for the federal funds rate.
-    source:
-      url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
-      passage: >-
-        "since late 2008 when the FOMC established a near-zero target range for the federal funds
-        rate."
-    as_of: '2026-12-23'
-    checked: '2026-12-23'
-    next_review: '2027-06-21'
-    status: verified
-  yd.hist.02:
-    type: history
-    text: >-
-      The Federal Reserve's table lists a 100 basis point cut in the federal funds target range, to 0 to 0.25%, dated March 16, 2020.
-    source:
-      url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
-      passage: >-
-        "FOMC's target federal funds rate or range, change (basis points) and level" / "March 16 0 100 0-0.25"
-    as_of: '2026-12-23'
-    checked: '2026-12-23'
-    next_review: '2027-06-21'
-    status: verified
-  yd.hist.03:
-    type: history
-    text: >-
-      The Federal Reserve's table lists a 25 basis point increase in the federal funds target range, to 0.25 to 0.50%, dated March 17, 2022.
-    source:
-      url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
-      passage: >-
-        "FOMC's target federal funds rate or range, change (basis points) and level" / "March 17 25 0 0.25-0.50"
-    as_of: '2026-12-23'
-    checked: '2026-12-23'
-    next_review: '2027-06-21'
-    status: verified
-  yd.hist.04:
-    type: history
-    text: >-
-      The Federal Reserve's table lists a 25 basis point increase in the federal funds target range, to 5.25 to 5.50%, dated July 27, 2023.
-    source:
-      url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
-      passage: >-
-        "FOMC's target federal funds rate or range, change (basis points) and level" / "July 27 25 0 5.25-5.50"
-    as_of: '2026-12-23'
-    checked: '2026-12-23'
-    next_review: '2027-06-21'
-    status: verified
-  yd.hist.05:
-    type: history
-    text: >-
-      The Federal Reserve's table lists a 50 basis point cut in the federal funds target range, to 4.75 to 5.00%, dated September 19, 2024.
-    source:
-      url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
-      passage: >-
-        "FOMC's target federal funds rate or range, change (basis points) and level" / "September 19 0 50 4.75-5.00"
     as_of: '2026-12-23'
     checked: '2026-12-23'
     next_review: '2027-06-21'
