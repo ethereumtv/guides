@@ -1,0 +1,296 @@
+# Institutional adoption: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: institutions
+path: /topics/rwa/institutions
+name: Institutional adoption
+title: Tokenized funds and securities on Ethereum, and the standards behind them
+checked: '2026-12-23'
+seo:
+  title: "Tokenized Assets on Ethereum: ERC-3643, 4626 and 7540"
+  description: "What real-world asset tokens are, the Ethereum standards for regulated tokens and vaults, and the limits to know about, with dated talks to watch."
+  claims: [rw.def.01, rw.def.02, rw.def.03, rw.def.04, rw.def.05]
+intro:
+  - text: >-
+      Real-world assets (RWAs) are tokens that stand for something that already exists off the
+      chain, such as stocks, gold or property. Putting them on Ethereum lets them be
+      split between many owners and traded more easily, but the token has no value of its own: it
+      follows the value of what it represents.
+    claims:
+      - rw.def.01
+  - text: >-
+      Ethereum has standards for regulated tokens and for vaults. ERC-3643 is a standard for
+      regulated securities: an ordinary transfer only goes through if the receiver's onchain identity
+      is verified and the asset's compliance rules allow it. ERC-4626 is a standard interface for
+      vaults that hold one token and issue shares, and ERC-7540 extends it for deposits and
+      redemptions that cannot settle instantly, as with real-world asset protocols.
+    claims:
+      - rw.def.02
+      - rw.def.03
+      - rw.def.04
+  - text: >-
+      One challenge is linking tokens to real assets, for example by proving that the project
+      legally owns what backs them. Another is whether legal systems recognise holding the token as
+      owning the item.
+    claims:
+      - rw.def.05
+start_here:
+  - talk: blackrocks-10t-bet-ethereum-buidl-fund-bankless
+    title: BlackRock's tokenized fund on Ethereum
+    speaker: Carlos Domingo
+    event: Bankless
+    recorded: '2024-04-02'
+    why: >-
+      Securitize's chief executive explains what the BlackRock fund held, how its tokens worked and
+      who handled its administration.
+    moments:
+      - at: 506
+        label: What kind of fund this is
+      - at: 2418
+        label: Transfer agent and fund administrator
+    note: >-
+      Details are as of recording. The speaker's company has a role in the fund. Securitize
+      partnered with BlackRock to launch a real-world asset fund in 2024.
+    note_depends_on:
+      - rw.hist.04
+  - talk: building-compliant-rwa-infrastructure-regulatory-realdenniso
+    title: Building compliant real-world asset infrastructure
+    speaker: ERC-3643 Association
+    event: EthCC[8]
+    recorded: '2025-07-01'
+    why: >-
+      The people behind ERC-3643 walk through its parts: onchain identity, the compliance module, and
+      agent powers, such as forced transfers, that the standard includes for regulated assets.
+    moments:
+      - at: 430
+        label: What ERC-3643 adds to a token
+      - at: 932
+        label: An onchain identity for every investor
+      - at: 1307
+        label: Frozen tokens and forced transfers
+    note: >-
+      Presented by the standard's own association, so it makes the case for it. ERC-3643 is a Final
+      standard.
+    note_depends_on:
+      - rw.cur.01
+  - talk: 1014-or-1014-what-breaks-in-tokenized-asset-feeds
+    title: 1,014 or 1.014, what breaks in tokenized asset feeds
+    speaker: Bianca Buzea
+    event: Devcon 8
+    recorded: '2026-11-03'
+    why: >-
+      A short, practical talk on the data tokenized assets need, and questions for evaluating an
+      oracle before relying on it.
+    moments:
+      - at: 255
+        label: Why tokenized assets need richer data
+      - at: 342
+        label: Circuit breakers and other safeguards
+    note: >-
+      The speaker works for an oracle provider, so the checklist is one team's view, not a standard.
+timeline:
+  - date: '2021-07-09'
+    text: ERC-3643, a standard for regulated security tokens, is created
+    claims:
+      - rw.hist.01
+  - date: '2021-12-22'
+    text: ERC-4626, the tokenized vault standard, is created
+    claims:
+      - rw.hist.02
+  - date: '2023-10-18'
+    text: ERC-7540 extends vaults to deposits and redemptions that settle later
+    claims:
+      - rw.hist.03
+status:
+  - name: ERC-3643
+    what: Permissioned tokens for regulated securities
+    status: Final
+    text: A document status, not a sign of how widely it is used.
+    link: https://eips.ethereum.org/EIPS/eip-3643
+    claims:
+      - rw.cur.01
+  - name: ERC-4626
+    what: Tokenized vaults
+    status: Final
+    text: A standard interface for tokenized vaults.
+    link: https://eips.ethereum.org/EIPS/eip-4626
+    claims:
+      - rw.cur.02
+  - name: ERC-7540
+    what: Asynchronous ERC-4626 vaults
+    status: Final
+    text: Adds request-then-claim flows for assets that cannot settle instantly.
+    link: https://eips.ethereum.org/EIPS/eip-7540
+    claims:
+      - rw.cur.03
+sources:
+  - https://ethereum.org/real-world-assets/
+  - https://eips.ethereum.org/EIPS/eip-3643
+  - https://eips.ethereum.org/EIPS/eip-4626
+  - https://eips.ethereum.org/EIPS/eip-7540
+claims:
+  rw.def.01:
+    type: definition
+    text: >-
+      Real-world assets (RWAs) are tokens representing existing forms of wealth, such as real
+      estate, gold or stocks. Tokenizing them lets them be divided between multiple owners and makes
+      them easier to trade. The tokens have no intrinsic value and reflect the value of the item they
+      represent.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md
+      passage: >-
+        "Real-world assets (RWAs) are tokens representing existing forms of wealth, such as real
+        estate, gold, stocks, art, machinery or collectibles. Tokenizing these items translates them
+        into digital form, allowing them to be divided between multiple owners and making it easier
+        to trade them." / "RWA tokens don’t have any intrinsic value. Rather, they reflect the value
+        of the item that they represent"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.def.02:
+    type: definition
+    text: >-
+      ERC-3643 (T-REX) is a security token standard for compliant transfers: an ordinary transfer
+      requires the receiver to be whitelisted and verified in an identity registry, using onchain
+      identities, and the compliance contract to allow it.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-3643.md
+      passage: >-
+        "The T-REX token is an institutional grade security token standard. This standard provides a
+        library of interfaces for the management and compliant transfer of security tokens, using an
+        automated onchain validator system leveraging onchain identities for eligibility checks." /
+        "The receiver **MUST** be whitelisted on the Identity Registry and verified" / "The transfer **MUST** respect all the rules of compliance defined in the Compliance smart
+        contract (canTransfer needs to return TRUE)"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.def.03:
+    type: definition
+    text: >-
+      ERC-4626 is a standard API for tokenized vaults representing shares of a single underlying
+      ERC-20 token, with basic functions for depositing, withdrawing and reading balances.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md
+      passage: >-
+        "The following standard allows for the implementation of a standard API for tokenized Vaults
+        representing shares of a single underlying [EIP-20](./eip-20.md) token." / "provides basic
+        functionality for depositing and withdrawing tokens and reading balances."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.def.04:
+    type: definition
+    text: >-
+      ERC-7540 extends ERC-4626 with asynchronous deposit and redemption Requests, because atomic
+      deposits and redemptions do not suit systems with delays, such as real-world asset protocols.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7540.md
+      passage: >-
+        "The following standard extends [ERC-4626](./eip-4626.md) by adding support for asynchronous
+        deposit and redemption flows. The async flows are called Requests." / "The standard is
+        optimized for atomic deposits and redemptions up to a limit." / "This limitation does
+        not work well for any smart contract system with asynchronous actions or delays as a
+        prerequisite for interfacing with the Vault (e.g. real-world asset protocols,"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.def.05:
+    type: definition
+    text: >-
+      Two limitations of RWAs are proving that the project legally owns the assets backing the
+      tokens (proof of reserves), and whether legal systems recognise token ownership as ownership of
+      the real-life item.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md
+      passage: >-
+        "A green flag is when RWA projects supply investors with proof of reserves–the guarantee that
+        they are the legal owners of the physical objects backing digital tokens." / "Another
+        limitation is whether token ownership is recognised by legal systems around the world. In
+        other words, are smart contracts enforceable in a court of law, or can the holder of a RWA
+        token claim ownership of the real-life item?"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.hist.01:
+    type: history
+    text: ERC-3643 (T-REX, Token for Regulated EXchanges) was created on 9 July 2021.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-3643.md
+      passage: >-
+        "title: T-REX - Token for Regulated EXchanges" / "created: 2021-07-09"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.hist.02:
+    type: history
+    text: ERC-4626 (Tokenized Vaults) was created on 22 December 2021.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md
+      passage: >-
+        "title: Tokenized Vaults" / "created: 2021-12-22"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.hist.03:
+    type: history
+    text: ERC-7540 (Asynchronous ERC-4626 Tokenized Vaults) was created on 18 October 2023.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7540.md
+      passage: >-
+        "title: Asynchronous ERC-4626 Tokenized Vaults" / "created: 2023-10-18"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.hist.04:
+    type: history
+    text: >-
+      Securitize, an Ethereum-based company that tokenizes traditional financial products,
+      partnered with BlackRock in 2024 to launch a real-world asset fund.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md
+      passage: >-
+        "the Ethereum-based company [Securitize](https://securitize.io/) specializes in tokenizing
+        traditional financial products. In 2024, it partnered with BlackRock to launch a RWA fund."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  rw.cur.01:
+    type: current
+    text: ERC-3643 has the status Final.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-3643.md
+      passage: >-
+        "status: Final"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  rw.cur.02:
+    type: current
+    text: ERC-4626 has the status Final.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md
+      passage: >-
+        "status: Final"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  rw.cur.03:
+    type: current
+    text: ERC-7540 has the status Final.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7540.md
+      passage: >-
+        "status: Final"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
