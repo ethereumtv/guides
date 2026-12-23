@@ -112,8 +112,8 @@ status:
     what: alt_bn128 curve precompiles for zkSNARK verification
     status: Final
     text: >-
-      These use the BN254 curve, which the Ethereum Foundation said in December 2026 should now be
-      treated as insecure.
+      EIP-196's precompile uses the BN254 curve, which the Ethereum Foundation said in December 2026
+      should now be treated as insecure.
     link: https://eips.ethereum.org/EIPS/eip-196
     claims:
       - zk.cur.01
@@ -280,18 +280,20 @@ claims:
   zk.cur.03:
     type: current
     text: >-
-      As of 23 December 2026, ethereum.org reports that the Ethereum Foundation says BN254, the
-      elliptic curve used by the original zkSNARK precompiles (called alt_bn128 in EIP-196 and
-      EIP-197), should now be treated as insecure. EIP-2537 describes the BN254 precompile as giving
-      only 80 bits of security, against 120+ for BLS12-381.
+      As of 23 December 2026, ethereum.org reports that the Ethereum Foundation says BN254 should now
+      be treated as insecure. BN254 is the curve of the multiplication precompile introduced by
+      EIP-196. EIP-2537 describes the BN254 precompile as giving only 80 bits of security, against
+      120+ for BLS12-381.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/zero-knowledge-proofs/index.md
       passage: >-
         "December 2026: Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum
-        Foundation says should now be treated as insecure." EIP-2537: "get 120+ bits of security
-        for operations over pairing friendly curve compared to the existing BN254 precompile that
-        only provides 80 bits of security."
+        Foundation says should now be treated as insecure." EIP-1829: "The BN254 (aka alt_bn8)
+        multiplication operation introduced by the EIP-196 precompile". EIP-2537: "get 120+ bits of
+        security for operations over pairing friendly curve compared to the existing BN254
+        precompile that only provides 80 bits of security."
       also:
+        - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-1829.md
         - https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-2537.md
     as_of: '2026-12-23'
     checked: '2026-12-23'
