@@ -1,0 +1,218 @@
+# Lending and borrowing: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: lending
+path: /topics/defi/lending
+name: Lending & Borrowing
+title: How lending and borrowing work in DeFi, from collateral to liquidations
+checked: '2026-12-23'
+seo:
+  title: "DeFi Lending: Collateral, Liquidations and Flash Loans"
+  description: "How lending and borrowing work on Ethereum: pools, collateral, liquidations, flash loans and how lenders earn interest, with dated talks on lending design."
+  claims: [ln.def.01, ln.def.02, ln.def.03, ln.def.05, ln.def.06]
+intro:
+  - text: >-
+      Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
+      specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
+    claims:
+      - ln.def.01
+      - ln.def.02
+  - text: >-
+      Lenders can earn interest. In ethereum.org's example, lending Dai to Aave gets you aDai, a
+      token that represents what you lent, and its balance grows with the interest rate.
+    claims:
+      - ln.def.06
+  - text: >-
+      Borrowers can take out up to a share of the value of the collateral they deposited, and the
+      protocol sets that share.
+      If prices move and the debt grows too large compared with the collateral, the protocol usually
+      lets anyone liquidate the collateral to repay the lenders. The borrower usually pays a
+      liquidation fee, part of which goes to the liquidator, so searchers race to be first.
+    claims:
+      - ln.def.03
+      - ln.def.04
+  - text: >-
+      Flash loans are a more experimental kind of loan that needs no collateral: the money is
+      borrowed and repaid within the same transaction, and if it cannot be repaid, the whole
+      transaction is reversed as if nothing happened.
+    claims:
+      - ln.def.05
+start_here:
+  - talk: deep-dive-into-defi-liquidations-yurov
+    title: A deep dive into DeFi liquidations
+    speaker: Viktor Yurov
+    event: DeFi Security Summit 2024
+    recorded: '2024-11-08'
+    why: >-
+      A security researcher compares how lending protocols handle liquidations, from partial
+      liquidations to soft liquidations and tick-based designs, and why bad debt builds up in a crash.
+    moments:
+      - at: 90
+        label: How bad debt builds up in a crash
+      - at: 369
+        label: "Aave: partial liquidations and choosing what to repay"
+      - at: 425
+        label: Soft liquidations in bands
+    note: >-
+      A short overview by a senior auditor at MixBytes, a smart contract audit firm. Protocol
+      details are as of recording.
+  - talk: how-soft-liquidation-works-curve-lending-krung
+    title: How soft liquidation works in Curve lending
+    speaker: Martin Krung
+    event: EthCC[7]
+    recorded: '2024-07-08'
+    why: >-
+      Walks through a lending design that sells collateral gradually as the price falls and buys it
+      back as it recovers, instead of liquidating all at once. It also shows what this can cost the
+      borrower.
+    moments:
+      - at: 250
+        label: Where the idea came from
+      - at: 731
+        label: Selling and buying back as the price moves
+      - at: 1125
+        label: When a hard liquidation still happens
+    note: >-
+      The speaker is a Curve contributor who says they have also provided liquidity to Curve and
+      received its airdrop, so this is one protocol's design explained from the inside.
+  - talk: not-monolithic-not-modular-but-aggregated-morpho-frambot
+    title: Pooled, isolated and aggregated lending
+    speaker: Paul Frambot
+    event: EthCC[7]
+    recorded: '2024-07-08'
+    why: >-
+      Compares big shared lending pools with separate pools and with minimal single-pair markets,
+      and explains vaults that build on those markets for lenders.
+    moments:
+      - at: 162
+        label: What shared pools do well
+      - at: 565
+        label: Single-pair markets as building blocks
+      - at: 755
+        label: Vaults for lenders
+    note: >-
+      The speaker is CEO of Morpho Labs, which builds Morpho, so this is the case for its design.
+  - talk: aave-v4-beyond-bringing-capital-markets-onchain-frangella
+    title: Aave V4 and its hub-and-spoke design
+    speaker: Emilio Frangella
+    event: EthCC[9]
+    recorded: '2026-03-31'
+    why: >-
+      Aave Labs' senior VP of engineering explains V4's design, with one liquidity hub serving
+      several spokes and Dutch auction liquidations, and sets out a possible spoke for assets held
+      with custodians.
+    moments:
+      - at: 179
+        label: One hub, many spokes
+      - at: 411
+        label: Liquidations by Dutch auction
+      - at: 590
+        label: A proposed spoke for custodied assets
+    note: >-
+      The speaker works at Aave Labs, which builds it. V4 had just been released; the custodian and
+      fixed-rate spokes were still plans. Plans described may have changed since this recording.
+sources:
+  - https://ethereum.org/defi/
+  - https://ethereum.org/developers/docs/mev/
+claims:
+  ln.def.01:
+    type: definition
+    text: >-
+      Decentralized borrowing comes in two main varieties: peer-to-peer, where a borrower borrows
+      directly from a specific lender, and pool-based, where lenders provide funds to a pool that
+      borrowers can borrow from.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md
+      passage: >-
+        "Borrowing money from decentralized providers comes in two main varieties." / "Peer-to-peer,
+        meaning a borrower will borrow directly from a specific lender." / "Pool-based where lenders
+        provide funds (liquidity) to a pool that borrowers can borrow from."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ln.def.02:
+    type: definition
+    text: >-
+      Decentralized lending works without either party having to identify themselves. Instead, the
+      borrower must put up collateral that the lender will automatically receive if the loan is not
+      repaid, which allows borrowing without credit checks.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md
+      passage: >-
+        "Decentralized lending works without either party having to identify themselves. Instead,
+        the borrower must put up collateral that the lender will automatically receive if their loan
+        is not repaid." / "This allows you to borrow money without credit checks or handing over
+        private information."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ln.def.03:
+    type: definition
+    text: >-
+      Lending protocols let users borrow up to a percentage of their deposited collateral, set by
+      the protocol. If the borrowed value grows past that percentage, the protocol typically lets
+      anyone liquidate the collateral to pay off the lenders, and the borrower usually pays a
+      liquidation fee, some of which goes to the liquidator.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md
+      passage: >-
+        "up to a certain percentage of their deposited collateral." / "The protocol determines the
+        exact borrowing power percentage." / "If, due to market fluctuations, the value of borrowed assets
+        exceeds say, 30% of the value of their collateral (again, the exact percentage is determined
+        by the protocol), the protocol typically allows anyone to liquidate the collateral, instantly
+        paying off the lenders" / "If liquidated, the borrower usually has to
+        pay a hefty liquidation fee, some of which goes to the liquidator"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ln.def.04:
+    type: definition
+    text: >-
+      Searchers compete to find borrowers who can be liquidated and to be first to submit the
+      liquidation and collect the fee.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md
+      passage: >-
+        "Searchers compete to parse blockchain data as fast as possible to determine which borrowers
+        can be liquidated and be the first to submit a liquidation transaction and collect the
+        liquidation fee for themselves."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ln.def.05:
+    type: definition
+    text: >-
+      Flash loans are a more experimental form of decentralized lending that let you borrow without
+      collateral. The loan is taken out and paid back within the same transaction, and if it cannot
+      be paid back, the transaction reverts as if nothing happened.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md
+      passage: >-
+        "Flash loans are a more experimental form of decentralized lending that let you borrow
+        without collateral or providing any personal information." / "It works on the basis that the
+        loan is taken out and paid back within the same transaction. If it can't be paid back, the
+        transaction reverts as if nothing ever happened."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ln.def.06:
+    type: definition
+    text: >-
+      You can earn interest by lending crypto. For example, lending Dai to Aave gives you aDai, a
+      token that represents your loaned Dai, and its balance increases based on the interest rate.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md
+      passage: >-
+        "You can earn interest on your crypto by lending it" / "You lend your 100 Dai, a
+        [stablecoin](/stablecoins/), to a product like Aave." / "You receive 100 Aave Dai (aDai)
+        which is a token that represents your loaned Dai." / "Your aDai will increase based on the
+        interest rates"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
