@@ -1,0 +1,285 @@
+# Bridging and interoperability: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: interop
+path: /topics/layer-2/interop
+name: Bridging and interoperability
+title: Bridges, intents and the push to make many chains feel like one Ethereum
+checked: '2026-12-23'
+intro:
+  - text: >-
+      A bridge connects two blockchains so that information and assets can move between them. As
+      the number of chains and layer 2 networks has grown, so has the demand to move assets between
+      them.
+    claims:
+      - il.def.01
+  - text: >-
+      Bridges differ in whom you must trust. A trusted bridge depends on a central operator. A
+      trustless one runs on smart contracts and adds no trust assumptions beyond those of the chains
+      it connects.
+    claims:
+      - il.def.02
+start_here:
+  - talk: better-mental-model-rollups-plasma-validating-mccorry
+    title: A better mental model for rollups, Plasma and validating bridges
+    speaker: Patrick McCorry
+    event: Devcon 6
+    recorded: '2022-10-11'
+    why: >-
+      Treats every rollup as a bridge and asks the question that matters most: if everything goes
+      offline, can you still get your funds out?
+    moments:
+      - at: 387
+        label: The 2014 sidechains paper and the two-way peg
+      - at: 1211
+        label: Getting funds out when operators disappear
+    note: >-
+      Recorded in October 2022, before rollups could post data in blobs (live since 13 March 2024).
+      The exchange and bridge failures McCorry cites date from 2022 and earlier.
+    note_depends_on:
+      - il.hist.01
+  - talk: keynote-unifying-ethereum-through-intents-erc-7683-lambur
+    title: Unifying Ethereum through intents and ERC-7683
+    speaker: Hart Lambur
+    event: Devcon 7
+    recorded: '2024-11-13'
+    why: >-
+      Why traditional bridges are slow (they wait for finality before sending a message), and how
+      intents let someone else deliver the funds first and settle later.
+    moments:
+      - at: 348
+        label: The traditional bridging flow
+      - at: 417
+        label: How intents work
+      - at: 596
+        label: ERC-7683 as an order ticket
+    note: >-
+      The talk openly favours Across, the protocol it presents. Figures are from November 2024.
+      ERC-7683 is still a Draft and has since been redesigned around a solver-facing interface, so
+      it differs from the version described here.
+    note_depends_on:
+      - il.cur.01
+  - talk: trustless-eil-bartek-kiepuszewski-interop-risk-framework-by
+    title: An interop risk framework
+    speaker: Bartek Kiepuszewski
+    event: trustless:// at Devconnect Argentina 2025
+    recorded: '2025-11-18'
+    why: >-
+      The founder of L2BEAT on what users actually trust when they bridge today, and a plan to rate
+      interop protocols the way L2BEAT rates rollups.
+    moments:
+      - at: 134
+        label: From trusting an operator to trusting nothing
+      - at: 1307
+        label: Applying lessons from rollup ratings to interop
+    note: Usage figures and ratings describe November 2025.
+    note_depends_on: []
+  - talk: updates-ethereum-interoperability-monnot
+    title: Updates on Ethereum interoperability
+    speaker: Barnabé Monnot
+    event: EthCC[9]
+    recorded: '2026-03-31'
+    why: >-
+      The Ethereum Foundation's interop work in one talk: a shared market for fast cross-chain
+      liquidity, human-readable chain-specific addresses, and faster confirmations.
+    moments:
+      - at: 246
+        label: The Open Intents Framework
+      - at: 565
+        label: Interop addresses
+      - at: 774
+        label: A fast confirmation rule
+    note: >-
+      An update from March 2026, when the fast confirmation rule was not yet production-ready. The
+      interop addresses Monnot describes build on ERC-7930 and ERC-7828, both still in Review.
+    note_depends_on:
+      - il.cur.02
+      - il.cur.03
+timeline:
+  - date: '2024-03-13'
+    text: Dencun adds blobs, a cheaper place for rollups to post their data (EIP-4844)
+    claims:
+      - il.hist.01
+  - date: '2024-04-11'
+    text: ERC-7683, a standard for cross-chain intents, is proposed
+    claims:
+      - il.hist.02
+  - date: '2024-10-14'
+    text: ERC-7786, a common interface for cross-chain messages, is proposed
+    claims:
+      - il.hist.03
+  - date: '2025-02-02'
+    text: ERC-7930, a format for chain-specific addresses, is proposed
+    claims:
+      - il.hist.04
+status:
+  - name: ERC-7683
+    what: Cross-chain intents
+    status: Draft
+    text: Still open to change.
+    link: https://eips.ethereum.org/EIPS/eip-7683
+    claims:
+      - il.cur.01
+  - name: ERC-7930
+    what: Interoperable addresses
+    status: Review
+    text: Not yet final.
+    link: https://eips.ethereum.org/EIPS/eip-7930
+    claims:
+      - il.cur.02
+  - name: ERC-7828
+    what: Interoperable names, in the form address@chain
+    status: Review
+    text: Not yet final.
+    link: https://eips.ethereum.org/EIPS/eip-7828
+    claims:
+      - il.cur.03
+  - name: ERC-7786
+    what: Cross-chain messaging gateway
+    status: Final
+    text: A finished standard. A receiving contract must still trust the messaging protocol behind each gateway.
+    link: https://eips.ethereum.org/EIPS/eip-7786
+    claims:
+      - il.cur.04
+sources:
+  - https://ethereum.org/bridges/
+  - https://ethereum.org/ethereum-forks/
+  - https://eips.ethereum.org/EIPS/eip-7683
+  - https://eips.ethereum.org/EIPS/eip-7930
+  - https://eips.ethereum.org/EIPS/eip-7828
+  - https://eips.ethereum.org/EIPS/eip-7786
+claims:
+  il.def.01:
+    type: definition
+    text: >-
+      A blockchain bridge connects two blockchain ecosystems, letting them communicate through the
+      transfer of information and assets. As the number of blockchain protocols, including layer 2
+      networks, increases, so does the demand to move assets across chains.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/bridges/index.md
+      passage: >-
+        "a blockchain bridge connects two blockchain ecosystems. Bridges facilitate communication
+        between blockchains through the transfer of information and assets." / "Web3 has evolved
+        into an ecosystem of L1 blockchains and L2 scaling solutions" / "As the number of blockchain
+        protocols increases, so does the demand to move assets across chains."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  il.def.02:
+    type: definition
+    text: >-
+      Trusted bridges depend on a central entity or system, while trustless bridges operate using
+      smart contracts and add no trust assumptions beyond those of the chains they connect.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/bridges/index.md
+      passage: >-
+        "Trusted bridges depend upon a central entity or system for their operations." / "Trustless
+        bridges operate using smart contracts and algorithms." / "trustless bridges are
+        trust-minimized and don’t make new trust assumptions beyond those of the underlying domains."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  il.hist.01:
+    type: history
+    text: >-
+      EIP-4844 went live on mainnet with Dencun on 13 March 2024 (epoch 269568). It introduced data
+      blobs that let rollups post data to Mainnet for a short period at lower cost.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-7569.md
+      passage: >-
+        EIP-7569 includes EIP-4844; Mainnet epoch 269568, timestamp 1710338135. ethereum.org: "This
+        is achieved through the introduction of data "blobs" which enables rollups to post data to
+        Mainnet for a short period of time."
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/ethereum-forks/index.md
+    as_of: '2024-03-13'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  il.hist.02:
+    type: history
+    text: ERC-7683 (Cross Chain Intents) was created on 11 April 2024.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7683.md
+      passage: 'title: Cross Chain Intents; created: 2024-04-11'
+    as_of: '2024-04-11'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  il.hist.03:
+    type: history
+    text: ERC-7786 (Cross-Chain Messaging Gateway) was created on 14 October 2024.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7786.md
+      passage: 'title: Cross-Chain Messaging Gateway; created: 2024-10-14'
+    as_of: '2024-10-14'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  il.hist.04:
+    type: history
+    text: ERC-7930 (Interoperable Addresses) was created on 2 February 2025.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7930.md
+      passage: 'title: Interoperable Addresses; created: 2025-02-02'
+    as_of: '2025-02-02'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  il.cur.01:
+    type: current
+    text: >-
+      As of 23 December 2026, ERC-7683 (Cross Chain Intents) is a Draft. It now defines a
+      solver-facing interface for intent protocols; an earlier draft standardized a broader part of
+      the order lifecycle, including how orders were encoded.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7683.md
+      passage: >-
+        'status: Draft'; "This ERC defines a solver-facing interface for intent protocols." /
+        "Previous Draft: An earlier draft of this ERC standardized a broader portion of the order
+        lifecycle: How orders are encoded"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  il.cur.02:
+    type: current
+    text: As of 23 December 2026, ERC-7930 (Interoperable Addresses) is in Review.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7930.md
+      passage: 'status: Review'
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  il.cur.03:
+    type: current
+    text: >-
+      As of 23 December 2026, ERC-7828 (Interoperable Names), which defines chain-specific names of
+      the form address@chain, is in Review.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7828.md
+      passage: >-
+        'status: Review'; "This proposal defines an Interoperable Name, a chain-specific address
+        format with the structure <address>@<chain>#<checksum>."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  il.cur.04:
+    type: current
+    text: >-
+      As of 23 December 2026, ERC-7786 (Cross-Chain Messaging Gateway), an interface for contracts to
+      send data through cross-chain messaging protocols, is Final. A receiving contract must only
+      accept messages from a gateway whose underlying messaging protocol it trusts.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7786.md
+      passage: >-
+        'status: Final'; "This proposal describes an interface, and the corresponding workflow, for
+        smart contracts to send arbitrary data through cross-chain messaging protocols." / "The
+        recipient MUST validate that the caller of this function is a known gateway, i.e., one whose
+        underlying cross-chain messaging protocol it trusts."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
