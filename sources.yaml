@@ -61,6 +61,15 @@ tier1:
     licence: MIT
     copy: true
 
+  - name: Central banks and international financial institutions (facts within their own remit, such as their own decisions, data and publications)
+    prefixes: [https://www.federalreserve.gov/, https://www.ecb.europa.eu/, https://www.bis.org/]
+    licence: varies; facts only
+    copy: false
+  - name: Official legal texts (the text of a law or bill, not commentary on it)
+    prefixes: [https://eur-lex.europa.eu/, https://www.congress.gov/]
+    licence: varies; facts only
+    copy: false
+
 tier2:
   - name: EPF wiki (protocol studies)
     prefixes: [https://github.com/eth-protocol-fellows/protocol-studies/, https://epf.wiki/]
@@ -85,5 +94,15 @@ tier2:
       - https://blockworks.co/
       - https://decrypt.co/
       - https://etherworld.co/
+      - https://protos.com/
+      - https://bitcoinmagazine.com/
     licence: all rights reserved; facts only
+    copy: false
+  - name: Research papers (support only)
+    prefixes: [https://arxiv.org/, https://eprint.iacr.org/]
+    licence: varies; facts only
+    copy: false
+  - name: L2BEAT (rollup risk and data)
+    prefixes: [https://l2beat.com/, https://github.com/l2beat/]
+    licence: varies; facts only
     copy: false
