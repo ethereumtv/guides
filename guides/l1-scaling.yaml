@@ -109,7 +109,7 @@ timeline:
       - l1.cur.03
   - date: '2027-01-26'
     upcoming: true
-    text: Target date for Glamsterdam on mainnet, if the Hoodi fork ran cleanly
+    text: Date set for Glamsterdam on mainnet
     claims:
       - l1.cur.04
 status:
