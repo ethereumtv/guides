@@ -1,0 +1,262 @@
+# Exchanges and AMMs: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: exchanges
+path: /topics/defi/exchanges
+name: Exchanges & AMMs
+title: How decentralized exchanges and automated market makers work
+checked: '2026-12-23'
+seo:
+  title: "How Uniswap Works: Liquidity Pools, AMMs and MEV"
+  description: "How Uniswap prices trades with liquidity pools, what liquidity providers earn and risk, and how its design changed, with dated DEX talks to watch."
+  claims: [ex.def.01, ex.def.02, ex.def.03, ex.def.04, ex.def.05, ex.def.06, ex.def.07, ex.def.08]
+intro:
+  - text: >-
+      Decentralized exchanges (DEXs) let people trade tokens on Ethereum whenever they want without
+      giving up control of their assets, and their markets never close. Uniswap, one such exchange,
+      is an automated market maker (AMM): in place of an order book matching buyers and sellers, a
+      trader swaps directly against a pool that holds two tokens, and the price moves as one is
+      traded for the other.
+    claims:
+      - ex.def.01
+      - ex.def.02
+  - text: >-
+      Uniswap's basic pricing rule is the constant product formula, x × y = k, where x and y are the
+      two reserves. Small trades get close to the current price, while large trades compared with
+      the size of the pool move the price more. In v3 and v4 the formula applies within each
+      liquidity provider's chosen price range.
+    claims:
+      - ex.def.03
+  - text: >-
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
+    claims:
+      - ex.def.04
+      - ex.def.05
+  - text: >-
+      Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
+      in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate
+      contracts that can change how a pool behaves when it is created, when liquidity changes and
+      when trades happen.
+    claims:
+      - ex.def.06
+      - ex.def.07
+  - text: >-
+      Trading on DEXs also creates opportunities for MEV (maximal extractable value). Searchers,
+      often using bots, buy a token where it is cheaper and sell it where it costs more in one
+      transaction, or sandwich a large trade by buying just before it and selling just after it.
+    claims:
+      - ex.def.08
+start_here:
+  - talk: overview-amm-mechanisms-by-matt-deible-devcon-bogota
+    title: An overview of AMM mechanisms
+    speaker: Matt Deible
+    event: Devcon 6
+    recorded: '2022-10-13'
+    why: >-
+      A clear tour of the main pricing curves, from constant product to the stablecoin curves Curve
+      introduced, and how virtual reserves lead to concentrated liquidity.
+    moments:
+      - at: 391
+        label: Reading a trading function
+      - at: 658
+        label: StableSwap, between constant sum and constant product
+      - at: 1147
+        label: Letting liquidity providers choose their risk
+    note: >-
+      Recorded in 2022, before Uniswap v4 and its hooks.
+  - talk: daniel-robinson-uniswap-v3-how-i-learned-stop-worrying-love
+    title: Uniswap v3 and concentrated liquidity
+    speaker: Dan Robinson
+    event: EthCC[5]
+    recorded: '2022-07-21'
+    why: >-
+      One of the people who worked on Uniswap v3 explains the thinking behind concentrated liquidity
+      and defends just-in-time liquidity against its critics. It assumes you already know how v3
+      works.
+    moments:
+      - at: 139
+        label: From x × y = k to price ranges
+      - at: 469
+        label: Just-in-time liquidity
+      - at: 876
+        label: Protecting passive liquidity providers
+    note: >-
+      The speaker worked on Uniswap v3 and says up front that the talk is not neutral: their firm,
+      Paradigm, is invested in Uniswap.
+  - talk: alice-henshaw-sara-reynolds-introducing-uniswap-v4
+    title: Introducing Uniswap v4
+    speaker: Alice Henshaw, Sara Reynolds
+    event: EthCC[6]
+    recorded: '2023-07-18'
+    why: >-
+      Two Uniswap engineers present v4's hooks and its single contract for all pools.
+    moments:
+      - at: 356
+        label: What v3 changed
+      - at: 790
+        label: How hooks work
+      - at: 1136
+        label: One contract for every pool
+    note: >-
+      Recorded before v4 launched, while it was still in development. Details may have changed.
+  - talk: empirical-analysis-amm-loss-versus-rebalancing-layer-2-hu
+    title: Measuring what liquidity providers lose to arbitrage
+    speaker: Elaine Hu
+    event: Devcon 7
+    recorded: '2024-11-14'
+    why: >-
+      A measured look at loss versus rebalancing (LVR), what arbitrage costs liquidity providers on
+      Ethereum and on layer 2 chains, and what reduces it.
+    moments:
+      - at: 45
+        label: What loss versus rebalancing is
+      - at: 351
+        label: Measuring it on Ethereum and layer 2s
+      - at: 1001
+        label: Ways to reduce it
+    note: >-
+      Based on a small set of pools. The speaker calls some of the results inconclusive.
+sources:
+  - https://ethereum.org/defi/
+  - https://ethereum.org/developers/docs/mev/
+  - https://docs.uniswap.org/
+claims:
+  ex.def.01:
+    type: definition
+    text: >-
+      Decentralized exchanges (DEXs) let you trade tokens on Ethereum whenever you want without
+      giving up control of your assets, and their markets never close.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md
+      passage: >-
+        "Decentralized exchanges (DEXs) let you trade different tokens whenever you want. You never
+        give up control of your assets." / "But the DeFi version never closes. The markets are 24/7,
+        365 days a year"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.02:
+    type: definition
+    text: >-
+      Uniswap is a decentralized exchange built on Ethereum that works as an automated market
+      maker: in place of buy and sell orders, it uses liquidity pools of two assets priced
+      relative to each other. A trader interacts with the pool directly, and the price shifts as
+      one asset is traded for the other.
+    source:
+      url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx
+      passage: >-
+        "Uniswap is a decentralized exchange protocol built on
+        [Ethereum](https://ethereum.org/)." / "Instead of relying on order books, Uniswap is an
+        **automated market maker (AMM)**" / "At a high level, an AMM replaces buy and sell
+        orders with a liquidity pool of two assets, both priced relative to each other. As one
+        asset is traded for the other, the relative price shifts and the market rate updates. In
+        this model, a trader interacts with the pool directly instead of matching against
+        another user's posted order."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.03:
+    type: definition
+    text: >-
+      Uniswap pools price tokens with a constant product formula, x * y = k, where x and y are
+      the reserve balances. Larger trades relative to pool depth move the price more, while
+      smaller trades execute closer to the current spot price. In v3 and v4 the formula applies
+      within each liquidity provider's chosen price range.
+    source:
+      url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx
+      passage: >-
+        "The pool prices tokens algorithmically using a **constant product formula**:" / "x * y
+        = k" / "Here, `x` and `y` are the reserve balances of each token, and `k` is the
+        invariant, a value that must stay constant (or increase) after every trade. This formula
+        means that larger trades relative to pool depth move the price more (known as **price
+        impact**), while smaller trades execute closer to the current spot price." / "In v3 and
+        v4, this formula applies within each LP's chosen price range"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.04:
+    type: definition
+    text: >-
+      Anyone can become a liquidity provider on Uniswap by depositing token pairs into a pool,
+      and swap fees accrue to liquidity providers.
+    source:
+      url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx
+      passage: >-
+        "Anyone can become a liquidity provider (LP) by depositing token pairs into a pool." /
+        "These fees accrue to LPs"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.05:
+    type: definition
+    text: >-
+      In Uniswap's documentation, impermanent loss is the opportunity cost liquidity providers
+      experience when token prices change, compared with simply holding the tokens.
+    source:
+      url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/glossary.mdx
+      passage: >-
+        "The opportunity cost experienced by liquidity providers when token prices change
+        relative to simply holding the tokens."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.06:
+    type: definition
+    text: >-
+      Uniswap v3 introduced concentrated liquidity, where each liquidity provider selects a price
+      range, and v4 keeps that model.
+    source:
+      url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx
+      passage: >-
+        "in v3 and v4, each LP selects a specific price range." / "Uniswap v3 introduced
+        [concentrated liquidity](/docs/get-started/concepts/liquidity-providers/concentrated-liquidity),
+        and Uniswap v4 keeps that model"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.07:
+    type: definition
+    text: >-
+      Uniswap v4 hooks are external smart contracts attached to individual pools that customize
+      pool behavior, with callbacks around pool initialization, liquidity changes, swaps and
+      donations.
+    source:
+      url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/hooks.mdx
+      passage: >-
+        "Hooks allow developers to customize and extend the behavior of liquidity pools. They are
+        external smart contracts that can be attached to individual pools" / "Hook callbacks can run
+        around major operations such as pool initialization, liquidity changes, swaps, and
+        donations."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  ex.def.08:
+    type: definition
+    text: >-
+      DEX arbitrage and sandwich trading are well-known forms of MEV (maximal extractable
+      value), pursued by searchers who use bots. DEX arbitrage buys a token on the lower-priced
+      DEX and sells it on the higher-priced one in a single transaction. In sandwich trading, a
+      searcher buys just before a large DEX trade and sells just after it at the higher price
+      the trade caused.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md
+      passage: >-
+        "Searchers run complex algorithms on blockchain data to detect profitable MEV
+        opportunities and have bots to automatically submit those profitable transactions to the
+        network." / "DEX arbitrage, liquidations, and sandwich trading are all very well-known
+        MEV opportunities" / "if two DEXes are offering a token at two different prices, someone
+        can buy the token on the lower-priced DEX and sell it on the higher-priced DEX in a
+        single, atomic transaction." / "execute an optimal buy order immediately _before_ the
+        large trade, buying UNI cheaply, then execute a sell order immediately _after_ the large
+        trade, selling it for the higher price caused by the large order."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified

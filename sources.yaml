@@ -56,6 +56,11 @@ tier1:
     licence: varies; facts only
     copy: false
 
+  - name: Protocol documentation (facts about that protocol only, never rankings or claims about others)
+    prefixes: [https://github.com/Uniswap/docs/]
+    licence: MIT
+    copy: true
+
 tier2:
   - name: EPF wiki (protocol studies)
     prefixes: [https://github.com/eth-protocol-fellows/protocol-studies/, https://epf.wiki/]
