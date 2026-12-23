@@ -27,22 +27,35 @@ jobs:
       - run: node --test scripts/review.test.mjs
 
   # Changes outside guides/ (scripts, rules, source list) are never merged automatically.
-  content-only:
+  # This job reports a "content-only" status: success when only guide files changed, and
+  # pending otherwise. Pending blocks the merge like a failure would, but shows as waiting for
+  # a maintainer instead of sending a failure email. Pull requests from forks get a read-only
+  # token, cannot post the status, and stay blocked.
+  scope:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: Only guide files changed
+      - name: Report whether only guide files changed
         env:
           BASE: ${{ github.base_ref }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          other=$(git diff --name-only "origin/$BASE...HEAD" | grep -v '^guides/' || true)
+          other=$(git diff --name-only "origin/$BASE...$SHA" | grep -v '^guides/' || true)
           if [ -n "$other" ]; then
             echo "This change touches files outside guides/ and needs a maintainer to merge it:"
             echo "$other"
-            exit 1
+            state=pending; desc="Touches files outside guides/: waiting for a maintainer to merge"
+          else
+            state=success; desc="Only guide files changed"
           fi
+          gh api "repos/$REPO/statuses/$SHA" -f state="$state" -f context=content-only -f description="$desc"
 
   verify:
     needs: validate
