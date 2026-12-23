@@ -6,8 +6,9 @@ name: publish
 # run can never replace newer guides.
 #
 # When the checks pass, the guides on that commit are published. When they fail, the guides already
-# published stay as they are and are only marked as failed, which hides every "current" statement
-# on the site until a later run passes. New content never goes live on a failed run.
+# published keep serving and new content never goes live. A single published claim is hidden only
+# when it fails two runs in a row or its source can no longer be read (scripts/review.mjs), and
+# every failure is logged in the file's review record.
 on:
   workflow_run:
     workflows: [checks]
@@ -16,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: publish
@@ -44,26 +46,40 @@ jobs:
         run: |
           tip=$(git ls-remote origin refs/heads/main | cut -f1)
           if [ "$tip" = "$SHA" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; else echo "main has moved on to $tip; skipping $SHA"; fi
+      - if: steps.tip.outputs.current == 'true'
+        name: Get the source check report
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: verify-report
+          path: ${{ runner.temp }}/report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - if: steps.tip.outputs.current == 'true'
+        name: Get the published file
+        run: |
+          if git ls-remote --exit-code origin refs/heads/published >/dev/null; then
+            git fetch origin published
+            git show origin/published:guides.json > "$RUNNER_TEMP/previous.json"
+          fi
       # A malformed guide is never published; the site keeps the last good file.
       - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'success'
         run: node scripts/validate.mjs
       - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'success'
         env:
           COMMIT: ${{ github.event.workflow_run.head_sha }}
-          CONCLUSION: success
           COMPLETED_AT: ${{ github.event.workflow_run.updated_at }}
-        run: node scripts/publish.mjs "$RUNNER_TEMP/guides.json"
+        run: node scripts/publish.mjs "$RUNNER_TEMP/guides.json" "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/report/verify-report.json"
       - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'failure'
-        name: Mark the published guides as failed
+        name: Keep the published guides and record the failure
         env:
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
           COMPLETED_AT: ${{ github.event.workflow_run.updated_at }}
         run: |
-          if ! git ls-remote --exit-code origin refs/heads/published >/dev/null; then
+          if [ ! -f "$RUNNER_TEMP/previous.json" ]; then
             echo "Nothing published yet"; echo "skip=true" >> "$GITHUB_ENV"; exit 0
           fi
-          git fetch origin published
-          git show origin/published:guides.json > "$RUNNER_TEMP/previous.json"
-          node scripts/publish.mjs --mark-failed "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/guides.json"
+          node scripts/publish.mjs --failed "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/report/verify-report.json" "$RUNNER_TEMP/guides.json"
       - if: steps.tip.outputs.current == 'true' && env.skip != 'true'
         name: Push to the published branch
         run: |

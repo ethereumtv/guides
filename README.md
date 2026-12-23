@@ -63,6 +63,12 @@ Pull requests from forks run `validate` straight away. `verify` runs once a main
 
 When the checks finish on `main`, the **publish** workflow writes `guides.json` to the `published` branch: every guide on that commit, the commit itself and the result of the checks. It only runs for the current tip of `main`, never for a pull request, and never publishes a guide that fails `validate`. The site reads that file within a few minutes. It shows "current" statements only when the checks passed, and hides any statement whose review date has passed, whatever the file says.
 
+The model behind **verify** can judge the same claim differently on a second run, so one failure on `main` is treated as a reason to look again, not as proof:
+
+- A failed run never publishes its commit. The guides already published keep serving.
+- An already published claim is hidden (its status becomes `held`) only after it fails two runs in a row, or at once if its source can no longer be read. It stays hidden until a later run checks it again and it passes.
+- Every failure is logged in the file's `review` record, and so is any later edit to the wording of a claim that had failed. Reword a claim because it was wrong, not to get it past the check, and say so in the pull request.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections with a better source are the most useful contribution.
