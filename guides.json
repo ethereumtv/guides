@@ -1,10 +1,10 @@
 {
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "4d0bb523bef8b84b3a133bcc0b871cd04508f2af",
+    "commit": "2367ea433f837f8ab00bb97d846de492f8c207d6",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-23T15:15:26Z"
+      "completed_at": "2026-12-23T15:24:26Z"
     }
   },
   "guides": [
@@ -13,7 +13,7 @@
       "topic": "account-abstraction",
       "path": "/topics/protocol/account-abstraction",
       "name": "Account abstraction",
-      "title": "Account abstraction, from first idea to mainnet",
+      "title": "How account abstraction works on Ethereum",
       "checked": "2026-12-21",
       "seo": {
         "title": "Account Abstraction: ERC-4337 and EIP-7702 Explained",
@@ -319,7 +319,7 @@
       "topic": "design-reserves",
       "path": "/topics/stablecoins/design-reserves",
       "name": "Design & Reserves",
-      "title": "How stablecoins hold their value, from fiat reserves to algorithms",
+      "title": "How stablecoins hold their value",
       "checked": "2026-12-23",
       "seo": {
         "title": "How Stablecoins Work: Reserves, Collateral and Pegs",
@@ -520,7 +520,7 @@
       "topic": "exchanges",
       "path": "/topics/defi/exchanges",
       "name": "Exchanges & AMMs",
-      "title": "How decentralized exchanges and automated market makers work",
+      "title": "How decentralized exchanges work",
       "checked": "2026-12-23",
       "seo": {
         "title": "How Uniswap Works: Liquidity Pools, AMMs and MEV",
@@ -774,7 +774,7 @@
       "topic": "institutions",
       "path": "/topics/rwa/institutions",
       "name": "Institutional adoption",
-      "title": "Tokenized funds and securities on Ethereum, and the standards behind them",
+      "title": "How institutions use Ethereum",
       "checked": "2026-12-23",
       "seo": {
         "title": "Tokenized Assets on Ethereum: ERC-3643, 4626 and 7540",
@@ -1091,7 +1091,7 @@
       "topic": "interop",
       "path": "/topics/layer-2/interop",
       "name": "Bridging and interoperability",
-      "title": "Bridges, intents and the push to make many chains feel like one Ethereum",
+      "title": "How bridges connect Ethereum’s chains",
       "checked": "2026-12-23",
       "seo": {
         "title": "Ethereum Bridges and Interoperability, Explained",
@@ -1760,7 +1760,7 @@
       "topic": "lending",
       "path": "/topics/defi/lending",
       "name": "Lending & Borrowing",
-      "title": "How lending and borrowing work in DeFi, from collateral to liquidations",
+      "title": "How lending and borrowing work in DeFi",
       "checked": "2026-12-23",
       "seo": {
         "title": "DeFi Lending: Collateral, Liquidations and Flash Loans",
@@ -1979,7 +1979,7 @@
       "topic": "mev",
       "path": "/topics/protocol/mev",
       "name": "MEV",
-      "title": "How MEV works on Ethereum, from searchers and builders to ePBS",
+      "title": "How MEV works on Ethereum",
       "checked": "2026-12-23",
       "seo": {
         "title": "What Is MEV? Searchers, Builders and PBS on Ethereum",
@@ -2381,7 +2381,7 @@
       "topic": "yield",
       "path": "/topics/defi/yield",
       "name": "Yield & Vaults",
-      "title": "Where onchain yield comes from, from staking and lending to fees and vaults",
+      "title": "Where onchain yield comes from",
       "checked": "2026-12-23",
       "seo": {
         "title": "Where DeFi Yield Comes From: Staking, Lending and Fees",
@@ -2576,7 +2576,7 @@
       "topic": "zk-proofs",
       "path": "/topics/privacy/zk-proofs",
       "name": "Zero-knowledge proofs",
-      "title": "Zero-knowledge proofs on Ethereum, from zkSNARK precompiles to proving blocks",
+      "title": "How zero-knowledge proofs work on Ethereum",
       "checked": "2026-12-23",
       "seo": {
         "title": "Zero-Knowledge Proofs on Ethereum, Explained",
