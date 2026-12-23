@@ -24,6 +24,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: node scripts/validate.mjs
+      - run: node --test scripts/review.test.mjs
 
   # Changes outside guides/ (scripts, rules, source list) are never merged automatically.
   content-only:

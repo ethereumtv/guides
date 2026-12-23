@@ -109,9 +109,9 @@ for (const { id, file, claim } of pick) {
     const corpus = norm(texts.join('\n'))
     const missing = v.quotes.filter(q => !corpus.includes(norm(q)))
     const pass = v.verdict === 'supported' && v.quotes.length > 0 && missing.length === 0
-    r = { id, file, pass, verdict: v.verdict, reason: missing.length ? `quote not found in source: "${missing[0]}"` : v.reason, quotes: v.quotes, suggested_text: v.suggested_text }
+    r = { id, file, text: claim.text, pass, verdict: v.verdict, reason: missing.length ? `quote not found in source: "${missing[0]}"` : v.reason, quotes: v.quotes, suggested_text: v.suggested_text }
   } catch (e) {
-    r = { id, file, pass: false, verdict: 'error', reason: String(e.message || e) }
+    r = { id, file, text: claim.text, pass: false, verdict: 'error', reason: String(e.message || e) }
   }
   results.push(r)
   console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${id}  ${r.pass ? '' : r.reason}`)

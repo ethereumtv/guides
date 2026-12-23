@@ -1,47 +1,48 @@
 // Writes the file the site reads: every guide on this commit, with the commit and the result of
 // the checks run that covered it. The site hides "current" statements unless that result is
 // "success", and judges every review date itself, so this file never makes a stale fact visible.
-// Usage: COMMIT=<sha> CONCLUSION=success COMPLETED_AT=<iso> node scripts/publish.mjs <out>
-//        COMPLETED_AT=<iso> node scripts/publish.mjs --mark-failed <previous> <out>
-//   The second form keeps the previously published guides and only records a failed run.
+//
+// Usage:
+//   COMMIT=<sha> COMPLETED_AT=<iso> node scripts/publish.mjs <out> [<previous> [<report>]]
+//     A passing run: publishes this commit and carries the review record from <previous>.
+//   COMMIT=<sha> COMPLETED_AT=<iso> node scripts/publish.mjs --failed <previous> <report|-> <out>
+//     A failed run: keeps the previously published guides. See review.mjs for when a single
+//     published claim is hidden.
 import fs from 'node:fs'
 import { loadGuides } from './lib.mjs'
+import { afterFailedRun, afterPassingRun } from './review.mjs'
 
-if (process.argv[2] === '--mark-failed') {
-  const [previous, out] = process.argv.slice(3)
-  const { COMPLETED_AT } = process.env
-  if (!previous || !out || !COMPLETED_AT) {
-    console.error('Usage: COMPLETED_AT=<iso> node scripts/publish.mjs --mark-failed <previous> <out>')
-    process.exit(1)
-  }
-  const data = JSON.parse(fs.readFileSync(previous, 'utf8'))
-  data.source.verify = { conclusion: 'failure', completed_at: COMPLETED_AT }
-  fs.writeFileSync(out, JSON.stringify(data, null, 2) + '\n')
-  console.log(`marked ${data.source.commit.slice(0, 12)} as failed at ${COMPLETED_AT}`)
+const { COMMIT, COMPLETED_AT } = process.env
+const read = f => (f && f !== '-' && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
+const write = (out, data) => fs.writeFileSync(out, JSON.stringify(data, null, 2) + '\n')
+if (!/^[0-9a-f]{40}$/.test(COMMIT ?? '') || !COMPLETED_AT) {
+  console.error('Set COMMIT=<sha> and COMPLETED_AT=<iso>.')
+  process.exit(1)
+}
+const run = { commit: COMMIT, at: COMPLETED_AT }
+
+if (process.argv[2] === '--failed') {
+  const [previous, report, out] = process.argv.slice(3)
+  const prev = read(previous)
+  if (!prev || !out) { console.error('Usage: publish.mjs --failed <previous> <report|-> <out>'); process.exit(1) }
+  const data = afterFailedRun(prev, read(report), run)
+  write(out, data)
+  const hidden = data.review.log.filter(e => e.commit === COMMIT && e.hidden).map(e => e.id)
+  console.log(`kept ${prev.source.commit.slice(0, 12)}; ${hidden.length ? `hid ${hidden.join(', ')}` : 'hid nothing'}`)
   process.exit(0)
 }
 
-const out = process.argv[2]
-const { COMMIT, CONCLUSION, COMPLETED_AT } = process.env
-if (!out || !/^[0-9a-f]{40}$/.test(COMMIT ?? '') || !CONCLUSION || !COMPLETED_AT) {
-  console.error('Usage: COMMIT=<sha> CONCLUSION=<result> COMPLETED_AT=<iso> node scripts/publish.mjs <out>')
-  process.exit(1)
-}
-
+const [out, previous, report] = process.argv.slice(2)
+if (!out) { console.error('Usage: publish.mjs <out> [<previous> [<report>]]'); process.exit(1) }
 const guides = loadGuides().map(({ file, doc }) => {
   if (!doc || typeof doc.path !== 'string' || !doc.path.startsWith('/topics/')) {
     throw new Error(`${file}: missing a /topics/ path`)
   }
   return { file, ...doc }
 })
-
-const data = {
-  source: {
-    repo: 'ethereumtv/guides',
-    commit: COMMIT,
-    verify: { conclusion: CONCLUSION, completed_at: COMPLETED_AT },
-  },
+const next = {
+  source: { repo: 'ethereumtv/guides', commit: COMMIT, verify: { conclusion: 'success', completed_at: COMPLETED_AT } },
   guides,
 }
-fs.writeFileSync(out, JSON.stringify(data, null, 2) + '\n')
-console.log(`published ${guides.length} guide(s) from ${COMMIT.slice(0, 12)}, checks ${CONCLUSION}`)
+write(out, afterPassingRun(read(previous), next, read(report), run))
+console.log(`published ${guides.length} guide(s) from ${COMMIT.slice(0, 12)}`)
