@@ -4,6 +4,10 @@ path: /topics/layer-2/interop
 name: Bridging and interoperability
 title: Bridges, intents and the push to make many chains feel like one Ethereum
 checked: '2026-12-23'
+seo:
+  title: "Ethereum Bridges and Interoperability, Explained"
+  description: "How bridges link blockchains, including layer 2s, trusted versus trustless designs, and three cross-chain ERCs from 2024 and 2025, with dated talks."
+  claims: [il.def.01, il.def.02, il.hist.02, il.hist.03, il.hist.04]
 intro:
   - text: >-
       A bridge connects two blockchains so that information and assets can move between them. As

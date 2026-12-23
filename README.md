@@ -46,6 +46,7 @@ Rules the checks enforce:
 - Talk notes that rely on a current claim list it in `note_depends_on`. When that claim expires, the site keeps the talk and replaces the note with "Plans described may have changed since this recording."
 - Recording dates use the precision the archive has: `2025-06` with `recorded_precision: month` when the day is unknown.
 - Timestamps (`moments[].at`) are seconds into the recording.
+- `seo` (optional) gives the page its search title (30 to 60 characters) and description (70 to 160). It lists the claims it summarises, and may rest only on verified definition and history claims, so the snippet never outlives its facts.
 
 ## How changes are checked and merged
 

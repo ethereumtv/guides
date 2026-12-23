@@ -4,6 +4,10 @@ path: /topics/protocol/l1-scaling
 name: L1 scaling
 title: How Ethereum’s base layer grows
 checked: '2026-12-21'
+seo:
+  title: "Scaling Ethereum Layer 1: Gas Limits and Statelessness"
+  description: "Why Ethereum's base layer grows gradually: the block gas limit, Fusaka's December 2025 changes, and how stateless nodes could work, with dated talks."
+  claims: [l1.def.01, l1.def.02, l1.def.03, l1.hist.01]
 intro:
   - text: >-
       L1 scaling means raising how much Ethereum’s base layer can process by itself, instead of

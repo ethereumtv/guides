@@ -65,6 +65,23 @@ for (const { file, doc: g } of loadGuides()) {
     if (!e.claims?.length) err(`timeline ${i + 1}: every milestone needs a claim`)
     used(e.claims, `timeline ${i + 1}`)
   })
+  // Search title and description: optional, short enough for a results page,
+  // and resting only on verified claims that never expire, so the snippet
+  // cannot outlive the facts it summarises.
+  if (g.seo != null) {
+    const seo = g.seo
+    const len = (v) => (typeof v === 'string' ? [...v].length : -1)
+    if (len(seo.title) < 30 || len(seo.title) > 60) err('seo: title must be 30 to 60 characters')
+    if (len(seo.description) < 70 || len(seo.description) > 160) err('seo: description must be 70 to 160 characters')
+    if (!Array.isArray(seo.claims) || !seo.claims.length) err('seo: needs the claims it summarises')
+    for (const id of seo.claims ?? []) {
+      const c = claims[id]
+      if (!c) continue
+      if (c.type === 'current') err(`seo: ${id} is a current claim; search text may rest on definition and history claims only`)
+      if (c.status !== 'verified') err(`seo: ${id} must be verified`)
+    }
+    used(seo.claims, 'seo')
+  }
   g.status?.forEach((s, i) => {
     if (!s.claims?.length) err(`status ${i + 1}: needs a claim`)
     else if (s.claims.some(id => claims[id] && claims[id].type !== 'current')) err(`status ${i + 1}: status rows cite current claims only`)
