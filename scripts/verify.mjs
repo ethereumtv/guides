@@ -123,4 +123,6 @@ if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_S
 fs.writeFileSync('verify-report.json', JSON.stringify({ date: today, results }, null, 1))
 const failed = results.filter(r => !r.pass).length
 console.log(`\n${results.length - failed} of ${results.length} claims pass.`)
-process.exit(failed ? 1 : 0)
+// Exit 3 means the check ran and at least one claim was rejected; any other non-zero code
+// means the check itself broke.
+process.exit(failed ? 3 : 0)
