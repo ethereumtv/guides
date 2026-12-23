@@ -12,8 +12,8 @@ intro:
   - text: >-
       Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
       specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
-      Neither side has to identify itself. In place of a credit check, the borrower puts up
-      collateral that the lender automatically receives if the loan is not repaid.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
     claims:
       - ln.def.01
       - ln.def.02
@@ -134,9 +134,9 @@ claims:
   ln.def.02:
     type: definition
     text: >-
-      Decentralized lending works without either party identifying themselves: the borrower puts up
-      collateral that the lender automatically receives if the loan is not repaid, so there are no
-      credit checks.
+      Decentralized lending works without either party having to identify themselves. Instead, the
+      borrower must put up collateral that the lender will automatically receive if the loan is not
+      repaid, which allows borrowing without credit checks.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md
       passage: >-
