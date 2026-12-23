@@ -1,10 +1,10 @@
 {
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "b8720246955f7f54afa7e78fec9169465246db2d",
+    "commit": "25de72437104d0b6b6689a0e15e9b6bf8cf1390b",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-23T11:06:07Z"
+      "completed_at": "2026-12-23T11:09:32Z"
     }
   },
   "guides": [
