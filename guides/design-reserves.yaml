@@ -158,8 +158,8 @@ claims:
     type: definition
     text: >-
       Crypto-backed stablecoins are backed by crypto assets like ETH, whose value can fluctuate, so
-      they are overcollateralised: a $1 crypto-backed stablecoin has an underlying crypto asset worth
-      at least $2. If the price of ETH drops, more ETH must back the stablecoin, else it loses value.
+      they are overcollateralised. ethereum.org puts it roughly: it is closer to say that a $1
+      crypto-backed stablecoin has an underlying crypto asset worth at least $2. If the price of ETH drops, more ETH must back the stablecoin, else it loses value.
       Some, like DAI, also use centralized stablecoins as part of their backing.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
