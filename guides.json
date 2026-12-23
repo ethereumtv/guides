@@ -1,10 +1,10 @@
 {
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "5f51bba3e115e623761fb2b2500e95736e8474ae",
+    "commit": "2932105f7c74a317426fb99d20e73a2c0cc9a442",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-23T11:17:15Z"
+      "completed_at": "2026-12-23T11:28:56Z"
     }
   },
   "guides": [
@@ -1765,6 +1765,316 @@
           "source": {
             "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
             "passage": "\"You can earn interest on your crypto by lending it\" / \"You lend your 100 Dai, a [stablecoin](/stablecoins/), to a product like Aave.\" / \"You receive 100 Aave Dai (aDai) which is a token that represents your loaned Dai.\" / \"Your aDai will increase based on the interest rates\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "file": "guides/yield.yaml",
+      "topic": "yield",
+      "path": "/topics/defi/yield",
+      "name": "Yield & Vaults",
+      "title": "Where onchain yield comes from, with US interest rate history",
+      "checked": "2026-12-23",
+      "seo": {
+        "title": "Where DeFi Yield Comes From: Staking, Lending and Fees",
+        "description": "Where onchain yield comes from on Ethereum: staking rewards, lending interest, trading fees and tokenized assets, with US rate history and dated talks.",
+        "claims": [
+          "yd.def.01",
+          "yd.def.02",
+          "yd.def.03",
+          "yd.def.04",
+          "yd.def.05",
+          "yd.def.06",
+          "yd.hist.01",
+          "yd.hist.02",
+          "yd.hist.03",
+          "yd.hist.04",
+          "yd.hist.05"
+        ]
+      },
+      "intro": [
+        {
+          "text": "Yield on Ethereum comes from a few different places. Home stakers receive rewards directly from the protocol for keeping their validator working and online. Staking pools distribute rewards to contributors minus a fee, and many give depositors a liquid staking token that represents a claim on staked ETH and the rewards it earns.",
+          "claims": [
+            "yd.def.01",
+            "yd.def.02"
+          ]
+        },
+        {
+          "text": "Lenders can earn interest on the crypto they lend. On the Uniswap exchange, swap fees accrue to liquidity providers, and a protocol fee may also apply when governance enables it. ERC-4626 is a standard interface for tokenized vaults, whose shares represent a single underlying token.",
+          "claims": [
+            "yd.def.03",
+            "yd.def.04",
+            "yd.def.05"
+          ]
+        },
+        {
+          "text": "Some projects also bring traditional financial instruments, such as stocks and bonds, onto the blockchain.",
+          "claims": [
+            "yd.def.06"
+          ]
+        },
+        {
+          "text": "For context on rates outside the chain: in the US, the Federal Reserve's committee (the FOMC) sets a target for the federal funds rate, the rate at which banks lend reserves to each other overnight. It set a near-zero target range in late 2008. The timeline below shows selected moves from 2020 to 2024, not the current rate.",
+          "claims": [
+            "yd.def.07",
+            "yd.hist.01"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "rise-yield-bearing-stablecoins-hall",
+          "title": "The rise of yield-bearing stablecoins",
+          "speaker": "Gerrit Hall",
+          "event": "Stable Summit Denver 2025",
+          "recorded": "2025-02",
+          "recorded_precision": "month",
+          "why": "Argues that yield has become a baseline expectation for stablecoins, links this to US Treasury rates, and says a higher yield usually reflects more risk.",
+          "moments": [
+            {
+              "at": 166,
+              "label": "Stablecoins that pay yield"
+            },
+            {
+              "at": 200,
+              "label": "When Treasury rates were near zero"
+            },
+            {
+              "at": 423,
+              "label": "Yield as a measure of risk"
+            }
+          ],
+          "note": "The speaker represents Curve, which sponsored the event. Rates mentioned are as of recording."
+        },
+        {
+          "talk": "expanding-spectrum-stablecoin-yield-sources-defi-markovic",
+          "title": "New sources of stablecoin yield, and their risks",
+          "speaker": "Nikola Markovic",
+          "event": "EthCC[9]",
+          "recorded": "2026-03-30",
+          "why": "A risk analyst looks at yield that comes from outside the chain, how to check the assets behind it, and who loses if it goes wrong.",
+          "moments": [
+            {
+              "at": 137,
+              "label": "Newer yield sources and added risk"
+            },
+            {
+              "at": 440,
+              "label": "Ways to check offchain assets"
+            },
+            {
+              "at": 676,
+              "label": "Who takes the loss"
+            }
+          ],
+          "note": "The speaker works at Block Analytica, which says it is the risk team for Sky Protocol, an issuer of a yield-bearing stablecoin. Examples are as of recording."
+        },
+        {
+          "talk": "lido-stvaults-earn-staking-infra-that-powers-defi-izzy",
+          "title": "Staking yield in DeFi, from stETH to vaults",
+          "speaker": "Izzy",
+          "event": "EthCC[9]",
+          "recorded": "2026-03-30",
+          "why": "How Lido grew, how much stETH is used across DeFi, and why Lido added vaults for tailored staking.",
+          "moments": [
+            {
+              "at": 78,
+              "label": "How Lido started"
+            },
+            {
+              "at": 324,
+              "label": "stETH across DeFi"
+            },
+            {
+              "at": 406,
+              "label": "Why staking vaults"
+            }
+          ],
+          "note": "Presented by Lido, so this is the case for its products. Figures are as of recording."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-03-16",
+          "text": "Target range cut by a full point, to 0 to 0.25% (date as listed by the Federal Reserve)",
+          "claims": [
+            "yd.hist.02"
+          ]
+        },
+        {
+          "date": "2022-03-17",
+          "text": "Target range raised by a quarter point, to 0.25 to 0.50% (date as listed by the Federal Reserve)",
+          "claims": [
+            "yd.hist.03"
+          ]
+        },
+        {
+          "date": "2023-07-27",
+          "text": "Target range raised by a quarter point, to 5.25 to 5.50% (date as listed by the Federal Reserve)",
+          "claims": [
+            "yd.hist.04"
+          ]
+        },
+        {
+          "date": "2024-09-19",
+          "text": "Target range cut by half a point, to 4.75 to 5.00% (date as listed by the Federal Reserve)",
+          "claims": [
+            "yd.hist.05"
+          ]
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/staking/solo/",
+        "https://ethereum.org/staking/pools/",
+        "https://ethereum.org/defi/",
+        "https://eips.ethereum.org/EIPS/eip-4626",
+        "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+      ],
+      "claims": {
+        "yd.def.01": {
+          "type": "definition",
+          "text": "A home staker receives rewards directly from the protocol for keeping their validator properly functioning and online.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/staking/solo/index.md",
+            "passage": "\"A home staker receives rewards directly from the protocol for keeping their validator properly functioning and online.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.02": {
+          "type": "definition",
+          "text": "Staking pools let people deposit ETH so node operators can run validators, and rewards are distributed to contributors minus a fee. Most transparent pools issue a liquid staking token that represents a claim on staked ETH and the rewards it earns.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/staking/pools/index.md",
+            "passage": "\"Pools allow you to deposit your ETH which enables node operators to run validators. Rewards are then distributed to contributors minus a fee for node operations.\" / \"Most transparent staking pools issue a **liquid staking token (LST)**, an ERC-20 token that represents a claim on staked ETH and the rewards it earns.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.03": {
+          "type": "definition",
+          "text": "You can earn interest by lending crypto. For example, lending Dai to Aave gives you aDai, which increases based on the interest rates.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"You can earn interest on your crypto by lending it\" / \"You lend your 100 Dai, a [stablecoin](/stablecoins/), to a product like Aave.\" / \"Your aDai will increase based on the interest rates\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.04": {
+          "type": "definition",
+          "text": "On Uniswap, swap fees accrue to liquidity providers, and protocol fees may apply when enabled through governance.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
+            "passage": "\"These fees accrue to LPs, and protocol fees may apply when enabled through\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.05": {
+          "type": "definition",
+          "text": "ERC-4626 is a standard API for tokenized vaults representing shares of a single underlying ERC-20 token.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md",
+            "passage": "\"The following standard allows for the implementation of a standard API for tokenized Vaults representing shares of a single underlying [EIP-20](./eip-20.md) token.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.06": {
+          "type": "definition",
+          "text": "Several projects bring securities, stocks, bonds and other financial instruments onto the blockchain, bridging traditional finance and DeFi.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md",
+            "passage": "\"Several projects bridge the world of traditional finance and decentralized finance (DeFi) by bringing securities, stocks, bonds and other financial instruments onto the blockchain.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.07": {
+          "type": "definition",
+          "text": "The federal funds rate is the interest rate at which depository institutions lend reserve balances to other depository institutions overnight, and the FOMC establishes its target.",
+          "source": {
+            "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "passage": "\"the federal funds rate--the interest rate at which depository institutions lend reserve balances to other depository institutions overnight--around the target established by the FOMC.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.hist.01": {
+          "type": "history",
+          "text": "In late 2008, the FOMC established a near-zero target range for the federal funds rate.",
+          "source": {
+            "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "passage": "\"since late 2008 when the FOMC established a near-zero target range for the federal funds rate.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.hist.02": {
+          "type": "history",
+          "text": "The Federal Reserve's table lists a 100 basis point cut in the federal funds target range, to 0 to 0.25%, dated March 16, 2020.",
+          "source": {
+            "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "passage": "\"FOMC's target federal funds rate or range, change (basis points) and level\" / \"March 16 0 100 0-0.25\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.hist.03": {
+          "type": "history",
+          "text": "The Federal Reserve's table lists a 25 basis point increase in the federal funds target range, to 0.25 to 0.50%, dated March 17, 2022.",
+          "source": {
+            "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "passage": "\"FOMC's target federal funds rate or range, change (basis points) and level\" / \"March 17 25 0 0.25-0.50\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.hist.04": {
+          "type": "history",
+          "text": "The Federal Reserve's table lists a 25 basis point increase in the federal funds target range, to 5.25 to 5.50%, dated July 27, 2023.",
+          "source": {
+            "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "passage": "\"FOMC's target federal funds rate or range, change (basis points) and level\" / \"July 27 25 0 5.25-5.50\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.hist.05": {
+          "type": "history",
+          "text": "The Federal Reserve's table lists a 50 basis point cut in the federal funds target range, to 4.75 to 5.00%, dated September 19, 2024.",
+          "source": {
+            "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "passage": "\"FOMC's target federal funds rate or range, change (basis points) and level\" / \"September 19 0 50 4.75-5.00\""
           },
           "as_of": "2026-12-23",
           "checked": "2026-12-23",
