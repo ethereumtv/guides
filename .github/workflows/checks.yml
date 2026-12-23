@@ -63,6 +63,9 @@ jobs:
     # pushes the branch to this repository.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
     env:
       # Subscription token from `claude setup-token`; usage counts against the plan, not API billing.
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -74,18 +77,33 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm install -g @anthropic-ai/claude-code@2.1.353
+      # On a pull request, a rejected claim is reported as a failed "facts" status, which blocks
+      # the merge without sending a failure email; the author fixes the claim and pushes again.
+      # The job itself fails only when the check breaks. On main and on schedule, a rejected
+      # claim fails the job, so the publish step keeps the last good file.
       - name: Check claims against their sources
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.base_ref }}
           CLAIMS: ${{ inputs.claims }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          rc=0
           case "$EVENT" in
-            pull_request) node scripts/verify.mjs --changed "origin/$BASE" ;;
-            schedule)     node scripts/verify.mjs --due 7 ;;
-            workflow_dispatch) node scripts/verify.mjs ${CLAIMS:---due 7} ;;
-            *)            node scripts/verify.mjs --changed HEAD~1 ;;
+            pull_request) node scripts/verify.mjs --changed "origin/$BASE" || rc=$? ;;
+            schedule)     node scripts/verify.mjs --due 7 || rc=$? ;;
+            workflow_dispatch) node scripts/verify.mjs ${CLAIMS:---due 7} || rc=$? ;;
+            *)            node scripts/verify.mjs --changed HEAD~1 || rc=$? ;;
           esac
+          if [ "$EVENT" = pull_request ] && { [ "$rc" = 0 ] || [ "$rc" = 3 ]; }; then
+            if [ "$rc" = 0 ]; then state=success; desc="Every changed claim matches its source"
+            else state=failure; desc="A claim does not match its source: see the verify job summary"; fi
+            gh api "repos/$REPO/statuses/$SHA" -f state="$state" -f context=facts -f description="$desc"
+            exit 0
+          fi
+          exit "$rc"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: verify-report, path: verify-report.json, if-no-files-found: ignore }
