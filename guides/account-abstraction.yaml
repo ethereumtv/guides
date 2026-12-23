@@ -4,6 +4,10 @@ path: /topics/protocol/account-abstraction
 name: Account abstraction
 title: Account abstraction, from first idea to mainnet
 checked: '2026-12-21'
+seo:
+  title: "Account Abstraction: ERC-4337 and EIP-7702 Explained"
+  description: "How Ethereum accounts can set their own approval rules in smart contract code, with ERC-4337 and EIP-7702 (live since May 2025), plus dated talks."
+  claims: [aa.def.01, aa.def.02, aa.def.03, aa.hist.01]
 intro:
   - text: >-
       Account abstraction lets an Ethereum account set its own rules for approving actions, written

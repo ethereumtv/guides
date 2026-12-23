@@ -4,6 +4,10 @@ path: /topics/privacy/zk-proofs
 name: Zero-knowledge proofs
 title: Zero-knowledge proofs on Ethereum, from zkSNARK precompiles to proving blocks
 checked: '2026-12-23'
+seo:
+  title: "Zero-Knowledge Proofs on Ethereum, Explained"
+  description: "What zero-knowledge proofs are, how ZK-rollups use validity proofs, and the precompiles Ethereum added in 2017 to verify zkSNARKs, with dated talks."
+  claims: [zk.def.01, zk.def.02, zk.hist.01]
 intro:
   - text: >-
       A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a
