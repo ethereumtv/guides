@@ -2,7 +2,7 @@
 topic: mev
 path: /topics/protocol/mev
 name: MEV
-title: How MEV works on Ethereum, from searchers and builders to ePBS
+title: How MEV works on Ethereum
 checked: '2026-12-23'
 seo:
   title: "What Is MEV? Searchers, Builders and PBS on Ethereum"

@@ -2,7 +2,7 @@
 topic: zk-proofs
 path: /topics/privacy/zk-proofs
 name: Zero-knowledge proofs
-title: Zero-knowledge proofs on Ethereum, from zkSNARK precompiles to proving blocks
+title: How zero-knowledge proofs work on Ethereum
 checked: '2026-12-23'
 seo:
   title: "Zero-Knowledge Proofs on Ethereum, Explained"

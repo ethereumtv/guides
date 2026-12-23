@@ -2,7 +2,7 @@
 topic: exchanges
 path: /topics/defi/exchanges
 name: Exchanges & AMMs
-title: How decentralized exchanges and automated market makers work
+title: How decentralized exchanges work
 checked: '2026-12-23'
 seo:
   title: "How Uniswap Works: Liquidity Pools, AMMs and MEV"
