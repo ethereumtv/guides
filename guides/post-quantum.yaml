@@ -1,0 +1,355 @@
+# Post-quantum: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: post-quantum
+path: /topics/security/post-quantum
+name: Post-quantum
+title: How Ethereum is preparing for quantum computers
+checked: '2026-12-23'
+seo:
+  title: "Is Ethereum Quantum Resistant? Ethereum's Post-Quantum Plan"
+  description: "What quantum computers could break in Ethereum, how accounts, validators and layer 2s will move to hash-based cryptography, and dated talks on the plan."
+  claims: [pq.def.01, pq.def.02, pq.def.03, pq.def.05]
+intro:
+  - text: >-
+      Ethereum uses cryptography to prove who owns what: your wallet signs each transaction with a
+      secret key, and validators sign their votes on new blocks the same way. A powerful enough
+      quantum computer could work out a secret key from public information and forge these
+      signatures. Today's quantum computers are far too small and make too many errors to do this,
+      and no one knows when a capable machine will exist.
+    claims:
+      - pq.def.01
+      - pq.def.02
+  - text: >-
+      Only some of Ethereum's cryptography is at risk. The plan is to replace those parts with
+      methods based on hash functions, a kind of cryptography Ethereum already uses and that is
+      expected to stay secure against quantum computers with large enough parameters.
+    claims:
+      - pq.def.03
+      - pq.def.04
+  - text: >-
+      The work covers three areas. Accounts: wallets will be able to add quantum-resistant
+      signature types and retire the original key, so you keep your account instead of moving
+      every token. The network: validators will move to quantum-resistant signatures, which are
+      much larger, so researchers are building a way to combine many of them into one small proof.
+      Layer 2s: the KZG commitments used to check their data will be replaced, and each network
+      must also upgrade its own bridges and admin keys.
+    claims:
+      - pq.def.05
+      - pq.def.06
+      - pq.def.07
+  - text: >-
+      Most holders don't need to do anything today. Never share your recovery phrase with anyone
+      who says they can make your wallet quantum-safe: that is a scam.
+    claims:
+      - pq.def.08
+start_here:
+  - talk: post-quantum-transition
+    title: Why the post-quantum move is speeding up
+    speaker: Justin Drake, Kev Wedderburn
+    event: Devcon 8
+    recorded: '2026-11-03'
+    why: >-
+      Two Ethereum Foundation researchers make the case for moving faster: the threat from quantum
+      computers and AI, the updated plan for all three layers, why hash functions are the
+      conservative choice, and what validators, developers and users should watch for.
+    moments:
+      - at: 126
+        label: How Q-day timelines are shifting
+      - at: 568
+        label: The faster plan for all three layers
+      - at: 722
+        label: Why hash-based cryptography
+      - at: 991
+        label: What it means for you
+    note: >-
+      Q-day dates in this talk are the speakers' own estimates, not consensus figures. Plans
+      described may have changed since this recording.
+  - talk: steal-now-reveal-never-quiet-arrival-pailoor-stephens
+    title: What a quantum attacker could do at each layer
+    speaker: Shankara Pailoor
+    event: Devcon 8
+    recorded: '2026-11-05'
+    why: >-
+      Goes layer by layer, from accounts to rollups, data availability and consensus, and shows
+      which cryptography a quantum computer could break and what an attacker could do with it.
+    moments:
+      - at: 216
+        label: Which cryptography is vulnerable
+      - at: 462
+        label: Accounts and the exposed public key
+      - at: 748
+        label: Blob commitments and data availability
+      - at: 1016
+        label: Attacks on consensus
+    note: >-
+      The speaker introduces himself as chief research officer at Veridise. The attacks are
+      hypothetical scenarios, not events that have happened.
+  - talk: leansphincs-signing-long-run-consigny
+    title: The hash-based signatures planned for accounts
+    speaker: Nicolas Consigny
+    event: Devcon 8
+    recorded: '2026-11-05'
+    why: >-
+      A short explainer on leanSPHINCS: why Ethereum picked hash-based signatures from the two
+      families NIST standardized, how it was adapted for Ethereum, and how today's accounts could
+      switch to it.
+    moments:
+      - at: 121
+        label: Two families of post-quantum signatures
+      - at: 198
+        label: Adapting the standard for Ethereum
+      - at: 278
+        label: Upgrading today's accounts
+    note: >-
+      The speaker says he works at the Ethereum Foundation on the post-quantum transition for the
+      execution layer. Some parameters were still being chosen at the time.
+  - talk: post-quantum-ethereum-consensus-pq-orbit-pq-downe-monnot
+    title: Moving validators to post-quantum signatures
+    speaker: Barnabe Monnot, Yorick Downe
+    event: Staking Nerd Talk
+    recorded: '2026-12-14'
+    why: >-
+      A researcher explains the options for the consensus layer, why much larger signatures force
+      changes to how validators vote, and the trade-offs for solo stakers and finality.
+    moments:
+      - at: 390
+        label: The candidate designs
+      - at: 641
+        label: How PQ Orbit came about
+      - at: 1205
+        label: Handling signatures 25 times larger
+      - at: 2087
+        label: Consolidating validators
+    note: >-
+      Barnabe Monnot introduces himself as an Ethereum researcher. The designs were still under
+      discussion, and he says no choice had been made.
+  - talk: pqai-community-call-1-app-wallet-impact
+    title: What the move means for wallets and apps
+    speaker: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
+    event: PQAI Community Call
+    recorded: '2026-12-15'
+    why: >-
+      Core developers and wallet builders walk through how an existing account can be upgraded in
+      place, how large post-quantum signatures affect throughput, and which app patterns could
+      break.
+    moments:
+      - at: 818
+        label: Upgrading an account in place
+      - at: 1142
+        label: The cost of large signatures
+      - at: 2165
+        label: Migrating smart accounts
+      - at: 3518
+        label: Testing on the first Hegotá devnet
+    note: >-
+      A working call for developers, recorded while proposals were still being decided. Plans
+      described may have changed since this recording.
+    note_depends_on:
+      - pq.cur.02
+timeline:
+  - date: '2026-01-29'
+    text: EIP-8141, frame transactions, is created
+    claims:
+      - pq.hist.01
+  - date: '2026-11-02'
+    text: EIP-8483, post-quantum key registration for validators, is created
+    claims:
+      - pq.hist.02
+status:
+  - name: Hegotá
+    what: Network upgrade that opens the way to quantum-safe accounts
+    status: In development
+    text: >-
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
+    link: https://forkcast.org/upgrade/hegota/
+    claims:
+      - pq.cur.02
+  - name: Post-quantum base layer
+    what: The network-wide target
+    status: Target
+    text: >-
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
+    link: https://pq.ethereum.org/plan/
+    claims:
+      - pq.cur.01
+sources:
+  - https://ethereum.org/roadmap/security/quantum-resistance/
+  - https://ethereum.org/roadmap/hegota/
+  - https://eips.ethereum.org/EIPS/eip-8141
+  - https://eips.ethereum.org/EIPS/eip-8483
+claims:
+  pq.def.01:
+    type: definition
+    text: >-
+      Ethereum uses cryptography to prove who owns what. A wallet signs each transaction with a
+      secret key, and validators sign their votes on new blocks in the same way.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "Ethereum uses cryptography to prove who owns what. When you send a transaction, your wallet
+        signs it with a secret key." / "sign their votes on new blocks in the same way"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.02:
+    type: definition
+    text: >-
+      A powerful enough quantum computer could work out a secret key from public information and
+      forge these signatures. Today's quantum computers are far too small and make too many errors
+      to do this, and no one knows when a capable machine will exist.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "A powerful enough quantum computer could work out a secret key from public information and
+        forge these signatures. Today's quantum computers are far too small and make too many errors
+        to do this. No one knows when a capable machine will exist"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.03:
+    type: definition
+    text: >-
+      Only some of Ethereum's cryptography is at risk from quantum computers.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "Only some of its cryptography is at risk."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.04:
+    type: definition
+    text: >-
+      Ethereum plans to replace the parts at risk with methods based on hash functions, a type of
+      cryptography it already uses and that is expected to stay secure against quantum computers
+      when used with large enough parameters.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "Ethereum plans to replace the parts at risk with methods based on hash functions. This is a
+        type of cryptography that Ethereum already uses, and that is expected to stay secure against
+        quantum computers when used with large enough parameters."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.05:
+    type: definition
+    text: >-
+      A planned upgrade will let wallets add new types of signatures, including quantum-resistant
+      ones. The aim is that people keep their existing account and switch how it is secured,
+      instead of moving every token to a new address; the account's original key also has to be
+      retired so it cannot bypass the new one.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "A planned upgrade will let wallets add new types of signatures, including quantum-resistant
+        ones. The aim is that you keep your existing account and switch how it is secured, instead
+        of moving every token to a new address." / "the account's original key also has to be
+        retired so it cannot bypass the new one"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.06:
+    type: definition
+    text: >-
+      Validators will move to quantum-resistant signatures, which are much larger than today's, so
+      researchers are building a way to combine many signatures into one small proof that anyone
+      can check.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "Validators will move to quantum-resistant signatures. These are much larger than today's"
+        / "researchers are building a way to combine many signatures into one small proof that
+        anyone can check"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.07:
+    type: definition
+    text: >-
+      The KZG commitments Ethereum uses to verify the data that layer 2 networks publish could be
+      broken by a quantum computer, so they will be replaced. Each layer 2 network will also need
+      to upgrade its own systems, such as bridges and admin keys.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "could be broken by a quantum computer, so it will be replaced. Each layer 2 network will
+        also need to upgrade its own systems, such as bridges and admin keys."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.def.08:
+    type: definition
+    text: >-
+      Most holders don't need to do anything today. Anyone who asks for your recovery phrase to make
+      your wallet quantum-safe is running a scam.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "Most holders don't need to do anything today." / "Never share your recovery phrase** with
+        anyone who says they can make your wallet quantum-safe. That is a scam."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.hist.01:
+    type: history
+    text: EIP-8141, frame transactions, was created on 29 January 2026.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-8141.md
+      passage: >-
+        "title: Frame Transaction" / "created: 2026-01-29"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.hist.02:
+    type: history
+    text: EIP-8483, post-quantum material registration for validators and builders, was created on 2 November 2026.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-8483.md
+      passage: >-
+        "title: Post-Quantum Material Registration" / "created: 2026-11-02"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  pq.cur.01:
+    type: current
+    text: >-
+      As of December 2026, the target in Ethereum's post-quantum plan is the first half of 2027 for
+      a post-quantum Ethereum base layer. This is a target for the network, not a deadline for
+      wallet users.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/)
+        is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the
+        network, not a deadline for wallet users."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
+  pq.cur.02:
+    type: current
+    text: >-
+      As of December 2026, frame transactions (EIP-8141) are the main feature scheduled for the
+      Hegotá upgrade, along with post-quantum key registration (EIP-8483), and Hegotá does not have
+      a confirmed mainnet activation date.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/hegota/index.md
+      passage: >-
+        "Frame transactions are the main feature scheduled for the upgrade." / "Post-quantum key
+        registration (EIP-8483)" / "Hegotá does not have a confirmed mainnet activation date."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
+    status: verified
