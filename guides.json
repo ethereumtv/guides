@@ -1,10 +1,10 @@
 {
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "eea86de8891a357f5c41974b5c3c8371680b857f",
+    "commit": "7686b954dc40caf7b7120c1d94197e6497e1f242",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-23T10:17:02Z"
+      "completed_at": "2026-12-23T10:35:01Z"
     }
   },
   "guides": [
@@ -15,6 +15,16 @@
       "name": "Account abstraction",
       "title": "Account abstraction, from first idea to mainnet",
       "checked": "2026-12-21",
+      "seo": {
+        "title": "Account Abstraction: ERC-4337 and EIP-7702 Explained",
+        "description": "How Ethereum accounts can set their own approval rules in smart contract code, with ERC-4337 and EIP-7702 (live since May 2025), plus dated talks.",
+        "claims": [
+          "aa.def.01",
+          "aa.def.02",
+          "aa.def.03",
+          "aa.hist.01"
+        ]
+      },
       "intro": [
         {
           "text": "Account abstraction lets an Ethereum account set its own rules for approving actions, written as smart contract code, instead of relying on a single private-key signature. That is what makes batched actions, someone else paying the fee, and key recovery possible.",
@@ -628,6 +638,17 @@
       "name": "Bridging and interoperability",
       "title": "Bridges, intents and the push to make many chains feel like one Ethereum",
       "checked": "2026-12-23",
+      "seo": {
+        "title": "Ethereum Bridges and Interoperability, Explained",
+        "description": "How bridges link blockchains, including layer 2s, trusted versus trustless designs, and three cross-chain ERCs from 2024 and 2025, with dated talks.",
+        "claims": [
+          "il.def.01",
+          "il.def.02",
+          "il.hist.02",
+          "il.hist.03",
+          "il.hist.04"
+        ]
+      },
       "intro": [
         {
           "text": "A bridge connects two blockchains so that information and assets can move between them. As the number of chains and layer 2 networks has grown, so has the demand to move assets between them.",
@@ -952,6 +973,16 @@
       "name": "L1 scaling",
       "title": "How Ethereum’s base layer grows",
       "checked": "2026-12-21",
+      "seo": {
+        "title": "Scaling Ethereum Layer 1: Gas Limits and Statelessness",
+        "description": "Why Ethereum's base layer grows gradually: the block gas limit, Fusaka's December 2025 changes, and how stateless nodes could work, with dated talks.",
+        "claims": [
+          "l1.def.01",
+          "l1.def.02",
+          "l1.def.03",
+          "l1.hist.01"
+        ]
+      },
       "intro": [
         {
           "text": "L1 scaling means raising how much Ethereum’s base layer can process by itself, instead of moving activity to rollups. Being able to run a node on modest hardware is critical for decentralization, and today the base layer can only process more by raising what that hardware must do.",
@@ -1276,6 +1307,15 @@
       "name": "Zero-knowledge proofs",
       "title": "Zero-knowledge proofs on Ethereum, from zkSNARK precompiles to proving blocks",
       "checked": "2026-12-23",
+      "seo": {
+        "title": "Zero-Knowledge Proofs on Ethereum, Explained",
+        "description": "What zero-knowledge proofs are, how ZK-rollups use validity proofs, and the precompiles Ethereum added in 2017 to verify zkSNARKs, with dated talks.",
+        "claims": [
+          "zk.def.01",
+          "zk.def.02",
+          "zk.hist.01"
+        ]
+      },
       "intro": [
         {
           "text": "A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a statement is true without revealing anything beyond the fact that it is true.",
