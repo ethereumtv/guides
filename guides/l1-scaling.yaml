@@ -261,15 +261,15 @@ claims:
   l1.cur.04:
     type: current
     text: >-
-      As of 21 December 2026, client teams target 26 January 2027 for Glamsterdam on mainnet,
-      contingent on a clean Hoodi test-network fork; it is not live yet.
+      As of 21 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for
+      26 January 2027, and Forkcast lists the upgrade as upcoming; it is not live yet.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/518f3954360f/configs/mainnet.yaml
       also:
         - https://github.com/ethereum/forkcast/blob/d441d7fa688f/src/data/upgrades.ts
       passage: >-
         GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming,
-        Jan 26, 2027; ACDE #250 "contingent on clean Hoodi fork"; ACDC #193 date unchanged
+        Jan 26, 2027
     as_of: '2026-12-21'
     checked: '2026-12-21'
     next_review: '2027-01-20'
