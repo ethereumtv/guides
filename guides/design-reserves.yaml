@@ -1,0 +1,195 @@
+# Stablecoin design and reserves: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: design-reserves
+path: /topics/stablecoins/design-reserves
+name: Design & Reserves
+title: How stablecoins hold their value, from fiat reserves to algorithms
+checked: '2026-12-23'
+seo:
+  title: "How Stablecoins Work: Reserves, Collateral and Pegs"
+  description: "How stablecoins keep a steady value: fiat and gold reserves, overcollateralized crypto backing and algorithms, their trade-offs, and dated talks on design."
+  claims: [sc.def.01, sc.def.02, sc.def.03, sc.def.04, sc.def.05]
+intro:
+  - text: >-
+      Stablecoins are cryptocurrencies designed to hold a steady value. They use different methods to
+      do that: most are backed by collateral held in reserve, while others rely on smart contract
+      algorithms.
+    claims:
+      - sc.def.01
+  - text: >-
+      Fiat-backed stablecoins are digital versions of currencies such as the US dollar. You buy them
+      one-for-one and can later redeem them with the issuer, who holds the currency in reserve. That
+      makes them centralized, and they require auditing to ensure the issuer has sufficient
+      reserves. Similarly, some stablecoins use resources such as gold to maintain their value.
+    claims:
+      - sc.def.02
+      - sc.def.03
+  - text: >-
+      Crypto-backed stablecoins are backed by assets such as ETH, whose value can swing, so they are
+      overcollateralized. ethereum.org's rough picture is that a $1 stablecoin of this kind has at
+      least $2 of crypto behind it. If the collateral
+      falls, more of it is needed, or the stablecoin loses value. Some, like DAI, also hold
+      centralized stablecoins as part of their backing.
+    claims:
+      - sc.def.04
+  - text: >-
+      In the design ethereum.org calls algorithmic, the coin is not backed by any other asset. An
+      algorithm changes the supply in response to the price, so the number of tokens a holder has
+      changes over time.
+    claims:
+      - sc.def.05
+start_here:
+  - talk: stability-blockchain-deleveraging-spirals-klages-mundt-minca
+    title: Deleveraging spirals and stablecoin attacks
+    speaker: Ariah Klages-Mundt, Andreea Minca
+    event: Devcon 5
+    recorded: '2019-10-09'
+    why: >-
+      Early research on how crypto-backed stablecoins can become unstable when falling prices set
+      off waves of liquidations, and how an attacker could exploit that.
+    moments:
+      - at: 87
+        label: Early stablecoins and their risks
+      - at: 390
+        label: Liquidating the speculators
+      - at: 649
+        label: Deleveraging spirals
+    note: >-
+      Recorded in 2019, before many of today's designs. The models are the authors' own research.
+  - talk: gerrit-hall-risk-factors-stablecoin-design
+    title: Risk factors in stablecoin design
+    speaker: Gerrit Hall
+    event: EthCC[6]
+    recorded: '2023-07-18'
+    why: >-
+      Compares how different stablecoin designs held their peg, and the trade-offs between
+      stability, efficiency and decentralization.
+    moments:
+      - at: 155
+        label: Doubts about Tether's attestations
+      - at: 240
+        label: Why onchain stablecoins appeared
+      - at: 621
+        label: Which designs held their peg
+    note: >-
+      The speaker says their own audience leans toward Curve, and presents Curve's crvUSD favorably.
+      The peg comparison covers a short period that leaves out the March 2023 USDC depeg.
+  - talk: truth-about-stablecoin-repegs-factors-that-influence-them
+    title: How stablecoins regain their peg
+    speaker: Benjamin Sarquis Peillard
+    event: Stable Summit II
+    recorded: '2024-07-06'
+    why: >-
+      Looks at stablecoins that lost their peg, and what decided whether they got it back.
+    moments:
+      - at: 2
+        label: How do stablecoins get back to their peg?
+      - at: 140
+        label: When market rates outpace a stablecoin's rate
+      - at: 318
+        label: Dealing with bad debt
+    note: >-
+      The speaker's team issued MAI, which lost its peg and is presented here as a recovery example.
+      Examples are as of recording.
+  - talk: designing-resilient-stablecoins-best-security-norair
+    title: Designing resilient stablecoins
+    speaker: Antonina Norair
+    event: DeFi Security Summit 2025
+    recorded: '2025-11-21'
+    why: >-
+      Security and stability practices for stablecoin design, with lessons from past collapses.
+    moments:
+      - at: 285
+        label: IRON and a crypto bank run
+      - at: 418
+        label: Why a governance token is a weak anchor
+    note: >-
+      The speaker works on M0, a stablecoin platform, and the later part of the talk presents its
+      design.
+sources:
+  - https://ethereum.org/stablecoins/
+claims:
+  sc.def.01:
+    type: definition
+    text: >-
+      Stablecoins are cryptocurrencies that hold a steady value. They use different methods to
+      maintain it: most are backed by collateral held in reserve, while others rely on smart
+      contract algorithms.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
+      passage: >-
+        "Stablecoins are cryptocurrencies" / "hold a steady value" / "Stablecoins use different
+        methods to maintain a steady value. While most are backed by collateral held in reserve,
+        others rely on smart contract algorithms."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  sc.def.02:
+    type: definition
+    text: >-
+      Fiat-backed stablecoins are digital representations of fiat currencies like the US Dollar,
+      bought at a 1:1 ratio and redeemable with the issuer for the underlying currency, which is
+      held in reserves. They are centralized, since someone must issue the tokens, and require
+      auditing to ensure the company has sufficient reserves.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
+      passage: >-
+        "Digital representations of traditional fiat currencies like the US Dollar. You can purchase
+        them at a 1:1 ratio with fiat and later redeem them with the issuer for the original
+        underlying currency, which is held in reserves to back the stablecoin's value." /
+        "Centralized – someone must issue the tokens." / "Requires auditing to ensure company has
+        sufficient reserves."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  sc.def.03:
+    type: definition
+    text: >-
+      Like fiat-backed coins, some stablecoins use resources like gold to maintain their value.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
+      passage: >-
+        "Like fiat-backed coins, instead these stablecoins use resources like gold to maintain their
+        value."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  sc.def.04:
+    type: definition
+    text: >-
+      Crypto-backed stablecoins are backed by crypto assets like ETH, whose value can fluctuate, so
+      they are overcollateralised: a $1 crypto-backed stablecoin has an underlying crypto asset worth
+      at least $2. If the price of ETH drops, more ETH must back the stablecoin, else it loses value.
+      Some, like DAI, also use centralized stablecoins as part of their backing.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
+      passage: >-
+        "These stablecoins are backed by other crypto assets, like ETH." / "Because ETH's value can
+        fluctuate, these stablecoins are overcollateralised to ensure the price stays as stable as
+        possible. This means it's closer to say that a $1 crypto backed stablecoin has an underlying
+        crypto asset worth at least $2. So if the price of ETH drops, more ETH must be used to back
+        the stablecoin, else the stablecoins will lose their value. Note that some crypto-backed
+        stablecoins like DAI also use centralized stablecoins as part of their backing."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
+  sc.def.05:
+    type: definition
+    text: >-
+      Algorithmic stablecoins aren't backed by any other asset. An algorithm sells tokens if the
+      price falls below the desired value and supplies tokens if it goes above, so the number of
+      tokens you own changes but always reflects your share.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json
+      passage: >-
+        "These stablecoins aren't backed by any other asset. Instead an algorithm will sell tokens if
+        the price falls below the desired value and supply tokens if the value goes beyond the
+        desired amount. Because the number of these tokens in circulation changes regularly, the
+        number of tokens you own will change, but will always reflect your share."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
+    status: verified
