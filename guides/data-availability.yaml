@@ -1,0 +1,527 @@
+# Data Availability: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: data-availability
+path: /topics/layer-2/data-availability
+name: Data Availability
+title: How data availability works on Ethereum
+checked: '2026-12-27'
+seo:
+  title: "Data Availability on Ethereum: Blobs and PeerDAS"
+  description: "What data availability means and why rollups depend on it: blobs, KZG commitments, data availability sampling and PeerDAS, with dated talks and sources."
+  claims: [da.def.01, da.def.02, da.def.04, da.def.05, da.def.06, da.hist.03]
+intro:
+  - text: >-
+      Data availability is the assurance that the data behind a block has really been published, so
+      that anyone can check it. Ethereum's rule is to verify and not trust, and you cannot verify
+      what you cannot see.
+    claims:
+      - da.def.01
+  - text: >-
+      It matters most for rollups, which run transactions elsewhere and post the data to Ethereum.
+      If an operator kept the data to itself, nobody could challenge a false result in an optimistic
+      rollup, and users of a ZK rollup could not work out their own balances.
+    claims:
+      - da.def.02
+  - text: >-
+      Rollups can post this data in blobs: large packets attached to blocks that Ethereum's smart
+      contracts cannot read. The network must serve them for about 18 days, which is long enough to
+      download and check them. They are not permanent storage, so whoever needs the data later has
+      to keep it.
+    claims:
+      - da.def.03
+      - da.def.04
+  - text: >-
+      Nodes no longer need to download every blob in full. Each blob is extended with extra data so
+      that any half is enough to rebuild all of it, then cut into columns. A regular node keeps an
+      amount equal to one-eighth of the original data and checks small samples. If enough samples
+      arrive, the whole is almost certainly there. Ethereum's version of this is called PeerDAS.
+    claims:
+      - da.def.05
+      - da.def.06
+  - text: >-
+      Some networks keep their data off Ethereum, with a committee that vouches for it. That is
+      cheaper but adds trust: if those holding the data withhold it, users can be stopped from
+      withdrawing.
+    claims:
+      - da.def.07
+      - da.def.08
+start_here:
+  - talk: data-availability-problem-vitalik-buterin-silicon-valley
+    title: The data availability problem, explained in 2017
+    speaker: Vitalik Buterin
+    event: Silicon Valley Ethereum Meetup Talks
+    recorded: '2017-09-19'
+    why: >-
+      An early and still very clear explanation of the problem: why missing data is worse than wrong
+      data, why nobody can prove who hid it, and how random sampling with erasure codes gets around
+      that.
+    moments:
+      - at: 1348
+        label: "The attack: a block with a missing piece"
+      - at: 1520
+        label: Why hidden data does damage
+      - at: 1693
+        label: Why you cannot prove who hid it
+      - at: 2039
+        label: Checking by random samples
+      - at: 2123
+        label: Erasure codes
+    note: >-
+      Recorded under proof of work, when sharding was the plan. The principles still hold; the plans
+      in the talk were replaced.
+  - talk: state-l2s-after-recategorization-kiepuszewski
+    title: When a network keeps its data somewhere else
+    speaker: Bartek Kiepuszewski
+    event: EthCC[8]
+    recorded: '2025-06-30'
+    why: >-
+      Shows what goes wrong when the data is not published, how data committees work, and how some
+      projects shrank the idea until one member was enough.
+    moments:
+      - at: 257
+        label: What the first rollups promised
+      - at: 388
+        label: If the data is never published
+      - at: 475
+        label: Data availability committees
+      - at: 775
+        label: Committees of one
+      - at: 1031
+        label: How many projects lost the name rollup
+    note: >-
+      The speaker founded L2BEAT, which decides these categories. The counts are as of June 2025.
+  - talk: kzg-ceremony-how-i-learnt-stop-worrying-love-beekhuizen
+    title: Why blobs needed a public ceremony
+    speaker: Carl Beekhuizen
+    event: Devcon 6
+    recorded: '2022-10-13'
+    why: >-
+      Explains blobs, then the unusual step they needed first: thousands of strangers mixing secrets
+      together, where one honest person is enough to keep the result safe.
+    moments:
+      - at: 88
+        label: What blobs are for
+      - at: 217
+        label: Who keeps the data afterwards
+      - at: 300
+        label: Why a trusted setup is needed
+      - at: 344
+        label: One honest person is enough
+      - at: 561
+        label: How the secrets are mixed
+    note: >-
+      Recorded before the ceremony took place. It went on to collect more than 140,000
+      contributions, and blobs went live in March 2024.
+    note_depends_on:
+      - da.hist.01
+      - da.hist.02
+  - talk: scaling-ethereum-das-iterative-approach
+    title: How PeerDAS was designed, step by step
+    speaker: Francesco D'Amato
+    event: Devcon 7
+    recorded: '2024-11-12'
+    why: >-
+      One of the designers goes from the general idea of sampling to the exact version Ethereum
+      chose: rows, columns, and who downloads what. The most technical talk here, and worth the
+      effort.
+    moments:
+      - at: 216
+        label: What sampling is
+      - at: 302
+        label: Extending blobs and sampling columns
+      - at: 554
+        label: Who downloads which column
+      - at: 680
+        label: Where the eightfold gain comes from
+      - at: 723
+        label: What could come next
+    note: >-
+      The speaker is a co-author of PeerDAS (EIP-7594). Recorded a year before it went live; the
+      blob numbers in the talk were later changed.
+    note_depends_on:
+      - da.hist.03
+  - talk: ethereum-protocol-update-scale-blobs-dietrichs-monnot
+    title: From calldata to blobs to PeerDAS in five minutes
+    speaker: Ansgar Dietrichs, Barnabé Monnot
+    event: Ethereum Day at Devconnect Argentina 2025
+    recorded: '2025-11-17'
+    why: >-
+      The first moment below starts a short tour of how rollup data has moved: first inside ordinary
+      transactions, then into blobs, then into samples. The shortest way to see how the pieces fit.
+    moments:
+      - at: 824
+        label: What a layer 2 needs from Ethereum
+      - at: 864
+        label: "The first way: calldata"
+      - at: 905
+        label: "The second way: blobs"
+      - at: 948
+        label: "The third way: sampling"
+      - at: 990
+        label: Why doubling the data helps
+      - at: 1075
+        label: Sampling before the block
+    note: >-
+      The speakers work at the Ethereum Foundation. Recorded two weeks before Fusaka, which they
+      describe as upcoming; it went live on 3 December 2025.
+    note_depends_on:
+      - da.hist.03
+timeline:
+  - date: '2024-03-13'
+    text: Dencun introduces blobs, with a target of 3 per block
+    claims:
+      - da.hist.02
+  - date: '2025-05-07'
+    text: Pectra raises the target to 6 blobs per block
+    claims:
+      - da.hist.04
+  - date: '2025-12-03'
+    text: PeerDAS goes live with the Fusaka upgrade
+    claims:
+      - da.hist.03
+  - date: '2025-12-09'
+    text: The target rises to 10 blobs per block
+    claims:
+      - da.hist.05
+  - date: '2026-01-07'
+    text: The target rises to 14 blobs per block
+    claims:
+      - da.hist.05
+  - date: '2027-01-26'
+    text: Glamsterdam is due, with sampling for waiting blobs
+    claims:
+      - da.cur.02
+      - da.cur.03
+    upcoming: true
+status:
+  - name: Blobs per block
+    what: Room for rollup data on mainnet
+    status: Live
+    text: >-
+      The target is 14 and the maximum is 21. No further increases of this kind are scheduled; a
+      draft for a third one leaves the numbers and the date open.
+    link: https://eips.ethereum.org/EIPS/eip-8135
+    claims:
+      - da.cur.01
+      - da.cur.04
+  - name: Sparse blobpool (EIP-8070)
+    what: Sampling before a blob is in a block
+    status: Scheduled
+    text: >-
+      Listed for the Glamsterdam upgrade, set for 26 January 2027. Nodes would fetch waiting blobs
+      in full only some of the time and sample the rest, using roughly a quarter of the bandwidth.
+    link: https://eips.ethereum.org/EIPS/eip-8070
+    claims:
+      - da.cur.02
+      - da.cur.03
+  - name: Full Danksharding
+    what: Sampling across all blobs together
+    status: Research
+    text: >-
+      The longer-term design. It would extend the data in two directions and still needs substantial
+      work.
+    link: https://ethereum.org/roadmap/danksharding/
+    claims:
+      - da.cur.05
+sources:
+  - https://ethereum.org/developers/docs/data-availability/
+  - https://ethereum.org/roadmap/danksharding/
+  - https://ethereum.org/roadmap/fusaka/peerdas/
+  - https://eips.ethereum.org/EIPS/eip-4844
+  - https://eips.ethereum.org/EIPS/eip-7594
+  - https://eips.ethereum.org/EIPS/eip-7892
+  - https://eips.ethereum.org/EIPS/eip-8070
+claims:
+  da.def.01:
+    type: definition
+    text: >-
+      Data availability refers to the confidence a user can have that the data required to verify a
+      block is really available to all network participants. Independent verification is not
+      possible if data is missing.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md
+      passage: >-
+        "**Data availability** refers to the confidence a user can have that the data required to
+        verify a block is really available to all network participants." / "This is not possible if
+        data is missing."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.02:
+    type: definition
+    text: >-
+      Challenging a false result in an optimistic rollup is only possible if data is available. In a
+      ZK rollup, users cannot know their balances if an operator withholds details about the
+      rollup's state.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md
+      passage: >-
+        "If anyone identifies a problem, they can generate a fraud-proof and use it to challenge the
+        rollup. This would cause the chain to roll back and omit the invalid block. This is only
+        possible if data is available." / "users cannot know their balances if an operator withholds
+        details about the rollup’s state"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.03:
+    type: definition
+    text: >-
+      Blobs are attached to blocks and let rollups send their data more cheaply. The data in them is
+      not accessible to the EVM, which runs smart contracts.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/danksharding/index.md
+      passage: >-
+        "Proto-Danksharding introduces data blobs that can be sent and attached to blocks. The data
+        in these blobs is not accessible to the EVM" / "This means rollups can send their data much
+        more cheaply"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.04:
+    type: definition
+    text: >-
+      The protocol defines a minimum window of roughly 18 days over which the network must serve
+      blob data. Blob data is not permanent archival storage, and longer-term access depends on
+      archival services.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "the protocol defines only a minimum window of roughly 18 days over which the network must
+        serve blob data" / "blob data is not permanent archival storage the way execution-layer
+        history is, and longer-term access depends on archival services"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.05:
+    type: definition
+    text: >-
+      Data availability sampling lets each node download only a small, randomly selected subset of
+      the data. The data is extended with redundant information so that the original can be
+      recovered, and successfully downloading the samples confirms with high confidence that all of
+      it is available.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md
+      passage: >-
+        "Each node (including non-staking nodes) downloads some small, randomly selected subset of
+        the total data. Successfully downloading the samples confirms with high confidence that all
+        of the data is available. This relies upon data erasure coding, which expands a given
+        dataset with redundant information" / "This allows the original data to be recovered from
+        the redundant data when necessary."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.06:
+    type: definition
+    text: >-
+      PeerDAS implements data availability sampling in Ethereum. Extended blob data is divided into
+      128 columns, and the original can be reconstructed as long as at least half of the extended
+      data is available. A default node receives an amount equal to one-eighth of the original data.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+      passage: >-
+        "is a specific proposal that implements the DAS mechanism in Ethereum" / "With PeerDAS,
+        extended blob data is divided into 128 pieces called columns." / "the original blob can be
+        reconstructed as long as at least half of the total data, including extended pieces are
+        available" / "this default node receives only 1/16 of all data, but because the data was
+        extended this is 1/8th of the original data"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.07:
+    type: definition
+    text: >-
+      Data availability committees are trusted parties that provide, or attest to, data
+      availability. Some validiums, which keep transaction data off Ethereum, use them.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/validium/index.md
+      passage: >-
+        "Data Availability Committees (DACs) are trusted parties that provide, or attest to, data
+        availability." / "DACs are also used by some validiums. The DAC is a trusted set of nodes
+        that stores copies of data offline." / "validiums utilize an offchain data availability
+        model, where operators store all transaction data off Ethereum Mainnet"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.def.08:
+    type: definition
+    text: >-
+      Keeping data offchain reduces user fees, but validium users can have their funds frozen and
+      withdrawals restricted if the data availability managers withhold the data.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/validium/index.md
+      passage: >-
+        "reduces user fees (the cost of publishing data onchain is lower)" / "validium users can
+        have their funds frozen and withdrawals restricted. This can happen if data availability
+        managers on the validium chain withhold offchain state data from users."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.hist.01:
+    type: history
+    text: >-
+      The KZG ceremony for EIP-4844 received over 140,000 contributions. As long as one person in it
+      acted honestly, the final value will be unknowable to an attacker.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/danksharding/index.md
+      passage: >-
+        "In total there were over 140,000 contributions" / "As long as one person in the ceremony
+        did this honestly, the final value will be unknowable to an attacker."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.hist.02:
+    type: history
+    text: >-
+      The Dencun upgrade activated on Ethereum mainnet on 13 March 2024 and introduced blobs
+      (EIP-4844). The blob target was 3 per block and the maximum 6.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7691.md
+      passage: >-
+        "dencun: { dateTimeAsString: "2024-03-13T13:55:35.000Z"" / "The first major step towards
+        scaling L2 was the Dencun upgrade, which introduced
+        [Proto-Danksharding](/roadmap/danksharding/) (EIP-4844). This upgrade created a new,
+        specialized data type for rollups called blobs." / "Since the Dencun fork, the blob gas
+        target and maximum was set to 3/6 respectively."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.hist.03:
+    type: history
+    text: >-
+      PeerDAS (EIP-7594) went live when the Fusaka upgrade activated on 3 December 2025. The number
+      of blobs did not change that day.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+      passage: >-
+        "When Fusaka activated on December 3, 2025 and PeerDAS went live, the number of blobs stayed
+        unchanged." / "[PeerDAS (EIP-7594)](https://eips.ethereum.org/EIPS/eip-7594)"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.hist.04:
+    type: history
+    text: >-
+      The Pectra upgrade, activated on mainnet on 7 May 2025, included EIP-7691, which raised the
+      blob target to 6 per block and the maximum to 9.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7600.md
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7691.md
+      passage: >-
+        "* [EIP-7691](./eip-7691.md): Blob throughput increase" / "pectra: { dateTimeAsString:
+        "2025-05-07T10:05:11.000Z"" / "Increase the number of blobs to reach a new target and max of
+        6 and 9 blobs per block respectively"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.hist.05:
+    type: history
+    text: >-
+      Two forks that changed only blob settings raised the limits after Fusaka: BPO1 on 9 December
+      2025 to a target of 10 and a maximum of 15, and BPO2 on 7 January 2026 to a target of 14 and a
+      maximum of 21.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+      passage: >-
+        "Two BPO forks then raised it: BPO1 on December 9, 2025 (target 10, max 15) and BPO2 on
+        January 7, 2026 (target 14, max 21)."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  da.cur.01:
+    type: current
+    text: >-
+      As of 27 December 2026, the blob target on mainnet is 14 per block and the maximum is 21, and
+      no further mainnet forks of this kind are scheduled.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+      passage: >-
+        "BPO2 on January 7, 2026 (target 14, max 21)" / "No further mainnet BPO forks are
+        scheduled."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  da.cur.02:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8070, the sparse blobpool, is listed among the networking EIPs of
+      the Glamsterdam upgrade. A node would fetch the full blobs of a new transaction only with
+      probability 0.15 and otherwise sample them, cutting average bandwidth use for this step about
+      fourfold.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8070.md
+      passage: >-
+        "#### Networking EIPs" / "* [EIP-8070](./eip-8070.md): eth/72 - Sparse Blobpool" / "an EL
+        node fetches full blob payloads only with probability p = 0.15, and otherwise it merely
+        samples the blobs" / "a ~4x reduction"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  da.cur.03:
+    type: current
+    text: >-
+      As of 27 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for
+      26 January 2027.
+    source:
+      url: https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md
+      passage: >-
+        "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC" / "title: Hardfork Meta -
+        Glamsterdam"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  da.cur.04:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8138, which documents a third blob change called BPO3, is a Draft.
+      Its table of blob target, blob maximum and activation time has not been filled in.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8138.md
+      passage: >-
+        "status: Draft" / "title: Hardfork Meta - BPO3" / "| Activation Time (UTC) | <!-- TODO --> |
+        | Blob Target | <!-- TODO --> | | Blob Max | <!-- TODO --> |"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  da.cur.05:
+    type: current
+    text: >-
+      As of December 2026, full Danksharding is future work: it would use a two-dimensional
+      extension across all blob data, and realizing it will require substantial network and protocol
+      optimizations, along with additional research.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+      passage: >-
+        "full Danksharding will use a more complete 2D erasure coding scheme across the entire
+        matrix of blob data" / "Realizing FullDAS will require substantial network and protocol
+        optimizations, along with additional research."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
