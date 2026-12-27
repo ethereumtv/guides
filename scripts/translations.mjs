@@ -77,7 +77,8 @@ export function localizeGuide(g, table, previous = null) {
   const guideName = tr(g.name) ?? previous?.name
   const title = tr(g.title) ?? previous?.title
   if (!guideName || !title) return null
-  const { seo, ...rest } = g
+  // The chapters of a full guide are in English only for now, so a translated page has no boxes that lead there.
+  const { seo, levels, ...rest } = g
   const seoTitle = seo && (tr(seo.title) ?? previous?.seo?.title)
   const seoDescription = seo && (tr(seo.description) ?? previous?.seo?.description)
   return {

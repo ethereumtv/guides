@@ -1,6 +1,7 @@
 // Checks every guide against the rules in README.md. Needs no network.
 // Usage: node scripts/validate.mjs [--today YYYY-MM-DD]
 import { loadGuides, loadSources, sourceFor, addDays, MAX_DAYS } from './lib.mjs'
+import { checkFull, citedClaims, isFull } from './full.mjs'
 import { checkTranslations, loadTranslations } from './translations.mjs'
 
 const arg = process.argv.indexOf('--today')
@@ -66,6 +67,13 @@ for (const { file, doc: g } of loadGuides()) {
     if (!e.claims?.length) err(`timeline ${i + 1}: every milestone needs a claim`)
     used(e.claims, `timeline ${i + 1}`)
   })
+  if (g.parts != null) {
+    checkFull(g, err, used)
+    if (isFull(g) && !errors.length) {
+      const cited = citedClaims(g)
+      for (const [id, c] of Object.entries(claims)) if (c.status === 'verified' && !cited.has(id)) notes.push(`${file}: nothing in the guide cites ${id}`)
+    }
+  }
   // Search title and description: optional, short enough for a results page,
   // and resting only on verified claims that never expire, so the snippet
   // cannot outlive the facts it summarises.

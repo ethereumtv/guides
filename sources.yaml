@@ -1,6 +1,8 @@
 # Sources a claim may cite. A claim's source URL must start with one of these prefixes.
 # Tier 1 can establish any claim. Tier 2 can establish dated ecosystem events, and can only
 # support (never establish) the status of a protocol change.
+# The words in brackets after a name say what that source may never establish. Anyone may propose a
+# further source: it must be official or widely respected, and a maintainer adds it here.
 # "copy" says whether text may be adapted into a guide, given credit; otherwise facts only.
 
 tier1:
@@ -28,6 +30,10 @@ tier1:
     prefixes: [https://github.com/ethereum/pm/]
     licence: CC-BY-SA-3.0
     copy: true
+  - name: Other Ethereum Foundation sites and repositories (never decisions that developers have not taken yet)
+    prefixes: [https://pq.ethereum.org/, https://github.com/ethereum/devp2p/]
+    licence: varies; facts only
+    copy: false
   - name: ethereum.org
     prefixes: [https://github.com/ethereum/ethereum-org-website/, https://ethereum.org/]
     licence: MIT
@@ -70,6 +76,66 @@ tier1:
     licence: varies; facts only
     copy: false
 
+  - name: Client documentation, code and incident reports (facts about that client only, never that it is better or how many people use it)
+    prefixes:
+      - https://geth.ethereum.org/
+      - https://github.com/ethereum/go-ethereum/
+      - https://docs.nethermind.io/
+      - https://github.com/NethermindEth/
+      - https://reth.rs/
+      - https://github.com/paradigmxyz/reth/
+      - https://github.com/hyperledger/besu/
+      - https://github.com/erigontech/
+      - https://github.com/sigp/lighthouse/
+      - https://prysm.offchainlabs.com/
+      - https://github.com/prysmaticlabs/
+      - https://github.com/ChainSafe/lodestar/
+      - https://github.com/Consensys/teku/
+      - https://github.com/status-im/
+      - https://github.com/grandinetech/
+    licence: varies; facts only
+    copy: false
+  - name: A project about itself, in its documentation, specifications, code and incident reports (facts about that project only, never that it is safer or cheaper than others or how many people use it)
+    prefixes:
+      - https://github.com/ethereum-optimism/
+      - https://github.com/OffchainLabs/
+      - https://docs.base.org/
+      - https://github.com/base/
+      - https://status.base.org/
+      - https://github.com/x402-foundation/x402/
+      - https://github.com/erc-8004/erc-8004-contracts/
+      - https://github.com/google-agentic-commerce/AP2/
+      - https://github.com/safe-global/
+      - https://github.com/coinbase/cb-mpc/
+      - https://docs.zama.org/
+      - https://github.com/zama-ai/
+    licence: varies; facts only
+    copy: false
+  - name: Hardware makers about their own products (how they work and flaws they confirm, never that a product is safe)
+    prefixes:
+      - https://www.intel.com/
+      - https://www.amd.com/
+      - https://www.ledger.com/
+      - https://github.com/LedgerHQ/
+      - https://blog.coinkite.com/
+    licence: all rights reserved; facts only
+    copy: false
+  - name: Standards bodies (what a standard says, its status and its date, never that a product follows it)
+    prefixes:
+      - https://csrc.nist.gov/
+      - https://nvlpubs.nist.gov/
+      - https://www.rfc-editor.org/
+      - https://datatracker.ietf.org/
+      - https://www.w3.org/
+      - https://github.com/bitcoin/bips/
+      - https://github.com/satoshilabs/slips/
+    licence: varies; facts only
+    copy: false
+  - name: Official warnings (what was reported or advised, by whom and when, never that someone is guilty or that the advice makes you safe)
+    prefixes: [https://www.ic3.gov/, https://www.fbi.gov/, https://www.cisa.gov/]
+    licence: public domain in the United States; facts only
+    copy: false
+
 tier2:
   - name: EPF wiki (protocol studies)
     prefixes: [https://github.com/eth-protocol-fellows/protocol-studies/, https://epf.wiki/]
@@ -98,11 +164,23 @@ tier2:
       - https://bitcoinmagazine.com/
     licence: all rights reserved; facts only
     copy: false
-  - name: Research papers (support only)
-    prefixes: [https://arxiv.org/, https://eprint.iacr.org/]
+  - name: Research papers (that a named paper found something, in a given year, never anything about today)
+    prefixes:
+      - https://arxiv.org/
+      - https://eprint.iacr.org/
+      - https://bitcoin.org/bitcoin.pdf
+      - https://lamport.azurewebsites.net/pubs/
     licence: varies; facts only
     copy: false
   - name: L2BEAT (rollup risk and data)
     prefixes: [https://l2beat.com/, https://github.com/l2beat/]
     licence: varies; facts only
+    copy: false
+  - name: Public measurements (a figure with its date and method, shown as an estimate, never as the one true figure)
+    prefixes: [https://clientdiversity.org/, https://fastconfirm.it/, https://finality.watch/]
+    licence: varies; facts only
+    copy: false
+  - name: Security Alliance guides (what was advised and when, never that the advice makes you safe)
+    prefixes: [https://github.com/security-alliance/frameworks/]
+    licence: CC-BY-SA-4.0; facts only
     copy: false

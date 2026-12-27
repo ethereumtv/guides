@@ -95,8 +95,9 @@ jobs:
             git rm -rf --quiet . || true
           fi
           git clean -fdx --quiet
+          rm -f guides.full*.json # a guide that no longer has parts must not leave its page behind
           cp "$RUNNER_TEMP"/guides*.json .
-          git add guides*.json
+          git add -A -- 'guides*.json'
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit --quiet -m "Publish guides from ${{ github.event.workflow_run.head_sha }}"
           git push origin published
