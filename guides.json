@@ -1,10 +1,10 @@
 {
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "9c41b820c7276a1dbfdf0b4f8c3e16efd705a58a",
+    "commit": "0deb9aca49c5d3b8b047b8e31882fffdeaee773f",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-27T13:19:30Z"
+      "completed_at": "2026-12-27T13:26:17Z"
     }
   },
   "guides": [
@@ -3420,7 +3420,7 @@
               "label": "Summary of the three"
             }
           ],
-          "note": "Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many of these systems use. Read the notice on this page before using any of them.",
+          "note": "Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many of these systems use. Read the BN254 security warning on this page before using any of them.",
           "note_depends_on": [
             "pt.cur.01"
           ]
@@ -3544,7 +3544,7 @@
           "name": "BN254 security warning",
           "what": "The curve behind many privacy apps, Tornado Cash included",
           "status": "Warning",
-          "text": "The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no action.",
+          "text": "The Ethereum Foundation says BN254 should now be treated as insecure. In December 2026, ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no action.",
           "link": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
           "claims": [
             "pt.cur.01",
@@ -4100,8 +4100,8 @@
         {
           "name": "Pause on attester slashings (EIP-8560)",
           "what": "A temporary safety rule in client software",
-          "status": "Scheduled",
-          "text": "From 7 January 2027, blocks that slash validators for contradictory votes are due to be rejected, until a later upgrade called Izar. The reason is that a weakness in today's signatures could let an attacker slash many honest validators at once. Slashing for proposing two blocks stays on.",
+          "status": "Last call",
+          "text": "From 7 January 2027, blocks that slash validators for contradictory votes are due to be rejected, until a later upgrade called Izar. The reason is that a weakness in today's signatures could let an attacker slash many honest validators at once. Slashing for proposing two blocks in the same slot stays on.",
           "link": "https://eips.ethereum.org/EIPS/eip-8560",
           "claims": [
             "st.cur.01",
@@ -5040,7 +5040,7 @@
           ]
         },
         {
-          "text": "A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as the proof system is sound, a wrong result cannot be proved, so the operator cannot simply invent balances. Because the proof settles the question, there is no waiting period for challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can object.",
+          "text": "A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as the proof system is sound, a wrong result cannot be proved, so the operator cannot simply invent balances. Because the proof settles the question, there is no waiting period for challenges, though some ZK rollups add a short delay of their own. In an optimistic rollup, withdrawals are delayed so that others can object.",
           "claims": [
             "zr.def.02",
             "zr.def.03"
@@ -5060,7 +5060,7 @@
           ]
         },
         {
-          "text": "Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring you. Many rollups have one operator that orders transactions, which is why they let you force an exit through Ethereum.",
+          "text": "Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring you. Most ZK rollups use an operator to run transactions and submit blocks, which is why they let you force an exit through Ethereum.",
           "claims": [
             "zr.def.07",
             "zr.def.08"

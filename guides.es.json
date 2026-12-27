@@ -2,10 +2,10 @@
   "language": "es",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "9c41b820c7276a1dbfdf0b4f8c3e16efd705a58a",
+    "commit": "0deb9aca49c5d3b8b047b8e31882fffdeaee773f",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-27T13:19:30Z"
+      "completed_at": "2026-12-27T13:26:17Z"
     }
   },
   "guides": [
@@ -3408,40 +3408,6 @@
           ]
         },
         {
-          "talk": "you-cant-withdraw-your-privacy-pq-analysis-kohaku-masson",
-          "title": "Tornado Cash, Privacy Pools y RAILGUN, comparados",
-          "speaker": "Simon Masson",
-          "event": "Devcon 8",
-          "recorded": "2026-11-05",
-          "why": "Recorre por dentro tres protocolos de privacidad y plantea a cada uno la misma pregunta: ¿qué podría averiguar más adelante alguien con una computadora cuántica sobre los pagos de hoy?",
-          "moments": [
-            {
-              "at": 215,
-              "label": "Guardado hoy, descifrado después"
-            },
-            {
-              "at": 259,
-              "label": "Cómo funciona Tornado Cash"
-            },
-            {
-              "at": 452,
-              "label": "En qué se diferencia Privacy Pools"
-            },
-            {
-              "at": 823,
-              "label": "Cómo funciona RAILGUN"
-            },
-            {
-              "at": 993,
-              "label": "Resumen de los tres"
-            }
-          ],
-          "note": "Grabada un mes antes de la advertencia de la Ethereum Foundation, en diciembre de 2026, sobre la curva que usan muchos de estos sistemas. Lee el aviso de esta página antes de usar cualquiera de ellos.",
-          "note_depends_on": [
-            "pt.cur.01"
-          ]
-        },
-        {
           "talk": "ethereum-privacy-stack-private-reads-networking-hidden-guzma",
           "title": "Lo que revela tu billetera antes de que pagues",
           "speaker": "Andy Guzman",
@@ -3556,18 +3522,6 @@
         }
       ],
       "status": [
-        {
-          "name": "Advertencia de seguridad sobre BN254",
-          "what": "La curva de muchas aplicaciones de privacidad, incluida Tornado Cash",
-          "status": "Advertencia",
-          "text": "La Ethereum Foundation dice que BN254 ya debería considerarse insegura. Se aconseja a los usuarios de Tornado Cash que retiren sus fondos con calma en las próximas semanas. El ETH y los tokens que están en billeteras corrientes no requieren ninguna acción.",
-          "link": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
-          "claims": [
-            "pt.cur.01",
-            "pt.cur.02"
-          ],
-          "status_en": "Warning"
-        },
         {
           "name": "Transferencias privadas en el protocolo (EIP-8182)",
           "what": "Un solo pool compartido para ETH y tokens",
@@ -4116,18 +4070,6 @@
         }
       ],
       "status": [
-        {
-          "name": "Pausa del slashing de atestadores (EIP-8560)",
-          "what": "Una regla de seguridad temporal en los clientes",
-          "status": "Programada",
-          "text": "Está previsto que, desde el 7 de enero de 2027, se rechacen los bloques que apliquen slashing a validadores por votos contradictorios, hasta una actualización posterior llamada Izar. El motivo es que una debilidad de las firmas actuales podría permitir que un atacante provocara el slashing de muchos validadores honestos a la vez. El slashing por proponer dos bloques sigue activo.",
-          "link": "https://eips.ethereum.org/EIPS/eip-8560",
-          "claims": [
-            "st.cur.01",
-            "st.cur.02"
-          ],
-          "status_en": "Scheduled"
-        },
         {
           "name": "Salidas más rápidas (EIP-8061)",
           "what": "Un límite más alto a cuánto ETH en staking puede salir",
@@ -5068,13 +5010,6 @@
           ]
         },
         {
-          "text": "Un contrato en Ethereum comprueba esa prueba antes de aceptar el nuevo estado del rollup. Mientras el sistema de prueba sea sólido, no se puede probar un resultado erróneo, así que el operador no puede inventarse saldos sin más. Como la prueba zanja la cuestión, no hay un plazo de espera para impugnaciones, a diferencia de los rollups optimistas, donde los retiros se retrasan para que otros puedan objetar.",
-          "claims": [
-            "zr.def.02",
-            "zr.def.03"
-          ]
-        },
-        {
           "text": "El rollup también publica en Ethereum datos suficientes para que cualquiera reconstruya su estado. Sin esos datos, aunque la prueba fuera correcta, la gente no podría demostrar lo que tiene. Un diseño parecido que guarda los datos en otro lugar se llama validium: es más barato, pero los retiros pueden quedar bloqueados si alguien retiene los datos.",
           "claims": [
             "zr.def.04",
@@ -5085,13 +5020,6 @@
           "text": "Se usan dos familias de pruebas. Los SNARK son pequeños y baratos de comprobar, pero muchos necesitan una configuración de confianza (trusted setup), y una computadora cuántica podría romper los que se basan en curvas elípticas. Los STARK no necesitan configuración de confianza y resisten a las computadoras cuánticas, pero son más grandes y cuesta más comprobarlos.",
           "claims": [
             "zr.def.06"
-          ]
-        },
-        {
-          "text": "Dos malentendidos frecuentes. Aquí ZK tiene que ver con que el resultado sea correcto, no con el secreto: los datos de un rollup son públicos salvo que este añada privacidad a propósito. Y una prueba no impide que un operador te ignore. Muchos rollups tienen un único operador que ordena las transacciones, y por eso te permiten forzar la salida a través de Ethereum.",
-          "claims": [
-            "zr.def.07",
-            "zr.def.08"
           ]
         }
       ],
