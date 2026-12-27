@@ -41,12 +41,40 @@ Rules the checks enforce:
 
 - A source must be on the list in [sources.yaml](sources.yaml). GitHub sources are pinned to a commit, so a check always reads the same text.
 - A `current` claim needs a tier 1 source: the proposal itself, the specifications, the upgrade tracker or official release notes. News can date an event; it cannot establish the status of a protocol change.
+- A source proves only what it is in a position to know. The words in brackets in the source list say what each kind may never establish: a project describes itself but does not compare itself with others, a paper shows what it found in its year and nothing about today, and a measurement is an estimate with a date and a method.
 - `next_review` is at most 30 days after `checked` for current claims and 180 days for the rest.
 - A `held` claim is kept for the record but cannot be shown. Use it when no primary source states the fact.
 - Talk notes that rely on a current claim list it in `note_depends_on`. When that claim expires, the site keeps the talk and replaces the note with "Plans described may have changed since this recording."
 - Recording dates use the precision the archive has: `2025-06` with `recorded_precision: month` when the day is unknown.
 - Timestamps (`moments[].at`) are seconds into the recording.
 - `seo` (optional) gives the page its search title (30 to 60 characters) and description (70 to 160). It lists the claims it summarises, and may rest only on verified definition and history claims, so the snippet never outlives its facts.
+
+## Full guides
+
+A guide can also have a page of its own, for every level: anyone can stop after the first part and know enough, and a developer finds the exact rules in the last. It is one guide that gets harder as you scroll, not an easy one and a hard one. Such a guide adds `parts` (always three, from simple to hard), each with `chapters`, and `limits`, which says what was left out:
+
+```yaml
+parts:
+  - id: basics
+    name: The basics
+    line: What you pay, and why it moves.   # under the part's heading
+    for: For everyone. ...                  # on its box on the topic page
+    action: Start here                      # the button of that box
+    chapters:
+      - id: what-you-pay                    # the address of the chapter: /guide#what-you-pay
+        title: What exactly do you pay?     # a question a reader would ask
+        takeaway: Gas used × (base fee + tip).
+        blocks:
+          - p: Text with **bold**, *italic*, `code` and [links](https://...).
+            claims: [ga.def.02]
+          - code: ...
+            caption: Simplified from EIP-1559.
+limits: Today's price of gas, because ...
+```
+
+A block is exactly one of these: `p` (a paragraph), `formula`, `code`, `table` (`head`, `rows`, and `wide` for a table that needs the room), `steps` (a list of `t` and `d`), `qa` (a list of `q` and `a`), `quote` (`text`, `talk`, `at`, `who`, `where`) or `widget` (an interactive tool the site knows by name). Blocks, steps and questions cite `claims`; when one of those claims expires, the site hides that block and nothing else. `calc` shows the arithmetic behind a figure that is our own, and `source_talk` (`talk`, `at`, `who`) credits a recording. Entries in `start_here` may add `level` and `minutes`.
+
+The topic page shows the introduction, one box per part and the talks. The full guide is at the same address followed by `/guide`. Its chapters are in English only for now.
 
 ## Translations
 
@@ -82,7 +110,7 @@ Pull requests from forks run `validate` straight away. `verify` runs once a main
 
 ## How the site gets the guides
 
-When the checks finish on `main`, the **publish** workflow writes `guides.json` to the `published` branch: every guide on that commit, the commit itself and the result of the checks. Each translation goes beside it as `guides.<language>.json`. It only runs for the current tip of `main`, never for a pull request, and never publishes a guide that fails `validate`. The site reads that file within a few minutes. It shows "current" statements only when the checks passed, and hides any statement whose review date has passed, whatever the file says.
+When the checks finish on `main`, the **publish** workflow writes `guides.json` to the `published` branch: every guide on that commit, the commit itself and the result of the checks. Each translation goes beside it as `guides.<language>.json`. A full guide is there without its chapters; the page of its own reads `guides.full.<topic>.json`. It only runs for the current tip of `main`, never for a pull request, and never publishes a guide that fails `validate`. The site reads that file within a few minutes. It shows "current" statements only when the checks passed, and hides any statement whose review date has passed, whatever the file says.
 
 The model behind **verify** can judge the same claim differently on a second run, so one failure on `main` is treated as a reason to look again, not as proof:
 
