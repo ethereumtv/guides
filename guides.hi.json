@@ -1,0 +1,3303 @@
+{
+  "language": "hi",
+  "source": {
+    "repo": "ethereumtv/guides",
+    "commit": "971f879cd4b34d8e444168a74d7378feb206a653",
+    "verify": {
+      "conclusion": "success",
+      "completed_at": "2026-12-27T13:03:36Z"
+    }
+  },
+  "guides": [
+    {
+      "file": "guides/account-abstraction.yaml",
+      "topic": "account-abstraction",
+      "path": "/topics/protocol/account-abstraction",
+      "name": "अकाउंट एब्स्ट्रैक्शन",
+      "title": "Ethereum पर अकाउंट एब्स्ट्रैक्शन कैसे काम करता है",
+      "checked": "2026-12-21",
+      "intro": [
+        {
+          "text": "अकाउंट एब्स्ट्रैक्शन से कोई Ethereum अकाउंट यह खुद तय कर सकता है कि किसी काम को मंज़ूरी किन नियमों से मिलेगी। ये नियम smart contract कोड में लिखे होते हैं, इसलिए अकाउंट सिर्फ़ एक प्राइवेट-की के सिग्नेचर पर निर्भर नहीं रहता। इसी वजह से कई काम एक साथ करना, फ़ीस किसी और से भरवाना और प्राइवेट-की खोने पर रिकवरी मुमकिन होते हैं।",
+          "claims": [
+            "aa.def.01"
+          ]
+        },
+        {
+          "text": "आज दो रास्ते अहम हैं। ERC-4337 यह काम Ethereum के मूल प्रोटोकॉल को बदले बिना करता है: वॉलेट अपने “UserOperations” बंडलर को भेजते हैं, और बंडलर उन्हें EntryPoint नाम के एक साझा कॉन्ट्रैक्ट के ज़रिए आगे भेजते हैं। EIP-7702 प्राइवेट-की से चलने वाले आम अकाउंट को smart contract कोड की ओर पॉइंट करने देता है, और अकाउंट को ज़ीरो एड्रेस की ओर पॉइंट करने पर यह डेलिगेशन फिर हट जाता है।",
+          "claims": [
+            "aa.def.02",
+            "aa.def.03"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "vitalik-buterin-history-account-abstraction",
+          "title": "अकाउंट एब्स्ट्रैक्शन का इतिहास",
+          "speaker": "Vitalik Buterin",
+          "event": "EthCC 6",
+          "recorded": "2023-07-18",
+          "why": "शुरुआत किसी स्टैंडर्ड से नहीं, समस्या से होती है: लॉन्च के समय Ethereum में ट्रांज़ैक्शन को मंज़ूरी देने का एक ही तरीका था। यह टॉक उसे बदलने की हर कोशिश को बारी-बारी से समझाती है।",
+          "moments": [
+            {
+              "at": 605,
+              "label": "पहली कोशिश, EIP-86"
+            },
+            {
+              "at": 2120,
+              "label": "ERC-4337 प्रोटोकॉल बदलने से कैसे बचता है"
+            }
+          ],
+          "note": "रिकॉर्डिंग EIP-7702 के आने से पहले की है। ERC-4337 को “समय के साथ” प्रोटोकॉल में शामिल करना (41:03) 2023 का एक विचार था, लागू हुई योजना नहीं।",
+          "note_depends_on": []
+        },
+        {
+          "talk": "eip-7702-technical-deep-dive-lightclient",
+          "title": "EIP-7702: तकनीकी गहराई से एक नज़र",
+          "speaker": "lightclient",
+          "event": "Devcon 7",
+          "recorded": "2024-11-12",
+          "why": "आम अकाउंट किसी कॉन्ट्रैक्ट का कोड कैसे इस्तेमाल कर लेता है, यह EIP-7702 के एक सह-लेखक ने इसके लाइव होने से छह महीने पहले समझाया है।",
+          "moments": [
+            {
+              "at": 427,
+              "label": "आपके अकाउंट में मौजूद पॉइंटर"
+            },
+            {
+              "at": 599,
+              "label": "डेलिगेशन हटाना"
+            }
+          ],
+          "note": "टॉक में Prague फ़ोर्क को आने वाला बताया गया है। यह 7 मई 2025 को लाइव हुआ।",
+          "note_depends_on": [
+            "aa.hist.01"
+          ]
+        },
+        {
+          "talk": "erc-4337-post-pectra-world-gazso",
+          "title": "Pectra के बाद की दुनिया में ERC-4337",
+          "speaker": "Kristof Gazso",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "क्या EIP-7702, ERC-4337 की जगह ले लेता है? 2025 के मध्य में वक्ता का जवाब है कि दोनों मिलकर काम करते हैं।",
+          "moments": [
+            {
+              "at": 47,
+              "label": "प्रतिद्वंद्वी या साथी?"
+            },
+            {
+              "at": 560,
+              "label": "4337 रिले का सहारा लेना"
+            }
+          ],
+          "note": "प्रोडक्ट और उनके इस्तेमाल की जानकारी जून 2025 की है।",
+          "note_depends_on": []
+        },
+        {
+          "talk": "promises-limitations-passkey-based-smart-accounts-sergey",
+          "title": "पासकी वाले स्मार्ट अकाउंट: उम्मीदें और सीमाएँ",
+          "speaker": "Sergey Potekhin",
+          "event": "ETH Belgrade 2025",
+          "recorded": "2025-06",
+          "recorded_precision": "month",
+          "why": "पासकी से अकाउंट चलाने की ईमानदार पड़ताल, और यह भी कि दिक्कत कहाँ आती है।",
+          "moments": [
+            {
+              "at": 270,
+              "label": "पासकी अलग कर्व क्यों इस्तेमाल करती हैं"
+            },
+            {
+              "at": 490,
+              "label": "अगर पासकी खो जाए"
+            }
+          ],
+          "note": "5:59 पर वक्ता ने कहा है कि P-256 प्रीकंपाइल “अभी मेननेट पर नहीं है”। तब यह सही था; मेननेट पर यह 3 दिसंबर 2025 को जुड़ा।",
+          "note_depends_on": [
+            "aa.hist.02"
+          ]
+        },
+        {
+          "talk": "oops-your-eoa-has-code-now-how-eip-7702-broke-ethereums-tsai",
+          "title": "अरे, आपके EOA में अब कोड है",
+          "speaker": "Louis Tsai",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "why": "EIP-7702 से कॉन्ट्रैक्ट की सुरक्षा में क्या बदला, इस पर आर्काइव की सबसे नई टॉक। इसमें वे पुरानी जाँचें भी हैं जिन पर अब भरोसा नहीं किया जा सकता।",
+          "moments": [
+            {
+              "at": 506,
+              "label": "चार धारणाएँ जो टूट गईं"
+            },
+            {
+              "at": 1018,
+              "label": "डेलिगेशन सुरक्षित तरीके से बदलना"
+            }
+          ],
+          "note": "यह वक्ता का विश्लेषण है, Ethereum TV की ओर से सुरक्षा की सलाह नहीं। EIP-7702 मई 2025 से लाइव है।",
+          "note_depends_on": [
+            "aa.hist.01"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05-07",
+          "text": "Pectra अपग्रेड के साथ EIP-7702 मेननेट पर लाइव हुआ",
+          "claims": [
+            "aa.hist.01"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "Fusaka से P-256 प्रीकंपाइल जुड़ा; पासकी इसी कर्व का इस्तेमाल करती हैं",
+          "claims": [
+            "aa.hist.02"
+          ]
+        },
+        {
+          "date": null,
+          "upcoming": true,
+          "text": "EIP-8141 Hegotá के लिए शेड्यूल में है, जिसकी मेननेट तारीख तय नहीं है",
+          "claims": [
+            "aa.cur.03"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "ERC-4337",
+          "what": "प्रोटोकॉल बदले बिना स्मार्ट अकाउंट",
+          "status": "फ़ाइनल",
+          "text": "यह दस्तावेज़ का स्टेटस है, इस बात का वादा नहीं कि हर वॉलेट या चेन एक ही वर्शन चलाती है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-4337",
+          "claims": [
+            "aa.cur.01"
+          ],
+          "status_en": "Final"
+        },
+        {
+          "name": "EIP-7701",
+          "what": "नेटिव अकाउंट एब्स्ट्रैक्शन का पहला डिज़ाइन",
+          "status": "वापस लिया",
+          "text": "इसकी जगह EIP-8141 ने ली।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7701",
+          "claims": [
+            "aa.cur.02"
+          ],
+          "status_en": "Withdrawn"
+        },
+        {
+          "name": "EIP-8141",
+          "what": "फ़्रेम ट्रांज़ैक्शन",
+          "status": "ड्राफ़्ट · Hegotá",
+          "text": "आने वाले एक अपग्रेड के लिए शेड्यूल में है; मेननेट की तारीख तय नहीं। लाइव नहीं है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-8141",
+          "claims": [
+            "aa.cur.03"
+          ],
+          "status_en": "Draft · Hegotá"
+        }
+      ],
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-4337",
+        "https://eips.ethereum.org/EIPS/eip-7702",
+        "https://eips.ethereum.org/EIPS/eip-7600",
+        "https://eips.ethereum.org/EIPS/eip-7607",
+        "https://eips.ethereum.org/EIPS/eip-7951",
+        "https://eips.ethereum.org/EIPS/eip-7701",
+        "https://eips.ethereum.org/EIPS/eip-8141",
+        "https://eips.ethereum.org/EIPS/eip-8081"
+      ],
+      "claims": {
+        "aa.def.01": {
+          "type": "definition",
+          "text": "Account abstraction lets an account supply its own rules for authorizing actions, written as smart contract code, instead of relying only on one fixed private-key signature check.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md",
+            "passage": "Abstract: \"Account abstraction is an alternative model that allows each account to supply its own validation logic executed as smart contract code, while the protocol provides only minimal constraints.\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.def.02": {
+          "type": "definition",
+          "text": "ERC-4337 brings account abstraction without consensus-layer changes: UserOperations go to bundlers, which submit them through an EntryPoint contract.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md",
+            "passage": "Abstract: \"completely avoids the need for consensus-layer protocol changes\"; \"Users send UserOperation objects into a separate mempool\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.def.03": {
+          "type": "definition",
+          "text": "EIP-7702 lets a key-controlled account (EOA) write a delegation indicator (0xef0100 followed by an address) so that the account runs the code at that address; authorizing the zero address clears it.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7702.md",
+            "passage": "Behavior step 8: \"Set the code of authority to be 0xef0100 || address\" / \"If address is 0x0000…0000, do not write the delegation indicator. Clear the account's code\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.hist.01": {
+          "type": "history",
+          "text": "EIP-7702 went live on Ethereum mainnet with the Pectra upgrade at epoch 364032 on 7 May 2025, 10:05:11 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7600.md",
+            "passage": "Included EIPs (EIP-7702); Activation: Mainnet epoch 364032, timestamp 1746612311; consensus-specs ELECTRA_FORK_EPOCH: 364032 # May 7 2025 10:05:11am UTC"
+          },
+          "as_of": "2025-05-07",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.hist.02": {
+          "type": "history",
+          "text": "A precompile for P-256 (secp256r1) signatures, the curve used by FIDO2/WebAuthn credentials (passkeys) and phone secure hardware, went live on mainnet with Fusaka on 3 December 2025 at 21:49:11 UTC (EIP-7951).",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7607.md",
+            "passage": "EIP-7607 Included Core EIPs: EIP-7951; Mainnet epoch 411392, 2025-12-03 21:49:11. EIP-7951: \"Apple Secure Enclave, Android Keystore, and FIDO2/WebAuthn devices\""
+          },
+          "as_of": "2025-12-03",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "aa.cur.01": {
+          "type": "current",
+          "text": "As of 21 December 2026, ERC-4337 is marked Final in the ERC repository.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/5b768841e1ca/ERCS/erc-4337.md",
+            "passage": "status: Final"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "aa.cur.02": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-7701 (native account abstraction) is Withdrawn and recorded as superseded by EIP-8141.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7701.md",
+            "passage": "status: Withdrawn; withdrawal-reason: Superseded by EIP-8141"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "aa.cur.03": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-8141 (Frame Transaction) is a Draft scheduled for inclusion in Hegotá, an upgrade with no announced mainnet date; it is not live.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8081.md",
+            "passage": "EIP-8081 EIPs Scheduled for Inclusion: EIP-8141; eip-8141 status: Draft; Forkcast hegota status Planning, activationDate 2027, tagline \"Frame Tx sole headliner\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "अकाउंट एब्स्ट्रैक्शन क्या है: ERC-4337 और EIP-7702",
+        "description": "Ethereum अकाउंट smart contract कोड में मंज़ूरी के अपने नियम कैसे तय कर सकते हैं: ERC-4337, EIP-7702 (मई 2025 से लाइव) और तारीख वाली टॉक।",
+        "claims": [
+          "aa.def.01",
+          "aa.def.02",
+          "aa.def.03",
+          "aa.hist.01"
+        ]
+      }
+    },
+    {
+      "file": "guides/design-reserves.yaml",
+      "topic": "design-reserves",
+      "path": "/topics/stablecoins/design-reserves",
+      "name": "डिज़ाइन और रिज़र्व",
+      "title": "स्टेबलकॉइन अपनी कीमत कैसे बनाए रखते हैं",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "स्टेबलकॉइन अपनी कीमत स्थिर रखने के लिए अलग-अलग तरीके अपनाते हैं। ज़्यादातर के पीछे रिज़र्व में रखा कोलैटरल होता है, यानी गारंटी के तौर पर रखे गए एसेट। बाकी smart contract एल्गोरिदम पर निर्भर रहते हैं।",
+          "claims": [
+            "sc.def.01"
+          ]
+        },
+        {
+          "text": "सरकारी मुद्रा पर आधारित स्टेबलकॉइन अमेरिकी डॉलर जैसी मुद्राओं के डिजिटल रूप हैं। आप इन्हें एक के बदले एक के भाव पर खरीदते हैं और बाद में इश्यूअर, यानी इन्हें जारी करने वाले, के पास वापस भुना सकते हैं। इश्यूअर वह मुद्रा रिज़र्व में रखता है। इसी वजह से ये केंद्रीकृत होते हैं, और इश्यूअर के पास पर्याप्त रिज़र्व है, यह पक्का करने के लिए ऑडिट ज़रूरी होता है। इसी तरह कुछ स्टेबलकॉइन अपनी कीमत बनाए रखने के लिए सोने जैसी चीज़ों का सहारा लेते हैं।",
+          "claims": [
+            "sc.def.02",
+            "sc.def.03"
+          ]
+        },
+        {
+          "text": "क्रिप्टो पर आधारित स्टेबलकॉइन के पीछे ETH जैसे एसेट होते हैं। इनकी कीमत ऊपर-नीचे हो सकती है, इसलिए इनमें स्टेबलकॉइन की कीमत से ज़्यादा कोलैटरल रखा जाता है। ethereum.org के मोटे अनुमान के मुताबिक ऐसे 1 डॉलर के स्टेबलकॉइन के पीछे कम से कम 2 डॉलर की क्रिप्टो होती है। कोलैटरल की कीमत गिरे तो और कोलैटरल चाहिए, नहीं तो स्टेबलकॉइन की कीमत घट जाती है। DAI जैसे कुछ स्टेबलकॉइन अपने कोलैटरल में केंद्रीकृत स्टेबलकॉइन भी रखते हैं।",
+          "claims": [
+            "sc.def.04"
+          ]
+        },
+        {
+          "text": "जिस डिज़ाइन को ethereum.org एल्गोरिदमिक कहता है, उसमें कॉइन के पीछे कोई दूसरा एसेट नहीं होता। एक एल्गोरिदम कीमत के हिसाब से सप्लाई बदलता है, इसलिए होल्डर के पास मौजूद टोकन की संख्या समय के साथ बदलती रहती है।",
+          "claims": [
+            "sc.def.05"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "stability-blockchain-deleveraging-spirals-klages-mundt-minca",
+          "title": "डीलेवरेजिंग स्पाइरल और स्टेबलकॉइन पर हमले",
+          "speaker": "Ariah Klages-Mundt, Andreea Minca",
+          "event": "Devcon 5",
+          "recorded": "2019-10-09",
+          "why": "इस पर शुरुआती रिसर्च कि गिरती कीमतों से लिक्विडेशन की लहरें उठने पर क्रिप्टो पर आधारित स्टेबलकॉइन कैसे अस्थिर हो सकते हैं, और कोई हमलावर इसका फ़ायदा कैसे उठा सकता है।",
+          "moments": [
+            {
+              "at": 87,
+              "label": "शुरुआती स्टेबलकॉइन और उनके जोखिम"
+            },
+            {
+              "at": 390,
+              "label": "सट्टेबाज़ों का लिक्विडेशन"
+            },
+            {
+              "at": 649,
+              "label": "डीलेवरेजिंग स्पाइरल"
+            }
+          ],
+          "note": "यह रिकॉर्डिंग 2019 की है, आज के कई डिज़ाइन आने से पहले की। मॉडल लेखकों की अपनी रिसर्च के हैं।"
+        },
+        {
+          "talk": "gerrit-hall-risk-factors-stablecoin-design",
+          "title": "स्टेबलकॉइन डिज़ाइन में जोखिम के कारण",
+          "speaker": "Gerrit Hall",
+          "event": "EthCC[6]",
+          "recorded": "2023-07-18",
+          "why": "यह टॉक तुलना करती है कि स्टेबलकॉइन के अलग-अलग डिज़ाइन अपना पेग कितना बनाए रख पाए, और स्थिरता, किफ़ायत और विकेंद्रीकरण के बीच क्या समझौते करने पड़ते हैं।",
+          "moments": [
+            {
+              "at": 155,
+              "label": "Tether के अटेस्टेशन पर शक"
+            },
+            {
+              "at": 240,
+              "label": "ऑनचेन स्टेबलकॉइन क्यों आए"
+            },
+            {
+              "at": 621,
+              "label": "किन डिज़ाइन का पेग बना रहा"
+            }
+          ],
+          "note": "वक्ता का कहना है कि उनके अपने दर्शकों का झुकाव Curve की ओर है, और टॉक में Curve के crvUSD की अच्छी तस्वीर पेश की गई है। पेग की तुलना छोटी अवधि की है, जिसमें मार्च 2023 में USDC का पेग टूटना शामिल नहीं है।"
+        },
+        {
+          "talk": "truth-about-stablecoin-repegs-factors-that-influence-them",
+          "title": "स्टेबलकॉइन अपना पेग वापस कैसे पाते हैं",
+          "speaker": "Benjamin Sarquis Peillard",
+          "event": "Stable Summit II",
+          "recorded": "2024-07-06",
+          "why": "उन स्टेबलकॉइन पर एक नज़र जिनका पेग टूटा, और किस बात से तय हुआ कि वह वापस मिला या नहीं।",
+          "moments": [
+            {
+              "at": 2,
+              "label": "स्टेबलकॉइन अपने पेग पर कैसे लौटते हैं?"
+            },
+            {
+              "at": 140,
+              "label": "जब बाज़ार की दरें स्टेबलकॉइन की दर से आगे निकल जाएँ"
+            },
+            {
+              "at": 318,
+              "label": "डूबे कर्ज़ से निपटना"
+            }
+          ],
+          "note": "वक्ता की टीम ने MAI जारी किया था, जिसका पेग टूटा और जिसे यहाँ वापसी के उदाहरण के तौर पर पेश किया गया है। उदाहरण रिकॉर्डिंग के समय के हैं।"
+        },
+        {
+          "talk": "designing-resilient-stablecoins-best-security-norair",
+          "title": "मज़बूत स्टेबलकॉइन डिज़ाइन करना",
+          "speaker": "Antonina Norair",
+          "event": "DeFi Security Summit 2025",
+          "recorded": "2025-11-21",
+          "why": "स्टेबलकॉइन डिज़ाइन में सुरक्षा और स्थिरता के तरीके, पुराने स्टेबलकॉइन के ढहने से मिले सबक के साथ।",
+          "moments": [
+            {
+              "at": 285,
+              "label": "IRON और क्रिप्टो में बैंक जैसी भगदड़"
+            },
+            {
+              "at": 418,
+              "label": "गवर्नेंस टोकन कमज़ोर सहारा क्यों है"
+            }
+          ],
+          "note": "वक्ता स्टेबलकॉइन प्लेटफ़ॉर्म M0 में काम करते हैं, और टॉक के बाद वाले हिस्से में उसी का डिज़ाइन पेश किया गया है।"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/stablecoins/"
+      ],
+      "claims": {
+        "sc.def.01": {
+          "type": "definition",
+          "text": "Stablecoins use different methods to maintain a steady value. Most are backed by collateral held in reserve, while others rely on smart contract algorithms.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json",
+            "passage": "\"Stablecoins use different methods to maintain a steady value. While most are backed by collateral held in reserve, others rely on smart contract algorithms.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "sc.def.02": {
+          "type": "definition",
+          "text": "Fiat-backed stablecoins are digital representations of fiat currencies like the US Dollar, bought at a 1:1 ratio and redeemable with the issuer for the underlying currency, which is held in reserves. They are centralized, since someone must issue the tokens, and require auditing to ensure the company has sufficient reserves.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json",
+            "passage": "\"Digital representations of traditional fiat currencies like the US Dollar. You can purchase them at a 1:1 ratio with fiat and later redeem them with the issuer for the original underlying currency, which is held in reserves to back the stablecoin's value.\" / \"Centralized – someone must issue the tokens.\" / \"Requires auditing to ensure company has sufficient reserves.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "sc.def.03": {
+          "type": "definition",
+          "text": "Like fiat-backed coins, some stablecoins use resources like gold to maintain their value.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json",
+            "passage": "\"Like fiat-backed coins, instead these stablecoins use resources like gold to maintain their value.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "sc.def.04": {
+          "type": "definition",
+          "text": "Crypto-backed stablecoins are backed by crypto assets like ETH, whose value can fluctuate, so they are overcollateralised. ethereum.org puts it roughly: it is closer to say that a $1 crypto-backed stablecoin has an underlying crypto asset worth at least $2. If the price of ETH drops, more ETH must back the stablecoin, else it loses value. Some, like DAI, also use centralized stablecoins as part of their backing.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json",
+            "passage": "\"These stablecoins are backed by other crypto assets, like ETH.\" / \"Because ETH's value can fluctuate, these stablecoins are overcollateralised to ensure the price stays as stable as possible. This means it's closer to say that a $1 crypto backed stablecoin has an underlying crypto asset worth at least $2. So if the price of ETH drops, more ETH must be used to back the stablecoin, else the stablecoins will lose their value. Note that some crypto-backed stablecoins like DAI also use centralized stablecoins as part of their backing.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "sc.def.05": {
+          "type": "definition",
+          "text": "Algorithmic stablecoins aren't backed by any other asset. An algorithm sells tokens if the price falls below the desired value and supplies tokens if it goes above, so the number of tokens you own changes but always reflects your share.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/intl/en/page-stablecoins.json",
+            "passage": "\"These stablecoins aren't backed by any other asset. Instead an algorithm will sell tokens if the price falls below the desired value and supply tokens if the value goes beyond the desired amount. Because the number of these tokens in circulation changes regularly, the number of tokens you own will change, but will always reflect your share.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "स्टेबलकॉइन कैसे काम करते हैं: रिज़र्व, कोलैटरल और पेग",
+        "description": "स्टेबलकॉइन की कीमत स्थिर कैसे रहती है: मुद्रा और सोने के रिज़र्व, ज़रूरत से ज़्यादा क्रिप्टो कोलैटरल, एल्गोरिदम, इनके फ़ायदे-नुकसान, डिज़ाइन पर तारीख वाली टॉक।",
+        "claims": [
+          "sc.def.01",
+          "sc.def.02",
+          "sc.def.03",
+          "sc.def.04",
+          "sc.def.05"
+        ]
+      },
+      "timeline": [],
+      "status": []
+    },
+    {
+      "file": "guides/exchanges.yaml",
+      "topic": "exchanges",
+      "path": "/topics/defi/exchanges",
+      "name": "एक्सचेंज और AMM",
+      "title": "विकेंद्रीकृत एक्सचेंज कैसे काम करते हैं",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "विकेंद्रीकृत एक्सचेंज (DEX) पर लोग Ethereum पर टोकन जब चाहें ट्रेड कर सकते हैं, और इसके लिए उन्हें अपने एसेट का कंट्रोल नहीं छोड़ना पड़ता। ये बाज़ार कभी बंद नहीं होते। ऐसा ही एक एक्सचेंज, Uniswap, ऑटोमेटेड मार्केट मेकर (AMM) है। इसमें खरीदारों और बेचने वालों को मिलाने वाली ऑर्डर बुक नहीं होती। ट्रेडर सीधे दो टोकन वाले एक पूल से स्वैप करता है, और एक टोकन के बदले दूसरा लेने पर कीमत बदलती जाती है।",
+          "claims": [
+            "ex.def.01",
+            "ex.def.02"
+          ]
+        },
+        {
+          "text": "Uniswap में कीमत तय करने का बुनियादी नियम कॉन्स्टेंट प्रोडक्ट फ़ॉर्मूला है: x × y = k, जहाँ x और y पूल में रखे दोनों टोकन के रिज़र्व हैं। छोटे ट्रेड मौजूदा कीमत के आसपास ही हो जाते हैं, जबकि पूल के आकार के मुकाबले बड़े ट्रेड कीमत को ज़्यादा बदल देते हैं। v3 और v4 में यह फ़ॉर्मूला हर लिक्विडिटी प्रोवाइडर के चुने हुए कीमत के दायरे के भीतर लागू होता है।",
+          "claims": [
+            "ex.def.03"
+          ]
+        },
+        {
+          "text": "Uniswap पर कोई भी व्यक्ति पूल में टोकन डाल सकता है, और स्वैप की फ़ीस इन्हीं लिक्विडिटी प्रोवाइडर को मिलती है। पेच यह है कि कीमतें बदलने पर लिक्विडिटी प्रोवाइडर उस स्थिति से घाटे में रह सकता है जिसमें वह टोकन बस अपने पास रखे रहता। इसे इम्परमानेंट लॉस कहते हैं।",
+          "claims": [
+            "ex.def.04",
+            "ex.def.05"
+          ]
+        },
+        {
+          "text": "Uniswap का डिज़ाइन लगातार बदलता रहा है। Uniswap v3 ने लिक्विडिटी प्रोवाइडर को अपना पैसा अपने चुने हुए कीमत के दायरे में केंद्रित करने की सुविधा दी। Uniswap v4 ने यही मॉडल रखा और उसमें हुक जोड़े: ऐसे अलग कॉन्ट्रैक्ट जो पूल बनने, लिक्विडिटी बदलने और ट्रेड होने के समय पूल का बर्ताव बदल सकते हैं।",
+          "claims": [
+            "ex.def.06",
+            "ex.def.07"
+          ]
+        },
+        {
+          "text": "DEX पर ट्रेडिंग से MEV (मैक्सिमल एक्सट्रैक्टेबल वैल्यू) के मौके भी बनते हैं। सर्चर, जो अक्सर बॉट इस्तेमाल करते हैं, एक ही ट्रांज़ैक्शन में टोकन को सस्ती जगह से खरीदकर महँगी जगह बेच देते हैं। या वे किसी बड़े ट्रेड को सैंडविच करते हैं, यानी उससे ठीक पहले खरीदते हैं और ठीक बाद बेच देते हैं।",
+          "claims": [
+            "ex.def.08"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "overview-amm-mechanisms-by-matt-deible-devcon-bogota",
+          "title": "AMM मैकेनिज़्म का परिचय",
+          "speaker": "Matt Deible",
+          "event": "Devcon 6",
+          "recorded": "2022-10-13",
+          "why": "कीमत तय करने वाले मुख्य कर्व को साफ़-साफ़ समझाती टॉक: कॉन्स्टेंट प्रोडक्ट से लेकर Curve के लाए स्टेबलकॉइन कर्व तक, और यह भी कि वर्चुअल रिज़र्व से कंसन्ट्रेटेड लिक्विडिटी तक कैसे पहुँचा जाता है।",
+          "moments": [
+            {
+              "at": 391,
+              "label": "ट्रेडिंग फ़ंक्शन को पढ़ना"
+            },
+            {
+              "at": 658,
+              "label": "StableSwap: कॉन्स्टेंट सम और कॉन्स्टेंट प्रोडक्ट के बीच"
+            },
+            {
+              "at": 1147,
+              "label": "लिक्विडिटी प्रोवाइडर को अपना जोखिम चुनने देना"
+            }
+          ],
+          "note": "यह रिकॉर्डिंग 2022 की है, Uniswap v4 और उसके हुक आने से पहले की।"
+        },
+        {
+          "talk": "daniel-robinson-uniswap-v3-how-i-learned-stop-worrying-love",
+          "title": "Uniswap v3 और कंसन्ट्रेटेड लिक्विडिटी",
+          "speaker": "Dan Robinson",
+          "event": "EthCC[5]",
+          "recorded": "2022-07-21",
+          "why": "Uniswap v3 पर काम कर चुके एक व्यक्ति से जानें कि कंसन्ट्रेटेड लिक्विडिटी के पीछे क्या सोच थी, और आलोचकों के सामने जस्ट-इन-टाइम लिक्विडिटी के पक्ष में क्या दलील है। टॉक मानकर चलती है कि आप v3 को पहले से समझते हैं।",
+          "moments": [
+            {
+              "at": 139,
+              "label": "x × y = k से कीमत के दायरे तक"
+            },
+            {
+              "at": 469,
+              "label": "जस्ट-इन-टाइम लिक्विडिटी"
+            },
+            {
+              "at": 876,
+              "label": "पैसिव लिक्विडिटी प्रोवाइडर की सुरक्षा"
+            }
+          ],
+          "note": "वक्ता ने Uniswap v3 पर काम किया है और शुरू में ही कहा है कि टॉक निष्पक्ष नहीं है: उनकी फ़र्म Paradigm का Uniswap में निवेश है।"
+        },
+        {
+          "talk": "alice-henshaw-sara-reynolds-introducing-uniswap-v4",
+          "title": "Uniswap v4 का परिचय",
+          "speaker": "Alice Henshaw, Sara Reynolds",
+          "event": "EthCC[6]",
+          "recorded": "2023-07-18",
+          "why": "Uniswap के दो इंजीनियरों की ओर से v4 के हुक और सभी पूल के लिए उसके एक ही कॉन्ट्रैक्ट का परिचय।",
+          "moments": [
+            {
+              "at": 356,
+              "label": "v3 ने क्या बदला"
+            },
+            {
+              "at": 790,
+              "label": "हुक कैसे काम करते हैं"
+            },
+            {
+              "at": 1136,
+              "label": "हर पूल के लिए एक ही कॉन्ट्रैक्ट"
+            }
+          ],
+          "note": "यह रिकॉर्डिंग v4 के लॉन्च से पहले की है, जब उस पर काम चल रहा था। हो सकता है कि कुछ बातें बदल गई हों।"
+        },
+        {
+          "talk": "empirical-analysis-amm-loss-versus-rebalancing-layer-2-hu",
+          "title": "आर्बिट्राज से लिक्विडिटी प्रोवाइडर का नुकसान कैसे मापें",
+          "speaker": "Elaine Hu",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "लॉस वर्सस रीबैलेंसिंग (LVR) पर नपी-तुली नज़र: Ethereum और Layer 2 चेन पर आर्बिट्राज लिक्विडिटी प्रोवाइडर को कितना महँगा पड़ता है, और यह नुकसान किससे घटता है।",
+          "moments": [
+            {
+              "at": 45,
+              "label": "लॉस वर्सस रीबैलेंसिंग क्या है"
+            },
+            {
+              "at": 351,
+              "label": "Ethereum और Layer 2 पर इसे मापना"
+            },
+            {
+              "at": 1001,
+              "label": "इसे घटाने के तरीके"
+            }
+          ],
+          "note": "यह कुछ ही पूल पर आधारित है। वक्ता के मुताबिक कुछ नतीजों से कोई पक्का निष्कर्ष नहीं निकलता।"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/defi/",
+        "https://ethereum.org/developers/docs/mev/",
+        "https://docs.uniswap.org/"
+      ],
+      "claims": {
+        "ex.def.01": {
+          "type": "definition",
+          "text": "Decentralized exchanges (DEXs) let you trade tokens on Ethereum whenever you want without giving up control of your assets, and their markets never close.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"Decentralized exchanges (DEXs) let you trade different tokens whenever you want. You never give up control of your assets.\" / \"But the DeFi version never closes. The markets are 24/7, 365 days a year\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.02": {
+          "type": "definition",
+          "text": "Uniswap is a decentralized exchange built on Ethereum that works as an automated market maker: in place of buy and sell orders, it uses liquidity pools of two assets priced relative to each other. A trader interacts with the pool directly, and the price shifts as one asset is traded for the other.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
+            "passage": "\"Uniswap is a decentralized exchange protocol built on [Ethereum](https://ethereum.org/).\" / \"Instead of relying on order books, Uniswap is an **automated market maker (AMM)**\" / \"At a high level, an AMM replaces buy and sell orders with a liquidity pool of two assets, both priced relative to each other. As one asset is traded for the other, the relative price shifts and the market rate updates. In this model, a trader interacts with the pool directly instead of matching against another user's posted order.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.03": {
+          "type": "definition",
+          "text": "Uniswap pools price tokens with a constant product formula, x * y = k, where x and y are the reserve balances. Larger trades relative to pool depth move the price more, while smaller trades execute closer to the current spot price. In v3 and v4 the formula applies within each liquidity provider's chosen price range.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
+            "passage": "\"The pool prices tokens algorithmically using a **constant product formula**:\" / \"x * y = k\" / \"Here, `x` and `y` are the reserve balances of each token, and `k` is the invariant, a value that must stay constant (or increase) after every trade. This formula means that larger trades relative to pool depth move the price more (known as **price impact**), while smaller trades execute closer to the current spot price.\" / \"In v3 and v4, this formula applies within each LP's chosen price range\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.04": {
+          "type": "definition",
+          "text": "Anyone can become a liquidity provider on Uniswap by depositing token pairs into a pool, and swap fees accrue to liquidity providers.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
+            "passage": "\"Anyone can become a liquidity provider (LP) by depositing token pairs into a pool.\" / \"These fees accrue to LPs\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.05": {
+          "type": "definition",
+          "text": "In Uniswap's documentation, impermanent loss is the opportunity cost liquidity providers experience when token prices change, compared with simply holding the tokens.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/glossary.mdx",
+            "passage": "\"The opportunity cost experienced by liquidity providers when token prices change relative to simply holding the tokens.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.06": {
+          "type": "definition",
+          "text": "Uniswap v3 introduced concentrated liquidity, where each liquidity provider selects a price range, and v4 keeps that model.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
+            "passage": "\"in v3 and v4, each LP selects a specific price range.\" / \"Uniswap v3 introduced [concentrated liquidity](/docs/get-started/concepts/liquidity-providers/concentrated-liquidity), and Uniswap v4 keeps that model\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.07": {
+          "type": "definition",
+          "text": "Uniswap v4 hooks are external smart contracts attached to individual pools that customize pool behavior, with callbacks around pool initialization, liquidity changes, swaps and donations.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/hooks.mdx",
+            "passage": "\"Hooks allow developers to customize and extend the behavior of liquidity pools. They are external smart contracts that can be attached to individual pools\" / \"Hook callbacks can run around major operations such as pool initialization, liquidity changes, swaps, and donations.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ex.def.08": {
+          "type": "definition",
+          "text": "DEX arbitrage and sandwich trading are well-known forms of MEV (maximal extractable value), pursued by searchers who use bots. DEX arbitrage buys a token on the lower-priced DEX and sells it on the higher-priced one in a single transaction. In sandwich trading, a searcher buys just before a large DEX trade and sells just after it at the higher price the trade caused.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"Searchers run complex algorithms on blockchain data to detect profitable MEV opportunities and have bots to automatically submit those profitable transactions to the network.\" / \"DEX arbitrage, liquidations, and sandwich trading are all very well-known MEV opportunities\" / \"if two DEXes are offering a token at two different prices, someone can buy the token on the lower-priced DEX and sell it on the higher-priced DEX in a single, atomic transaction.\" / \"execute an optimal buy order immediately _before_ the large trade, buying UNI cheaply, then execute a sell order immediately _after_ the large trade, selling it for the higher price caused by the large order.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Uniswap कैसे काम करता है: लिक्विडिटी पूल, AMM और MEV",
+        "description": "Uniswap लिक्विडिटी पूल से कीमत कैसे तय करता है, लिक्विडिटी प्रोवाइडर की कमाई और जोखिम क्या हैं, डिज़ाइन कैसे बदला, और देखने लायक DEX टॉक, तारीख के साथ।",
+        "claims": [
+          "ex.def.01",
+          "ex.def.02",
+          "ex.def.03",
+          "ex.def.04",
+          "ex.def.05",
+          "ex.def.06",
+          "ex.def.07",
+          "ex.def.08"
+        ]
+      },
+      "timeline": [],
+      "status": []
+    },
+    {
+      "file": "guides/institutions.yaml",
+      "topic": "institutions",
+      "path": "/topics/rwa/institutions",
+      "name": "संस्थागत एडॉप्शन",
+      "title": "संस्थान Ethereum का इस्तेमाल कैसे करते हैं",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "असल दुनिया के एसेट (RWA) ऐसे टोकन हैं जो चेन के बाहर पहले से मौजूद किसी चीज़ को दर्शाते हैं, जैसे कंपनियों के शेयर, सोना या प्रॉपर्टी। Ethereum पर लाने से इन्हें कई मालिकों में बाँटना और ट्रेड करना आसान हो जाता है। लेकिन टोकन की अपनी कोई कीमत नहीं होती: उसकी कीमत उस चीज़ के साथ चलती है जिसे वह दर्शाता है।",
+          "claims": [
+            "rw.def.01"
+          ]
+        },
+        {
+          "text": "Ethereum पर रेगुलेटेड टोकन और वॉल्ट, दोनों के लिए स्टैंडर्ड हैं। ERC-3643 रेगुलेटेड सिक्योरिटीज़ का स्टैंडर्ड है: इसमें आम ट्रांसफ़र तभी पूरा होता है जब पाने वाले की ऑनचेन पहचान की पुष्टि हो चुकी हो और एसेट के कंप्लायंस नियम इसकी इजाज़त दें। ERC-4626 उन वॉल्ट का स्टैंडर्ड इंटरफ़ेस है जो एक टोकन रखते हैं और उसके बदले वॉल्ट शेयर जारी करते हैं। ERC-7540 इसे ऐसे डिपॉज़िट और रिडेम्पशन (शेयर वापस भुनाना) तक बढ़ाता है जो तुरंत सेटल नहीं हो सकते, जैसा असल दुनिया के एसेट वाले प्रोटोकॉल में होता है।",
+          "claims": [
+            "rw.def.02",
+            "rw.def.03",
+            "rw.def.04"
+          ]
+        },
+        {
+          "text": "एक चुनौती टोकन को असली एसेट से जोड़ने की है, जैसे यह साबित करना कि टोकन के पीछे रखी चीज़ें कानूनी तौर पर प्रोजेक्ट की ही हैं। दूसरा सवाल यह है कि क्या कानूनी व्यवस्थाएँ टोकन रखने को उस चीज़ का मालिक होना मानती हैं।",
+          "claims": [
+            "rw.def.05"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "blackrocks-10t-bet-ethereum-buidl-fund-bankless",
+          "title": "Ethereum पर BlackRock का टोकनाइज़्ड फ़ंड",
+          "speaker": "Carlos Domingo",
+          "event": "Bankless",
+          "recorded": "2024-04-02",
+          "why": "Securitize के चीफ़ एग्ज़ीक्यूटिव से जानें कि BlackRock के फ़ंड में क्या रखा था, उसके टोकन कैसे काम करते थे और एडमिनिस्ट्रेशन किसके हाथ में था।",
+          "moments": [
+            {
+              "at": 506,
+              "label": "यह किस तरह का फ़ंड है"
+            },
+            {
+              "at": 2418,
+              "label": "ट्रांसफ़र एजेंट और फ़ंड एडमिनिस्ट्रेटर"
+            }
+          ],
+          "note": "जानकारी रिकॉर्डिंग के समय की है। फ़ंड में वक्ता की कंपनी की भी भूमिका है। Securitize ने 2024 में BlackRock के साथ मिलकर असल दुनिया के एसेट का एक फ़ंड लॉन्च किया।",
+          "note_depends_on": [
+            "rw.hist.04"
+          ]
+        },
+        {
+          "talk": "building-compliant-rwa-infrastructure-regulatory-realdenniso",
+          "title": "RWA के लिए नियमों के मुताबिक इन्फ़्रास्ट्रक्चर बनाना",
+          "speaker": "ERC-3643 Association",
+          "event": "EthCC[8]",
+          "recorded": "2025-07-01",
+          "why": "ERC-3643 के पीछे के लोगों ने इसके हिस्से एक-एक कर समझाए हैं: ऑनचेन पहचान, कंप्लायंस मॉड्यूल, और एजेंट के अधिकार, जैसे जबरन ट्रांसफ़र, जो स्टैंडर्ड में रेगुलेटेड एसेट के लिए रखे गए हैं।",
+          "moments": [
+            {
+              "at": 430,
+              "label": "ERC-3643 टोकन में क्या जोड़ता है"
+            },
+            {
+              "at": 932,
+              "label": "हर निवेशक के लिए ऑनचेन पहचान"
+            },
+            {
+              "at": 1307,
+              "label": "फ़्रीज़ किए गए टोकन और जबरन ट्रांसफ़र"
+            }
+          ],
+          "note": "इसे स्टैंडर्ड की अपनी एसोसिएशन ने पेश किया है, इसलिए यह उसके पक्ष में बात रखती है। ERC-3643 का स्टेटस फ़ाइनल है।",
+          "note_depends_on": [
+            "rw.cur.01"
+          ]
+        },
+        {
+          "talk": "1014-or-1014-what-breaks-in-tokenized-asset-feeds",
+          "title": "1,014 या 1.014: टोकनाइज़्ड एसेट के डेटा फ़ीड में क्या गड़बड़ होती है",
+          "speaker": "Bianca Buzea",
+          "event": "Devcon 8",
+          "recorded": "2026-11-03",
+          "why": "एक छोटी, काम की टॉक: टोकनाइज़्ड एसेट को कौन-सा डेटा चाहिए, और किसी ओरेकल पर भरोसा करने से पहले उसे परखने के लिए क्या सवाल पूछें।",
+          "moments": [
+            {
+              "at": 255,
+              "label": "टोकनाइज़्ड एसेट को ब्योरेवार डेटा क्यों चाहिए"
+            },
+            {
+              "at": 342,
+              "label": "सर्किट ब्रेकर और बचाव के दूसरे इंतज़ाम"
+            }
+          ],
+          "note": "वक्ता एक ओरेकल प्रोवाइडर के लिए काम करते हैं, इसलिए यह चेकलिस्ट एक टीम का नज़रिया है, कोई स्टैंडर्ड नहीं।"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-07-09",
+          "text": "रेगुलेटेड सिक्योरिटी टोकन का स्टैंडर्ड, ERC-3643, बनाया गया",
+          "claims": [
+            "rw.hist.01"
+          ]
+        },
+        {
+          "date": "2021-12-22",
+          "text": "टोकनाइज़्ड वॉल्ट का स्टैंडर्ड, ERC-4626, बनाया गया",
+          "claims": [
+            "rw.hist.02"
+          ]
+        },
+        {
+          "date": "2023-10-18",
+          "text": "ERC-7540 ने वॉल्ट को बाद में सेटल होने वाले डिपॉज़िट और रिडेम्पशन तक बढ़ाया",
+          "claims": [
+            "rw.hist.03"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "ERC-3643",
+          "what": "रेगुलेटेड सिक्योरिटीज़ के लिए अनुमति वाले टोकन",
+          "status": "फ़ाइनल",
+          "text": "यह दस्तावेज़ का स्टेटस है; इससे पता नहीं चलता कि इस्तेमाल कितना है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-3643",
+          "claims": [
+            "rw.cur.01"
+          ],
+          "status_en": "Final"
+        },
+        {
+          "name": "ERC-4626",
+          "what": "टोकनाइज़्ड वॉल्ट",
+          "status": "फ़ाइनल",
+          "text": "टोकनाइज़्ड वॉल्ट के लिए एक स्टैंडर्ड इंटरफ़ेस।",
+          "link": "https://eips.ethereum.org/EIPS/eip-4626",
+          "claims": [
+            "rw.cur.02"
+          ],
+          "status_en": "Final"
+        },
+        {
+          "name": "ERC-7540",
+          "what": "एसिंक्रोनस ERC-4626 वॉल्ट",
+          "status": "फ़ाइनल",
+          "text": "तुरंत सेटल न हो सकने वाले एसेट के लिए “पहले रिक्वेस्ट, फिर क्लेम” वाली प्रक्रिया जोड़ता है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7540",
+          "claims": [
+            "rw.cur.03"
+          ],
+          "status_en": "Final"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/real-world-assets/",
+        "https://eips.ethereum.org/EIPS/eip-3643",
+        "https://eips.ethereum.org/EIPS/eip-4626",
+        "https://eips.ethereum.org/EIPS/eip-7540"
+      ],
+      "claims": {
+        "rw.def.01": {
+          "type": "definition",
+          "text": "Real-world assets (RWAs) are tokens representing existing forms of wealth, such as real estate, gold or stocks. Tokenizing them lets them be divided between multiple owners and makes them easier to trade. The tokens have no intrinsic value and reflect the value of the item they represent.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md",
+            "passage": "\"Real-world assets (RWAs) are tokens representing existing forms of wealth, such as real estate, gold, stocks, art, machinery or collectibles. Tokenizing these items translates them into digital form, allowing them to be divided between multiple owners and making it easier to trade them.\" / \"RWA tokens don’t have any intrinsic value. Rather, they reflect the value of the item that they represent\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.def.02": {
+          "type": "definition",
+          "text": "ERC-3643 (T-REX) is a security token standard for compliant transfers: an ordinary transfer requires the receiver to be whitelisted and verified in an identity registry, using onchain identities, and the compliance contract to allow it.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-3643.md",
+            "passage": "\"The T-REX token is an institutional grade security token standard. This standard provides a library of interfaces for the management and compliant transfer of security tokens, using an automated onchain validator system leveraging onchain identities for eligibility checks.\" / \"The receiver **MUST** be whitelisted on the Identity Registry and verified\" / \"The transfer **MUST** respect all the rules of compliance defined in the Compliance smart contract (canTransfer needs to return TRUE)\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.def.03": {
+          "type": "definition",
+          "text": "ERC-4626 is a standard API for tokenized vaults representing shares of a single underlying ERC-20 token, with basic functions for depositing, withdrawing and reading balances.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md",
+            "passage": "\"The following standard allows for the implementation of a standard API for tokenized Vaults representing shares of a single underlying [EIP-20](./eip-20.md) token.\" / \"provides basic functionality for depositing and withdrawing tokens and reading balances.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.def.04": {
+          "type": "definition",
+          "text": "ERC-7540 extends ERC-4626 with asynchronous deposit and redemption Requests, because atomic deposits and redemptions do not suit systems with delays, such as real-world asset protocols.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7540.md",
+            "passage": "\"The following standard extends [ERC-4626](./eip-4626.md) by adding support for asynchronous deposit and redemption flows. The async flows are called Requests.\" / \"The standard is optimized for atomic deposits and redemptions up to a limit.\" / \"This limitation does not work well for any smart contract system with asynchronous actions or delays as a prerequisite for interfacing with the Vault (e.g. real-world asset protocols,\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.def.05": {
+          "type": "definition",
+          "text": "One challenge of RWAs is ensuring the connection between real-life objects and their digital representations; projects that supply proof of reserves, the guarantee that they legally own the objects backing the tokens, are a good sign. Another limitation is whether legal systems recognise token ownership as ownership of the real-life item.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md",
+            "passage": "\"One of the challenges of RWAs, at this early stage, involves ensuring the connection between real-life objects and their digital representations.\" / \"A green flag is when RWA projects supply investors with proof of reserves–the guarantee that they are the legal owners of the physical objects backing digital tokens.\" / \"Another limitation is whether token ownership is recognised by legal systems around the world. In other words, are smart contracts enforceable in a court of law, or can the holder of a RWA token claim ownership of the real-life item?\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.hist.01": {
+          "type": "history",
+          "text": "ERC-3643 (T-REX, Token for Regulated EXchanges) was created on 9 July 2021.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-3643.md",
+            "passage": "\"title: T-REX - Token for Regulated EXchanges\" / \"created: 2021-07-09\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.hist.02": {
+          "type": "history",
+          "text": "ERC-4626 (Tokenized Vaults) was created on 22 December 2021.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md",
+            "passage": "\"title: Tokenized Vaults\" / \"created: 2021-12-22\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.hist.03": {
+          "type": "history",
+          "text": "ERC-7540 (Asynchronous ERC-4626 Tokenized Vaults) was created on 18 October 2023.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7540.md",
+            "passage": "\"title: Asynchronous ERC-4626 Tokenized Vaults\" / \"created: 2023-10-18\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.hist.04": {
+          "type": "history",
+          "text": "Securitize, an Ethereum-based company that tokenizes traditional financial products, partnered with BlackRock in 2024 to launch a real-world asset fund.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md",
+            "passage": "\"the Ethereum-based company [Securitize](https://securitize.io/) specializes in tokenizing traditional financial products. In 2024, it partnered with BlackRock to launch a RWA fund.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "rw.cur.01": {
+          "type": "current",
+          "text": "ERC-3643 has the status Final.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-3643.md",
+            "passage": "\"status: Final\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "rw.cur.02": {
+          "type": "current",
+          "text": "ERC-4626 has the status Final.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md",
+            "passage": "\"status: Final\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "rw.cur.03": {
+          "type": "current",
+          "text": "ERC-7540 has the status Final.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7540.md",
+            "passage": "\"status: Final\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Ethereum पर टोकनाइज़्ड एसेट: ERC-3643, 4626 और 7540",
+        "description": "असल दुनिया के एसेट के टोकन (RWA) क्या हैं, रेगुलेटेड टोकन और वॉल्ट के Ethereum स्टैंडर्ड, जानने लायक सीमाएँ, और देखने लायक टॉक, तारीख के साथ।",
+        "claims": [
+          "rw.def.01",
+          "rw.def.02",
+          "rw.def.03",
+          "rw.def.04",
+          "rw.def.05"
+        ]
+      }
+    },
+    {
+      "file": "guides/interop.yaml",
+      "topic": "interop",
+      "path": "/topics/layer-2/interop",
+      "name": "ब्रिज और इंटरऑपरेबिलिटी",
+      "title": "ब्रिज Ethereum की चेन को कैसे जोड़ते हैं",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "ब्रिज दो ब्लॉकचेन को जोड़ता है, ताकि जानकारी और एसेट एक से दूसरी पर जा सकें। जैसे-जैसे चेन और Layer 2 नेटवर्क की संख्या बढ़ी है, उनके बीच एसेट भेजने की माँग भी बढ़ी है।",
+          "claims": [
+            "il.def.01"
+          ]
+        },
+        {
+          "text": "ब्रिज में फ़र्क इस बात का है कि आपको किस पर भरोसा करना पड़ता है। ट्रस्टेड ब्रिज एक केंद्रीय ऑपरेटर पर निर्भर होता है। ट्रस्टलेस ब्रिज smart contract पर चलता है: जिन चेन को वह जोड़ता है, उन पर किए जाने वाले भरोसे के अलावा इसमें किसी और भरोसे की ज़रूरत नहीं पड़ती।",
+          "claims": [
+            "il.def.02"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "better-mental-model-rollups-plasma-validating-mccorry",
+          "title": "Rollup, Plasma और वैलिडेटिंग ब्रिज के लिए एक बेहतर मानसिक मॉडल",
+          "speaker": "Patrick McCorry",
+          "event": "Devcon 6",
+          "recorded": "2022-10-11",
+          "why": "यह टॉक हर rollup को एक ब्रिज मानती है और सबसे अहम सवाल पूछती है: अगर सब कुछ ऑफ़लाइन हो जाए, तो क्या आप अपना पैसा फिर भी निकाल सकते हैं?",
+          "moments": [
+            {
+              "at": 387,
+              "label": "2014 का साइडचेन पेपर और दोतरफ़ा पेग"
+            },
+            {
+              "at": 1211,
+              "label": "ऑपरेटर गायब हो जाएँ तो पैसा कैसे निकालें"
+            }
+          ],
+          "note": "यह रिकॉर्डिंग अक्टूबर 2022 की है, जब rollup ब्लॉब में डेटा पोस्ट नहीं कर सकते थे (यह सुविधा 13 मार्च 2024 से लाइव है)। McCorry ने एक्सचेंज और ब्रिज की जिन नाकामियों का ज़िक्र किया है, वे 2022 और उससे पहले की हैं।",
+          "note_depends_on": [
+            "il.hist.01"
+          ]
+        },
+        {
+          "talk": "keynote-unifying-ethereum-through-intents-erc-7683-lambur",
+          "title": "इंटेंट और ERC-7683 के ज़रिए Ethereum को एकजुट करना",
+          "speaker": "Hart Lambur",
+          "event": "Devcon 7",
+          "recorded": "2024-11-13",
+          "why": "पारंपरिक ब्रिज धीमे क्यों हैं (वे मैसेज भेजने से पहले फ़ाइनैलिटी का इंतज़ार करते हैं), और इंटेंट में कोई और पहले पैसा कैसे पहुँचा देता है और सेटलमेंट बाद में होता है।",
+          "moments": [
+            {
+              "at": 348,
+              "label": "पारंपरिक ब्रिज की प्रक्रिया"
+            },
+            {
+              "at": 417,
+              "label": "इंटेंट कैसे काम करते हैं"
+            },
+            {
+              "at": 596,
+              "label": "ऑर्डर टिकट के रूप में ERC-7683"
+            }
+          ],
+          "note": "टॉक खुलकर Across के पक्ष में है, यानी उसी प्रोटोकॉल के जिसे यह पेश करती है। आँकड़े नवंबर 2024 के हैं। ERC-7683 अब भी ड्राफ़्ट है और उसके बाद इसे सॉल्वर के लिए बने इंटरफ़ेस के इर्द-गिर्द नए सिरे से डिज़ाइन किया गया है, इसलिए यह यहाँ बताए गए वर्शन से अलग है।",
+          "note_depends_on": [
+            "il.cur.01"
+          ]
+        },
+        {
+          "talk": "trustless-eil-bartek-kiepuszewski-interop-risk-framework-by",
+          "title": "इंटरऑप जोखिम का फ़्रेमवर्क",
+          "speaker": "Bartek Kiepuszewski",
+          "event": "trustless://, Devconnect Argentina 2025",
+          "recorded": "2025-11-18",
+          "why": "आज ब्रिज इस्तेमाल करते समय यूज़र असल में किस पर भरोसा करते हैं, इस पर L2BEAT के संस्थापक की राय, और इंटरऑप प्रोटोकॉल को उसी तरह रेटिंग देने की योजना जैसे L2BEAT rollup को देता है।",
+          "moments": [
+            {
+              "at": 134,
+              "label": "ऑपरेटर पर भरोसे से किसी पर भरोसा न करने तक"
+            },
+            {
+              "at": 1307,
+              "label": "Rollup रेटिंग के सबक इंटरऑप पर लागू करना"
+            }
+          ],
+          "note": "इस्तेमाल के आँकड़े और रेटिंग नवंबर 2025 के हैं।",
+          "note_depends_on": []
+        },
+        {
+          "talk": "updates-ethereum-interoperability-monnot",
+          "title": "Ethereum इंटरऑपरेबिलिटी पर अपडेट",
+          "speaker": "Barnabé Monnot",
+          "event": "EthCC[9]",
+          "recorded": "2026-03-31",
+          "why": "इंटरऑप पर Ethereum Foundation का काम एक ही टॉक में: तेज़ क्रॉस-चेन लिक्विडिटी का साझा बाज़ार, चेन बताने वाले ऐसे एड्रेस जिन्हें पढ़ना आसान हो, और जल्दी मिलने वाली पुष्टि।",
+          "moments": [
+            {
+              "at": 246,
+              "label": "Open Intents Framework"
+            },
+            {
+              "at": 565,
+              "label": "इंटरऑप एड्रेस"
+            },
+            {
+              "at": 774,
+              "label": "जल्दी पुष्टि का नियम"
+            }
+          ],
+          "note": "यह मार्च 2026 का अपडेट है, जब जल्दी पुष्टि का नियम असल इस्तेमाल के लिए तैयार नहीं था। Monnot ने जिन इंटरऑप एड्रेस के बारे में बताया है, वे ERC-7930 और ERC-7828 पर आधारित हैं। दोनों अब भी रिव्यू में हैं।",
+          "note_depends_on": [
+            "il.cur.02",
+            "il.cur.03"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03-13",
+          "text": "Dencun से ब्लॉब जुड़े, जहाँ rollup अपना डेटा ज़्यादा सस्ते में पोस्ट कर सकते हैं (EIP-4844)",
+          "claims": [
+            "il.hist.01"
+          ]
+        },
+        {
+          "date": "2024-04-11",
+          "text": "क्रॉस-चेन इंटेंट के स्टैंडर्ड ERC-7683 का प्रस्ताव आया",
+          "claims": [
+            "il.hist.02"
+          ]
+        },
+        {
+          "date": "2024-10-14",
+          "text": "क्रॉस-चेन मैसेज के साझा इंटरफ़ेस ERC-7786 का प्रस्ताव आया",
+          "claims": [
+            "il.hist.03"
+          ]
+        },
+        {
+          "date": "2025-02-02",
+          "text": "चेन बताने वाले एड्रेस के फ़ॉर्मैट ERC-7930 का प्रस्ताव आया",
+          "claims": [
+            "il.hist.04"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "ERC-7683",
+          "what": "क्रॉस-चेन इंटेंट",
+          "status": "ड्राफ़्ट",
+          "text": "इसमें अब भी बदलाव हो सकते हैं।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7683",
+          "claims": [
+            "il.cur.01"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "ERC-7930",
+          "what": "इंटरऑपरेबल एड्रेस",
+          "status": "रिव्यू",
+          "text": "अभी फ़ाइनल नहीं है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7930",
+          "claims": [
+            "il.cur.02"
+          ],
+          "status_en": "Review"
+        },
+        {
+          "name": "ERC-7828",
+          "what": "address@chain के रूप में इंटरऑपरेबल नाम",
+          "status": "रिव्यू",
+          "text": "अभी फ़ाइनल नहीं है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7828",
+          "claims": [
+            "il.cur.03"
+          ],
+          "status_en": "Review"
+        },
+        {
+          "name": "ERC-7786",
+          "what": "क्रॉस-चेन मैसेजिंग गेटवे",
+          "status": "फ़ाइनल",
+          "text": "यह स्टैंडर्ड पूरा हो चुका है। मैसेज पाने वाले कॉन्ट्रैक्ट को फिर भी हर गेटवे के पीछे के मैसेजिंग प्रोटोकॉल पर भरोसा करना पड़ता है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7786",
+          "claims": [
+            "il.cur.04"
+          ],
+          "status_en": "Final"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/bridges/",
+        "https://ethereum.org/ethereum-forks/",
+        "https://eips.ethereum.org/EIPS/eip-7683",
+        "https://eips.ethereum.org/EIPS/eip-7930",
+        "https://eips.ethereum.org/EIPS/eip-7828",
+        "https://eips.ethereum.org/EIPS/eip-7786"
+      ],
+      "claims": {
+        "il.def.01": {
+          "type": "definition",
+          "text": "A blockchain bridge connects two blockchain ecosystems, letting them communicate through the transfer of information and assets. As the number of blockchain protocols, including layer 2 networks, increases, so does the demand to move assets across chains.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/bridges/index.md",
+            "passage": "\"a blockchain bridge connects two blockchain ecosystems. Bridges facilitate communication between blockchains through the transfer of information and assets.\" / \"Web3 has evolved into an ecosystem of L1 blockchains and L2 scaling solutions\" / \"As the number of blockchain protocols increases, so does the demand to move assets across chains.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "il.def.02": {
+          "type": "definition",
+          "text": "Trusted bridges depend on a central entity or system, while trustless bridges operate using smart contracts and add no trust assumptions beyond those of the chains they connect.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/bridges/index.md",
+            "passage": "\"Trusted bridges depend upon a central entity or system for their operations.\" / \"Trustless bridges operate using smart contracts and algorithms.\" / \"trustless bridges are trust-minimized and don’t make new trust assumptions beyond those of the underlying domains.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "il.hist.01": {
+          "type": "history",
+          "text": "EIP-4844 went live on mainnet with Dencun on 13 March 2024 (epoch 269568). It introduced data blobs that let rollups post data to Mainnet for a short period at lower cost.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-7569.md",
+            "passage": "EIP-7569 includes EIP-4844; Mainnet epoch 269568, timestamp 1710338135. ethereum.org: \"This is achieved through the introduction of data \"blobs\" which enables rollups to post data to Mainnet for a short period of time.\"",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/ethereum-forks/index.md"
+            ]
+          },
+          "as_of": "2024-03-13",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "il.hist.02": {
+          "type": "history",
+          "text": "ERC-7683 (Cross Chain Intents) was created on 11 April 2024.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7683.md",
+            "passage": "title: Cross Chain Intents; created: 2024-04-11"
+          },
+          "as_of": "2024-04-11",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "il.hist.03": {
+          "type": "history",
+          "text": "ERC-7786 (Cross-Chain Messaging Gateway) was created on 14 October 2024.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7786.md",
+            "passage": "title: Cross-Chain Messaging Gateway; created: 2024-10-14"
+          },
+          "as_of": "2024-10-14",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "il.hist.04": {
+          "type": "history",
+          "text": "ERC-7930 (Interoperable Addresses) was created on 2 February 2025.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7930.md",
+            "passage": "title: Interoperable Addresses; created: 2025-02-02"
+          },
+          "as_of": "2025-02-02",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "il.cur.01": {
+          "type": "current",
+          "text": "As of 23 December 2026, ERC-7683 (Cross Chain Intents) is a Draft. It now defines a solver-facing interface for intent protocols; an earlier draft standardized a broader part of the order lifecycle, including how orders were encoded.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7683.md",
+            "passage": "'status: Draft'; \"This ERC defines a solver-facing interface for intent protocols.\" / \"Previous Draft: An earlier draft of this ERC standardized a broader portion of the order lifecycle: How orders are encoded\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "il.cur.02": {
+          "type": "current",
+          "text": "As of 23 December 2026, ERC-7930 (Interoperable Addresses) is in Review.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7930.md",
+            "passage": "status: Review"
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "il.cur.03": {
+          "type": "current",
+          "text": "As of 23 December 2026, ERC-7828 (Interoperable Names), which defines chain-specific names of the form address@chain, is in Review.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7828.md",
+            "passage": "'status: Review'; \"This proposal defines an Interoperable Name, a chain-specific address format with the structure <address>@<chain>#<checksum>.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "il.cur.04": {
+          "type": "current",
+          "text": "As of 23 December 2026, ERC-7786 (Cross-Chain Messaging Gateway), an interface for contracts to send data through cross-chain messaging protocols, is Final. A receiving contract must only accept messages from a gateway whose underlying messaging protocol it trusts.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-7786.md",
+            "passage": "'status: Final'; \"This proposal describes an interface, and the corresponding workflow, for smart contracts to send arbitrary data through cross-chain messaging protocols.\" / \"The recipient MUST validate that the caller of this function is a known gateway, i.e., one whose underlying cross-chain messaging protocol it trusts.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Ethereum ब्रिज और इंटरऑपरेबिलिटी क्या हैं, आसान भाषा में",
+        "description": "ब्रिज Layer 2 समेत अलग-अलग ब्लॉकचेन को कैसे जोड़ते हैं, ट्रस्टेड और ट्रस्टलेस डिज़ाइन का फ़र्क, 2024 और 2025 के तीन क्रॉस-चेन ERC, और तारीख वाली टॉक।",
+        "claims": [
+          "il.def.01",
+          "il.def.02",
+          "il.hist.02",
+          "il.hist.03",
+          "il.hist.04"
+        ]
+      }
+    },
+    {
+      "file": "guides/l1-scaling.yaml",
+      "topic": "l1-scaling",
+      "path": "/topics/protocol/l1-scaling",
+      "name": "L1 स्केलिंग",
+      "title": "Ethereum की बेस लेयर की क्षमता कैसे बढ़ती है",
+      "checked": "2026-12-21",
+      "intro": [
+        {
+          "text": "L1 स्केलिंग का मतलब है Ethereum की बेस लेयर की अपनी क्षमता बढ़ाना, न कि काम को rollup पर भेजना। विकेंद्रीकरण के लिए बेहद ज़रूरी है कि मामूली हार्डवेयर पर भी नोड चलाया जा सके। और आज बेस लेयर ज़्यादा काम तभी कर सकती है जब उस हार्डवेयर पर बोझ बढ़ाया जाए।",
+          "claims": [
+            "l1.def.01"
+          ]
+        },
+        {
+          "text": "Gas लिमिट कोई एक पक्ष तय नहीं करता। हर ब्लॉक और उससे पिछले ब्लॉक की लिमिट में फ़र्क 1/1024 से कम होना चाहिए, इसलिए ब्लॉक प्रोड्यूसर इसे कदम-दर-कदम बदलते हैं। स्टेटलेसनेस लंबी अवधि का विचार है: नोड Ethereum की पूरी स्टेट, यानी सभी अकाउंट और कॉन्ट्रैक्ट का मौजूदा डेटा, रखे बिना ही ब्लॉक जाँच लें। ऐसा या तो ब्लॉक प्रोड्यूसर को छोड़कर बाकी सभी नोड करें (“वीक”, यानी कमज़ोर रूप), या हर नोड (“स्ट्रॉन्ग”, यानी मज़बूत रूप)।",
+          "claims": [
+            "l1.def.02",
+            "l1.def.03"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "gas-limit-block-execution-by-marekm25-devcon-sea",
+          "title": "Gas लिमिट और ब्लॉक एक्ज़ीक्यूशन",
+          "speaker": "Marek Moraczyński",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "Gas लिमिट असल में किसके हाथ में है, और इसे बढ़ाना बस एक नॉब घुमाना नहीं, बल्कि कुछ पाने के लिए कुछ छोड़ना क्यों है: Nethermind क्लाइंट के एक डेवलपर से जानें।",
+          "moments": [
+            {
+              "at": 175,
+              "label": "वैलिडेटर का वोट, हर ब्लॉक पर 1/1024"
+            },
+            {
+              "at": 262,
+              "label": "आखिरी फ़ैसला बिल्डर का"
+            }
+          ],
+          "note": "रिकॉर्डिंग के समय लिमिट 30 मिलियन (3 करोड़) थी।",
+          "note_depends_on": []
+        },
+        {
+          "talk": "30m-300m-engineering-behind-ethereums-gas-limit-wahrstatter",
+          "title": "30M से 300M तक: gas लिमिट की छलाँग के पीछे की इंजीनियरिंग",
+          "speaker": "Toni Wahrstätter",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "why": "लिमिट 30 से 36 और फिर 60 मिलियन तक कैसे पहुँची, और कुछ बढ़ोतरियाँ बीच में क्यों अटक गईं।",
+          "moments": [
+            {
+              "at": 261,
+              "label": "39M के बाद आई दिक्कतें"
+            },
+            {
+              "at": 374,
+              "label": "क्लाइंट की डिफ़ॉल्ट लिमिट 60M"
+            },
+            {
+              "at": 566,
+              "label": "अगले अपग्रेड के बड़े बदलाव"
+            }
+          ],
+          "note": "“आज हम कहाँ हैं” का मतलब अप्रैल 2026 है। 21 दिसंबर 2026 तक भी Glamsterdam मेननेट पर नहीं पहुँचा था।",
+          "note_depends_on": [
+            "l1.cur.03"
+          ]
+        },
+        {
+          "talk": "gigagas-l1-drake",
+          "title": "गीगागैस L1",
+          "speaker": "Justin Drake",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "योजना का सबसे महत्वाकांक्षी रूप: ज़ीरो-नॉलेज प्रूफ़ से जाँची जाने वाली बेस लेयर, जो हर सेकंड एक गीगागैस प्रोसेस करे।",
+          "moments": [
+            {
+              "at": 7,
+              "label": "गीगागैस का लक्ष्य"
+            },
+            {
+              "at": 77,
+              "label": "हर साल क्षमता तीन गुना करना"
+            },
+            {
+              "at": 244,
+              "label": "रियल-टाइम प्रूविंग"
+            }
+          ],
+          "note": "यह एक विज़न है, शेड्यूल नहीं। 2:00 पर वक्ता ने अपने-आप बढ़ोतरी वाले जिस प्रस्ताव का ज़िक्र किया है, वह तब से ठप पड़ा है।",
+          "note_depends_on": [
+            "l1.cur.02"
+          ]
+        },
+        {
+          "talk": "completing-circle-transitioning-verkle-binary-trees-ballet",
+          "title": "घूमकर वापस वहीं: Verkle से बाइनरी ट्री तक",
+          "speaker": "Guillaume Ballet",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "Verkle पर बरसों के काम के बाद स्टेट ट्री की योजना क्यों बदली, यह Geth के एक डेवलपर ने समझाया है। स्टेटलेसनेस को समझने की पृष्ठभूमि यही है।",
+          "moments": [
+            {
+              "at": 0,
+              "label": "Verkle को छोड़ना"
+            },
+            {
+              "at": 87,
+              "label": "प्रूफ़ के लिए बाइनरी ट्री क्यों ठीक हैं"
+            }
+          ],
+          "note": "यह 2025 के मध्य में दिशा बदलने का रिकॉर्ड है। बाइनरी ट्री के प्रस्ताव अब भी ड्राफ़्ट हैं।",
+          "note_depends_on": [
+            "l1.cur.01"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-12-03",
+          "text": "Fusaka ने एक ट्रांज़ैक्शन की सीमा 1,67,77,216 gas तय की; क्लाइंट से ब्लॉक की डिफ़ॉल्ट लिमिट 60M रखने को कहा गया",
+          "claims": [
+            "l1.hist.01"
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "text": "Sepolia टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ",
+          "claims": [
+            "l1.cur.03"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "text": "Hoodi टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ",
+          "claims": [
+            "l1.cur.03"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "upcoming": true,
+          "text": "मेननेट पर Glamsterdam के लिए तय तारीख",
+          "claims": [
+            "l1.cur.04"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "Glamsterdam",
+          "what": "अगला नेटवर्क अपग्रेड",
+          "status": "शेड्यूल में",
+          "text": "इसमें प्रोटोकॉल में शामिल प्रपोज़र-बिल्डर सेपरेशन (EIP-7732) और ब्लॉक-लेवल एक्सेस लिस्ट (EIP-7928) आएँगी। एक्सेस लिस्ट से क्लाइंट एक ब्लॉक के ट्रांज़ैक्शन समानांतर जाँच सकते हैं।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7773",
+          "claims": [
+            "l1.cur.03",
+            "l1.cur.04"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "EIP-8261",
+          "what": "Gas लिमिट का प्रकाशित शेड्यूल",
+          "status": "अंतिम रिव्यू",
+          "text": "इससे कंसेंसस क्लाइंट अपनी डिफ़ॉल्ट gas लिमिट एक ऐसे शेड्यूल से ले सकते हैं जिसे अपनाना ज़रूरी नहीं है। कंसेंसस का कोई नियम नहीं बदलता।",
+          "link": "https://eips.ethereum.org/EIPS/eip-8261",
+          "claims": [
+            "l1.cur.06"
+          ],
+          "status_en": "Last call"
+        },
+        {
+          "name": "EIP-8297",
+          "what": "हिस्सों में बँटा बाइनरी स्टेट ट्री",
+          "status": "ड्राफ़्ट",
+          "text": "ethereum.org के मुताबिक स्टेट ट्री का मौजूदा प्रस्ताव यही है। Verkle ट्री (EIP-6800) ठप पड़े हैं।",
+          "link": "https://eips.ethereum.org/EIPS/eip-8297",
+          "claims": [
+            "l1.cur.01"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "EIP-7938",
+          "what": "Gas लिमिट की अपने-आप एक्सपोनेंशियल बढ़ोतरी",
+          "status": "ठप",
+          "text": "अब आगे नहीं बढ़ रहा।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7938",
+          "claims": [
+            "l1.cur.02"
+          ],
+          "status_en": "Stagnant"
+        }
+      ],
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-1559",
+        "https://eips.ethereum.org/EIPS/eip-7607",
+        "https://eips.ethereum.org/EIPS/eip-7825",
+        "https://eips.ethereum.org/EIPS/eip-7935",
+        "https://eips.ethereum.org/EIPS/eip-7773",
+        "https://eips.ethereum.org/EIPS/eip-8261",
+        "https://eips.ethereum.org/EIPS/eip-8297",
+        "https://eips.ethereum.org/EIPS/eip-6800",
+        "https://eips.ethereum.org/EIPS/eip-7938",
+        "https://ethereum.org/roadmap/statelessness/"
+      ],
+      "claims": {
+        "l1.def.01": {
+          "type": "definition",
+          "text": "Being able to run an Ethereum node on modest hardware is critical for decentralization, and the amount Mainnet can process is limited without raising hardware requirements.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/651c0c202970/public/content/roadmap/statelessness/index.md",
+            "passage": "Intro: \"The ability to run Ethereum nodes on modest hardware is critical for true decentralization.\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.def.02": {
+          "type": "definition",
+          "text": "Each block's gas limit must differ from its parent's by less than 1/1024 of the parent's limit, so block producers can only move it gradually toward the value they prefer.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-1559.md",
+            "passage": "assert block.gas_limit < parent_gas_limit + parent_gas_limit // 1024 ... assert block.gas_limit > parent_gas_limit - parent_gas_limit // 1024"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.def.03": {
+          "type": "definition",
+          "text": "Statelessness means nodes could verify blocks without keeping the full state locally: weak statelessness needs only block producers to hold it, strong statelessness needs no node to.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/651c0c202970/public/content/roadmap/statelessness/index.md",
+            "passage": "\"Weak statelessness: only block producers need access to full state data… Strong statelessness: no nodes need access to the full state data.\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.hist.01": {
+          "type": "history",
+          "text": "Fusaka went live on mainnet on 3 December 2025 at 21:49:11 UTC. It added a per-transaction gas cap of 2^24 (16,777,216) gas (EIP-7825), and EIP-7935, listed alongside it, recommended that execution clients default to a 60M block gas limit.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7607.md",
+            "passage": "EIP-7607 Activation Mainnet 2025-12-03 21:49:11; EIP-7825 \"16,777,216 (2^24)\"; EIP-7935 \"This should be significantly increased to 60M by the time Fusaka is released by execution layer clients updating their default configurations\""
+          },
+          "as_of": "2025-12-03",
+          "checked": "2026-12-21",
+          "next_review": "2027-06-19",
+          "status": "verified"
+        },
+        "l1.cur.01": {
+          "type": "current",
+          "text": "As of 21 December 2026, the Verkle-tree proposal (EIP-6800) is Stagnant. ethereum.org names a partitioned binary tree (EIP-8297, Draft, created June 2026) as the current state-tree proposal; it is related to the earlier unified binary tree draft (EIP-7864).",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/651c0c202970/public/content/roadmap/statelessness/index.md",
+            "passage": "\"The current proposal is a partitioned binary tree (EIP-8297), which replaced an earlier Verkle tree design.\" EIP-8297 status Draft, references EIP-7864; EIP-6800 status Stagnant"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.02": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-7938 (an automatic exponential gas-limit schedule) is Stagnant.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7938.md",
+            "passage": "status: Stagnant"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.03": {
+          "type": "current",
+          "text": "As of 21 December 2026, the Glamsterdam upgrade lists enshrined proposer-builder separation (EIP-7732) and block-level access lists (EIP-7928) among its scheduled changes. Its meta EIP records test-network activation times for Sepolia (6 October 2026) and Hoodi (15 December 2026) and leaves the mainnet row blank; the consensus-specs mainnet config sets the fork for 26 January 2027.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7773.md",
+            "passage": "EIPs Scheduled for Inclusion (7732, 7928); Activation: Sepolia 2026-10-06 13:53:36 UTC, Hoodi 2026-12-15 19:12:24 UTC, Mainnet empty; status Last Call"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.04": {
+          "type": "current",
+          "text": "As of 21 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for 26 January 2027, and Forkcast lists the upgrade as upcoming; it is not live yet.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/518f3954360f/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/d441d7fa688f/src/data/upgrades.ts"
+            ],
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming, Jan 26, 2027"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "l1.cur.05": {
+          "type": "current",
+          "text": "Current mainnet block gas limit value.",
+          "status": "held",
+          "reason": "No primary source states this value."
+        },
+        "l1.cur.06": {
+          "type": "current",
+          "text": "As of 21 December 2026, EIP-8261 (Last Call, Informational) recommends that, from Glamsterdam's consensus fork (Gloas), consensus-layer clients may take their default gas limit from an optional published schedule. It changes no consensus rule.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8261.md",
+            "passage": "\"recommends that, starting with Gloas, consensus layer clients source their gas limit preference from an optional GAS_LIMIT_SCHEDULE field… No consensus rules are changed\""
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-21",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Ethereum Layer 1 स्केलिंग: gas लिमिट और स्टेटलेसनेस",
+        "description": "Ethereum की बेस लेयर धीरे-धीरे क्यों बढ़ती है: ब्लॉक की gas लिमिट, दिसंबर 2025 में Fusaka के बदलाव, स्टेटलेस नोड कैसे काम कर सकते हैं, और तारीख वाली टॉक।",
+        "claims": [
+          "l1.def.01",
+          "l1.def.02",
+          "l1.def.03",
+          "l1.hist.01"
+        ]
+      }
+    },
+    {
+      "file": "guides/lending.yaml",
+      "topic": "lending",
+      "path": "/topics/defi/lending",
+      "name": "लेंडिंग और बॉरोइंग",
+      "title": "DeFi में कर्ज़ देना और लेना कैसे काम करता है",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "विकेंद्रीकृत लेंडिंग मुख्य रूप से दो तरह की होती है। पीयर-टू-पीयर में कर्ज़ लेने वाला किसी एक तय कर्ज़ देने वाले से कर्ज़ लेता है। पूल वाली लेंडिंग में कर्ज़ देने वाले अपना पैसा एक पूल में डालते हैं और कर्ज़ लेने वाले उसी पूल से लेते हैं। किसी भी पक्ष को अपनी पहचान नहीं बतानी पड़ती। इसके बदले कर्ज़ लेने वाला कोलैटरल, यानी गिरवी, रखता है। कर्ज़ न चुकाने पर वह अपने-आप कर्ज़ देने वाले को मिल जाता है, इसलिए क्रेडिट जाँच की ज़रूरत नहीं पड़ती।",
+          "claims": [
+            "ln.def.01",
+            "ln.def.02"
+          ]
+        },
+        {
+          "text": "कर्ज़ देने वाले ब्याज कमा सकते हैं। ethereum.org के उदाहरण में, Aave को Dai उधार देने पर आपको aDai मिलता है। यह टोकन आपके दिए हुए कर्ज़ को दर्शाता है, और इसका बैलेंस ब्याज दर के हिसाब से बढ़ता जाता है।",
+          "claims": [
+            "ln.def.06"
+          ]
+        },
+        {
+          "text": "कर्ज़ लेने वाले अपने जमा किए कोलैटरल की कीमत के एक तय हिस्से तक ही कर्ज़ ले सकते हैं, और यह हिस्सा प्रोटोकॉल तय करता है। अगर कीमतें बदलने से कर्ज़ कोलैटरल के मुकाबले बहुत बड़ा हो जाए, तो प्रोटोकॉल आम तौर पर किसी को भी कोलैटरल का लिक्विडेशन करने देता है, यानी उससे कर्ज़ देने वालों का पैसा चुकाने देता है। कर्ज़ लेने वाले को आम तौर पर लिक्विडेशन फ़ीस देनी पड़ती है। इसका एक हिस्सा लिक्विडेशन करने वाले को मिलता है, इसलिए सर्चर में सबसे पहले पहुँचने की होड़ रहती है।",
+          "claims": [
+            "ln.def.03",
+            "ln.def.04"
+          ]
+        },
+        {
+          "text": "फ़्लैश लोन कर्ज़ का ज़्यादा प्रयोगात्मक रूप है, जिसमें कोलैटरल नहीं चाहिए। पैसा एक ही ट्रांज़ैक्शन में उधार लिया और लौटाया जाता है। अगर वह लौटाया न जा सके, तो पूरा ट्रांज़ैक्शन पलट जाता है, मानो कुछ हुआ ही न हो।",
+          "claims": [
+            "ln.def.05"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "deep-dive-into-defi-liquidations-yurov",
+          "title": "DeFi लिक्विडेशन की गहराई से पड़ताल",
+          "speaker": "Viktor Yurov",
+          "event": "DeFi Security Summit 2024",
+          "recorded": "2024-11-08",
+          "why": "लेंडिंग प्रोटोकॉल लिक्विडेशन कैसे संभालते हैं, इस पर एक सिक्योरिटी रिसर्चर की तुलना: आंशिक और सॉफ़्ट लिक्विडेशन से लेकर टिक पर आधारित डिज़ाइन तक, और यह भी कि बाज़ार ढहने पर डूबा कर्ज़ क्यों बढ़ता है।",
+          "moments": [
+            {
+              "at": 90,
+              "label": "बाज़ार ढहने पर डूबा कर्ज़ कैसे बढ़ता है"
+            },
+            {
+              "at": 369,
+              "label": "Aave: आंशिक लिक्विडेशन और क्या चुकाना है, यह चुनना"
+            },
+            {
+              "at": 425,
+              "label": "बैंड में बँटा सॉफ़्ट लिक्विडेशन"
+            }
+          ],
+          "note": "MixBytes नाम की smart contract ऑडिट फ़र्म के एक सीनियर ऑडिटर का छोटा परिचय। प्रोटोकॉल की जानकारी रिकॉर्डिंग के समय की है।"
+        },
+        {
+          "talk": "how-soft-liquidation-works-curve-lending-krung",
+          "title": "Curve लेंडिंग में सॉफ़्ट लिक्विडेशन कैसे काम करता है",
+          "speaker": "Martin Krung",
+          "event": "EthCC[7]",
+          "recorded": "2024-07-08",
+          "why": "लेंडिंग का ऐसा डिज़ाइन जो सारा कोलैटरल एक साथ नहीं बेचता, बल्कि कीमत गिरने पर धीरे-धीरे बेचता है और संभलने पर वापस खरीदता है। टॉक यह भी दिखाती है कि इसमें कर्ज़ लेने वाले को क्या नुकसान हो सकता है।",
+          "moments": [
+            {
+              "at": 250,
+              "label": "यह विचार कहाँ से आया"
+            },
+            {
+              "at": 731,
+              "label": "कीमत के साथ बेचना और वापस खरीदना"
+            },
+            {
+              "at": 1125,
+              "label": "हार्ड लिक्विडेशन फिर भी कब होता है"
+            }
+          ],
+          "note": "वक्ता Curve में योगदान देते हैं और उनके मुताबिक उन्होंने Curve को लिक्विडिटी भी दी है और उसका एयरड्रॉप भी पाया है। यानी यह एक प्रोटोकॉल का डिज़ाइन है, भीतर के नज़रिए से।"
+        },
+        {
+          "talk": "not-monolithic-not-modular-but-aggregated-morpho-frambot",
+          "title": "साझा, अलग-थलग और एग्रीगेटेड लेंडिंग",
+          "speaker": "Paul Frambot",
+          "event": "EthCC[7]",
+          "recorded": "2024-07-08",
+          "why": "बड़े साझा लेंडिंग पूल की तुलना अलग-अलग पूल और सिर्फ़ एक जोड़ी वाले सादे बाज़ारों से। साथ में, इन बाज़ारों पर कर्ज़ देने वालों के लिए बने वॉल्ट की जानकारी।",
+          "moments": [
+            {
+              "at": 162,
+              "label": "साझा पूल किस काम में अच्छे हैं"
+            },
+            {
+              "at": 565,
+              "label": "एक जोड़ी वाले बाज़ार, बुनियादी ईंटों की तरह"
+            },
+            {
+              "at": 755,
+              "label": "कर्ज़ देने वालों के वॉल्ट"
+            }
+          ],
+          "note": "वक्ता Morpho बनाने वाली कंपनी Morpho Labs के CEO हैं, इसलिए यह उसी के डिज़ाइन के पक्ष में दलील है।"
+        },
+        {
+          "talk": "aave-v4-beyond-bringing-capital-markets-onchain-frangella",
+          "title": "Aave V4 और उसका हब-एंड-स्पोक डिज़ाइन",
+          "speaker": "Emilio Frangella",
+          "event": "EthCC[9]",
+          "recorded": "2026-03-31",
+          "why": "Aave Labs के इंजीनियरिंग के सीनियर वाइस प्रेसिडेंट ने V4 का डिज़ाइन समझाया है: कई स्पोक को सेवा देता एक लिक्विडिटी हब और डच नीलामी से लिक्विडेशन। साथ ही, कस्टोडियन के पास रखे एसेट के लिए एक संभावित स्पोक का खाका।",
+          "moments": [
+            {
+              "at": 179,
+              "label": "एक हब, कई स्पोक"
+            },
+            {
+              "at": 411,
+              "label": "डच नीलामी से लिक्विडेशन"
+            },
+            {
+              "at": 590,
+              "label": "कस्टडी में रखे एसेट के लिए प्रस्तावित स्पोक"
+            }
+          ],
+          "note": "वक्ता V4 बनाने वाली Aave Labs में काम करते हैं। V4 तब हाल ही में रिलीज़ हुआ था; कस्टोडियन और फ़िक्स्ड-रेट वाले स्पोक तब तक योजना ही थे। हो सकता है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ बदल गई हों।"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/defi/",
+        "https://ethereum.org/developers/docs/mev/"
+      ],
+      "claims": {
+        "ln.def.01": {
+          "type": "definition",
+          "text": "Decentralized borrowing comes in two main varieties: peer-to-peer, where a borrower borrows directly from a specific lender, and pool-based, where lenders provide funds to a pool that borrowers can borrow from.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"Borrowing money from decentralized providers comes in two main varieties.\" / \"Peer-to-peer, meaning a borrower will borrow directly from a specific lender.\" / \"Pool-based where lenders provide funds (liquidity) to a pool that borrowers can borrow from.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ln.def.02": {
+          "type": "definition",
+          "text": "Decentralized lending works without either party having to identify themselves. Instead, the borrower must put up collateral that the lender will automatically receive if the loan is not repaid, which allows borrowing without credit checks.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"Decentralized lending works without either party having to identify themselves. Instead, the borrower must put up collateral that the lender will automatically receive if their loan is not repaid.\" / \"This allows you to borrow money without credit checks or handing over private information.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ln.def.03": {
+          "type": "definition",
+          "text": "Lending protocols let users borrow up to a percentage of their deposited collateral, set by the protocol. If the borrowed value grows past that percentage, the protocol typically lets anyone liquidate the collateral to pay off the lenders, and the borrower usually pays a liquidation fee, some of which goes to the liquidator.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"up to a certain percentage of their deposited collateral.\" / \"The protocol determines the exact borrowing power percentage.\" / \"If, due to market fluctuations, the value of borrowed assets exceeds say, 30% of the value of their collateral (again, the exact percentage is determined by the protocol), the protocol typically allows anyone to liquidate the collateral, instantly paying off the lenders\" / \"If liquidated, the borrower usually has to pay a hefty liquidation fee, some of which goes to the liquidator\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ln.def.04": {
+          "type": "definition",
+          "text": "Searchers compete to find borrowers who can be liquidated and to be first to submit the liquidation and collect the fee.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"Searchers compete to parse blockchain data as fast as possible to determine which borrowers can be liquidated and be the first to submit a liquidation transaction and collect the liquidation fee for themselves.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ln.def.05": {
+          "type": "definition",
+          "text": "Flash loans are a more experimental form of decentralized lending that let you borrow without collateral. The loan is taken out and paid back within the same transaction, and if it cannot be paid back, the transaction reverts as if nothing happened.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"Flash loans are a more experimental form of decentralized lending that let you borrow without collateral or providing any personal information.\" / \"It works on the basis that the loan is taken out and paid back within the same transaction. If it can't be paid back, the transaction reverts as if nothing ever happened.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "ln.def.06": {
+          "type": "definition",
+          "text": "You can earn interest by lending crypto. For example, lending Dai to Aave gives you aDai, a token that represents your loaned Dai, and its balance increases based on the interest rate.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"You can earn interest on your crypto by lending it\" / \"You lend your 100 Dai, a [stablecoin](/stablecoins/), to a product like Aave.\" / \"You receive 100 Aave Dai (aDai) which is a token that represents your loaned Dai.\" / \"Your aDai will increase based on the interest rates\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "DeFi लेंडिंग: कोलैटरल, लिक्विडेशन और फ़्लैश लोन",
+        "description": "Ethereum पर कर्ज़ लेना-देना कैसे काम करता है: पूल, कोलैटरल, लिक्विडेशन, फ़्लैश लोन, कर्ज़ देने वालों का ब्याज, और लेंडिंग डिज़ाइन पर तारीख वाली टॉक।",
+        "claims": [
+          "ln.def.01",
+          "ln.def.02",
+          "ln.def.03",
+          "ln.def.05",
+          "ln.def.06"
+        ]
+      },
+      "timeline": [],
+      "status": []
+    },
+    {
+      "file": "guides/mev.yaml",
+      "topic": "mev",
+      "path": "/topics/protocol/mev",
+      "name": "MEV",
+      "title": "Ethereum पर MEV कैसे काम करता है",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "मैक्सिमल एक्सट्रैक्टेबल वैल्यू (MEV) वह वैल्यू है जो ब्लॉक बनाते समय सामान्य ब्लॉक रिवॉर्ड और gas फ़ीस के ऊपर निकाली जा सकती है। यह इस चुनाव से निकलती है कि ब्लॉक में कौन-से ट्रांज़ैक्शन रखे जाएँ, कौन-से छोड़े जाएँ और उनका क्रम क्या हो। प्रूफ़-ऑफ़-वर्क के दिनों में इसे पहले “माइनर एक्सट्रैक्टेबल वैल्यू” कहा जाता था; The Merge के बाद से यह भूमिका वैलिडेटर के पास है।",
+          "claims": [
+            "mev.def.01",
+            "mev.def.02"
+          ]
+        },
+        {
+          "text": "असल में इसका बड़ा हिस्सा स्वतंत्र “सर्चर” ले जाते हैं, जो मौके ढूँढने के लिए बॉट चलाते हैं। फिर भी वैलिडेटर को एक हिस्सा मिलता है, क्योंकि सर्चर अपने ट्रांज़ैक्शन शामिल करवाने के लिए ऊँची gas फ़ीस देते हैं।",
+          "claims": [
+            "mev.def.03"
+          ]
+        },
+        {
+          "text": "इसके सबसे जाने-माने रूप हैं विकेंद्रीकृत एक्सचेंज के बीच आर्बिट्राज, लेंडिंग प्रोटोकॉल पर लिक्विडेशन, और सैंडविच ट्रेड, जिसमें सर्चर किसी बड़े ट्रेड से ठीक पहले खरीदता है और ठीक बाद बेच देता है। कुछ MEV फ़ायदेमंद है: आर्बिट्राज से कीमतें सही रहती हैं, और जल्दी लिक्विडेशन होने से कर्ज़ देने वालों का पैसा नहीं डूबता। कुछ नुकसान करता है: सैंडविच का शिकार हुए लोगों को खराब कीमत मिलती है। और अगर किसी ब्लॉक में MEV उसके ब्लॉक रिवॉर्ड से बहुत ज़्यादा हो, तो उसे हथियाने के लिए वैलिडेटर चेन को रीऑर्ग करने, यानी पहले बने ब्लॉक बदलने, के लालच में आ सकते हैं।",
+          "claims": [
+            "mev.def.04",
+            "mev.def.05",
+            "mev.def.06",
+            "mev.def.07"
+          ]
+        },
+        {
+          "text": "प्रपोज़र-बिल्डर सेपरेशन इस काम को दो हिस्सों में बाँटता है: इसी काम में माहिर बिल्डर ब्लॉक तैयार करते हैं और उन्हें शामिल करवाने के लिए बोली लगाते हैं, और प्रपोज़र सबसे ऊँची बोली चुनता है। आज यह काम प्रोटोकॉल के बाहर MEV-Boost से होता है। बीच में रिले होते हैं, जो बिल्डर के ब्लॉक जाँचते हैं और प्रपोज़र के साइन करने तक उसे सिर्फ़ हेडर दिखाते हैं।",
+          "claims": [
+            "mev.def.08",
+            "mev.def.09"
+          ]
+        },
+        {
+          "text": "EIP-7732, यानी प्रोटोकॉल में शामिल प्रपोज़र-बिल्डर सेपरेशन (ePBS), इस व्यवस्था को प्रोटोकॉल के भीतर ले आता है। बिल्डर stake रखने वाले भागीदार बन जाते हैं, जिनकी अपनी रजिस्ट्री होती है। ब्लॉक में बिल्डर का साइन किया हुआ कमिटमेंट होता है कि वह अपना पेलोड बाद में ज़ाहिर करेगा, और उस बिचौलिये की ज़रूरत नहीं रहती जिस पर भरोसा करना पड़ता था।",
+          "claims": [
+            "mev.def.10"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "can-we-fix-mev-burian",
+          "title": "MEV कहाँ से आता है और इसे कैसे ठीक किया जा सकता है",
+          "speaker": "Jonah Burian",
+          "event": "Devcon 7",
+          "recorded": "2024-11-15",
+          "why": "MEV की जड़ प्रपोज़र के उस एकाधिकार में है जिससे वह ट्रांज़ैक्शन चुनता और क्रम में लगाता है। टॉक यहीं से चलकर प्रस्तावित हलों को दो खेमों में बाँटती है: एकाधिकार बेच दो, या कई प्रपोज़र रखकर उसे तोड़ दो।",
+          "moments": [
+            {
+              "at": 86,
+              "label": "वैल्यू आखिर में किसे मिलती है"
+            },
+            {
+              "at": 215,
+              "label": "MEV क्रम तय करने के एकाधिकार से आता है"
+            },
+            {
+              "at": 431,
+              "label": "एकाधिकार बिल्डर को बेचना"
+            },
+            {
+              "at": 851,
+              "label": "ज़्यादा प्रपोज़र से उसे तोड़ना"
+            }
+          ],
+          "note": "वक्ता ने अपना परिचय Blockchain Capital के रिसर्चर और निवेशक के रूप में दिया है। यह रिसर्च का जायज़ा है: इनमें से कई डिज़ाइन उस समय प्रस्ताव के स्तर पर ही थे।"
+        },
+        {
+          "talk": "who-wins-ethereum-block-building-auctions-why-oz-sui",
+          "title": "ब्लॉक बनाने की नीलामी कौन जीतता है, और क्यों",
+          "speaker": "Burak Öz, Danning Sui",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "बिल्डर बाज़ार का डेटा: ज़्यादातर ब्लॉक गिने-चुने बिल्डर कैसे बनाने लगे, जीत एक्सक्लूसिव ऑर्डर फ़्लो से क्यों तय होती है, और ट्रांज़ैक्शन पब्लिक मेमपूल से कैसे दूर होते गए।",
+          "moments": [
+            {
+              "at": 219,
+              "label": "बिल्डर बाज़ार में हिस्सेदारी कैसे जीतते हैं"
+            },
+            {
+              "at": 351,
+              "label": "एक्सक्लूसिव ऑर्डर फ़्लो"
+            },
+            {
+              "at": 566,
+              "label": "लेटेंसी और बोली रद्द करना"
+            },
+            {
+              "at": 652,
+              "label": "प्राइवेट ऑर्डर फ़्लो की ओर रुख"
+            }
+          ],
+          "note": "दोनों वक्ताओं ने बताया है कि वे Flashbots में काम करते हैं, जो एक रिले चलाता है और ब्लॉक बनाने का सॉफ़्टवेयर बनाता है। बाज़ार के आँकड़े रिकॉर्डिंग के समय के हैं।"
+        },
+        {
+          "talk": "what-happens-if-mev-boost-relay-goes-rogue-sterling",
+          "title": "अगर कोई MEV-Boost रिले धोखा देने लगे तो?",
+          "speaker": "Auston Sterling",
+          "event": "ETHDenver 2024",
+          "recorded": "2024-02-01",
+          "why": "वैलिडेटर रिले पर कितना भरोसा करते हैं, अब तक रिले में क्या गड़बड़ियाँ हुईं, गलत हाथों में गया रिले क्या कर सकता है और नुकसान किससे सीमित रहता है: एक रिले ऑपरेटर की ज़ुबानी।",
+          "moments": [
+            {
+              "at": 76,
+              "label": "कितने ब्लॉक रिले से होकर जाते हैं"
+            },
+            {
+              "at": 152,
+              "label": "रिले की पिछली गड़बड़ियाँ"
+            },
+            {
+              "at": 442,
+              "label": "नकली बोलियाँ और रोके गए ब्लॉक"
+            },
+            {
+              "at": 1113,
+              "label": "नुकसान सीमित करने के तरीके"
+            }
+          ],
+          "note": "वक्ता Aestus रिले पर काम करते हैं। उन्होंने हमले के घटनाक्रम को एक काल्पनिक वैचारिक प्रयोग के रूप में पेश किया है, भविष्यवाणी के रूप में नहीं।"
+        },
+        {
+          "talk": "mev-boost-epbs-protocolization-proposer-builder-tsao",
+          "title": "MEV-Boost से ePBS तक",
+          "speaker": "Terence Tsao",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "why": "EIP-7732 से क्या बदलता है, Prysm के एक कोर डेवलपर से जानें: ब्लॉक और उसका पेलोड अलग-अलग भेजे जाते हैं, बिल्डर पीयर-टू-पीयर या stake रखने वाले रिले के ज़रिए बोली लगा सकते हैं, और प्रपोज़र का भुगतान अब भरोसे पर नहीं टिका रहता।",
+          "moments": [
+            {
+              "at": 251,
+              "label": "ePBS से क्या बदलता है"
+            },
+            {
+              "at": 376,
+              "label": "MEV-Boost की नीलामी आज कैसे काम करती है"
+            },
+            {
+              "at": 493,
+              "label": "बोलियों के दो बाज़ार"
+            },
+            {
+              "at": 807,
+              "label": "बिना भरोसे के भुगतान"
+            },
+            {
+              "at": 934,
+              "label": "स्केलिंग का फ़ायदा"
+            }
+          ],
+          "note": "वक्ता ने अपना परिचय Offchain Labs के कोर डेवलपर के रूप में दिया है, जो Prysm क्लाइंट पर काम करते हैं। रिकॉर्डिंग के समय Glamsterdam पर काम चल ही रहा था।",
+          "note_depends_on": [
+            "mev.cur.01"
+          ]
+        },
+        {
+          "talk": "right-audience-case-focil-mahmoodi",
+          "title": "FOCIL के पक्ष में दलील: अनिवार्य इनक्लूज़न लिस्ट",
+          "speaker": "Sina Mahmoodi",
+          "event": "Berlin Ethereum Day 2026",
+          "recorded": "2026-06-15",
+          "why": "इंटरनेट सेंसरशिप के निजी अनुभव से शुरू होकर यह टॉक दिखाती है कि ब्लॉक बनाने का काम कुछ ही हाथों में सिमटने से 2022 में Ethereum पर सेंसरशिप पर क्या असर पड़ा, और FOCIL में वैलिडेटर की एक कमेटी ट्रांज़ैक्शन को ब्लॉक में जबरन कैसे शामिल करवा सकती है।",
+          "moments": [
+            {
+              "at": 272,
+              "label": "2022 के प्रतिबंधों के बाद सेंसर हुए ब्लॉक"
+            },
+            {
+              "at": 314,
+              "label": "बिल्डर इकोसिस्टम की बनावट"
+            },
+            {
+              "at": 511,
+              "label": "FOCIL कैसे काम करता है"
+            },
+            {
+              "at": 1031,
+              "label": "प्रस्ताव कहाँ तक पहुँचा है"
+            }
+          ],
+          "note": "यह एक प्रस्ताव (EIP-7805) के समर्थक की दलील है। उस समय वक्ता ने कहा था कि इसे Glamsterdam के बाद वाले अपग्रेड में लाने की योजना है। हो सकता है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ बदल गई हों।"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-06-28",
+          "text": "EIP-7732, यानी प्रोटोकॉल में शामिल प्रपोज़र-बिल्डर सेपरेशन, बनाया गया",
+          "claims": [
+            "mev.hist.01"
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "text": "Sepolia टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ, जिसमें ePBS शामिल है",
+          "claims": [
+            "mev.cur.01"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "text": "Hoodi टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ",
+          "claims": [
+            "mev.cur.01"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "ePBS (EIP-7732)",
+          "what": "प्रोटोकॉल के भीतर प्रपोज़र-बिल्डर सेपरेशन",
+          "status": "शेड्यूल में",
+          "text": "यह Glamsterdam अपग्रेड का हिस्सा है, जिसके लिए कंसेंसस स्पेसिफ़िकेशन में मेननेट की तारीख 26 जनवरी 2027 रखी गई है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-7732",
+          "claims": [
+            "mev.cur.01",
+            "mev.cur.02"
+          ],
+          "status_en": "Scheduled"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/mev/",
+        "https://eips.ethereum.org/EIPS/eip-7732",
+        "https://eips.ethereum.org/EIPS/eip-7773"
+      ],
+      "claims": {
+        "mev.def.01": {
+          "type": "definition",
+          "text": "Maximal extractable value (MEV) is the maximum value that can be extracted from block production in excess of the standard block reward and gas fees by including, excluding and changing the order of transactions in a block.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"Maximal extractable value (MEV) refers to the maximum value that can be extracted from block production in excess of the standard block reward and gas fees by including, excluding, and changing the order of transactions in a block.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.02": {
+          "type": "definition",
+          "text": "MEV was first applied in proof-of-work and was initially called \"miner extractable value\", because miners controlled which transactions went in and in what order. Since the transition to proof-of-stake via The Merge, validators have been responsible for these roles.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"initially referred to as \"miner extractable value\"\" / \"in proof-of-work, miners control transaction inclusion, exclusion, and ordering\" / \"validators have been responsible for these roles\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.03": {
+          "type": "definition",
+          "text": "In practice, a large portion of MEV is extracted by independent network participants called searchers, who run algorithms and bots to find and act on opportunities. Validators still get a portion, because searchers are willing to pay high gas fees, which go to the validator.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"a large portion of MEV is extracted by independent network participants referred to as \"searchers.\"\" / \"Validators do get a portion of the full MEV amount anyway because searchers are willing to pay high gas fees (which go to the validator)\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.04": {
+          "type": "definition",
+          "text": "Well-known MEV opportunities include arbitrage between decentralized exchanges, which is the simplest and most competitive, liquidations on lending protocols, and sandwich trading.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"is the simplest and most well-known MEV opportunity. As a result, it is also the most competitive.\" / \"Lending protocol liquidations present another well-known MEV opportunity.\" / \"Sandwich trading is another common method of MEV extraction.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.05": {
+          "type": "definition",
+          "text": "In a sandwich, a searcher watches the mempool for a large trade on a decentralized exchange, buys immediately before it and sells immediately after it at the higher price the trade caused. Users who are sandwiched face increased slippage and worse execution.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"a searcher will watch the mempool for large DEX trades\" / \"execute an optimal buy order immediately _before_ the large trade, buying UNI cheaply, then execute a sell order immediately _after_ the large trade, selling it for the higher price caused by the large order.\" / \"Users who are sandwiched face increased slippage and worse execution on their trades.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.06": {
+          "type": "definition",
+          "text": "MEV is not all bad. DEX arbitrage helps users get the most correct prices, and lending protocols rely on quick liquidations so that lenders get paid back.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"MEV is not all bad\" / \"DEX arbitrage ensures that users get the best, most correct prices for their tokens, and lending protocols rely on speedy liquidations when borrowers fall below collateralization ratios to ensure lenders get paid back.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.07": {
+          "type": "definition",
+          "text": "If the MEV available in a block significantly exceeds the standard block reward, validators may be incentivized to reorganize blocks to capture the MEV for themselves.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"If the MEV available in a block significantly exceeds the standard block reward, validators may be incentivized to reorg blocks and capture the MEV for themselves\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.08": {
+          "type": "definition",
+          "text": "Under proposer-builder separation, a block builder creates a transaction bundle and bids for its inclusion in a block, and the validator chosen to propose the next block picks the bundle with the highest fee.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"Under PBS, a block builder creates a transaction bundle and places a bid for its inclusion in a Beacon Chain block (as the “execution payload”). The validator selected to propose the next block then checks the different bids and chooses the bundle with the highest fee.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.09": {
+          "type": "definition",
+          "text": "MEV-Boost is an example implementation of the Builder API. In it, relays validate builders' blocks before offering their headers to the proposer, hold each builder's full block, and show the proposer only the header until the proposer has signed it.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/mev/index.md",
+            "passage": "\"An example implementation of the Builder API is\" / \"The relayer is still responsible for validating builders' blocks before offering their headers to the proposer.\" / \"they hold each builder's full block\" / \"show the proposer only its header until the proposer has signed it\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.def.10": {
+          "type": "definition",
+          "text": "EIP-7732, enshrined proposer-builder separation, introduces builders as new staked entities tracked in a separate registry, replaces the execution payload in the beacon block with a builder's signed commitment to reveal the payload later, and removes the need for trusted middleware to delegate block construction to a builder.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7732.md",
+            "passage": "\"Builders are new staked entities that do not validate the beacon chain. They are tracked in a separate registry in the beacon state\" / \"The `ExecutionPayload` field of the `BeaconBlockBody` is removed and instead it is replaced by a signed commitment\" / \"It removes the need to use trusted middleware in order to delegate block construction to a builder.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.hist.01": {
+          "type": "history",
+          "text": "EIP-7732, Enshrined Proposer-Builder Separation, was created on 28 June 2024.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7732.md",
+            "passage": "\"title: Enshrined Proposer-Builder Separation\" / \"created: 2024-06-28\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "mev.cur.01": {
+          "type": "current",
+          "text": "As of 21 December 2026, the Glamsterdam upgrade lists enshrined proposer-builder separation (EIP-7732) among its scheduled changes. Its meta EIP records test-network activation times for Sepolia (6 October 2026) and Hoodi (15 December 2026) and leaves the mainnet row blank.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-7773.md",
+            "passage": "EIPs Scheduled for Inclusion (7732); Activation: Sepolia 2026-10-06 13:53:36 UTC, Hoodi 2026-12-15 19:12:24 UTC, Mainnet empty"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        },
+        "mev.cur.02": {
+          "type": "current",
+          "text": "As of 21 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for 26 January 2027, and Forkcast lists the upgrade as upcoming; it is not live yet.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/518f3954360f/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/d441d7fa688f/src/data/upgrades.ts"
+            ],
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC; Forkcast glamsterdam Upcoming, Jan 26, 2027"
+          },
+          "as_of": "2026-12-21",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-20",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "MEV क्या है? Ethereum पर सर्चर, बिल्डर और PBS",
+        "description": "Ethereum पर MEV (मैक्सिमल एक्सट्रैक्टेबल वैल्यू) कैसे काम करता है: आर्बिट्राज, लिक्विडेशन, सैंडविच, बिल्डर, रिले, प्रपोज़र-बिल्डर सेपरेशन, और तारीख वाली टॉक।",
+        "claims": [
+          "mev.def.01",
+          "mev.def.03",
+          "mev.def.04",
+          "mev.def.05",
+          "mev.def.08"
+        ]
+      }
+    },
+    {
+      "file": "guides/post-quantum.yaml",
+      "topic": "post-quantum",
+      "path": "/topics/security/post-quantum",
+      "name": "पोस्ट-क्वांटम",
+      "title": "Ethereum क्वांटम कंप्यूटर के लिए कैसे तैयार हो रहा है",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "कौन-सी चीज़ किसकी है, यह साबित करने के लिए Ethereum क्रिप्टोग्राफ़ी का इस्तेमाल करता है। आपका वॉलेट हर ट्रांज़ैक्शन को एक सीक्रेट-की से साइन करता है, और वैलिडेटर नए ब्लॉक पर अपने वोट इसी तरह साइन करते हैं। काफ़ी ताकतवर क्वांटम कंप्यूटर सार्वजनिक जानकारी से सीक्रेट-की निकालकर ऐसे सिग्नेचर की जालसाज़ी कर सकता है। आज के क्वांटम कंप्यूटर इसके लिए बहुत छोटे हैं और बहुत ज़्यादा गलतियाँ करते हैं, और कोई नहीं जानता कि इतनी काबिल मशीन कब बनेगी।",
+          "claims": [
+            "pq.def.01",
+            "pq.def.02"
+          ]
+        },
+        {
+          "text": "Ethereum की क्रिप्टोग्राफ़ी का सिर्फ़ कुछ हिस्सा खतरे में है। योजना यह है कि उन हिस्सों की जगह हैश फ़ंक्शन पर आधारित तरीके लाए जाएँ। Ethereum इस तरह की क्रिप्टोग्राफ़ी पहले से इस्तेमाल करता है, और उम्मीद है कि पैरामीटर पर्याप्त बड़े हों तो यह क्वांटम कंप्यूटर के सामने भी सुरक्षित रहेगी।",
+          "claims": [
+            "pq.def.03",
+            "pq.def.04"
+          ]
+        },
+        {
+          "text": "काम तीन हिस्सों में बँटा है। अकाउंट: वॉलेट क्वांटम-प्रतिरोधी सिग्नेचर के नए प्रकार जोड़ सकेंगे और पुरानी सीक्रेट-की को हटा सकेंगे, इसलिए हर टोकन को कहीं और भेजने के बजाय आपका अकाउंट वही रहेगा। नेटवर्क: वैलिडेटर क्वांटम-प्रतिरोधी सिग्नेचर अपनाएँगे। ये कहीं ज़्यादा बड़े होते हैं, इसलिए रिसर्चर ऐसा तरीका बना रहे हैं जिससे कई सिग्नेचर मिलकर एक छोटा प्रूफ़ बन जाएँ। Layer 2: उनका डेटा जाँचने वाले KZG कमिटमेंट बदले जाएँगे, और हर नेटवर्क को अपने ब्रिज और एडमिन-की भी अपग्रेड करनी होंगी।",
+          "claims": [
+            "pq.def.05",
+            "pq.def.06",
+            "pq.def.07"
+          ]
+        },
+        {
+          "text": "ज़्यादातर होल्डर को आज कुछ करने की ज़रूरत नहीं है। जो कोई कहे कि वह आपके वॉलेट को क्वांटम-सुरक्षित बना सकता है, उसे अपना रिकवरी फ़्रेज़ कभी न दें: यह धोखाधड़ी है।",
+          "claims": [
+            "pq.def.08"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "post-quantum-transition",
+          "title": "पोस्ट-क्वांटम बदलाव की रफ़्तार क्यों बढ़ रही है",
+          "speaker": "Justin Drake, Kev Wedderburn",
+          "event": "Devcon 8",
+          "recorded": "2026-11-03",
+          "why": "Ethereum Foundation के दो रिसर्चर की दलील कि कदम तेज़ करने चाहिए: क्वांटम कंप्यूटर और AI का खतरा, तीनों लेयर की अपडेट की गई योजना, हैश फ़ंक्शन सतर्क विकल्प क्यों हैं, और वैलिडेटर, डेवलपर और यूज़र किन बातों पर नज़र रखें।",
+          "moments": [
+            {
+              "at": 126,
+              "label": "Q-day के अनुमान कैसे बदल रहे हैं"
+            },
+            {
+              "at": 568,
+              "label": "तीनों लेयर के लिए ज़्यादा तेज़ योजना"
+            },
+            {
+              "at": 722,
+              "label": "हैश पर आधारित क्रिप्टोग्राफ़ी क्यों"
+            },
+            {
+              "at": 991,
+              "label": "आपके लिए इसका क्या मतलब है"
+            }
+          ],
+          "note": "इस टॉक में Q-day की तारीखें वक्ताओं के अपने अनुमान हैं, आम सहमति वाले आँकड़े नहीं। हो सकता है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ बदल गई हों।"
+        },
+        {
+          "talk": "steal-now-reveal-never-quiet-arrival-pailoor-stephens",
+          "title": "क्वांटम हमलावर हर लेयर पर क्या कर सकता है",
+          "speaker": "Shankara Pailoor",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "why": "अकाउंट से लेकर rollup, डेटा अवेलेबिलिटी और कंसेंसस तक, यह टॉक लेयर-दर-लेयर दिखाती है कि क्वांटम कंप्यूटर कौन-सी क्रिप्टोग्राफ़ी तोड़ सकता है और हमलावर उससे क्या कर सकता है।",
+          "moments": [
+            {
+              "at": 216,
+              "label": "कौन-सी क्रिप्टोग्राफ़ी टूट सकती है"
+            },
+            {
+              "at": 462,
+              "label": "अकाउंट और सामने आ चुकी पब्लिक-की"
+            },
+            {
+              "at": 748,
+              "label": "ब्लॉब कमिटमेंट और डेटा अवेलेबिलिटी"
+            },
+            {
+              "at": 1016,
+              "label": "कंसेंसस पर हमले"
+            }
+          ],
+          "note": "वक्ता ने अपना परिचय Veridise के चीफ़ रिसर्च ऑफ़िसर के रूप में दिया है। ये हमले काल्पनिक स्थितियाँ हैं, हो चुकी घटनाएँ नहीं।"
+        },
+        {
+          "talk": "leansphincs-signing-long-run-consigny",
+          "title": "अकाउंट के लिए हैश पर आधारित सिग्नेचर की योजना",
+          "speaker": "Nicolas Consigny",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "why": "leanSPHINCS पर एक छोटी टॉक: NIST ने जिन दो परिवारों को स्टैंडर्ड बनाया, उनमें से Ethereum ने हैश पर आधारित सिग्नेचर क्यों चुने, उन्हें Ethereum के लिए कैसे ढाला गया, और आज के अकाउंट उन पर कैसे जा सकते हैं।",
+          "moments": [
+            {
+              "at": 121,
+              "label": "पोस्ट-क्वांटम सिग्नेचर के दो परिवार"
+            },
+            {
+              "at": 198,
+              "label": "स्टैंडर्ड को Ethereum के लिए ढालना"
+            },
+            {
+              "at": 278,
+              "label": "आज के अकाउंट अपग्रेड करना"
+            }
+          ],
+          "note": "वक्ता ने बताया है कि वे Ethereum Foundation में एक्ज़ीक्यूशन लेयर के पोस्ट-क्वांटम बदलाव पर काम करते हैं। उस समय कुछ पैरामीटर चुने जाने बाकी थे।"
+        },
+        {
+          "talk": "post-quantum-ethereum-consensus-pq-orbit-pq-downe-monnot",
+          "title": "वैलिडेटर को पोस्ट-क्वांटम सिग्नेचर पर ले जाना",
+          "speaker": "Barnabe Monnot, Yorick Downe",
+          "event": "Staking Nerd Talk",
+          "recorded": "2026-12-14",
+          "why": "कंसेंसस लेयर के विकल्प, कहीं बड़े सिग्नेचर की वजह से वैलिडेटर के वोट देने का तरीका क्यों बदलना पड़ता है, और सोलो स्टेकर और फ़ाइनैलिटी के लिए क्या समझौते हैं: एक रिसर्चर की ज़ुबानी।",
+          "moments": [
+            {
+              "at": 390,
+              "label": "दौड़ में शामिल डिज़ाइन"
+            },
+            {
+              "at": 641,
+              "label": "PQ Orbit कैसे बना"
+            },
+            {
+              "at": 1205,
+              "label": "25 गुना बड़े सिग्नेचर संभालना"
+            },
+            {
+              "at": 2087,
+              "label": "वैलिडेटर को मिलाकर संख्या घटाना"
+            }
+          ],
+          "note": "Barnabe Monnot ने अपना परिचय Ethereum रिसर्चर के रूप में दिया है। डिज़ाइन पर तब चर्चा चल रही थी, और उनके मुताबिक कोई विकल्प चुना नहीं गया था।"
+        },
+        {
+          "talk": "pqai-community-call-1-app-wallet-impact",
+          "title": "वॉलेट और ऐप के लिए इस बदलाव का मतलब",
+          "speaker": "Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter और अन्य",
+          "event": "PQAI Community Call",
+          "recorded": "2026-12-15",
+          "why": "कोर डेवलपर और वॉलेट बनाने वालों की चर्चा कि मौजूदा अकाउंट को उसी जगह कैसे अपग्रेड किया जा सकता है, बड़े पोस्ट-क्वांटम सिग्नेचर से थ्रूपुट पर क्या असर पड़ता है, और ऐप के कौन-से पैटर्न टूट सकते हैं।",
+          "moments": [
+            {
+              "at": 818,
+              "label": "अकाउंट बदले बिना उसे अपग्रेड करना"
+            },
+            {
+              "at": 1142,
+              "label": "बड़े सिग्नेचर की लागत"
+            },
+            {
+              "at": 2165,
+              "label": "स्मार्ट अकाउंट को माइग्रेट करना"
+            },
+            {
+              "at": 3518,
+              "label": "Hegotá के पहले डेवनेट पर टेस्टिंग"
+            }
+          ],
+          "note": "यह डेवलपर की कामकाजी कॉल है, जो तब रिकॉर्ड हुई जब प्रस्तावों पर फ़ैसले हो ही रहे थे। हो सकता है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ बदल गई हों।",
+          "note_depends_on": [
+            "pq.cur.02"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-01-29",
+          "text": "EIP-8141, यानी फ़्रेम ट्रांज़ैक्शन, बनाया गया",
+          "claims": [
+            "pq.hist.01"
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "text": "EIP-8483, यानी वैलिडेटर के लिए पोस्ट-क्वांटम-की रजिस्ट्रेशन, बनाया गया",
+          "claims": [
+            "pq.hist.02"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "Hegotá",
+          "what": "क्वांटम-सुरक्षित अकाउंट का रास्ता खोलने वाला नेटवर्क अपग्रेड",
+          "status": "काम जारी",
+          "text": "इसमें फ़्रेम ट्रांज़ैक्शन और पोस्ट-क्वांटम-की रजिस्ट्रेशन का आना शेड्यूल में है। मेननेट की कोई तारीख पक्की नहीं हुई है।",
+          "link": "https://forkcast.org/upgrade/hegota/",
+          "claims": [
+            "pq.cur.02"
+          ],
+          "status_en": "In development"
+        },
+        {
+          "name": "पोस्ट-क्वांटम बेस लेयर",
+          "what": "पूरे नेटवर्क का लक्ष्य",
+          "status": "लक्ष्य",
+          "text": "दिसंबर 2026 की स्थिति के मुताबिक, Ethereum की पोस्ट-क्वांटम योजना में बेस लेयर को पोस्ट-क्वांटम बनाने का लक्ष्य 2027 की पहली छमाही है। यह नेटवर्क का लक्ष्य है, वॉलेट यूज़र के लिए आखिरी तारीख नहीं।",
+          "link": "https://pq.ethereum.org/plan/",
+          "claims": [
+            "pq.cur.01"
+          ],
+          "status_en": "Target"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://ethereum.org/roadmap/hegota/",
+        "https://eips.ethereum.org/EIPS/eip-8141",
+        "https://eips.ethereum.org/EIPS/eip-8483"
+      ],
+      "claims": {
+        "pq.def.01": {
+          "type": "definition",
+          "text": "Ethereum uses cryptography to prove who owns what. A wallet signs each transaction with a secret key, and validators sign their votes on new blocks in the same way.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Ethereum uses cryptography to prove who owns what. When you send a transaction, your wallet signs it with a secret key.\" / \"sign their votes on new blocks in the same way\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.02": {
+          "type": "definition",
+          "text": "A powerful enough quantum computer could work out a secret key from public information and forge these signatures. Today's quantum computers are far too small and make too many errors to do this, and no one knows when a capable machine will exist.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"A powerful enough quantum computer could work out a secret key from public information and forge these signatures. Today's quantum computers are far too small and make too many errors to do this. No one knows when a capable machine will exist\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.03": {
+          "type": "definition",
+          "text": "Only some of Ethereum's cryptography is at risk from quantum computers.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Only some of its cryptography is at risk.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.04": {
+          "type": "definition",
+          "text": "Ethereum plans to replace the parts at risk with methods based on hash functions, a type of cryptography it already uses and that is expected to stay secure against quantum computers when used with large enough parameters.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that is expected to stay secure against quantum computers when used with large enough parameters.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.05": {
+          "type": "definition",
+          "text": "A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that people keep their existing account and switch how it is secured, instead of moving every token to a new address; the account's original key also has to be retired so it cannot bypass the new one.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address.\" / \"the account's original key also has to be retired so it cannot bypass the new one\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.06": {
+          "type": "definition",
+          "text": "Validators will move to quantum-resistant signatures, which are much larger than today's, so researchers are building a way to combine many signatures into one small proof that anyone can check.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Validators will move to quantum-resistant signatures. These are much larger than today's\" / \"researchers are building a way to combine many signatures into one small proof that anyone can check\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.07": {
+          "type": "definition",
+          "text": "The KZG commitments Ethereum uses to verify the data that layer 2 networks publish could be broken by a quantum computer, so they will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.def.08": {
+          "type": "definition",
+          "text": "Most holders don't need to do anything today. Anyone who asks for your recovery phrase to make your wallet quantum-safe is running a scam.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Most holders don't need to do anything today.\" / \"Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.hist.01": {
+          "type": "history",
+          "text": "EIP-8141, frame transactions, was created on 29 January 2026.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-8141.md",
+            "passage": "\"title: Frame Transaction\" / \"created: 2026-01-29\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.hist.02": {
+          "type": "history",
+          "text": "EIP-8483, post-quantum material registration for validators and builders, was created on 2 November 2026.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-8483.md",
+            "passage": "\"title: Post-Quantum Material Registration\" / \"created: 2026-11-02\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "pq.cur.01": {
+          "type": "current",
+          "text": "As of December 2026, the target in Ethereum's post-quantum plan is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "pq.cur.02": {
+          "type": "current",
+          "text": "As of December 2026, frame transactions (EIP-8141) are the main feature scheduled for the Hegotá upgrade, along with post-quantum key registration (EIP-8483), and Hegotá does not have a confirmed mainnet activation date.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/hegota/index.md",
+            "passage": "\"Frame transactions are the main feature scheduled for the upgrade.\" / \"Post-quantum key registration (EIP-8483)\" / \"Hegotá does not have a confirmed mainnet activation date.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "क्या Ethereum क्वांटम-प्रतिरोधी है? पोस्ट-क्वांटम योजना",
+        "description": "क्वांटम कंप्यूटर Ethereum में क्या तोड़ सकते हैं, अकाउंट, वैलिडेटर और Layer 2 हैश पर आधारित क्रिप्टोग्राफ़ी पर कैसे जाएँगे, और इस योजना पर तारीख वाली टॉक।",
+        "claims": [
+          "pq.def.01",
+          "pq.def.02",
+          "pq.def.03",
+          "pq.def.05"
+        ]
+      }
+    },
+    {
+      "file": "guides/yield.yaml",
+      "topic": "yield",
+      "path": "/topics/defi/yield",
+      "name": "यील्ड और वॉल्ट",
+      "title": "ऑनचेन यील्ड कहाँ से आती है",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "Ethereum पर यील्ड, यानी एसेट पर होने वाली कमाई, कुछ अलग-अलग जगहों से आती है। घर से staking करने वालों को अपना वैलिडेटर ठीक से चालू और ऑनलाइन रखने के लिए सीधे प्रोटोकॉल से रिवॉर्ड मिलते हैं। Staking पूल अपनी फ़ीस काटकर रिवॉर्ड योगदान देने वालों में बाँटते हैं। कई पूल जमा करने वालों को एक लिक्विड staking टोकन भी देते हैं, जो stake किए गए ETH और उससे मिलने वाले रिवॉर्ड पर उनके हक को दर्शाता है।",
+          "claims": [
+            "yd.def.01",
+            "yd.def.02"
+          ]
+        },
+        {
+          "text": "कर्ज़ देने वाले अपनी दी हुई क्रिप्टो पर ब्याज कमा सकते हैं। Uniswap एक्सचेंज पर स्वैप की फ़ीस लिक्विडिटी प्रोवाइडर को मिलती है, और गवर्नेंस इसे चालू करे तो प्रोटोकॉल फ़ीस भी लग सकती है। ERC-4626 टोकनाइज़्ड वॉल्ट का एक स्टैंडर्ड इंटरफ़ेस है। इन वॉल्ट के शेयर अंदर रखे किसी एक टोकन को दर्शाते हैं।",
+          "claims": [
+            "yd.def.03",
+            "yd.def.04",
+            "yd.def.05"
+          ]
+        },
+        {
+          "text": "कुछ प्रोजेक्ट कंपनियों के शेयर और बॉन्ड जैसे पारंपरिक वित्तीय साधन भी ब्लॉकचेन पर लाते हैं।",
+          "claims": [
+            "yd.def.06"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "rise-yield-bearing-stablecoins-hall",
+          "title": "यील्ड देने वाले स्टेबलकॉइन का उभार",
+          "speaker": "Gerrit Hall",
+          "event": "Stable Summit Denver 2025",
+          "recorded": "2025-02",
+          "recorded_precision": "month",
+          "why": "इस टॉक की दलील है कि स्टेबलकॉइन से यील्ड की उम्मीद अब आम हो गई है। यह इसे अमेरिकी ट्रेज़री की दरों से जोड़ती है और कहती है कि ज़्यादा यील्ड आम तौर पर ज़्यादा जोखिम दिखाती है।",
+          "moments": [
+            {
+              "at": 166,
+              "label": "यील्ड देने वाले स्टेबलकॉइन"
+            },
+            {
+              "at": 200,
+              "label": "जब ट्रेज़री की दरें लगभग शून्य थीं"
+            },
+            {
+              "at": 423,
+              "label": "जोखिम के पैमाने के रूप में यील्ड"
+            }
+          ],
+          "note": "वक्ता Curve के प्रतिनिधि हैं, जो इस इवेंट का स्पॉन्सर था। बताई गई दरें रिकॉर्डिंग के समय की हैं।"
+        },
+        {
+          "talk": "expanding-spectrum-stablecoin-yield-sources-defi-markovic",
+          "title": "स्टेबलकॉइन यील्ड के नए स्रोत और उनके जोखिम",
+          "speaker": "Nikola Markovic",
+          "event": "EthCC[9]",
+          "recorded": "2026-03-30",
+          "why": "जोखिम के एक विश्लेषक की नज़र से: चेन के बाहर से आने वाली यील्ड, उसके पीछे के एसेट कैसे जाँचें, और बात बिगड़े तो नुकसान किसका होता है।",
+          "moments": [
+            {
+              "at": 137,
+              "label": "यील्ड के नए स्रोत और बढ़ा हुआ जोखिम"
+            },
+            {
+              "at": 440,
+              "label": "ऑफ़चेन एसेट जाँचने के तरीके"
+            },
+            {
+              "at": 676,
+              "label": "नुकसान कौन उठाता है"
+            }
+          ],
+          "note": "वक्ता Block Analytica में काम करते हैं। यह कंपनी खुद को Sky Protocol की जोखिम टीम बताती है, जो यील्ड देने वाला एक स्टेबलकॉइन जारी करता है। उदाहरण रिकॉर्डिंग के समय के हैं।"
+        },
+        {
+          "talk": "lido-stvaults-earn-staking-infra-that-powers-defi-izzy",
+          "title": "DeFi में staking यील्ड: stETH से वॉल्ट तक",
+          "speaker": "Izzy",
+          "event": "EthCC[9]",
+          "recorded": "2026-03-30",
+          "why": "Lido कैसे बढ़ा, DeFi में stETH का कितना इस्तेमाल होता है, और Lido ने ज़रूरत के हिसाब से staking के लिए वॉल्ट क्यों जोड़े।",
+          "moments": [
+            {
+              "at": 78,
+              "label": "Lido की शुरुआत कैसे हुई"
+            },
+            {
+              "at": 324,
+              "label": "DeFi में stETH"
+            },
+            {
+              "at": 406,
+              "label": "Staking वॉल्ट क्यों"
+            }
+          ],
+          "note": "इसे Lido ने पेश किया है, इसलिए यह उसके प्रोडक्ट के पक्ष में दलील है। आँकड़े रिकॉर्डिंग के समय के हैं।"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/staking/solo/",
+        "https://ethereum.org/staking/pools/",
+        "https://ethereum.org/defi/",
+        "https://eips.ethereum.org/EIPS/eip-4626"
+      ],
+      "claims": {
+        "yd.def.01": {
+          "type": "definition",
+          "text": "A home staker receives rewards directly from the protocol for keeping their validator properly functioning and online.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/staking/solo/index.md",
+            "passage": "\"A home staker receives rewards directly from the protocol for keeping their validator properly functioning and online.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.02": {
+          "type": "definition",
+          "text": "Staking pools let people deposit ETH so node operators can run validators, and rewards are distributed to contributors minus a fee. Most transparent pools issue a liquid staking token that represents a claim on staked ETH and the rewards it earns.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/staking/pools/index.md",
+            "passage": "\"Pools allow you to deposit your ETH which enables node operators to run validators. Rewards are then distributed to contributors minus a fee for node operations.\" / \"Most transparent staking pools issue a **liquid staking token (LST)**, an ERC-20 token that represents a claim on staked ETH and the rewards it earns.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.03": {
+          "type": "definition",
+          "text": "You can earn interest by lending crypto. For example, lending Dai to Aave gives you aDai, which increases based on the interest rates.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/defi/index.md",
+            "passage": "\"You can earn interest on your crypto by lending it\" / \"You lend your 100 Dai, a [stablecoin](/stablecoins/), to a product like Aave.\" / \"Your aDai will increase based on the interest rates\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.04": {
+          "type": "definition",
+          "text": "On Uniswap, swap fees accrue to liquidity providers, and protocol fees may apply when enabled through governance.",
+          "source": {
+            "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
+            "passage": "\"These fees accrue to LPs, and protocol fees may apply when enabled through\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.05": {
+          "type": "definition",
+          "text": "ERC-4626 is a standard API for tokenized vaults representing shares of a single underlying ERC-20 token.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/cff907d11e48/ERCS/erc-4626.md",
+            "passage": "\"The following standard allows for the implementation of a standard API for tokenized Vaults representing shares of a single underlying [EIP-20](./eip-20.md) token.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "yd.def.06": {
+          "type": "definition",
+          "text": "Several projects bring securities, stocks, bonds and other financial instruments onto the blockchain, bridging traditional finance and DeFi.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/real-world-assets/index.md",
+            "passage": "\"Several projects bridge the world of traditional finance and decentralized finance (DeFi) by bringing securities, stocks, bonds and other financial instruments onto the blockchain.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "DeFi यील्ड कहाँ से आती है: staking, लेंडिंग और फ़ीस",
+        "description": "Ethereum पर ऑनचेन यील्ड कहाँ से आती है: staking रिवॉर्ड, लेंडिंग का ब्याज, ट्रेडिंग फ़ीस, वॉल्ट और टोकनाइज़्ड एसेट, और देखने लायक टॉक, तारीख के साथ।",
+        "claims": [
+          "yd.def.01",
+          "yd.def.02",
+          "yd.def.03",
+          "yd.def.04",
+          "yd.def.05",
+          "yd.def.06"
+        ]
+      },
+      "timeline": [],
+      "status": []
+    },
+    {
+      "file": "guides/zk-proofs.yaml",
+      "topic": "zk-proofs",
+      "path": "/topics/privacy/zk-proofs",
+      "name": "ज़ीरो-नॉलेज प्रूफ़",
+      "title": "Ethereum पर ज़ीरो-नॉलेज प्रूफ़ कैसे काम करते हैं",
+      "checked": "2026-12-23",
+      "intro": [
+        {
+          "text": "ज़ीरो-नॉलेज प्रूफ़ से एक पक्ष (प्रूवर) दूसरे पक्ष (वेरिफ़ायर) को यकीन दिला सकता है कि कोई बात सच है, और इसके सच होने के अलावा कुछ भी ज़ाहिर नहीं करना पड़ता।",
+          "claims": [
+            "zk.def.01"
+          ]
+        },
+        {
+          "text": "Ethereum के लिए यह विचार दो वजहों से अहम है। इससे जानकारी प्राइवेट रखी जा सकती है। और प्रूफ़ जाँचना पूरा काम दोबारा करने से सस्ता है, इसलिए इससे Ethereum को स्केल करने में मदद मिलती है। ZK rollup इसे स्केलिंग के लिए इस्तेमाल करते हैं: वे ट्रांज़ैक्शन के बैच मुख्य चेन के बाहर चलाते हैं और एक वैलिडिटी प्रूफ़ पोस्ट करते हैं, जिसे Ethereum जाँचता है। सिर्फ़ इतने से rollup के ट्रांज़ैक्शन प्राइवेट नहीं हो जाते।",
+          "claims": [
+            "zk.def.02"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "introduction-snarks",
+          "title": "SNARKs का परिचय",
+          "speaker": "Christian Reitwiessner",
+          "event": "Devcon 3",
+          "recorded": "2017-11-03",
+          "why": "शुरुआत के लिए आर्काइव की सबसे साफ़ टॉक: पहले सुडोकू पहेली से ज़ीरो-नॉलेज को समझाया गया है, फिर उस विचार से zkSNARK तक के कदम।",
+          "moments": [
+            {
+              "at": 225,
+              "label": "सुडोकू का हल दिखाए बिना उसे साबित करना"
+            },
+            {
+              "at": 1105,
+              "label": "ट्रस्टेड सेटअप क्यों ज़रूरी है"
+            }
+          ],
+          "note": "यह रिकॉर्डिंग Byzantium (16 अक्टूबर 2017) के कुछ हफ़्ते बाद की है, जिससे वे प्रीकंपाइल जुड़े जिनसे कॉन्ट्रैक्ट zkSNARK जाँच सकते हैं। इनके पीछे के दो प्रस्तावों में से EIP-196 Reitwiessner ने लिखा और EIP-197 के वे सह-लेखक हैं।",
+          "note_depends_on": [
+            "zk.hist.01",
+            "zk.hist.05"
+          ]
+        },
+        {
+          "talk": "ethcc-2-alex-gluchowski",
+          "title": "ज़ीरो-नॉलेज rollup से Ethereum को स्केल करना",
+          "speaker": "Alex Gluchowski",
+          "event": "EthCC 2",
+          "recorded": "2019-03-06",
+          "why": "ZK rollup के पक्ष में एक शुरुआती दलील: Ethereum कॉन्ट्रैक्ट से जाँचा गया प्रूफ़ ऑपरेटर पर भरोसे की ज़रूरत क्यों खत्म कर देता है, और इसकी लागत क्या है।",
+          "moments": [
+            {
+              "at": 321,
+              "label": "Smart contract से जाँचा गया प्रूफ़"
+            },
+            {
+              "at": 791,
+              "label": "SNARK और STARK की तुलना"
+            }
+          ],
+          "note": "2019 के इस डिज़ाइन में rollup का डेटा आम ट्रांज़ैक्शन डेटा के रूप में चेन पर जाता है (7:30)। 13 मार्च 2024 से rollup अपना डेटा ब्लॉब में भी पोस्ट कर सकते हैं, जो आम तौर पर सस्ते होते हैं।",
+          "note_depends_on": [
+            "zk.hist.03"
+          ]
+        },
+        {
+          "talk": "mary-maller-how-can-we-use-zero-knowledge-proofs-ethereum",
+          "title": "Ethereum में ज़ीरो-नॉलेज प्रूफ़ का इस्तेमाल कैसे कर सकते हैं?",
+          "speaker": "Mary Maller",
+          "event": "EthCC 6",
+          "recorded": "2023-07-18",
+          "why": "एक क्रिप्टोग्राफ़र की वर्कशॉप: रिसर्च पेपर और सुरक्षित कोड के बीच की खाई, और Ethereum पर प्रूफ़ सिस्टम कहाँ इस्तेमाल हो रहे हैं या कहाँ उन पर विचार चल रहा है।",
+          "moments": [
+            {
+              "at": 329,
+              "label": "ZK लागू करने का जोखिम घटाना"
+            },
+            {
+              "at": 1900,
+              "label": "EIP-4844 में पॉलीनॉमियल कमिटमेंट"
+            }
+          ],
+          "note": "Maller ने EIP-4844 को प्रस्ताव कहा है (32:22)। यह 13 मार्च 2024 को Dencun के साथ मेननेट पर लाइव हुआ।",
+          "note_depends_on": [
+            "zk.hist.03"
+          ]
+        },
+        {
+          "talk": "keynote-demo-zkevm-attesting-by-justin-drake-ethereum",
+          "title": "कीनोट और डेमो: zkEVM से अटेस्टेशन",
+          "speaker": "Justin Drake",
+          "event": "Ethproofs Day, Devconnect Argentina 2025",
+          "recorded": "2025-11-22",
+          "why": "लाइव डेमो, जिसमें Drake का अपना वैलिडेटर मेननेट के ब्लॉक दोबारा चलाने के बजाय उनके प्रूफ़ जाँचता है। इसमें प्रूफ़ बनाने वाली कई टीमें भी शामिल हैं।",
+          "moments": [
+            {
+              "at": 343,
+              "label": "मेननेट के ब्लॉक आते ही उन्हें साबित करना"
+            },
+            {
+              "at": 549,
+              "label": "तीन प्रूफ़ का इंतज़ार करता बीकन नोड"
+            }
+          ],
+          "note": "यह वैकल्पिक, प्रयोगात्मक सेटअप है। प्रूफ़ को अनिवार्य करने के लिए 2027 की तारीख (23:02) Drake की जताई हुई उम्मीद है, कोई फ़ैसला नहीं।",
+          "note_depends_on": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2017-10-16",
+          "text": "Byzantium से zkSNARK जाँचने वाले प्रीकंपाइल जुड़े (EIP-196 और EIP-197)",
+          "claims": [
+            "zk.hist.01"
+          ]
+        },
+        {
+          "date": "2019-12-08",
+          "text": "Istanbul से उन प्रीकंपाइल का इस्तेमाल सस्ता हुआ (EIP-1108)",
+          "claims": [
+            "zk.hist.02"
+          ]
+        },
+        {
+          "date": "2024-03-13",
+          "text": "Dencun से ब्लॉब जुड़े, साथ में KZG कमिटमेंट और उन्हें जाँचने वाला प्रीकंपाइल (EIP-4844)",
+          "claims": [
+            "zk.hist.03"
+          ]
+        },
+        {
+          "date": "2025-05-07",
+          "text": "Pectra से BLS12-381 कर्व के प्रीकंपाइल जुड़े (EIP-2537)",
+          "claims": [
+            "zk.hist.04"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "EIP-196 और EIP-197",
+          "what": "zkSNARK जाँचने के लिए alt_bn128 कर्व के प्रीकंपाइल",
+          "status": "फ़ाइनल",
+          "text": "EIP-196 का प्रीकंपाइल BN254 कर्व इस्तेमाल करता है। Ethereum Foundation ने दिसंबर 2026 में कहा कि इस कर्व को अब असुरक्षित माना जाना चाहिए।",
+          "link": "https://eips.ethereum.org/EIPS/eip-196",
+          "claims": [
+            "zk.cur.01",
+            "zk.cur.03"
+          ],
+          "status_en": "Final"
+        },
+        {
+          "name": "EIP-2537",
+          "what": "BLS12-381 कर्व के प्रीकंपाइल",
+          "status": "फ़ाइनल",
+          "text": "पुराने BN254 प्रीकंपाइल से ज़्यादा सुरक्षा देते हैं।",
+          "link": "https://eips.ethereum.org/EIPS/eip-2537",
+          "claims": [
+            "zk.cur.02",
+            "zk.cur.03"
+          ],
+          "status_en": "Final"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/zero-knowledge-proofs/",
+        "https://ethereum.org/developers/docs/scaling/zk-rollups/",
+        "https://eips.ethereum.org/EIPS/eip-196",
+        "https://eips.ethereum.org/EIPS/eip-197",
+        "https://eips.ethereum.org/EIPS/eip-1108",
+        "https://eips.ethereum.org/EIPS/eip-2537",
+        "https://eips.ethereum.org/EIPS/eip-4844"
+      ],
+      "claims": {
+        "zk.def.01": {
+          "type": "definition",
+          "text": "A zero-knowledge proof lets a prover show a verifier that a statement is true without revealing any information apart from the fact that it is true.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/zero-knowledge-proofs/index.md",
+            "passage": "\"A zero-knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that something is true, without revealing any information apart from the fact that this specific statement is true.\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.def.02": {
+          "type": "definition",
+          "text": "ZK-rollups execute batches of transactions offchain and submit a validity proof that the resulting state change is correct. Verifying the proof lets Ethereum check the change without re-executing every transaction, but validity proofs alone do not make a rollup's transactions confidential.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"Zero-knowledge rollups (ZK-rollups) bundle (or 'roll up') transactions into batches that are executed offchain.\" / \"To update this state, ZK-rollup nodes must submit a validity proof for verification.\" / \"allowing Ethereum to verify state transitions without re-executing every transaction\" / \"using validity proofs for scaling does not, by itself, make a rollup's transactions confidential\""
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.hist.01": {
+          "type": "history",
+          "text": "The Byzantium upgrade, live on mainnet at block 4,370,000 on 16 October 2017, included EIP-196 and EIP-197, precompiles on the alt_bn128 curve that can be combined to verify zkSNARKs in smart contracts.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-609.md",
+            "passage": "\"Block >= 4,370,000 on Mainnet\"; includes EIP-196 and EIP-197. EIP-196: \"This can in turn be combined with EIP-197 to verify zkSNARKs in Ethereum smart contracts.\" ethereum.org byzantium dateTimeAsString \"2017-10-16T05:22:11.000Z\", blockNumber 4370000",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-196.md",
+              "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/data/networkUpgradeSummaryData.ts"
+            ]
+          },
+          "as_of": "2017-10-16",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.hist.02": {
+          "type": "history",
+          "text": "The Istanbul upgrade, live on mainnet at block 9,069,000 on 8 December 2019, included EIP-1108, which reduced the gas cost of the alt_bn128 precompiles.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-1679.md",
+            "passage": "\"Block >= 9,069,000 on the Ethereum Mainnet\"; \"EIP-1108: Reduce alt_bn128 precompile gas costs\". ethereum.org istanbul dateTimeAsString \"2019-12-08T00:25:09.000Z\"",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/src/data/networkUpgradeSummaryData.ts"
+            ]
+          },
+          "as_of": "2019-12-08",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.hist.03": {
+          "type": "history",
+          "text": "EIP-4844 went live on mainnet with Dencun on 13 March 2024 (epoch 269568). It added blob-carrying transactions and a precompile that verifies a KZG proof that a blob, represented by a commitment, evaluates to a given value at a given point. Rollups can publish their data in blobs, which are usually cheaper than calldata.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-7569.md",
+            "passage": "EIP-7569 includes EIP-4844; Mainnet epoch 269568, timestamp 1710338135. EIP-4844: \"Add a precompile at POINT_EVALUATION_PRECOMPILE_ADDRESS that verifies a KZG proof which claims that a blob (represented by a commitment) evaluates to a given value at a given point.\" ethereum.org: \"rollups can also publish their data in blobs ... usually cheaper than calldata\"",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-4844.md",
+              "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/developers/docs/scaling/zk-rollups/index.md"
+            ]
+          },
+          "as_of": "2024-03-13",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.hist.04": {
+          "type": "history",
+          "text": "EIP-2537, precompiles for operations on the BLS12-381 curve, went live on mainnet with Pectra on 7 May 2025 (epoch 364032).",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-7600.md",
+            "passage": "EIP-7600 includes \"EIP-2537: Precompile for BLS12-381 curve operations\"; Mainnet epoch 364032, timestamp 1746612311."
+          },
+          "as_of": "2025-05-07",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.hist.05": {
+          "type": "history",
+          "text": "EIP-196 was written by Christian Reitwiessner, and EIP-197 by Vitalik Buterin and Christian Reitwiessner.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-196.md",
+            "passage": "EIP-196 \"author: Christian Reitwiessner\"; EIP-197 \"author: Vitalik Buterin, Christian Reitwiessner\"",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-197.md"
+            ]
+          },
+          "as_of": "2017-02-06",
+          "checked": "2026-12-23",
+          "next_review": "2027-06-21",
+          "status": "verified"
+        },
+        "zk.cur.01": {
+          "type": "current",
+          "text": "As of 23 December 2026, EIP-196 and EIP-197 are marked Final in the EIP repository.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-196.md",
+            "passage": "status: Final (EIP-196 and EIP-197)",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-197.md"
+            ]
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "zk.cur.02": {
+          "type": "current",
+          "text": "As of 23 December 2026, EIP-2537 is marked Final in the EIP repository.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-2537.md",
+            "passage": "status: Final"
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        },
+        "zk.cur.03": {
+          "type": "current",
+          "text": "As of 23 December 2026, ethereum.org reports that the Ethereum Foundation says BN254 should now be treated as insecure. BN254 is the curve of the multiplication precompile introduced by EIP-196. EIP-2537 describes the BN254 precompile as giving only 80 bits of security, against 120+ for BLS12-381.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/1173265228c1/public/content/zero-knowledge-proofs/index.md",
+            "passage": "\"December 2026: Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum Foundation says should now be treated as insecure.\" EIP-1829: \"The BN254 (aka alt_bn8) multiplication operation introduced by the EIP-196 precompile\". EIP-2537: \"get 120+ bits of security for operations over pairing friendly curve compared to the existing BN254 precompile that only provides 80 bits of security.\"",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-1829.md",
+              "https://github.com/ethereum/EIPs/blob/255a0b123e44/EIPS/eip-2537.md"
+            ]
+          },
+          "as_of": "2026-12-23",
+          "checked": "2026-12-23",
+          "next_review": "2027-01-22",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "ज़ीरो-नॉलेज प्रूफ़ क्या है? Ethereum पर ZK प्रूफ़ को समझें",
+        "description": "ज़ीरो-नॉलेज प्रूफ़ क्या हैं, ZK rollup वैलिडिटी प्रूफ़ कैसे इस्तेमाल करते हैं, zkSNARK जाँचने के लिए 2017 में Ethereum में जुड़े प्रीकंपाइल, और तारीख वाली टॉक।",
+        "claims": [
+          "zk.def.01",
+          "zk.def.02",
+          "zk.hist.01"
+        ]
+      }
+    }
+  ]
+}
