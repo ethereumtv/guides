@@ -1,10 +1,13 @@
 // Translated guides. English is the only source: a translation file is a list of English strings
-// from one guide, each beside its translation. A string is used only while the guide still says
-// exactly that in English, so an edited fact can never live on in another language.
+// from one guide, each beside its translation. When the English changes, the site keeps the
+// translation it already shows until a new one is merged, and the "translations" workflow opens an
+// issue that lists what is waiting.
 //
 // Usage: node scripts/translations.mjs [language ...]
 //   Brings the files of each language (default: all) in line with the guides: adds every missing
 //   string with an empty translation, and drops strings the guide no longer uses.
+//        node scripts/translations.mjs --waiting
+//   Changes nothing. Prints, as Markdown, every string that waits for a translation.
 import fs from 'node:fs'
 import path from 'node:path'
 import * as yaml from 'js-yaml'
@@ -61,48 +64,99 @@ export function tableOf(doc) {
 }
 
 /**
- * The guide in another language, or null when its name or title has no current translation.
- * Anything else without one is left out with its card, row or paragraph. Claims, sources, dates
- * and links are the English guide's own, so review dates and held claims work as they do there.
+ * The guide in another language, or null when its name or title was never translated.
+ *
+ * `previous` is this guide as now published in that language. Where the English has changed and no
+ * new translation is merged yet, the text already on the page stays. A row that was never
+ * translated is left out. Claims, sources, dates and links are the English guide's own, so review
+ * dates and held claims work as they do there.
  */
-export function localizeGuide(g, table) {
-  const has = (...list) => list.every(s => table.has(norm(s)))
+export function localizeGuide(g, table, previous = null) {
   const tr = s => table.get(norm(s))
-  const name = s => table.get(norm(s)) ?? s
-  if (!has(g.name, g.title)) return null
+  const name = s => tr(s) ?? s
+  const guideName = tr(g.name) ?? previous?.name
+  const title = tr(g.title) ?? previous?.title
+  if (!guideName || !title) return null
   const { seo, ...rest } = g
+  const seoTitle = seo && (tr(seo.title) ?? previous?.seo?.title)
+  const seoDescription = seo && (tr(seo.description) ?? previous?.seo?.description)
   return {
     ...rest,
-    name: tr(g.name),
-    title: tr(g.title),
-    ...(seo && has(seo.title, seo.description)
-      ? { seo: { ...seo, title: tr(seo.title), description: tr(seo.description) } }
-      : {}),
-    intro: (g.intro ?? []).filter(p => has(p.text)).map(p => ({ ...p, text: tr(p.text) })),
-    start_here: (g.start_here ?? [])
-      .filter(t => has(t.title, t.why, t.note, ...(t.moments ?? []).map(m => m.label)))
-      .map(t => ({
-        ...t,
-        title: tr(t.title),
-        speaker: name(t.speaker),
-        event: name(t.event),
-        why: tr(t.why),
-        moments: (t.moments ?? []).map(m => ({ ...m, label: tr(m.label) })),
-        note: tr(t.note),
-      })),
-    timeline: (g.timeline ?? []).filter(t => has(t.text)).map(t => ({ ...t, text: tr(t.text) })),
-    status: (g.status ?? [])
-      .filter(s => has(s.what, s.status, s.text))
-      // The site colours a status by its English word.
-      .map(s => ({ ...s, name: name(s.name), what: tr(s.what), status: tr(s.status), status_en: s.status, text: tr(s.text) })),
+    name: guideName,
+    title,
+    ...(seoTitle && seoDescription ? { seo: { ...seo, title: seoTitle, description: seoDescription } } : {}),
+    intro: keepRows(g.intro, previous?.intro, {
+      text: p => p.text,
+      keys: [claimsKey],
+      build: (p, old) => complete({ ...p, text: tr(p.text) ?? old?.text }, ['text']),
+    }),
+    start_here: keepRows(g.start_here, previous?.start_here, {
+      text: t => t.why,
+      keys: [t => t.talk],
+      build: (t, old) => {
+        const moments = (t.moments ?? []).map(m => ({
+          ...m,
+          label: tr(m.label) ?? old?.moments?.find(x => x.at === m.at)?.label,
+        }))
+        const row = {
+          ...t,
+          title: tr(t.title) ?? old?.title,
+          speaker: name(t.speaker),
+          event: name(t.event),
+          why: tr(t.why) ?? old?.why,
+          // A moment that is new in English waits for its label; the talk itself stays.
+          moments: old ? moments.filter(m => m.label) : moments,
+          note: tr(t.note) ?? old?.note,
+        }
+        return row.moments.every(m => m.label) ? complete(row, ['title', 'why', 'note']) : null
+      },
+    }),
+    timeline: keepRows(g.timeline, previous?.timeline, {
+      text: t => t.text,
+      keys: [t => `${t.date} ${claimsKey(t)}`, claimsKey, t => t.date],
+      build: (t, old) => complete({ ...t, text: tr(t.text) ?? old?.text }, ['text']),
+    }),
+    status: keepRows(g.status, previous?.status, {
+      text: s => s.text,
+      keys: [s => `${s.link} ${claimsKey(s)}`, s => s.link, claimsKey],
+      build: (s, old) => complete({
+        ...s,
+        name: name(s.name),
+        what: tr(s.what) ?? old?.what,
+        status: tr(s.status) ?? old?.status,
+        // The site colours a status by its English word, so the colour follows the word shown.
+        status_en: tr(s.status) ? s.status : old?.status_en,
+        text: tr(s.text) ?? old?.text,
+      }, ['what', 'status', 'text']),
+    }),
+  }
+
+  /** Each row built from its translation, falling back on the published row it replaces. */
+  function keepRows(rows = [], published = [], { text, keys, build }) {
+    // A published row whose text another row still uses is not a candidate, or it would show twice.
+    const used = new Set(rows.map(r => tr(text(r))).filter(Boolean))
+    const free = published.filter(r => !used.has(text(r)))
+    return rows.flatMap(r => {
+      const own = published.find(x => tr(text(r)) && text(x) === tr(text(r)))
+      let old = own
+      for (const key of old ? [] : keys) {
+        const i = free.findIndex(x => key(x) && key(x) === key(r))
+        if (i >= 0) { [old] = free.splice(i, 1); break }
+      }
+      const row = build(r, old)
+      return row ? [row] : []
+    })
   }
 }
 
-/** The published file for one language: the guides in `data` that have a translation. */
-export function localizeData(data, language, translations) {
+const claimsKey = r => (r.claims ?? []).join(' ')
+const complete = (row, fields) => (fields.every(f => row[f]) ? row : null)
+
+/** The published file for one language. `previous` is that file as it is published now. */
+export function localizeData(data, language, translations, previous = null) {
   const guides = data.guides.flatMap(g => {
     const t = translations.find(x => x.language === language && x.topic === g.topic)
-    const guide = t && localizeGuide(g, tableOf(t.doc))
+    const guide = t && localizeGuide(g, tableOf(t.doc), previous?.guides?.find(x => x.topic === g.topic))
     return guide ? [guide] : []
   })
   return { language, source: data.source, guides }
@@ -135,7 +189,7 @@ export function lostFacts(en, text) {
   return [...new Set(lost)]
 }
 
-/** Problems that block a merge, and notes for strings the site leaves out until they are translated. */
+/** Problems that block a merge, and notes for strings that wait for a translation. */
 export function checkTranslations(translations, guides) {
   const errors = []
   const notes = []
@@ -166,12 +220,34 @@ export function checkTranslations(translations, guides) {
       if (len(guide.seo.description) > 160) err(`seo description is ${len(guide.seo.description)} characters, over 160`)
     }
     const missing = requiredStrings(guide).filter(s => !seen.has(s))
-    if (missing.length) notes.push(`${file}: ${missing.length} string(s) need a new translation; the site leaves them out until then`)
+    if (missing.length) notes.push(`${file}: ${missing.length} string(s) need a new translation; the site keeps the old text until then`)
     const known = new Set([...requiredStrings(guide), ...optionalStrings(guide)])
     const unused = [...seen].filter(s => !known.has(s))
     if (unused.length) notes.push(`${file}: ${unused.length} string(s) are no longer in the guide`)
   }
   return { errors, notes }
+}
+
+/** Every string without a translation: [{ language, topic, strings }]. */
+export function waiting(guides, translations) {
+  return LANGUAGES.flatMap(language => guides.flatMap(({ doc: g }) => {
+    const t = translations.find(x => x.language === language && x.topic === g.topic)
+    const table = t ? tableOf(t.doc) : new Map()
+    const strings = requiredStrings(g).filter(s => !table.has(s))
+    return strings.length ? [{ language, topic: g.topic, strings }] : []
+  }))
+}
+
+/** The same list as Markdown, by guide; empty when every translation is up to date. */
+export function waitingReport(list) {
+  const topics = unique(list.map(x => x.topic))
+  return topics.map(topic => {
+    const rows = list.filter(x => x.topic === topic)
+    const strings = unique(rows.flatMap(x => x.strings))
+    return `### ${topic}\n\n` + strings
+      .map(s => `- ${s} (${rows.filter(x => x.strings.includes(s)).map(x => x.language).join(', ')})`)
+      .join('\n')
+  }).join('\n\n')
 }
 
 function sync(languages) {
@@ -200,6 +276,11 @@ export function writeTranslation(language, topic, { reviewed, strings }) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'translations.mjs')) {
   const picked = process.argv.slice(2)
+  if (picked[0] === '--waiting') {
+    const report = waitingReport(waiting(loadGuides(), loadTranslations()))
+    if (report) console.log(report)
+    process.exit(0)
+  }
   const unknown = picked.filter(l => !LANGUAGES.includes(l))
   if (unknown.length) { console.error(`Unknown language: ${unknown.join(', ')}. Use ${LANGUAGES.join(', ')}.`); process.exit(1) }
   sync(picked.length ? picked : LANGUAGES)

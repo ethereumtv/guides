@@ -62,7 +62,9 @@ strings:
     fr: ...
 ```
 
-English stays the only source of facts. A translation is used only while the guide still says exactly that sentence in English. When a sentence changes, the old translation is no longer published, and that paragraph, talk or status row is left out in the other languages until it is translated again. Claims, sources and review dates are shared, so a statement that expires or is held disappears in every language at once.
+English stays the only source of facts. When a sentence changes, the site keeps showing the translation it already has until the new one is merged; nothing disappears and no page stops working. A sentence that is new in English appears in the other languages once it is translated. Claims, sources and review dates are shared, so a statement that expires or is held is hidden in every language at once.
+
+Updates are automatic. The **translations** workflow opens an issue that lists every sentence waiting for a translation, and closes it when none is left. A scheduled Claude task translates the list with the terms in [the glossary](guides/translations/GLOSSARY.md), has it reviewed, and opens the pull request.
 
 `npm run translations` brings the files in line with the guides: it adds the new sentences with an empty translation and removes the ones no longer used. `validate` rejects a translation that is empty, has not been reviewed, or loses a number or an EIP or ERC name. A missing translation never blocks a correction to the English.
 

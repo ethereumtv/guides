@@ -3,7 +3,7 @@
 // "success", and judges every review date itself, so this file never makes a stale fact visible.
 //
 // Beside it goes one file per language (guides.fr.json for guides.json) with the translated guides.
-// See translations.mjs for what is left out when a translation is behind the English.
+// Where a translation is behind the English, the text published before stays (translations.mjs).
 //
 // Usage:
 //   COMMIT=<sha> COMPLETED_AT=<iso> node scripts/publish.mjs <out> [<previous> [<report>]]
@@ -56,5 +56,8 @@ const next = {
 const data = afterPassingRun(read(previous), next, read(report), run)
 write(out, data)
 const translations = loadTranslations()
-for (const language of LANGUAGES) write(inLanguage(out, language), localizeData(data, language, translations))
+for (const language of LANGUAGES) {
+  const published = previous && read(inLanguage(previous, language))
+  write(inLanguage(out, language), localizeData(data, language, translations, published))
+}
 console.log(`published ${guides.length} guide(s) from ${COMMIT.slice(0, 12)}`)
