@@ -204,12 +204,12 @@ timeline:
 status:
   - name: Pause on attester slashings (EIP-8560)
     what: A temporary safety rule in client software
-    status: Scheduled
+    status: Last call
     text: >-
       From 7 January 2027, blocks that slash validators for contradictory votes are due to be
       rejected, until a later upgrade called Izar. The reason is that a weakness in today's
       signatures could let an attacker slash many honest validators at once. Slashing for proposing
-      two blocks stays on.
+      two blocks in the same slot stays on.
     link: https://eips.ethereum.org/EIPS/eip-8560
     claims:
       - st.cur.01
