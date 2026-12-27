@@ -34,7 +34,7 @@ strings:
       people, then later withdraw to a new address with a zero-knowledge proof that you own one of
       the deposits, without saying which one. A one-time code called a nullifier stops anyone
       withdrawing twice. The more people in the pool, the better you are hidden.
-    fr: "Les pools blindés (shielded pools) cachent quel dépôt correspond à quel retrait. Vous déposez des fonds aux côtés d’autres personnes, puis vous les retirez plus tard vers une nouvelle adresse avec une preuve à divulgation nulle de connaissance (ZK)\_: elle montre que l’un des dépôts est à vous, sans dire lequel. Un code à usage unique, appelé nullificateur (nullifier), empêche quiconque de retirer deux fois. Plus il y a de monde dans le pool, mieux vous êtes caché."
+    fr: "Les pools masqués (shielded pools) cachent quel dépôt correspond à quel retrait. Vous déposez des fonds aux côtés d’autres personnes, puis vous les retirez plus tard vers une nouvelle adresse avec une preuve à divulgation nulle de connaissance (ZK)\_: elle montre que l’un des dépôts est à vous, sans dire lequel. Un code à usage unique, appelé nullificateur (nullifier), empêche quiconque de retirer deux fois. Plus il y a de monde dans le pool, mieux vous êtes caché."
   - en: >-
       Privacy pools add a condition: when you withdraw, you also prove that your money came from an
       approved set of deposits. The aim is to keep the crowd's protection while leaving out funds

@@ -27,7 +27,7 @@ strings:
       send “UserOperations” to bundlers, which submit them through a shared EntryPoint contract.
       EIP-7702 lets an ordinary key-controlled account point to smart contract code, and pointing it
       at the zero address removes that delegation again.
-    fr: "Deux voies comptent aujourd’hui. L’ERC-4337 y parvient sans modifier le protocole de base d’Ethereum\_: les portefeuilles envoient des «\_UserOperations\_» à des regroupeurs (bundlers), qui les soumettent par l’intermédiaire d’un contrat commun, l’EntryPoint. L’EIP-7702 permet à un compte ordinaire, contrôlé par une clé, de pointer vers le code d’un smart contract\_; le faire pointer vers l’adresse zéro annule cette délégation."
+    fr: "Deux voies comptent aujourd’hui. L’ERC-4337 y parvient sans modifier le protocole de base d’Ethereum\_: les portefeuilles envoient des «\_UserOperations\_» à des assembleurs (bundlers), qui les soumettent par l’intermédiaire d’un contrat commun, l’EntryPoint. L’EIP-7702 permet à un compte ordinaire, contrôlé par une clé, de pointer vers le code d’un smart contract\_; le faire pointer vers l’adresse zéro annule cette délégation."
   - en: A history of account abstraction
     fr: Une histoire de l’abstraction de compte
   - en: >-
