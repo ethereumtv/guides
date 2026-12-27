@@ -1,0 +1,194 @@
+# Translation of guides/mev.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: mev
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: MEV
+    ar: MEV
+  - en: How MEV works on Ethereum
+    ar: كيف تعمل MEV على إيثيريوم
+  - en: What Is MEV? Searchers, Builders and PBS on Ethereum
+    ar: ما هي MEV؟ الباحثون عن الفرص والبناة وآلية PBS في إيثيريوم
+  - en: >-
+      How maximal extractable value works on Ethereum: arbitrage, liquidations, sandwiches,
+      builders, relays and proposer-builder separation, with dated talks.
+    ar: >-
+      كيف تعمل القيمة القصوى القابلة للاستخراج على إيثيريوم: المراجحة والتصفية وهجمات الشطيرة
+      والبناة والمرحّلات والفصل بين مقترح الكتلة وبانيها، مع محاضرات مؤرّخة.
+  - en: >-
+      Maximal extractable value (MEV) is the value that can be taken from producing a block, on top
+      of the normal block reward and gas fees, by choosing which transactions go in, which stay out
+      and in what order. It was first called "miner extractable value", from the proof-of-work days;
+      since The Merge, validators hold that role.
+    ar: >-
+      القيمة القصوى القابلة للاستخراج (MEV) هي القيمة التي يمكن أخذها من إنتاج كتلة، زيادةً على
+      مكافأة الكتلة المعتادة ورسوم الغاز، باختيار المعاملات التي تدخل والتي تبقى خارجًا وترتيبها.
+      وقد سُمّيت أولًا «القيمة القابلة للاستخراج للمُعدِّن» (miner extractable value) منذ أيام إثبات
+      العمل، ومنذ The Merge صار المدققون يؤدون ذلك الدور.
+  - en: >-
+      In practice much of it is captured by independent "searchers" who run bots to spot
+      opportunities. Validators still get a share, because searchers pay high gas fees to get their
+      transactions included.
+    ar: >-
+      عمليًا، يحصل على جزء كبير منها «باحثون عن الفرص» (searchers) مستقلون يشغّلون روبوتات لرصدها.
+      ومع ذلك ينال المدققون نصيبًا، لأن الباحثين عن الفرص يدفعون رسوم غاز مرتفعة كي تُدرج معاملاتهم.
+  - en: >-
+      The best-known kinds are arbitrage between decentralized exchanges, liquidations on lending
+      protocols and sandwich trades, where a searcher buys just before a large trade and sells just
+      after it. Some MEV helps: arbitrage keeps prices correct and quick liquidations keep lenders
+      whole. Some hurts: people who get sandwiched get a worse price, and if a block holds far more
+      MEV than the block reward, validators may be tempted to reorganize the chain to take it.
+    ar: >-
+      أشهر أنواعها المراجحة (arbitrage) بين منصات التداول اللامركزية، والتصفية على بروتوكولات
+      الإقراض، وصفقات الشطيرة (sandwich)، حيث يشتري الباحث عن الفرص قبل صفقة كبيرة مباشرة ويبيع
+      بعدها مباشرة. بعض MEV نافع: فالمراجحة تُبقي الأسعار صحيحة، والتصفية السريعة تحفظ للمقرضين
+      أموالهم. وبعضها ضار: فمن تُحاصَر صفقته بهذه الطريقة يحصل على سعر أسوأ، وإذا احتوت كتلة على
+      قيمة من MEV تفوق مكافأة الكتلة بكثير، فقد يُغرى المدققون بإعادة تنظيم السلسلة للاستيلاء عليها.
+  - en: >-
+      Proposer-builder separation splits the job: specialized builders put blocks together and bid
+      for them to be included, and the proposer picks the highest bid. Today this runs outside the
+      protocol through MEV-Boost, with relays in the middle that check builders' blocks and show the
+      proposer only the header until it has signed.
+    ar: >-
+      يقسّم الفصل بين مقترح الكتلة وبانيها (PBS) المهمة: يركّب بناة متخصصون الكتل ويقدّمون عروضًا
+      لإدراجها، ويختار مقترح الكتلة أعلى عرض. ويجري ذلك اليوم خارج البروتوكول عبر MEV-Boost، وتتوسطه
+      المرحّلات (relays) التي تفحص كتل البناة ولا تُظهر لمقترح الكتلة سوى رأس الكتلة إلى أن يوقّع.
+  - en: >-
+      EIP-7732, enshrined proposer-builder separation (ePBS), moves this into the protocol. Builders
+      become staked participants with their own registry, the block carries a builder's signed
+      commitment to reveal its payload later, and the trusted middleman is no longer needed.
+    ar: >-
+      ينقل المقترح EIP-7732، وهو الفصل المدمج في البروتوكول بين مقترح الكتلة وبانيها (ePBS)، هذه
+      العملية إلى داخل البروتوكول. فيصبح البناة مشاركين يودعون حصة تخزين ولهم سجل خاص، وتحمل الكتلة
+      التزامًا موقّعًا من الباني بالكشف عن حمولتها لاحقًا، وتنتفي الحاجة إلى الوسيط الموثوق.
+  - en: Where MEV comes from and how it might be fixed
+    ar: من أين تأتي MEV وكيف يمكن علاجها
+  - en: >-
+      Traces MEV back to the proposer's monopoly on including and ordering transactions, then sorts
+      the proposed fixes into two camps: sell that monopoly, or break it up with several proposers.
+    ar: >-
+      تُرجع أصل MEV إلى احتكار مقترح الكتلة لإدراج المعاملات وترتيبها، ثم توزّع الحلول المطروحة على
+      معسكرين: بيع هذا الاحتكار، أو كسره بعدة مقترِحين.
+  - en: Where the value ends up
+    ar: أين تنتهي القيمة
+  - en: MEV comes from a monopoly on ordering
+    ar: منشأ MEV احتكار الترتيب
+  - en: Selling the monopoly to builders
+    ar: بيع الاحتكار للبناة
+  - en: Breaking it up with more proposers
+    ar: كسره بمزيد من المقترِحين
+  - en: >-
+      The speaker introduces himself as a researcher and investor at Blockchain Capital. A research
+      overview: several of the designs were open proposals at the time.
+    ar: >-
+      يعرّف المتحدث نفسه بأنه باحث ومستثمر في Blockchain Capital. هذا عرض بحثي عام: فعدد من التصاميم
+      كان لا يزال مقترحات مفتوحة حينها.
+  - en: Who wins the block building auctions, and why
+    ar: من يفوز بمزادات بناء الكتل ولماذا
+  - en: >-
+      Data on the builder market: how a few builders came to build most blocks, why exclusive order
+      flow decides who wins, and how transactions drifted away from the public mempool.
+    ar: >-
+      بيانات عن سوق البناة: كيف صار عدد قليل منهم يبني معظم الكتل، ولماذا يحسم تدفق الأوامر الحصري
+      هوية الفائز، وكيف ابتعدت المعاملات عن المجمع العام للمعاملات المعلّقة (mempool).
+  - en: How builders win market share
+    ar: كيف يكسب البناة حصتهم من السوق
+  - en: Exclusive order flow
+    ar: تدفق الأوامر الحصري
+  - en: Latency and bid cancellations
+    ar: زمن الاستجابة وإلغاء العروض
+  - en: The move to private order flow
+    ar: الانتقال إلى تدفق الأوامر الخاص
+  - en: >-
+      The speakers say they work at Flashbots, which runs a relay and builds block building
+      software. Market figures are as of recording.
+    ar: >-
+      المحاضرة، كما يرد فيها، من تقديم عضوين في فريق Flashbots التي تدير مرحّلًا وتطوّر برمجيات
+      لبناء الكتل. وأرقام السوق كما كانت وقت التسجيل.
+  - en: What if a MEV-Boost relay turned malicious
+    ar: ماذا لو أصبح أحد مرحّلات MEV-Boost خبيثًا
+  - en: >-
+      A relay operator explains how much validators trust relays, reviews past relay incidents, and
+      walks through what a compromised relay could do and what limits the damage.
+    ar: >-
+      مشغّل أحد المرحّلات يشرح مدى ثقة المدققين بها، ويراجع حوادث سابقة، ثم يستعرض ما يمكن أن يفعله
+      مرحّل مخترق وما الذي يحدّ من الضرر.
+  - en: How many blocks go through relays
+    ar: كم من الكتل يمر عبر المرحّلات
+  - en: Past relay incidents
+    ar: حوادث سابقة للمرحّلات
+  - en: Fake bids and withheld blocks
+    ar: عروض مزيفة وكتل محجوبة
+  - en: Ways to limit the damage
+    ar: طرق للحد من الضرر
+  - en: >-
+      The speaker works on the Aestus relay. He presents the attack timeline as a hypothetical
+      thought experiment, not a prediction.
+    ar: >-
+      يعمل المتحدث على مرحّل Aestus. ويقدّم التسلسل الزمني للهجوم بوصفه تجربة فكرية افتراضية، لا
+      توقعًا.
+  - en: From MEV-Boost to ePBS
+    ar: من MEV-Boost إلى ePBS
+  - en: >-
+      A Prysm core developer explains what EIP-7732 changes: the block and its payload travel
+      separately, builders can bid peer to peer or through a staked relay, and payment to the
+      proposer no longer depends on trust.
+    ar: >-
+      مطوّر أساسي في Prysm يشرح ما يغيّره EIP-7732: تنتقل الكتلة وحمولتها كل على حدة، ويمكن للبناة
+      تقديم عروضهم من نظير إلى نظير أو عبر مرحّل أودع حصة تخزين، ولا يعود الدفع لمقترح الكتلة قائمًا
+      على الثقة.
+  - en: What ePBS changes
+    ar: ما الذي يغيّره ePBS
+  - en: How the MEV-Boost auction works today
+    ar: كيف يعمل مزاد MEV-Boost اليوم
+  - en: Two markets for bids
+    ar: سوقان للعروض
+  - en: Trustless payment
+    ar: دفع لا يتطلب الثقة
+  - en: The scaling benefit
+    ar: فائدته في التوسيع
+  - en: >-
+      The speaker introduces himself as a core developer at Offchain Labs working on the Prysm
+      client. Recorded while Glamsterdam was still in development.
+    ar: >-
+      يعرّف المتحدث نفسه بأنه مطوّر أساسي في Offchain Labs يعمل على برنامج العميل Prysm. سُجّلت
+      بينما كانت ترقية Glamsterdam لا تزال قيد التطوير.
+  - en: The case for FOCIL, forced inclusion lists
+    ar: حجج لصالح FOCIL، قوائم الإدراج الإلزامية
+  - en: >-
+      Starts from personal experience of internet censorship, shows how concentrated block building
+      affected censorship on Ethereum in 2022, and explains how FOCIL lets a committee of validators
+      force transactions in.
+    ar: >-
+      تنطلق من تجربة شخصية مع الرقابة على الإنترنت، وتبيّن كيف أثّر تركّز بناء الكتل في الرقابة على
+      إيثيريوم في 2022، وتشرح كيف يتيح FOCIL للجنة من المدققين فرض إدراج المعاملات.
+  - en: Censored blocks after the 2022 sanctions
+    ar: كتل خاضعة للرقابة بعد عقوبات 2022
+  - en: How the builder ecosystem is shaped
+    ar: كيف تتشكّل منظومة البناة
+  - en: How FOCIL works
+    ar: كيف يعمل FOCIL
+  - en: Where the proposal stands
+    ar: أين وصل المقترح
+  - en: >-
+      An advocate's case for one proposal (EIP-7805). At the time, the speaker said it was planned
+      for the upgrade after Glamsterdam. Plans described may have changed since this recording.
+    ar: >-
+      مرافعة مؤيدة لمقترح بعينه (EIP-7805). وذُكر في المحاضرة حينها أنه مخطط للترقية التي تلي
+      Glamsterdam. ربما تغيّرت الخطط المذكورة منذ هذا التسجيل.
+  - en: EIP-7732, enshrined proposer-builder separation, is created
+    ar: إنشاء EIP-7732، الفصل المدمج في البروتوكول بين مقترح الكتلة وبانيها
+  - en: Glamsterdam, which includes ePBS, forks the Sepolia test network
+    ar: تفعيل ترقية Glamsterdam، التي تتضمن ePBS، على شبكة الاختبار Sepolia
+  - en: Glamsterdam forks the Hoodi test network
+    ar: تفعيل ترقية Glamsterdam على شبكة الاختبار Hoodi
+  - en: Proposer-builder separation in the protocol
+    ar: الفصل بين مقترح الكتلة وبانيها داخل البروتوكول
+  - en: Scheduled
+    ar: مجدول
+  - en: >-
+      Part of the Glamsterdam upgrade, which the consensus specifications set for 26 January 2027 on
+      mainnet.
+    ar: >-
+      جزء من ترقية Glamsterdam، التي تحدد مواصفات الإجماع موعدها على الشبكة الرئيسية في 26 يناير
+      2027.

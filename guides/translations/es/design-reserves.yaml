@@ -1,0 +1,126 @@
+# Translation of guides/design-reserves.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: design-reserves
+language: es
+reviewed: '2026-12-27'
+strings:
+  - en: Design & Reserves
+    es: Diseño y reservas
+  - en: How stablecoins hold their value
+    es: Cómo mantienen su valor las stablecoins
+  - en: 'How Stablecoins Work: Reserves, Collateral and Pegs'
+    es: 'Stablecoins: cómo funcionan, reservas, colateral y paridad'
+  - en: >-
+      How stablecoins keep a steady value: fiat and gold reserves, overcollateralized crypto backing
+      and algorithms, their trade-offs, and dated talks on design.
+    es: >-
+      Cómo mantienen su valor las stablecoins: reservas fiduciarias y de oro, respaldo cripto
+      sobrecolateralizado y algoritmos, con pros y contras. Charlas fechadas.
+  - en: >-
+      Stablecoins use different methods to maintain a steady value. Most are backed by collateral
+      held in reserve, while others rely on smart contract algorithms.
+    es: >-
+      Las stablecoins usan distintos métodos para mantener un valor estable. La mayoría están
+      respaldadas por un colateral (una garantía) guardado en reserva; otras se apoyan en algoritmos
+      de smart contracts.
+  - en: >-
+      Fiat-backed stablecoins are digital versions of currencies such as the US dollar. You buy them
+      one-for-one and can later redeem them with the issuer, who holds the currency in reserve. That
+      makes them centralized, and they require auditing to ensure the issuer has sufficient
+      reserves. Similarly, some stablecoins use resources such as gold to maintain their value.
+    es: >-
+      Las stablecoins respaldadas por dinero fiduciario son versiones digitales de monedas como el
+      dólar estadounidense. Se compran en proporción de uno a uno y después se pueden canjear ante
+      el emisor, que guarda esa moneda en reserva. Eso las hace centralizadas y exige auditorías que
+      garanticen que el emisor tiene reservas suficientes. De forma parecida, algunas stablecoins
+      usan recursos como el oro para mantener su valor.
+  - en: >-
+      Crypto-backed stablecoins are backed by assets such as ETH, whose value can swing, so they are
+      overcollateralized. ethereum.org's rough picture is that a $1 stablecoin of this kind has at
+      least $2 of crypto behind it. If the collateral falls, more of it is needed, or the stablecoin
+      loses value. Some, like DAI, also hold centralized stablecoins as part of their backing.
+    es: >-
+      Las stablecoins respaldadas por cripto se apoyan en activos como ETH, cuyo valor puede oscilar
+      mucho, y por eso están sobrecolateralizadas. Según el cálculo aproximado de ethereum.org, una
+      stablecoin de este tipo que vale 1 dólar tiene detrás al menos 2 dólares en cripto. Si el
+      valor del colateral cae, hace falta más colateral; si no, la stablecoin pierde valor. Algunas,
+      como DAI, también incluyen stablecoins centralizadas en su respaldo.
+  - en: >-
+      In the design ethereum.org calls algorithmic, the coin is not backed by any other asset. An
+      algorithm changes the supply in response to the price, so the number of tokens a holder has
+      changes over time.
+    es: >-
+      En el diseño que ethereum.org llama algorítmico, la moneda no está respaldada por ningún otro
+      activo. Un algoritmo modifica la oferta en respuesta al precio, así que la cantidad de tokens
+      que posee cada titular cambia con el tiempo.
+  - en: Deleveraging spirals and stablecoin attacks
+    es: Espirales de desapalancamiento y ataques a stablecoins
+  - en: >-
+      Early research on how crypto-backed stablecoins can become unstable when falling prices set
+      off waves of liquidations, and how an attacker could exploit that.
+    es: >-
+      Una de las primeras investigaciones sobre cómo las stablecoins respaldadas por cripto pueden
+      desestabilizarse cuando la caída de precios desata oleadas de liquidaciones, y sobre cómo
+      podría aprovecharlo un atacante.
+  - en: Early stablecoins and their risks
+    es: Las primeras stablecoins y sus riesgos
+  - en: Liquidating the speculators
+    es: Liquidar a los especuladores
+  - en: Deleveraging spirals
+    es: Espirales de desapalancamiento
+  - en: Recorded in 2019, before many of today's designs. The models are the authors' own research.
+    es: >-
+      Grabada en 2019, antes de muchos de los diseños actuales. Los modelos son investigación propia
+      de los autores.
+  - en: Risk factors in stablecoin design
+    es: Factores de riesgo al diseñar stablecoins
+  - en: >-
+      Compares how different stablecoin designs held their peg, and the trade-offs between
+      stability, efficiency and decentralization.
+    es: >-
+      Compara cómo mantuvieron la paridad distintos diseños de stablecoins y qué sacrifica cada uno
+      entre estabilidad, eficiencia y descentralización.
+  - en: Doubts about Tether's attestations
+    es: Dudas sobre las atestaciones de Tether
+  - en: Why onchain stablecoins appeared
+    es: Por qué surgieron las stablecoins onchain
+  - en: Which designs held their peg
+    es: Qué diseños mantuvieron la paridad
+  - en: >-
+      The speaker says their own audience leans toward Curve, and presents Curve's crvUSD favorably.
+      The peg comparison covers a short period that leaves out the March 2023 USDC depeg.
+    es: >-
+      Quien da la charla dice que su propio público se inclina por Curve, y presenta de forma
+      favorable crvUSD, de Curve. La comparación de paridades abarca un período corto que deja fuera
+      la pérdida de paridad de USDC de marzo de 2023.
+  - en: How stablecoins regain their peg
+    es: Cómo recuperan la paridad las stablecoins
+  - en: Looks at stablecoins that lost their peg, and what decided whether they got it back.
+    es: Examina stablecoins que perdieron la paridad y qué determinó que la recuperaran o no.
+  - en: How do stablecoins get back to their peg?
+    es: ¿Cómo vuelven las stablecoins a su paridad?
+  - en: When market rates outpace a stablecoin's rate
+    es: Cuando el mercado paga más que la stablecoin
+  - en: Dealing with bad debt
+    es: Qué hacer con la deuda incobrable
+  - en: >-
+      The speaker's team issued MAI, which lost its peg and is presented here as a recovery example.
+      Examples are as of recording.
+    es: >-
+      La charla viene del equipo que emitió MAI, que perdió la paridad y aquí se presenta como
+      ejemplo de recuperación. Los ejemplos son del momento de la grabación.
+  - en: Designing resilient stablecoins
+    es: Diseñar stablecoins resilientes
+  - en: Security and stability practices for stablecoin design, with lessons from past collapses.
+    es: >-
+      Prácticas de seguridad y estabilidad para diseñar stablecoins, con lecciones de colapsos
+      pasados.
+  - en: IRON and a crypto bank run
+    es: IRON y un pánico bancario cripto
+  - en: Why a governance token is a weak anchor
+    es: Por qué un token de gobernanza es un ancla débil
+  - en: >-
+      The speaker works on M0, a stablecoin platform, and the later part of the talk presents its
+      design.
+    es: >-
+      Quien da la charla trabaja en M0, una plataforma de stablecoins, y la última parte presenta el
+      diseño de esa plataforma.

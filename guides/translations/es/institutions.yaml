@@ -1,0 +1,126 @@
+# Translation of guides/institutions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: institutions
+language: es
+reviewed: '2026-12-27'
+strings:
+  - en: Institutional adoption
+    es: Adopción institucional
+  - en: How institutions use Ethereum
+    es: Cómo usan Ethereum las instituciones
+  - en: 'Tokenized Assets on Ethereum: ERC-3643, 4626 and 7540'
+    es: 'Activos tokenizados en Ethereum: ERC-3643, 4626 y 7540'
+  - en: >-
+      What real-world asset tokens are, the Ethereum standards for regulated tokens and vaults, and
+      the limits to know about, with dated talks to watch.
+    es: >-
+      Qué son los tokens de activos del mundo real, los estándares de Ethereum para tokens regulados
+      y bóvedas, y los límites que conviene conocer. Charlas fechadas.
+  - en: >-
+      Real-world assets (RWAs) are tokens that stand for something that already exists off the
+      chain, such as stocks, gold or property. Putting them on Ethereum lets them be split between
+      many owners and traded more easily, but the token has no value of its own: it follows the
+      value of what it represents.
+    es: >-
+      Los activos del mundo real (RWA) son tokens que representan algo que ya existe fuera de la
+      cadena, como acciones, oro o inmuebles. Llevarlos a Ethereum permite repartirlos entre muchos
+      propietarios y negociarlos con más facilidad, pero el token no tiene valor propio: sigue el
+      valor de lo que representa.
+  - en: >-
+      Ethereum has standards for regulated tokens and for vaults. ERC-3643 is a standard for
+      regulated securities: an ordinary transfer only goes through if the receiver's onchain
+      identity is verified and the asset's compliance rules allow it. ERC-4626 is a standard
+      interface for vaults that hold one token and issue shares, and ERC-7540 extends it for
+      deposits and redemptions that cannot settle instantly, as with real-world asset protocols.
+    es: >-
+      Ethereum tiene estándares para tokens regulados y para bóvedas (vaults). ERC-3643 es un
+      estándar para valores regulados: una transferencia ordinaria solo se completa si la identidad
+      onchain del destinatario está verificada y las reglas de cumplimiento normativo del activo lo
+      permiten. ERC-4626 es una interfaz estándar para bóvedas que guardan un único token y emiten
+      participaciones, y ERC-7540 la amplía para depósitos y reembolsos que no pueden liquidarse al
+      instante, como ocurre en los protocolos de activos del mundo real.
+  - en: >-
+      One challenge is linking tokens to real assets, for example by proving that the project
+      legally owns what backs them. Another is whether legal systems recognise holding the token as
+      owning the item.
+    es: >-
+      Uno de los retos es vincular los tokens con los activos reales, por ejemplo, demostrando que
+      el proyecto es el propietario legal de lo que los respalda. Otro es si los ordenamientos
+      jurídicos reconocen que tener el token equivale a ser dueño del bien.
+  - en: BlackRock's tokenized fund on Ethereum
+    es: El fondo tokenizado de BlackRock en Ethereum
+  - en: >-
+      Securitize's chief executive explains what the BlackRock fund held, how its tokens worked and
+      who handled its administration.
+    es: >-
+      Quien dirige Securitize explica qué contenía el fondo de BlackRock, cómo funcionaban sus
+      tokens y quién se ocupaba de su administración.
+  - en: What kind of fund this is
+    es: Qué tipo de fondo es
+  - en: Transfer agent and fund administrator
+    es: Agente de transferencias y administrador del fondo
+  - en: >-
+      Details are as of recording. The speaker's company has a role in the fund. Securitize
+      partnered with BlackRock to launch a real-world asset fund in 2024.
+    es: >-
+      Los detalles son del momento de la grabación. La empresa de quien da la charla tiene un papel
+      en el fondo. Securitize se asoció con BlackRock para lanzar un fondo de activos del mundo real
+      en 2024.
+  - en: Building compliant real-world asset infrastructure
+    es: Infraestructura para activos reales que cumple la normativa
+  - en: >-
+      The people behind ERC-3643 walk through its parts: onchain identity, the compliance module,
+      and agent powers, such as forced transfers, that the standard includes for regulated assets.
+    es: >-
+      Quienes están detrás de ERC-3643 repasan sus partes: la identidad onchain, el módulo de
+      cumplimiento y las facultades de los agentes, como las transferencias forzosas, que el
+      estándar incluye para activos regulados.
+  - en: What ERC-3643 adds to a token
+    es: Qué añade ERC-3643 a un token
+  - en: An onchain identity for every investor
+    es: Una identidad onchain para cada inversor
+  - en: Frozen tokens and forced transfers
+    es: Tokens congelados y transferencias forzosas
+  - en: >-
+      Presented by the standard's own association, so it makes the case for it. ERC-3643 is a Final
+      standard.
+    es: >-
+      La presenta la propia asociación del estándar, así que lo defiende. ERC-3643 es un estándar
+      con estado Final.
+  - en: 1,014 or 1.014, what breaks in tokenized asset feeds
+    es: '1,014 o 1.014: qué falla en los datos de activos tokenizados'
+  - en: >-
+      A short, practical talk on the data tokenized assets need, and questions for evaluating an
+      oracle before relying on it.
+    es: >-
+      Una charla corta y práctica sobre los datos que necesitan los activos tokenizados y las
+      preguntas para evaluar un oráculo antes de depender de él.
+  - en: Why tokenized assets need richer data
+    es: Por qué los activos tokenizados piden datos más completos
+  - en: Circuit breakers and other safeguards
+    es: Cortacircuitos y otras salvaguardas
+  - en: The speaker works for an oracle provider, so the checklist is one team's view, not a standard.
+    es: >-
+      La charla viene de un proveedor de oráculos, así que la lista refleja la visión de un equipo,
+      no un estándar.
+  - en: ERC-3643, a standard for regulated security tokens, is created
+    es: Se crea ERC-3643, un estándar para tokens de valores regulados
+  - en: ERC-4626, the tokenized vault standard, is created
+    es: Se crea ERC-4626, el estándar de bóvedas tokenizadas
+  - en: ERC-7540 extends vaults to deposits and redemptions that settle later
+    es: ERC-7540 amplía las bóvedas a depósitos y reembolsos que se liquidan más tarde
+  - en: Permissioned tokens for regulated securities
+    es: Tokens con permisos para valores regulados
+  - en: Final
+    es: Final
+  - en: A document status, not a sign of how widely it is used.
+    es: Es el estado del documento, no una señal de cuánto se usa.
+  - en: Tokenized vaults
+    es: Bóvedas tokenizadas
+  - en: A standard interface for tokenized vaults.
+    es: Una interfaz estándar para bóvedas tokenizadas.
+  - en: Asynchronous ERC-4626 vaults
+    es: Bóvedas ERC-4626 asíncronas
+  - en: Adds request-then-claim flows for assets that cannot settle instantly.
+    es: >-
+      Añade flujos de solicitud y reclamación posterior para activos que no pueden liquidarse al
+      instante.

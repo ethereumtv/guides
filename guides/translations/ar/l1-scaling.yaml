@@ -1,0 +1,140 @@
+# Translation of guides/l1-scaling.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: l1-scaling
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: L1 scaling
+    ar: توسيع الطبقة 1
+  - en: How Ethereum’s base layer grows
+    ar: كيف تنمو الطبقة الأساسية في إيثيريوم
+  - en: 'Scaling Ethereum Layer 1: Gas Limits and Statelessness'
+    ar: 'توسيع الطبقة 1 في إيثيريوم: حد الغاز وانعدام الحالة'
+  - en: >-
+      Why Ethereum's base layer grows gradually: the block gas limit, Fusaka's December 2025
+      changes, and how stateless nodes could work, with dated talks.
+    ar: >-
+      لماذا تنمو الطبقة الأساسية في إيثيريوم تدريجيًا: حد غاز الكتلة، وتغييرات Fusaka في ديسمبر
+      2025، وكيف يمكن أن تعمل العُقد عديمة الحالة، مع محاضرات مؤرّخة.
+  - en: >-
+      L1 scaling means raising how much Ethereum’s base layer can process by itself, instead of
+      moving activity to rollups. Being able to run a node on modest hardware is critical for
+      decentralization, and today the base layer can only process more by raising what that hardware
+      must do.
+    ar: >-
+      توسيع الطبقة 1 يعني زيادة ما تستطيع الطبقة الأساسية في إيثيريوم معالجته بنفسها، بدلًا من نقل
+      النشاط إلى شبكات rollup. وإمكانية تشغيل عقدة على أجهزة متواضعة أمر بالغ الأهمية للامركزية، ولا
+      تستطيع الطبقة الأساسية اليوم معالجة المزيد إلا بزيادة العبء على هذه الأجهزة.
+  - en: >-
+      No single party sets the gas limit. Each block’s limit must differ from the previous one by
+      less than 1/1024, so block producers move it step by step. Statelessness is the longer-term
+      idea: nodes would check blocks without storing all of Ethereum’s state, either every node
+      except block producers (“weak”) or every node (“strong”).
+    ar: >-
+      لا تحدد جهة واحدة حد الغاز (gas limit). يجب أن يختلف حد كل كتلة عن حد الكتلة السابقة بأقل من
+      1/1024، ولذلك يحرّكه منتجو الكتل خطوة بعد خطوة. أما انعدام الحالة (statelessness) ففكرة أبعد
+      مدى: أن تتحقق العُقد من الكتل دون تخزين حالة إيثيريوم كاملة، سواء كل العُقد باستثناء منتجي
+      الكتل (الصيغة «الضعيفة») أو كل العُقد (الصيغة «القوية»).
+  - en: Gas limit and block execution
+    ar: حد الغاز وتنفيذ الكتل
+  - en: >-
+      A Nethermind client developer explains who really controls the gas limit, and why raising it
+      is a trade-off rather than a dial.
+    ar: >-
+      مطوّر في فريق برنامج العميل Nethermind يشرح من يتحكم فعلًا في حد الغاز، ولماذا يُعد رفعه
+      مفاضلة لا مجرد زر يُضبط.
+  - en: Validators vote, 1/1024 per block
+    ar: المدققون يصوّتون، 1/1024 لكل كتلة
+  - en: Builders have the final say
+    ar: الكلمة الأخيرة لبناة الكتل
+  - en: Recorded when the limit was 30 million.
+    ar: سُجّلت حين كان الحد 30 مليونًا.
+  - en: 'From 30M to 300M: the engineering behind the gas limit leap'
+    ar: 'من 30 إلى 300 مليون: الهندسة وراء قفزة حد الغاز'
+  - en: How the limit went from 30 to 36 to 60 million, and why some increases stalled.
+    ar: كيف انتقل الحد من 30 إلى 36 ثم إلى 60 مليونًا، ولماذا تعثرت بعض الزيادات.
+  - en: Past 39M, problems appear
+    ar: بعد 39 مليونًا تظهر المشكلات
+  - en: A 60M client default
+    ar: حد افتراضي قدره 60 مليونًا
+  - en: Headline changes for the next upgrade
+    ar: أبرز تغييرات الترقية التالية
+  - en: >-
+      “Where we are today” means April 2026. Glamsterdam had still not reached mainnet on 21
+      December 2026.
+    ar: >-
+      عبارة «أين نحن اليوم» تعني أبريل 2026. ولم تكن ترقية Glamsterdam قد وصلت إلى الشبكة الرئيسية
+      حتى 21 ديسمبر 2026.
+  - en: Gigagas L1
+    ar: طبقة 1 بقدرة غيغاغاز
+  - en: >-
+      The most ambitious version of the plan: a base layer verified with zero-knowledge proofs that
+      processes a gigagas per second.
+    ar: >-
+      أكثر نسخ الخطة طموحًا: طبقة أساسية يجري التحقق منها بإثباتات المعرفة الصفرية وتعالج غيغاغاز
+      واحدًا، أي مليار وحدة غاز، في الثانية.
+  - en: The gigagas goal
+    ar: هدف الغيغاغاز
+  - en: Tripling capacity each year
+    ar: زيادة القدرة إلى ثلاثة أضعاف كل عام
+  - en: Real-time proving
+    ar: الإثبات الفوري
+  - en: A vision, not a schedule. The automatic growth proposal he cites at 2:00 has since stalled.
+    ar: رؤية لا جدول زمني. وقد تعثّر منذ ذلك الحين مقترح الزيادة التلقائية الذي يستشهد به عند 2:00.
+  - en: 'Completing the circle: from Verkle to binary trees'
+    ar: 'إكمال الدائرة: من أشجار Verkle إلى الأشجار الثنائية'
+  - en: >-
+      A Geth developer explains why the state-tree plan changed after years of Verkle work, the
+      background to statelessness.
+    ar: >-
+      مطوّر في فريق Geth يشرح لماذا تغيرت خطة شجرة الحالة بعد سنوات من العمل على Verkle، وهي خلفية
+      فكرة انعدام الحالة.
+  - en: Leaving Verkle
+    ar: التخلي عن Verkle
+  - en: Why binary trees suit proofs
+    ar: لماذا تناسب الأشجار الثنائية الإثباتات
+  - en: Records a change of direction in mid-2025. The binary-tree proposals are still drafts.
+    ar: توثّق المحاضرة تغيير الاتجاه في منتصف 2025. ولا تزال مقترحات الشجرة الثنائية مسودات.
+  - en: >-
+      Fusaka caps a single transaction at 16,777,216 gas; clients are asked to default to a 60M
+      block limit
+    ar: >-
+      ترقية Fusaka تضع للمعاملة الواحدة سقفًا قدره 16,777,216 وحدة غاز، ويُطلب من برامج العميل
+      اعتماد حد افتراضي للكتلة قدره 60 مليونًا
+  - en: Glamsterdam forks the Sepolia test network
+    ar: تفعيل ترقية Glamsterdam على شبكة الاختبار Sepolia
+  - en: Glamsterdam forks the Hoodi test network
+    ar: تفعيل ترقية Glamsterdam على شبكة الاختبار Hoodi
+  - en: Date set for Glamsterdam on mainnet
+    ar: موعد Glamsterdam المقرر على الشبكة الرئيسية
+  - en: Next network upgrade
+    ar: ترقية الشبكة التالية
+  - en: Scheduled
+    ar: مجدولة
+  - en: >-
+      Brings enshrined proposer-builder separation (EIP-7732) and block-level access lists
+      (EIP-7928), which let clients check a block’s transactions in parallel.
+    ar: >-
+      تجلب الفصل المدمج في البروتوكول بين مقترح الكتلة وبانيها (EIP-7732)، وقوائم الوصول على مستوى
+      الكتلة (EIP-7928) التي تتيح لبرامج العميل فحص معاملات الكتلة بالتوازي.
+  - en: Published gas-limit schedule
+    ar: جدول منشور لحد الغاز
+  - en: Last call
+    ar: النداء الأخير
+  - en: >-
+      Lets consensus clients take their default gas limit from an optional schedule. Changes no
+      consensus rule.
+    ar: >-
+      يتيح لبرامج عميل الإجماع أخذ حد الغاز الافتراضي من جدول اختياري. ولا يغيّر أي قاعدة من قواعد
+      الإجماع.
+  - en: Partitioned binary state tree
+    ar: شجرة حالة ثنائية مقسّمة
+  - en: Draft
+    ar: مسودة
+  - en: The current state-tree proposal named by ethereum.org. Verkle trees (EIP-6800) have stalled.
+    ar: المقترح الحالي لشجرة الحالة بحسب موقع ethereum.org. أما أشجار Verkle (EIP-6800) فقد تعثّرت.
+  - en: Automatic exponential gas-limit growth
+    ar: زيادة أسّية تلقائية لحد الغاز
+  - en: Stagnant
+    ar: راكد
+  - en: No longer moving.
+    ar: لم يعد يتقدم.

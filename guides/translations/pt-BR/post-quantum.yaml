@@ -1,0 +1,205 @@
+# Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: post-quantum
+language: pt-BR
+reviewed: '2026-12-27'
+strings:
+  - en: Post-quantum
+    pt-BR: Segurança pós-quântica
+  - en: How Ethereum is preparing for quantum computers
+    pt-BR: Como o Ethereum se prepara para os computadores quânticos
+  - en: Is Ethereum Quantum Resistant? Ethereum's Post-Quantum Plan
+    pt-BR: O Ethereum resiste a computadores quânticos? O plano da rede
+  - en: >-
+      What quantum computers could break in Ethereum, how accounts, validators and layer 2s will
+      move to hash-based cryptography, and dated talks on the plan.
+    pt-BR: >-
+      O que computadores quânticos poderiam quebrar no Ethereum, como contas, validadores e L2s
+      migrarão para criptografia baseada em hash, e palestras com data.
+  - en: >-
+      Ethereum uses cryptography to prove who owns what: your wallet signs each transaction with a
+      secret key, and validators sign their votes on new blocks the same way. A powerful enough
+      quantum computer could work out a secret key from public information and forge these
+      signatures. Today's quantum computers are far too small and make too many errors to do this,
+      and no one knows when a capable machine will exist.
+    pt-BR: >-
+      O Ethereum usa criptografia para provar quem é dono do quê: sua carteira assina cada transação
+      com uma chave secreta, e os validadores assinam da mesma forma seus votos em novos blocos. Um
+      computador quântico potente o bastante poderia descobrir uma chave secreta a partir de
+      informações públicas e forjar essas assinaturas. Os computadores quânticos atuais são pequenos
+      demais e cometem erros demais para isso, e ninguém sabe quando existirá uma máquina capaz.
+  - en: >-
+      Only some of Ethereum's cryptography is at risk. The plan is to replace those parts with
+      methods based on hash functions, a kind of cryptography Ethereum already uses and that is
+      expected to stay secure against quantum computers with large enough parameters.
+    pt-BR: >-
+      Só uma parte da criptografia do Ethereum está em risco. O plano é substituir essa parte por
+      métodos baseados em funções hash, um tipo de criptografia que o Ethereum já usa e que deve
+      continuar seguro contra computadores quânticos, desde que com parâmetros grandes o suficiente.
+  - en: >-
+      The work covers three areas. Accounts: wallets will be able to add quantum-resistant signature
+      types and retire the original key, so you keep your account instead of moving every token. The
+      network: validators will move to quantum-resistant signatures, which are much larger, so
+      researchers are building a way to combine many of them into one small proof. Layer 2s: the KZG
+      commitments used to check their data will be replaced, and each network must also upgrade its
+      own bridges and admin keys.
+    pt-BR: >-
+      O trabalho abrange três áreas. Contas: as carteiras poderão adicionar tipos de assinatura
+      resistentes a computadores quânticos e aposentar a chave original, para que você mantenha sua
+      conta em vez de mover cada token. A rede: os validadores migrarão para assinaturas resistentes
+      a computadores quânticos, que são muito maiores, e por isso pesquisadores estão criando uma
+      forma de combinar muitas delas em uma única prova pequena. Layer 2: os compromissos KZG usados
+      para verificar os dados dessas redes serão substituídos, e cada uma também precisará atualizar
+      suas próprias pontes e chaves de administração.
+  - en: >-
+      Most holders don't need to do anything today. Never share your recovery phrase with anyone who
+      says they can make your wallet quantum-safe: that is a scam.
+    pt-BR: >-
+      A maioria dos detentores não precisa fazer nada hoje. Nunca compartilhe sua frase de
+      recuperação com quem disser que pode proteger sua carteira contra computadores quânticos: isso
+      é golpe.
+  - en: Why the post-quantum move is speeding up
+    pt-BR: Por que a transição pós-quântica está acelerando
+  - en: >-
+      Two Ethereum Foundation researchers make the case for moving faster: the threat from quantum
+      computers and AI, the updated plan for all three layers, why hash functions are the
+      conservative choice, and what validators, developers and users should watch for.
+    pt-BR: >-
+      Duas pessoas da pesquisa da Ethereum Foundation defendem ir mais rápido: a ameaça dos
+      computadores quânticos e da IA, o plano atualizado para as três camadas, por que as funções
+      hash são a escolha conservadora e a que validadores, desenvolvedores e usuários devem ficar
+      atentos.
+  - en: How Q-day timelines are shifting
+    pt-BR: Como as previsões para o Dia Q estão mudando
+  - en: The faster plan for all three layers
+    pt-BR: O plano mais rápido para as três camadas
+  - en: Why hash-based cryptography
+    pt-BR: Por que criptografia baseada em hash
+  - en: What it means for you
+    pt-BR: O que isso significa para você
+  - en: >-
+      Q-day dates in this talk are the speakers' own estimates, not consensus figures. Plans
+      described may have changed since this recording.
+    pt-BR: >-
+      As datas do Dia Q (Q-day) nesta palestra são estimativas de quem apresenta, não números
+      consensuais. Os planos descritos podem ter mudado desde esta gravação.
+  - en: What a quantum attacker could do at each layer
+    pt-BR: O que um atacante quântico poderia fazer em cada camada
+  - en: >-
+      Goes layer by layer, from accounts to rollups, data availability and consensus, and shows
+      which cryptography a quantum computer could break and what an attacker could do with it.
+    pt-BR: >-
+      Percorre camada por camada, das contas aos rollups, à disponibilidade de dados e ao consenso,
+      e mostra qual criptografia um computador quântico poderia quebrar e o que um atacante poderia
+      fazer com isso.
+  - en: Which cryptography is vulnerable
+    pt-BR: Qual criptografia é vulnerável
+  - en: Accounts and the exposed public key
+    pt-BR: As contas e a chave pública exposta
+  - en: Blob commitments and data availability
+    pt-BR: Compromissos de blobs e disponibilidade de dados
+  - en: Attacks on consensus
+    pt-BR: Ataques ao consenso
+  - en: >-
+      The speaker introduces himself as chief research officer at Veridise. The attacks are
+      hypothetical scenarios, not events that have happened.
+    pt-BR: >-
+      O palestrante se apresenta como diretor de pesquisa da Veridise. Os ataques são cenários
+      hipotéticos, não fatos ocorridos.
+  - en: The hash-based signatures planned for accounts
+    pt-BR: As assinaturas baseadas em hash planejadas para as contas
+  - en: >-
+      A short explainer on leanSPHINCS: why Ethereum picked hash-based signatures from the two
+      families NIST standardized, how it was adapted for Ethereum, and how today's accounts could
+      switch to it.
+    pt-BR: >-
+      Uma explicação curta sobre o leanSPHINCS: por que o Ethereum escolheu assinaturas baseadas em
+      hash entre as duas famílias padronizadas pelo NIST, como o esquema foi adaptado para o
+      Ethereum e como as contas atuais poderiam passar a usá-lo.
+  - en: Two families of post-quantum signatures
+    pt-BR: Duas famílias de assinaturas pós-quânticas
+  - en: Adapting the standard for Ethereum
+    pt-BR: A adaptação do padrão para o Ethereum
+  - en: Upgrading today's accounts
+    pt-BR: Como atualizar as contas atuais
+  - en: >-
+      The speaker says he works at the Ethereum Foundation on the post-quantum transition for the
+      execution layer. Some parameters were still being chosen at the time.
+    pt-BR: >-
+      O palestrante diz que trabalha na Ethereum Foundation, na transição pós-quântica da camada de
+      execução. Alguns parâmetros ainda estavam sendo escolhidos na época.
+  - en: Moving validators to post-quantum signatures
+    pt-BR: A migração dos validadores para assinaturas pós-quânticas
+  - en: >-
+      A researcher explains the options for the consensus layer, why much larger signatures force
+      changes to how validators vote, and the trade-offs for solo stakers and finality.
+    pt-BR: >-
+      Um pesquisador explica as opções para a camada de consenso, por que assinaturas muito maiores
+      obrigam a mudar a forma como os validadores votam e o que está em jogo para quem faz staking
+      solo e para a finalidade.
+  - en: The candidate designs
+    pt-BR: Os modelos candidatos
+  - en: How PQ Orbit came about
+    pt-BR: Como surgiu o PQ Orbit
+  - en: Handling signatures 25 times larger
+    pt-BR: Como lidar com assinaturas 25 vezes maiores
+  - en: Consolidating validators
+    pt-BR: A consolidação de validadores
+  - en: >-
+      Barnabe Monnot introduces himself as an Ethereum researcher. The designs were still under
+      discussion, and he says no choice had been made.
+    pt-BR: >-
+      Barnabe Monnot se apresenta como pesquisador do Ethereum. Os modelos ainda estavam em
+      discussão, e ele diz que nenhuma escolha havia sido feita.
+  - en: What the move means for wallets and apps
+    pt-BR: O que a transição significa para carteiras e aplicativos
+  - en: >-
+      Core developers and wallet builders walk through how an existing account can be upgraded in
+      place, how large post-quantum signatures affect throughput, and which app patterns could
+      break.
+    pt-BR: >-
+      Desenvolvedores do protocolo e de carteiras mostram como uma conta existente pode ser
+      atualizada sem ser trocada, como as assinaturas pós-quânticas grandes afetam a vazão da rede e
+      quais padrões de aplicativos poderiam deixar de funcionar.
+  - en: Upgrading an account in place
+    pt-BR: Atualizar uma conta sem trocá-la
+  - en: The cost of large signatures
+    pt-BR: O custo das assinaturas grandes
+  - en: Migrating smart accounts
+    pt-BR: A migração das contas inteligentes
+  - en: Testing on the first Hegotá devnet
+    pt-BR: Testes na primeira devnet da Hegotá
+  - en: >-
+      A working call for developers, recorded while proposals were still being decided. Plans
+      described may have changed since this recording.
+    pt-BR: >-
+      Uma reunião de trabalho para desenvolvedores, gravada enquanto as propostas ainda estavam
+      sendo decididas. Os planos descritos podem ter mudado desde esta gravação.
+  - en: EIP-8141, frame transactions, is created
+    pt-BR: A EIP-8141, transações em quadros (frames), é criada
+  - en: EIP-8483, post-quantum key registration for validators, is created
+    pt-BR: A EIP-8483, registro de chaves pós-quânticas para validadores, é criada
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    pt-BR: Atualização da rede que abre caminho para contas resistentes a ataques quânticos
+  - en: In development
+    pt-BR: Em desenvolvimento
+  - en: >-
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
+    pt-BR: >-
+      Está programada para trazer as transações em quadros e o registro de chaves pós-quânticas. Não
+      tem data confirmada para a rede principal.
+  - en: The network-wide target
+    pt-BR: A meta para toda a rede
+  - en: Target
+    pt-BR: Meta
+  - en: >-
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
+    pt-BR: >-
+      Em dezembro de 2026, o plano pós-quântico do Ethereum tem como meta uma camada base
+      pós-quântica no primeiro semestre de 2027. É uma meta para a rede, não um prazo para quem usa
+      carteiras.
+  - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
+    pt-BR: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter e outras pessoas
+  - en: Post-quantum base layer
+    pt-BR: Camada base pós-quântica

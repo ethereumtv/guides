@@ -1,0 +1,201 @@
+# Translation of guides/mev.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: mev
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: MEV
+    hi: MEV
+  - en: How MEV works on Ethereum
+    hi: Ethereum पर MEV कैसे काम करता है
+  - en: What Is MEV? Searchers, Builders and PBS on Ethereum
+    hi: MEV क्या है? Ethereum पर सर्चर, बिल्डर और PBS
+  - en: >-
+      How maximal extractable value works on Ethereum: arbitrage, liquidations, sandwiches,
+      builders, relays and proposer-builder separation, with dated talks.
+    hi: >-
+      Ethereum पर MEV (मैक्सिमल एक्सट्रैक्टेबल वैल्यू) कैसे काम करता है: आर्बिट्राज, लिक्विडेशन,
+      सैंडविच, बिल्डर, रिले, प्रपोज़र-बिल्डर सेपरेशन, और तारीख वाली टॉक।
+  - en: >-
+      Maximal extractable value (MEV) is the value that can be taken from producing a block, on top
+      of the normal block reward and gas fees, by choosing which transactions go in, which stay out
+      and in what order. It was first called "miner extractable value", from the proof-of-work days;
+      since The Merge, validators hold that role.
+    hi: >-
+      मैक्सिमल एक्सट्रैक्टेबल वैल्यू (MEV) वह वैल्यू है जो ब्लॉक बनाते समय सामान्य ब्लॉक रिवॉर्ड और
+      gas फ़ीस के ऊपर निकाली जा सकती है। यह इस चुनाव से निकलती है कि ब्लॉक में कौन-से ट्रांज़ैक्शन
+      रखे जाएँ, कौन-से छोड़े जाएँ और उनका क्रम क्या हो। प्रूफ़-ऑफ़-वर्क के दिनों में इसे पहले “माइनर
+      एक्सट्रैक्टेबल वैल्यू” कहा जाता था; The Merge के बाद से यह भूमिका वैलिडेटर के पास है।
+  - en: >-
+      In practice much of it is captured by independent "searchers" who run bots to spot
+      opportunities. Validators still get a share, because searchers pay high gas fees to get their
+      transactions included.
+    hi: >-
+      असल में इसका बड़ा हिस्सा स्वतंत्र “सर्चर” ले जाते हैं, जो मौके ढूँढने के लिए बॉट चलाते हैं।
+      फिर भी वैलिडेटर को एक हिस्सा मिलता है, क्योंकि सर्चर अपने ट्रांज़ैक्शन शामिल करवाने के लिए
+      ऊँची gas फ़ीस देते हैं।
+  - en: >-
+      The best-known kinds are arbitrage between decentralized exchanges, liquidations on lending
+      protocols and sandwich trades, where a searcher buys just before a large trade and sells just
+      after it. Some MEV helps: arbitrage keeps prices correct and quick liquidations keep lenders
+      whole. Some hurts: people who get sandwiched get a worse price, and if a block holds far more
+      MEV than the block reward, validators may be tempted to reorganize the chain to take it.
+    hi: >-
+      इसके सबसे जाने-माने रूप हैं विकेंद्रीकृत एक्सचेंज के बीच आर्बिट्राज, लेंडिंग प्रोटोकॉल पर
+      लिक्विडेशन, और सैंडविच ट्रेड, जिसमें सर्चर किसी बड़े ट्रेड से ठीक पहले खरीदता है और ठीक बाद
+      बेच देता है। कुछ MEV फ़ायदेमंद है: आर्बिट्राज से कीमतें सही रहती हैं, और जल्दी लिक्विडेशन होने
+      से कर्ज़ देने वालों का पैसा नहीं डूबता। कुछ नुकसान करता है: सैंडविच का शिकार हुए लोगों को खराब
+      कीमत मिलती है। और अगर किसी ब्लॉक में MEV उसके ब्लॉक रिवॉर्ड से बहुत ज़्यादा हो, तो उसे हथियाने
+      के लिए वैलिडेटर चेन को रीऑर्ग करने, यानी पहले बने ब्लॉक बदलने, के लालच में आ सकते हैं।
+  - en: >-
+      Proposer-builder separation splits the job: specialized builders put blocks together and bid
+      for them to be included, and the proposer picks the highest bid. Today this runs outside the
+      protocol through MEV-Boost, with relays in the middle that check builders' blocks and show the
+      proposer only the header until it has signed.
+    hi: >-
+      प्रपोज़र-बिल्डर सेपरेशन इस काम को दो हिस्सों में बाँटता है: इसी काम में माहिर बिल्डर ब्लॉक
+      तैयार करते हैं और उन्हें शामिल करवाने के लिए बोली लगाते हैं, और प्रपोज़र सबसे ऊँची बोली चुनता
+      है। आज यह काम प्रोटोकॉल के बाहर MEV-Boost से होता है। बीच में रिले होते हैं, जो बिल्डर के
+      ब्लॉक जाँचते हैं और प्रपोज़र के साइन करने तक उसे सिर्फ़ हेडर दिखाते हैं।
+  - en: >-
+      EIP-7732, enshrined proposer-builder separation (ePBS), moves this into the protocol. Builders
+      become staked participants with their own registry, the block carries a builder's signed
+      commitment to reveal its payload later, and the trusted middleman is no longer needed.
+    hi: >-
+      EIP-7732, यानी प्रोटोकॉल में शामिल प्रपोज़र-बिल्डर सेपरेशन (ePBS), इस व्यवस्था को प्रोटोकॉल के
+      भीतर ले आता है। बिल्डर stake रखने वाले भागीदार बन जाते हैं, जिनकी अपनी रजिस्ट्री होती है।
+      ब्लॉक में बिल्डर का साइन किया हुआ कमिटमेंट होता है कि वह अपना पेलोड बाद में ज़ाहिर करेगा, और
+      उस बिचौलिये की ज़रूरत नहीं रहती जिस पर भरोसा करना पड़ता था।
+  - en: Where MEV comes from and how it might be fixed
+    hi: MEV कहाँ से आता है और इसे कैसे ठीक किया जा सकता है
+  - en: >-
+      Traces MEV back to the proposer's monopoly on including and ordering transactions, then sorts
+      the proposed fixes into two camps: sell that monopoly, or break it up with several proposers.
+    hi: >-
+      MEV की जड़ प्रपोज़र के उस एकाधिकार में है जिससे वह ट्रांज़ैक्शन चुनता और क्रम में लगाता है।
+      टॉक यहीं से चलकर प्रस्तावित हलों को दो खेमों में बाँटती है: एकाधिकार बेच दो, या कई प्रपोज़र
+      रखकर उसे तोड़ दो।
+  - en: Where the value ends up
+    hi: वैल्यू आखिर में किसे मिलती है
+  - en: MEV comes from a monopoly on ordering
+    hi: MEV क्रम तय करने के एकाधिकार से आता है
+  - en: Selling the monopoly to builders
+    hi: एकाधिकार बिल्डर को बेचना
+  - en: Breaking it up with more proposers
+    hi: ज़्यादा प्रपोज़र से उसे तोड़ना
+  - en: >-
+      The speaker introduces himself as a researcher and investor at Blockchain Capital. A research
+      overview: several of the designs were open proposals at the time.
+    hi: >-
+      वक्ता ने अपना परिचय Blockchain Capital के रिसर्चर और निवेशक के रूप में दिया है। यह रिसर्च का
+      जायज़ा है: इनमें से कई डिज़ाइन उस समय प्रस्ताव के स्तर पर ही थे।
+  - en: Who wins the block building auctions, and why
+    hi: ब्लॉक बनाने की नीलामी कौन जीतता है, और क्यों
+  - en: >-
+      Data on the builder market: how a few builders came to build most blocks, why exclusive order
+      flow decides who wins, and how transactions drifted away from the public mempool.
+    hi: >-
+      बिल्डर बाज़ार का डेटा: ज़्यादातर ब्लॉक गिने-चुने बिल्डर कैसे बनाने लगे, जीत एक्सक्लूसिव ऑर्डर
+      फ़्लो से क्यों तय होती है, और ट्रांज़ैक्शन पब्लिक मेमपूल से कैसे दूर होते गए।
+  - en: How builders win market share
+    hi: बिल्डर बाज़ार में हिस्सेदारी कैसे जीतते हैं
+  - en: Exclusive order flow
+    hi: एक्सक्लूसिव ऑर्डर फ़्लो
+  - en: Latency and bid cancellations
+    hi: लेटेंसी और बोली रद्द करना
+  - en: The move to private order flow
+    hi: प्राइवेट ऑर्डर फ़्लो की ओर रुख
+  - en: >-
+      The speakers say they work at Flashbots, which runs a relay and builds block building
+      software. Market figures are as of recording.
+    hi: >-
+      दोनों वक्ताओं ने बताया है कि वे Flashbots में काम करते हैं, जो एक रिले चलाता है और ब्लॉक बनाने
+      का सॉफ़्टवेयर बनाता है। बाज़ार के आँकड़े रिकॉर्डिंग के समय के हैं।
+  - en: What if a MEV-Boost relay turned malicious
+    hi: अगर कोई MEV-Boost रिले धोखा देने लगे तो?
+  - en: >-
+      A relay operator explains how much validators trust relays, reviews past relay incidents, and
+      walks through what a compromised relay could do and what limits the damage.
+    hi: >-
+      वैलिडेटर रिले पर कितना भरोसा करते हैं, अब तक रिले में क्या गड़बड़ियाँ हुईं, गलत हाथों में गया
+      रिले क्या कर सकता है और नुकसान किससे सीमित रहता है: एक रिले ऑपरेटर की ज़ुबानी।
+  - en: How many blocks go through relays
+    hi: कितने ब्लॉक रिले से होकर जाते हैं
+  - en: Past relay incidents
+    hi: रिले की पिछली गड़बड़ियाँ
+  - en: Fake bids and withheld blocks
+    hi: नकली बोलियाँ और रोके गए ब्लॉक
+  - en: Ways to limit the damage
+    hi: नुकसान सीमित करने के तरीके
+  - en: >-
+      The speaker works on the Aestus relay. He presents the attack timeline as a hypothetical
+      thought experiment, not a prediction.
+    hi: >-
+      वक्ता Aestus रिले पर काम करते हैं। उन्होंने हमले के घटनाक्रम को एक काल्पनिक वैचारिक प्रयोग के
+      रूप में पेश किया है, भविष्यवाणी के रूप में नहीं।
+  - en: From MEV-Boost to ePBS
+    hi: MEV-Boost से ePBS तक
+  - en: >-
+      A Prysm core developer explains what EIP-7732 changes: the block and its payload travel
+      separately, builders can bid peer to peer or through a staked relay, and payment to the
+      proposer no longer depends on trust.
+    hi: >-
+      EIP-7732 से क्या बदलता है, Prysm के एक कोर डेवलपर से जानें: ब्लॉक और उसका पेलोड अलग-अलग भेजे
+      जाते हैं, बिल्डर पीयर-टू-पीयर या stake रखने वाले रिले के ज़रिए बोली लगा सकते हैं, और प्रपोज़र
+      का भुगतान अब भरोसे पर नहीं टिका रहता।
+  - en: What ePBS changes
+    hi: ePBS से क्या बदलता है
+  - en: How the MEV-Boost auction works today
+    hi: MEV-Boost की नीलामी आज कैसे काम करती है
+  - en: Two markets for bids
+    hi: बोलियों के दो बाज़ार
+  - en: Trustless payment
+    hi: बिना भरोसे के भुगतान
+  - en: The scaling benefit
+    hi: स्केलिंग का फ़ायदा
+  - en: >-
+      The speaker introduces himself as a core developer at Offchain Labs working on the Prysm
+      client. Recorded while Glamsterdam was still in development.
+    hi: >-
+      वक्ता ने अपना परिचय Offchain Labs के कोर डेवलपर के रूप में दिया है, जो Prysm क्लाइंट पर काम
+      करते हैं। रिकॉर्डिंग के समय Glamsterdam पर काम चल ही रहा था।
+  - en: The case for FOCIL, forced inclusion lists
+    hi: 'FOCIL के पक्ष में दलील: अनिवार्य इनक्लूज़न लिस्ट'
+  - en: >-
+      Starts from personal experience of internet censorship, shows how concentrated block building
+      affected censorship on Ethereum in 2022, and explains how FOCIL lets a committee of validators
+      force transactions in.
+    hi: >-
+      इंटरनेट सेंसरशिप के निजी अनुभव से शुरू होकर यह टॉक दिखाती है कि ब्लॉक बनाने का काम कुछ ही
+      हाथों में सिमटने से 2022 में Ethereum पर सेंसरशिप पर क्या असर पड़ा, और FOCIL में वैलिडेटर की
+      एक कमेटी ट्रांज़ैक्शन को ब्लॉक में जबरन कैसे शामिल करवा सकती है।
+  - en: Censored blocks after the 2022 sanctions
+    hi: 2022 के प्रतिबंधों के बाद सेंसर हुए ब्लॉक
+  - en: How the builder ecosystem is shaped
+    hi: बिल्डर इकोसिस्टम की बनावट
+  - en: How FOCIL works
+    hi: FOCIL कैसे काम करता है
+  - en: Where the proposal stands
+    hi: प्रस्ताव कहाँ तक पहुँचा है
+  - en: >-
+      An advocate's case for one proposal (EIP-7805). At the time, the speaker said it was planned
+      for the upgrade after Glamsterdam. Plans described may have changed since this recording.
+    hi: >-
+      यह एक प्रस्ताव (EIP-7805) के समर्थक की दलील है। उस समय वक्ता ने कहा था कि इसे Glamsterdam के
+      बाद वाले अपग्रेड में लाने की योजना है। हो सकता है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ
+      बदल गई हों।
+  - en: EIP-7732, enshrined proposer-builder separation, is created
+    hi: EIP-7732, यानी प्रोटोकॉल में शामिल प्रपोज़र-बिल्डर सेपरेशन, बनाया गया
+  - en: Glamsterdam, which includes ePBS, forks the Sepolia test network
+    hi: Sepolia टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ, जिसमें ePBS शामिल है
+  - en: Glamsterdam forks the Hoodi test network
+    hi: Hoodi टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ
+  - en: Proposer-builder separation in the protocol
+    hi: प्रोटोकॉल के भीतर प्रपोज़र-बिल्डर सेपरेशन
+  - en: Scheduled
+    hi: शेड्यूल में
+  - en: >-
+      Part of the Glamsterdam upgrade, which the consensus specifications set for 26 January 2027 on
+      mainnet.
+    hi: >-
+      यह Glamsterdam अपग्रेड का हिस्सा है, जिसके लिए कंसेंसस स्पेसिफ़िकेशन में मेननेट की तारीख 26
+      जनवरी 2027 रखी गई है।

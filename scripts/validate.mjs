@@ -1,6 +1,7 @@
 // Checks every guide against the rules in README.md. Needs no network.
 // Usage: node scripts/validate.mjs [--today YYYY-MM-DD]
 import { loadGuides, loadSources, sourceFor, addDays, MAX_DAYS } from './lib.mjs'
+import { checkTranslations, loadTranslations } from './translations.mjs'
 
 const arg = process.argv.indexOf('--today')
 const today = arg > 0 ? process.argv[arg + 1] : new Date().toISOString().slice(0, 10)
@@ -88,6 +89,12 @@ for (const { file, doc: g } of loadGuides()) {
     used(s.claims, `status ${i + 1}`)
   })
 }
+
+// A translation that no longer matches the English is a note, never an error: a correction must not
+// wait for five languages. The outdated string is simply not published.
+const translated = checkTranslations(loadTranslations(), loadGuides())
+errors.push(...translated.errors)
+notes.push(...translated.notes)
 
 for (const n of notes) console.log(`note: ${n}`)
 if (errors.length) {

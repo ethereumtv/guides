@@ -48,6 +48,24 @@ Rules the checks enforce:
 - Timestamps (`moments[].at`) are seconds into the recording.
 - `seo` (optional) gives the page its search title (30 to 60 characters) and description (70 to 160). It lists the claims it summarises, and may rest only on verified definition and history claims, so the snippet never outlives its facts.
 
+## Translations
+
+The guides are written in English and translated into French, Spanish, Brazilian Portuguese, Hindi and Arabic. Each translation is a list of the guide's English sentences, each beside its translation:
+
+```yaml
+# guides/translations/fr/account-abstraction.yaml
+topic: account-abstraction
+language: fr
+reviewed: '2026-12-27'            # the day someone other than the translator checked it
+strings:
+  - en: Account Abstraction
+    fr: ...
+```
+
+English stays the only source of facts. A translation is used only while the guide still says exactly that sentence in English. When a sentence changes, the old translation is no longer published, and that paragraph, talk or status row is left out in the other languages until it is translated again. Claims, sources and review dates are shared, so a statement that expires or is held disappears in every language at once.
+
+`npm run translations` brings the files in line with the guides: it adds the new sentences with an empty translation and removes the ones no longer used. `validate` rejects a translation that is empty, has not been reviewed, or loses a number or an EIP or ERC name. A missing translation never blocks a correction to the English.
+
 ## How changes are checked and merged
 
 Every pull request runs:
@@ -62,7 +80,7 @@ Pull requests from forks run `validate` straight away. `verify` runs once a main
 
 ## How the site gets the guides
 
-When the checks finish on `main`, the **publish** workflow writes `guides.json` to the `published` branch: every guide on that commit, the commit itself and the result of the checks. It only runs for the current tip of `main`, never for a pull request, and never publishes a guide that fails `validate`. The site reads that file within a few minutes. It shows "current" statements only when the checks passed, and hides any statement whose review date has passed, whatever the file says.
+When the checks finish on `main`, the **publish** workflow writes `guides.json` to the `published` branch: every guide on that commit, the commit itself and the result of the checks. Each translation goes beside it as `guides.<language>.json`. It only runs for the current tip of `main`, never for a pull request, and never publishes a guide that fails `validate`. The site reads that file within a few minutes. It shows "current" statements only when the checks passed, and hides any statement whose review date has passed, whatever the file says.
 
 The model behind **verify** can judge the same claim differently on a second run, so one failure on `main` is treated as a reason to look again, not as proof:
 

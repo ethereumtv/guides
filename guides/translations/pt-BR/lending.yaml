@@ -1,0 +1,141 @@
+# Translation of guides/lending.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: lending
+language: pt-BR
+reviewed: '2026-12-27'
+strings:
+  - en: Lending & Borrowing
+    pt-BR: Empréstimos
+  - en: How lending and borrowing work in DeFi
+    pt-BR: Como funcionam os empréstimos em DeFi
+  - en: 'DeFi Lending: Collateral, Liquidations and Flash Loans'
+    pt-BR: 'Empréstimos em DeFi: colateral, liquidações e flash loans'
+  - en: >-
+      How lending and borrowing work on Ethereum: pools, collateral, liquidations, flash loans and
+      how lenders earn interest, with dated talks on lending design.
+    pt-BR: >-
+      Como funcionam os empréstimos no Ethereum: pools, colateral, liquidações, empréstimos
+      relâmpago e como quem empresta ganha juros, e palestras com data.
+  - en: >-
+      Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
+      specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
+    pt-BR: >-
+      Os empréstimos descentralizados têm duas formas principais: entre pares (peer-to-peer), em que
+      o tomador pega emprestado de um credor específico, e por pool, em que os credores colocam
+      fundos em um pool do qual os tomadores retiram. Nenhum dos lados precisa se identificar. Em
+      vez disso, o tomador oferece um colateral, uma garantia que o credor recebe automaticamente se
+      o empréstimo não for pago, o que dispensa a análise de crédito.
+  - en: >-
+      Lenders can earn interest. In ethereum.org's example, lending Dai to Aave gets you aDai, a
+      token that represents what you lent, and its balance grows with the interest rate.
+    pt-BR: >-
+      Quem empresta pode ganhar juros. No exemplo do ethereum.org, ao emprestar Dai na Aave você
+      recebe aDai, um token que representa o que você emprestou e cujo saldo cresce conforme a taxa
+      de juros.
+  - en: >-
+      Borrowers can take out up to a share of the value of the collateral they deposited, and the
+      protocol sets that share. If prices move and the debt grows too large compared with the
+      collateral, the protocol usually lets anyone liquidate the collateral to repay the lenders.
+      The borrower usually pays a liquidation fee, part of which goes to the liquidator, so
+      searchers race to be first.
+    pt-BR: >-
+      Os tomadores podem pegar emprestado até uma parcela do valor do colateral que depositaram, e é
+      o protocolo que define essa parcela. Se os preços se movem e a dívida fica grande demais em
+      relação ao colateral, o protocolo geralmente permite que qualquer pessoa liquide o colateral
+      para pagar os credores. O tomador costuma pagar uma taxa de liquidação, parte da qual vai para
+      o liquidador, e por isso os buscadores (searchers) correm para chegar primeiro.
+  - en: >-
+      Flash loans are a more experimental kind of loan that needs no collateral: the money is
+      borrowed and repaid within the same transaction, and if it cannot be repaid, the whole
+      transaction is reversed as if nothing happened.
+    pt-BR: >-
+      Os empréstimos relâmpago (flash loans) são um tipo mais experimental de empréstimo, que
+      dispensa colateral: o dinheiro é tomado e devolvido na mesma transação e, se não puder ser
+      devolvido, a transação inteira é revertida, como se nada tivesse acontecido.
+  - en: A deep dive into DeFi liquidations
+    pt-BR: Um mergulho nas liquidações em DeFi
+  - en: >-
+      A security researcher compares how lending protocols handle liquidations, from partial
+      liquidations to soft liquidations and tick-based designs, and why bad debt builds up in a
+      crash.
+    pt-BR: >-
+      Quem pesquisa segurança compara como os protocolos de empréstimo lidam com liquidações, das
+      parciais às suaves e aos modelos baseados em ticks, e por que a dívida incobrável se acumula
+      em uma queda brusca.
+  - en: How bad debt builds up in a crash
+    pt-BR: Como a dívida incobrável cresce em uma queda brusca
+  - en: 'Aave: partial liquidations and choosing what to repay'
+    pt-BR: 'Aave: liquidações parciais e a escolha do que quitar'
+  - en: Soft liquidations in bands
+    pt-BR: Liquidações suaves em bandas
+  - en: >-
+      A short overview by a senior auditor at MixBytes, a smart contract audit firm. Protocol
+      details are as of recording.
+    pt-BR: >-
+      Uma visão geral curta, por integrante sênior da equipe de auditoria da MixBytes, empresa que
+      audita smart contracts. Os detalhes dos protocolos são da data da gravação.
+  - en: How soft liquidation works in Curve lending
+    pt-BR: Como funciona a liquidação suave nos empréstimos da Curve
+  - en: >-
+      Walks through a lending design that sells collateral gradually as the price falls and buys it
+      back as it recovers, instead of liquidating all at once. It also shows what this can cost the
+      borrower.
+    pt-BR: >-
+      Mostra um modelo de empréstimo que vende o colateral aos poucos quando o preço cai e o
+      recompra quando ele se recupera, em vez de liquidar tudo de uma vez. Mostra também quanto isso
+      pode custar ao tomador.
+  - en: Where the idea came from
+    pt-BR: De onde veio a ideia
+  - en: Selling and buying back as the price moves
+    pt-BR: Vender e recomprar conforme o preço se move
+  - en: When a hard liquidation still happens
+    pt-BR: Quando ainda há liquidação definitiva (hard)
+  - en: >-
+      The speaker is a Curve contributor who says they have also provided liquidity to Curve and
+      received its airdrop, so this is one protocol's design explained from the inside.
+    pt-BR: >-
+      Quem apresenta contribui para a Curve e diz que também forneceu liquidez a ela e recebeu seu
+      airdrop; é, portanto, o modelo de um protocolo explicado por dentro.
+  - en: Pooled, isolated and aggregated lending
+    pt-BR: Empréstimos em pool, isolados e agregados
+  - en: >-
+      Compares big shared lending pools with separate pools and with minimal single-pair markets,
+      and explains vaults that build on those markets for lenders.
+    pt-BR: >-
+      Compara grandes pools de empréstimo compartilhados com pools separados e com mercados mínimos
+      de um único par, e explica os vaults (cofres) construídos sobre esses mercados para quem
+      empresta.
+  - en: What shared pools do well
+    pt-BR: O que os pools compartilhados fazem bem
+  - en: Single-pair markets as building blocks
+    pt-BR: Mercados de um único par como blocos de construção
+  - en: Vaults for lenders
+    pt-BR: Vaults para quem empresta
+  - en: The speaker is CEO of Morpho Labs, which builds Morpho, so this is the case for its design.
+    pt-BR: >-
+      Quem apresenta é CEO da Morpho Labs, que desenvolve o Morpho; portanto, é uma defesa desse
+      modelo.
+  - en: Aave V4 and its hub-and-spoke design
+    pt-BR: Aave V4 e seu modelo hub-and-spoke
+  - en: >-
+      Aave Labs' senior VP of engineering explains V4's design, with one liquidity hub serving
+      several spokes and Dutch auction liquidations, and sets out a possible spoke for assets held
+      with custodians.
+    pt-BR: >-
+      VP sênior de engenharia da Aave Labs explica o design da V4, com um único hub de liquidez que
+      atende vários spokes (ramificações) e liquidações por leilão holandês, e apresenta um possível
+      spoke para ativos sob a guarda de custodiantes.
+  - en: One hub, many spokes
+    pt-BR: Um hub, muitos spokes
+  - en: Liquidations by Dutch auction
+    pt-BR: Liquidações por leilão holandês
+  - en: A proposed spoke for custodied assets
+    pt-BR: A proposta de um spoke para ativos sob custódia
+  - en: >-
+      The speaker works at Aave Labs, which builds it. V4 had just been released; the custodian and
+      fixed-rate spokes were still plans. Plans described may have changed since this recording.
+    pt-BR: >-
+      Quem apresenta trabalha na Aave Labs, que desenvolve o protocolo. A V4 acabava de ser lançada;
+      os spokes para custodiantes e de taxa fixa ainda eram planos. Os planos descritos podem ter
+      mudado desde esta gravação.

@@ -1,0 +1,139 @@
+# Translation of guides/interop.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: interop
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Bridging and interoperability
+    ar: الجسور والتشغيل البيني
+  - en: How bridges connect Ethereum’s chains
+    ar: كيف تربط الجسور سلاسل إيثيريوم
+  - en: Ethereum Bridges and Interoperability, Explained
+    ar: شرح جسور إيثيريوم والتشغيل البيني بين السلاسل
+  - en: >-
+      How bridges link blockchains, including layer 2s, trusted versus trustless designs, and three
+      cross-chain ERCs from 2024 and 2025, with dated talks.
+    ar: >-
+      كيف تربط الجسور السلاسل وشبكات الطبقة 2، والجسور القائمة على الثقة مقابل التي لا تتطلبها،
+      وثلاثة معايير ERC عابرة للسلاسل من 2024 و2025، مع محاضرات مؤرّخة.
+  - en: >-
+      A bridge connects two blockchains so that information and assets can move between them. As the
+      number of chains and layer 2 networks has grown, so has the demand to move assets between
+      them.
+    ar: >-
+      يربط الجسر (bridge) بين سلسلتي كتل كي تنتقل المعلومات والأصول بينهما. ومع ازدياد عدد السلاسل
+      وشبكات الطبقة 2، ازداد الطلب على نقل الأصول بينها.
+  - en: >-
+      Bridges differ in whom you must trust. A trusted bridge depends on a central operator. A
+      trustless one runs on smart contracts and adds no trust assumptions beyond those of the chains
+      it connects.
+    ar: >-
+      تختلف الجسور في الجهة التي عليك أن تثق بها. فالجسر القائم على الثقة (trusted) يعتمد على مشغّل
+      مركزي. أما الجسر الذي لا يتطلب الثقة (trustless) فيعمل بعقود ذكية، ولا يضيف افتراضات ثقة
+      تتجاوز افتراضات السلاسل التي يربطها.
+  - en: A better mental model for rollups, Plasma and validating bridges
+    ar: نموذج ذهني أفضل لفهم تقنيات rollup وسلاسل Plasma والجسور المتحقِّقة
+  - en: >-
+      Treats every rollup as a bridge and asks the question that matters most: if everything goes
+      offline, can you still get your funds out?
+    ar: >-
+      تنظر إلى كل rollup على أنه جسر، وتطرح السؤال الأهم: إذا توقف كل شيء عن العمل، فهل يمكنك مع ذلك
+      إخراج أموالك؟
+  - en: The 2014 sidechains paper and the two-way peg
+    ar: ورقة السلاسل الجانبية لعام 2014 والربط ثنائي الاتجاه
+  - en: Getting funds out when operators disappear
+    ar: إخراج الأموال حين يختفي المشغّلون
+  - en: >-
+      Recorded in October 2022, before rollups could post data in blobs (live since 13 March 2024).
+      The exchange and bridge failures McCorry cites date from 2022 and earlier.
+    ar: >-
+      سُجّلت في أكتوبر 2022، قبل أن تتمكن شبكات rollup من نشر بياناتها في مساحة blob (المتاحة منذ 13
+      مارس 2024). وتعود حالات انهيار المنصات والجسور التي يذكرها McCorry إلى 2022 وما قبلها.
+  - en: Unifying Ethereum through intents and ERC-7683
+    ar: توحيد إيثيريوم عبر النوايا والمعيار ERC-7683
+  - en: >-
+      Why traditional bridges are slow (they wait for finality before sending a message), and how
+      intents let someone else deliver the funds first and settle later.
+    ar: >-
+      لماذا الجسور التقليدية بطيئة (تنتظر نهائية الكتل قبل إرسال رسالة)، وكيف تتيح النوايا (intents)
+      لطرف آخر تسليم الأموال أولًا ثم التسوية لاحقًا.
+  - en: The traditional bridging flow
+    ar: مسار النقل التقليدي عبر الجسور
+  - en: How intents work
+    ar: كيف تعمل النوايا
+  - en: ERC-7683 as an order ticket
+    ar: المعيار ERC-7683 بوصفه قسيمة طلب
+  - en: >-
+      The talk openly favours Across, the protocol it presents. Figures are from November 2024.
+      ERC-7683 is still a Draft and has since been redesigned around a solver-facing interface, so
+      it differs from the version described here.
+    ar: >-
+      تنحاز المحاضرة صراحةً إلى Across، وهو البروتوكول الذي تعرضه. والأرقام من نوفمبر 2024. ولا يزال
+      ERC-7683 مسودة، وأعيد تصميمه منذ ذلك الحين حول واجهة موجّهة إلى منفّذي النوايا (solvers)، فهو
+      يختلف عن النسخة الموصوفة هنا.
+  - en: An interop risk framework
+    ar: إطار لتقييم مخاطر التشغيل البيني
+  - en: >-
+      The founder of L2BEAT on what users actually trust when they bridge today, and a plan to rate
+      interop protocols the way L2BEAT rates rollups.
+    ar: >-
+      مؤسس L2BEAT يتحدث عمّا يثق به المستخدمون فعلًا حين ينقلون أصولهم عبر الجسور اليوم، وعن خطة
+      لتقييم بروتوكولات التشغيل البيني كما تقيّم L2BEAT شبكات rollup.
+  - en: From trusting an operator to trusting nothing
+    ar: من الثقة بمشغّل إلى عدم الحاجة إلى الثقة بأحد
+  - en: Applying lessons from rollup ratings to interop
+    ar: تطبيق دروس تقييم شبكات rollup على التشغيل البيني
+  - en: Usage figures and ratings describe November 2025.
+    ar: أرقام الاستخدام والتقييمات تعود إلى نوفمبر 2025.
+  - en: Updates on Ethereum interoperability
+    ar: مستجدات التشغيل البيني في إيثيريوم
+  - en: >-
+      The Ethereum Foundation's interop work in one talk: a shared market for fast cross-chain
+      liquidity, human-readable chain-specific addresses, and faster confirmations.
+    ar: >-
+      عمل Ethereum Foundation على التشغيل البيني في محاضرة واحدة: سوق مشتركة للسيولة السريعة بين
+      السلاسل، وعناوين خاصة بكل سلسلة يسهل على البشر قراءتها، وتأكيدات أسرع.
+  - en: The Open Intents Framework
+    ar: إطار Open Intents Framework
+  - en: Interop addresses
+    ar: عناوين التشغيل البيني
+  - en: A fast confirmation rule
+    ar: قاعدة للتأكيد السريع
+  - en: >-
+      An update from March 2026, when the fast confirmation rule was not yet production-ready. The
+      interop addresses Monnot describes build on ERC-7930 and ERC-7828, both still in Review.
+    ar: >-
+      مستجدات من مارس 2026، حين لم تكن قاعدة التأكيد السريع جاهزة للاستخدام الفعلي بعد. وتستند
+      عناوين التشغيل البيني التي يصفها Monnot إلى المعيار ERC-7930 والمعيار ERC-7828، وكلاهما لا
+      يزال قيد المراجعة.
+  - en: Dencun adds blobs, a cheaper place for rollups to post their data (EIP-4844)
+    ar: ترقية Dencun تضيف مساحة blob، وهي مكان أرخص تنشر فيه شبكات rollup بياناتها (EIP-4844)
+  - en: ERC-7683, a standard for cross-chain intents, is proposed
+    ar: اقتراح ERC-7683، وهو معيار للنوايا العابرة للسلاسل
+  - en: ERC-7786, a common interface for cross-chain messages, is proposed
+    ar: اقتراح ERC-7786، وهو واجهة مشتركة للرسائل بين السلاسل
+  - en: ERC-7930, a format for chain-specific addresses, is proposed
+    ar: اقتراح ERC-7930، وهو صيغة للعناوين الخاصة بكل سلسلة
+  - en: Cross-chain intents
+    ar: النوايا العابرة للسلاسل
+  - en: Draft
+    ar: مسودة
+  - en: Still open to change.
+    ar: لا يزال قابلًا للتغيير.
+  - en: Interoperable addresses
+    ar: عناوين قابلة للتشغيل البيني
+  - en: Review
+    ar: قيد المراجعة
+  - en: Not yet final.
+    ar: ليس نهائيًا بعد.
+  - en: Interoperable names, in the form address@chain
+    ar: أسماء قابلة للتشغيل البيني، بصيغة address@chain
+  - en: Cross-chain messaging gateway
+    ar: بوابة للرسائل بين السلاسل
+  - en: Final
+    ar: نهائي
+  - en: >-
+      A finished standard. A receiving contract must still trust the messaging protocol behind each
+      gateway.
+    ar: معيار مكتمل. ومع ذلك يجب أن يثق العقد المستقبِل ببروتوكول الرسائل الذي تقوم عليه كل بوابة.
+  - en: trustless:// at Devconnect Argentina 2025
+    ar: فعالية trustless://‎ ضمن Devconnect Argentina 2025

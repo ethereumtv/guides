@@ -1,0 +1,117 @@
+# Translation of guides/institutions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: institutions
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Institutional adoption
+    ar: تبنّي المؤسسات
+  - en: How institutions use Ethereum
+    ar: كيف تستخدم المؤسسات إيثيريوم
+  - en: 'Tokenized Assets on Ethereum: ERC-3643, 4626 and 7540'
+    ar: 'الأصول المرمّزة على إيثيريوم: ERC-3643 و4626 و7540'
+  - en: >-
+      What real-world asset tokens are, the Ethereum standards for regulated tokens and vaults, and
+      the limits to know about, with dated talks to watch.
+    ar: >-
+      ما هي رموز أصول العالم الحقيقي، وما معايير إيثيريوم للرموز الخاضعة للتنظيم وللخزائن، وما
+      الحدود التي ينبغي معرفتها، مع محاضرات مؤرّخة للمشاهدة.
+  - en: >-
+      Real-world assets (RWAs) are tokens that stand for something that already exists off the
+      chain, such as stocks, gold or property. Putting them on Ethereum lets them be split between
+      many owners and traded more easily, but the token has no value of its own: it follows the
+      value of what it represents.
+    ar: >-
+      أصول العالم الحقيقي (RWA) رموز تمثل شيئًا موجودًا بالفعل خارج السلسلة، مثل الأسهم أو الذهب أو
+      العقارات. ووضعها على إيثيريوم يتيح تقسيمها بين مالكين كثيرين وتداولها بسهولة أكبر، لكن الرمز
+      لا قيمة له في ذاته: فقيمته تتبع قيمة ما يمثله.
+  - en: >-
+      Ethereum has standards for regulated tokens and for vaults. ERC-3643 is a standard for
+      regulated securities: an ordinary transfer only goes through if the receiver's onchain
+      identity is verified and the asset's compliance rules allow it. ERC-4626 is a standard
+      interface for vaults that hold one token and issue shares, and ERC-7540 extends it for
+      deposits and redemptions that cannot settle instantly, as with real-world asset protocols.
+    ar: >-
+      لدى إيثيريوم معايير للرموز الخاضعة للتنظيم وأخرى للخزائن. فالمعيار ERC-3643 مخصص للأوراق
+      المالية الخاضعة للتنظيم: لا يتم التحويل العادي إلا إذا كانت هوية المستلم على السلسلة موثّقة
+      وسمحت به قواعد الامتثال الخاصة بالأصل. والمعيار ERC-4626 واجهة موحدة للخزائن التي تحتفظ برمز
+      واحد وتصدر حصصًا، ويوسّعه المعيار ERC-7540 ليشمل عمليات الإيداع والاسترداد التي لا يمكن
+      تسويتها فورًا، كما في بروتوكولات أصول العالم الحقيقي.
+  - en: >-
+      One challenge is linking tokens to real assets, for example by proving that the project
+      legally owns what backs them. Another is whether legal systems recognise holding the token as
+      owning the item.
+    ar: >-
+      من التحديات ربط الرموز بالأصول الحقيقية، مثلًا بإثبات أن المشروع يملك قانونيًا ما يدعمها.
+      ومنها أيضًا هل تعترف الأنظمة القانونية بأن حيازة الرمز تعني ملكية الشيء نفسه.
+  - en: BlackRock's tokenized fund on Ethereum
+    ar: صندوق BlackRock المرمّز على إيثيريوم
+  - en: >-
+      Securitize's chief executive explains what the BlackRock fund held, how its tokens worked and
+      who handled its administration.
+    ar: >-
+      الرئيس التنفيذي لشركة Securitize يشرح ما كان يضمه صندوق BlackRock، وكيف كانت رموزه تعمل، ومن
+      تولى أعماله الإدارية.
+  - en: What kind of fund this is
+    ar: ما نوع هذا الصندوق
+  - en: Transfer agent and fund administrator
+    ar: وكيل التحويل والمسؤول الإداري للصندوق
+  - en: >-
+      Details are as of recording. The speaker's company has a role in the fund. Securitize
+      partnered with BlackRock to launch a real-world asset fund in 2024.
+    ar: >-
+      التفاصيل كما كانت وقت التسجيل. وللشركة المتحدثة في هذا التسجيل دور في الصندوق. وقد دخلت
+      Securitize في شراكة مع BlackRock لإطلاق صندوق لأصول العالم الحقيقي في 2024.
+  - en: Building compliant real-world asset infrastructure
+    ar: بناء بنية تحتية ممتثلة لأصول العالم الحقيقي
+  - en: >-
+      The people behind ERC-3643 walk through its parts: onchain identity, the compliance module,
+      and agent powers, such as forced transfers, that the standard includes for regulated assets.
+    ar: >-
+      القائمون على المعيار ERC-3643 يستعرضون أجزاءه: الهوية على السلسلة، ووحدة الامتثال، وصلاحيات
+      الوكيل، مثل التحويل القسري، التي يتضمنها المعيار من أجل الأصول الخاضعة للتنظيم.
+  - en: What ERC-3643 adds to a token
+    ar: ما الذي يضيفه ERC-3643 إلى الرمز
+  - en: An onchain identity for every investor
+    ar: هوية على السلسلة لكل مستثمر
+  - en: Frozen tokens and forced transfers
+    ar: الرموز المجمّدة والتحويل القسري
+  - en: >-
+      Presented by the standard's own association, so it makes the case for it. ERC-3643 is a Final
+      standard.
+    ar: >-
+      المحاضرة من تقديم الجمعية القائمة على المعيار نفسه، فهي تدافع عنه. وحالة المعيار ERC-3643 هي
+      «نهائي».
+  - en: 1,014 or 1.014, what breaks in tokenized asset feeds
+    ar: هل هي 1,014 أم 1.014؟ مواضع الخلل في بيانات الأصول المرمّزة
+  - en: >-
+      A short, practical talk on the data tokenized assets need, and questions for evaluating an
+      oracle before relying on it.
+    ar: >-
+      محاضرة قصيرة وعملية عن البيانات التي تحتاج إليها الأصول المرمّزة، وأسئلة لتقييم أي أوراكل
+      (oracle) قبل الاعتماد عليه.
+  - en: Why tokenized assets need richer data
+    ar: لماذا تحتاج الأصول المرمّزة إلى بيانات أغنى
+  - en: Circuit breakers and other safeguards
+    ar: آليات الإيقاف التلقائي ووسائل حماية أخرى
+  - en: The speaker works for an oracle provider, so the checklist is one team's view, not a standard.
+    ar: المحاضرة من تقديم عضو في فريق أحد مزوّدي الأوراكل، فقائمة التحقق رأي فريق واحد لا معيار.
+  - en: ERC-3643, a standard for regulated security tokens, is created
+    ar: إنشاء ERC-3643، وهو معيار لرموز الأوراق المالية الخاضعة للتنظيم
+  - en: ERC-4626, the tokenized vault standard, is created
+    ar: إنشاء ERC-4626، معيار الخزائن المرمّزة
+  - en: ERC-7540 extends vaults to deposits and redemptions that settle later
+    ar: المعيار ERC-7540 يوسّع الخزائن لتشمل إيداعات واستردادات تُسوّى لاحقًا
+  - en: Permissioned tokens for regulated securities
+    ar: رموز مقيّدة بإذن للأوراق المالية الخاضعة للتنظيم
+  - en: Final
+    ar: نهائي
+  - en: A document status, not a sign of how widely it is used.
+    ar: هذه حالة الوثيقة، لا مؤشر على مدى انتشار استخدامها.
+  - en: Tokenized vaults
+    ar: الخزائن المرمّزة
+  - en: A standard interface for tokenized vaults.
+    ar: واجهة موحدة للخزائن المرمّزة.
+  - en: Asynchronous ERC-4626 vaults
+    ar: خزائن ERC-4626 غير المتزامنة
+  - en: Adds request-then-claim flows for assets that cannot settle instantly.
+    ar: يضيف مسار «الطلب ثم الاستلام» للأصول التي لا يمكن تسويتها فورًا.

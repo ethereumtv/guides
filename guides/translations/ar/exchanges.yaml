@@ -1,0 +1,129 @@
+# Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: exchanges
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Exchanges & AMMs
+    ar: منصات التداول وصنّاع السوق الآليون
+  - en: How decentralized exchanges work
+    ar: كيف تعمل منصات التداول اللامركزية
+  - en: 'How Uniswap Works: Liquidity Pools, AMMs and MEV'
+    ar: 'كيف تعمل Uniswap: مجمعات السيولة ونموذج AMM وقيمة MEV'
+  - en: >-
+      How Uniswap prices trades with liquidity pools, what liquidity providers earn and risk, and
+      how its design changed, with dated DEX talks to watch.
+    ar: >-
+      كيف تسعّر Uniswap الصفقات بمجمعات السيولة، وما يكسبه مزوّدو السيولة وما يخاطرون به، وكيف تغيّر
+      تصميمها، مع محاضرات مؤرّخة عن المنصات اللامركزية (DEX).
+  - en: >-
+      Decentralized exchanges (DEXs) let people trade tokens on Ethereum whenever they want without
+      giving up control of their assets, and their markets never close. Uniswap, one such exchange,
+      is an automated market maker (AMM): in place of an order book matching buyers and sellers, a
+      trader swaps directly against a pool that holds two tokens, and the price moves as one is
+      traded for the other.
+    ar: >-
+      تتيح منصات التداول اللامركزية (DEX) للناس تداول الرموز على إيثيريوم متى شاؤوا دون التخلي عن
+      التحكم في أصولهم، وأسواقها لا تغلق أبدًا. ومن هذه المنصات Uniswap، وهي صانع سوق آلي (AMM):
+      فبدلًا من دفتر أوامر يطابق بين المشترين والبائعين، يبادل المتداول مباشرة مع مجمع يضم رمزين،
+      ويتحرك السعر كلما جرى تبادل أحدهما بالآخر.
+  - en: >-
+      Uniswap's basic pricing rule is the constant product formula, x × y = k, where x and y are the
+      two reserves. Small trades get close to the current price, while large trades compared with
+      the size of the pool move the price more. In v3 and v4 the formula applies within each
+      liquidity provider's chosen price range.
+    ar: >-
+      قاعدة التسعير الأساسية في Uniswap هي صيغة حاصل الضرب الثابت، x × y = k، حيث يمثل x احتياطي أحد
+      الرمزين، ويمثل y احتياطي الآخر. تُنفَّذ الصفقات الصغيرة بسعر قريب من السعر الحالي، أما الصفقات
+      الكبيرة قياسًا إلى حجم المجمع فتحرّك السعر أكثر. وفي v3 كما في v4 تُطبَّق الصيغة داخل نطاق
+      السعر الذي يختاره كل مزوّد سيولة.
+  - en: >-
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
+    ar: >-
+      يمكن لأي شخص على Uniswap أن يزوّد المجمع بالرموز، وتذهب رسوم المبادلة إلى مزوّدي السيولة. لكن
+      حين تتحرك الأسعار، قد ينتهي الأمر بمزوّد السيولة في وضع أسوأ مما لو احتفظ بالرموز فحسب، وهذا
+      ما يُعرف بالخسارة غير الدائمة (impermanent loss).
+  - en: >-
+      Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
+      in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate
+      contracts that can change how a pool behaves when it is created, when liquidity changes and
+      when trades happen.
+    ar: >-
+      واصل تصميم Uniswap تطوره. فقد أتاح الإصدار v3 لمزوّدي السيولة تركيز أموالهم في نطاق سعر
+      يختارونه، وأبقى الإصدار v4 على هذا النموذج وأضاف إليه الخطّافات (hooks): وهي عقود منفصلة
+      يمكنها تغيير سلوك المجمع عند إنشائه، وعند تغير السيولة، وعند إجراء الصفقات.
+  - en: >-
+      Trading on DEXs also creates opportunities for MEV (maximal extractable value). Searchers,
+      often using bots, buy a token where it is cheaper and sell it where it costs more in one
+      transaction, or sandwich a large trade by buying just before it and selling just after it.
+    ar: >-
+      يخلق التداول على المنصات اللامركزية أيضًا فرصًا لاستخراج MEV، أي القيمة القصوى القابلة
+      للاستخراج. فالباحثون عن الفرص (searchers)، وكثيرًا ما يستخدمون الروبوتات، يشترون رمزًا حيث
+      يكون أرخص ويبيعونه حيث يكون أغلى في معاملة واحدة، أو يحاصرون صفقة كبيرة بين صفقتين، فيشترون
+      قبلها مباشرة ويبيعون بعدها مباشرة، وهو ما يسمى هجوم الشطيرة (sandwich).
+  - en: An overview of AMM mechanisms
+    ar: نظرة عامة على آليات صانع السوق الآلي
+  - en: >-
+      A clear tour of the main pricing curves, from constant product to the stablecoin curves Curve
+      introduced, and how virtual reserves lead to concentrated liquidity.
+    ar: >-
+      جولة واضحة في منحنيات التسعير الرئيسية، من حاصل الضرب الثابت إلى منحنيات العملات المستقرة التي
+      قدّمتها Curve، وكيف تقود الاحتياطيات الافتراضية إلى السيولة المركّزة.
+  - en: Reading a trading function
+    ar: كيف تُقرأ دالة التداول
+  - en: StableSwap, between constant sum and constant product
+    ar: منحنى StableSwap بين المجموع الثابت وحاصل الضرب الثابت
+  - en: Letting liquidity providers choose their risk
+    ar: ترك مزوّدي السيولة يختارون مخاطرهم
+  - en: Recorded in 2022, before Uniswap v4 and its hooks.
+    ar: سُجّلت في 2022، قبل Uniswap v4 وخطّافاته.
+  - en: Uniswap v3 and concentrated liquidity
+    ar: الإصدار Uniswap v3 والسيولة المركّزة
+  - en: >-
+      One of the people who worked on Uniswap v3 explains the thinking behind concentrated liquidity
+      and defends just-in-time liquidity against its critics. It assumes you already know how v3
+      works.
+    ar: >-
+      شرح للفكرة وراء السيولة المركّزة ممن شارك في العمل على Uniswap v3، مع دفاع عن السيولة الآنية
+      في وجه منتقديها. تفترض المحاضرة أنك تعرف مسبقًا كيف يعمل v3.
+  - en: From x × y = k to price ranges
+    ar: من x × y = k إلى نطاقات السعر
+  - en: Just-in-time liquidity
+    ar: السيولة الآنية (just-in-time)
+  - en: Protecting passive liquidity providers
+    ar: حماية مزوّدي السيولة غير النشطين
+  - en: >-
+      The speaker worked on Uniswap v3 and says up front that the talk is not neutral: their firm,
+      Paradigm, is invested in Uniswap.
+    ar: >-
+      المحاضرة من تقديم عضو في الفريق الذي عمل على Uniswap v3، وتعلن منذ البداية أنها ليست محايدة:
+      فشركة Paradigm، جهة عمل مقدّمها، مستثمرة في Uniswap.
+  - en: Introducing Uniswap v4
+    ar: تقديم Uniswap v4
+  - en: Two Uniswap engineers present v4's hooks and its single contract for all pools.
+    ar: عرض يقدّمه ثنائي من فريق الهندسة في Uniswap لخطّافات v4 وعقده الواحد لكل المجمعات.
+  - en: What v3 changed
+    ar: ما الذي غيّره v3
+  - en: How hooks work
+    ar: كيف تعمل الخطّافات
+  - en: One contract for every pool
+    ar: عقد واحد لكل المجمعات
+  - en: Recorded before v4 launched, while it was still in development. Details may have changed.
+    ar: سُجّلت قبل إطلاق v4، حين كان لا يزال قيد التطوير. وربما تغيّرت التفاصيل.
+  - en: Measuring what liquidity providers lose to arbitrage
+    ar: قياس ما يخسره مزوّدو السيولة بسبب المراجحة
+  - en: >-
+      A measured look at loss versus rebalancing (LVR), what arbitrage costs liquidity providers on
+      Ethereum and on layer 2 chains, and what reduces it.
+    ar: >-
+      نظرة متأنية بالأرقام إلى الخسارة مقابل إعادة الموازنة (LVR)، أي ما تكلّفه المراجحة (arbitrage)
+      لمزوّدي السيولة على إيثيريوم وعلى سلاسل الطبقة 2، وما الذي يخفّضها.
+  - en: What loss versus rebalancing is
+    ar: ما هي الخسارة مقابل إعادة الموازنة
+  - en: Measuring it on Ethereum and layer 2s
+    ar: قياسها على إيثيريوم وشبكات الطبقة 2
+  - en: Ways to reduce it
+    ar: طرق لتقليلها
+  - en: Based on a small set of pools. The speaker calls some of the results inconclusive.
+    ar: تستند إلى مجموعة صغيرة من المجمعات. وبعض النتائج غير حاسم بحسب المحاضرة نفسها.

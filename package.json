@@ -5,7 +5,9 @@
   "license": "CC-BY-SA-4.0",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "translations": "node scripts/translations.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "engines": {
     "node": ">=20"

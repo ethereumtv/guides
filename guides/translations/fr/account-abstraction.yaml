@@ -1,0 +1,128 @@
+# Translation of guides/account-abstraction.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: account-abstraction
+language: fr
+reviewed: '2026-12-27'
+strings:
+  - en: Account abstraction
+    fr: Abstraction de compte
+  - en: How account abstraction works on Ethereum
+    fr: Comment fonctionne l’abstraction de compte sur Ethereum
+  - en: 'Account Abstraction: ERC-4337 and EIP-7702 Explained'
+    fr: "Abstraction de compte\_: ERC-4337 et EIP-7702 expliqués"
+  - en: >-
+      How Ethereum accounts can set their own approval rules in smart contract code, with ERC-4337
+      and EIP-7702 (live since May 2025), plus dated talks.
+    fr: "Comment un compte Ethereum peut fixer ses propres règles d’approbation par smart contract\_: ERC-4337, EIP-7702 (en service depuis mai 2025), conférences à voir."
+  - en: >-
+      Account abstraction lets an Ethereum account set its own rules for approving actions, written
+      as smart contract code, instead of relying on a single private-key signature. That is what
+      makes batched actions, someone else paying the fee, and key recovery possible.
+    fr: >-
+      L’abstraction de compte permet à un compte Ethereum de définir ses propres règles pour
+      approuver des actions, écrites dans le code d’un smart contract (contrat intelligent), au lieu
+      de dépendre d’une seule signature par clé privée. C’est ce qui rend possibles les actions
+      groupées, le paiement des frais par quelqu’un d’autre et la récupération de clé.
+  - en: >-
+      Two routes matter today. ERC-4337 does it without changing Ethereum’s core protocol: wallets
+      send “UserOperations” to bundlers, which submit them through a shared EntryPoint contract.
+      EIP-7702 lets an ordinary key-controlled account point to smart contract code, and pointing it
+      at the zero address removes that delegation again.
+    fr: "Deux voies comptent aujourd’hui. L’ERC-4337 y parvient sans modifier le protocole de base d’Ethereum\_: les portefeuilles envoient des «\_UserOperations\_» à des regroupeurs (bundlers), qui les soumettent par l’intermédiaire d’un contrat commun, l’EntryPoint. L’EIP-7702 permet à un compte ordinaire, contrôlé par une clé, de pointer vers le code d’un smart contract\_; le faire pointer vers l’adresse zéro annule cette délégation."
+  - en: A history of account abstraction
+    fr: Une histoire de l’abstraction de compte
+  - en: >-
+      Starts with the problem, before any standard: Ethereum launched with one way to authorize a
+      transaction, and this walks through every attempt to change that.
+    fr: "Tout part du problème, avant le moindre standard\_: à son lancement, Ethereum n’offrait qu’une seule façon d’autoriser une transaction. La conférence passe en revue toutes les tentatives pour changer cela."
+  - en: The first attempt, EIP-86
+    fr: La première tentative, l’EIP-86
+  - en: How ERC-4337 avoids protocol changes
+    fr: Comment l’ERC-4337 évite de modifier le protocole
+  - en: >-
+      Recorded before EIP-7702 existed. Enshrining ERC-4337 “over time” (41:03) was a 2023 idea, not
+      a plan that shipped.
+    fr: "Enregistré avant l’existence de l’EIP-7702. Intégrer l’ERC-4337 au protocole «\_à terme\_» (41:03) était une idée de 2023, pas un projet qui a abouti."
+  - en: 'EIP-7702: a technical deep dive'
+    fr: "EIP-7702\_: une plongée technique"
+  - en: >-
+      A co-author explains how an ordinary account borrows a contract’s code, six months before it
+      went live.
+    fr: >-
+      Un coauteur de la proposition explique comment un compte ordinaire emprunte le code d’un
+      contrat, six mois avant la mise en service.
+  - en: The pointer in your account
+    fr: Le pointeur dans votre compte
+  - en: Clearing a delegation
+    fr: Annuler une délégation
+  - en: He calls the Prague fork upcoming. It went live on 7 May 2025.
+    fr: Il parle de la mise à niveau Prague au futur. Elle a été activée le 7 mai 2025.
+  - en: ERC-4337 in a post-Pectra world
+    fr: L’ERC-4337 dans le monde d’après Pectra
+  - en: Does EIP-7702 replace ERC-4337? His mid-2025 answer is that the two work together.
+    fr: "L’EIP-7702 remplace-t-elle l’ERC-4337\_? Sa réponse, mi-2025\_: les deux fonctionnent ensemble."
+  - en: Competitors or partners?
+    fr: "Concurrents ou partenaires\_?"
+  - en: Falling back on 4337 relaying
+    fr: Se rabattre sur les relais de l’ERC-4337
+  - en: Product and adoption details reflect June 2025.
+    fr: Les détails sur les produits et l’adoption datent de juin 2025.
+  - en: Promises and limitations of passkey smart accounts
+    fr: Promesses et limites des comptes intelligents à clé d’accès
+  - en: An honest look at passkeys as account keys, including what breaks.
+    fr: >-
+      Un regard honnête sur les clés d’accès (passkeys) comme clés de compte, y compris ce qui
+      coince.
+  - en: Why passkeys use another curve
+    fr: "Clés d’accès\_: pourquoi une autre courbe"
+  - en: If the passkey is lost
+    fr: Si la clé d’accès est perdue
+  - en: >-
+      At 5:59 he says the P-256 precompile is “not on the mainnet yet”. True then; mainnet added it
+      on 3 December 2025.
+    fr: "À 5:59, il dit que le contrat précompilé P-256 n’est «\_pas encore sur le réseau principal\_». C’était vrai alors\_; il y a été ajouté le 3 décembre 2025."
+  - en: Oops, your EOA has code now
+    fr: Oups, votre EOA contient maintenant du code
+  - en: >-
+      The newest talk in the archive on what EIP-7702 changed for contract security, including old
+      checks that no longer hold.
+    fr: >-
+      La conférence la plus récente de l’archive sur ce que l’EIP-7702 a changé pour la sécurité des
+      contrats, y compris d’anciennes vérifications qui ne tiennent plus.
+  - en: Four broken assumptions
+    fr: Quatre hypothèses caduques
+  - en: Switching delegation safely
+    fr: Changer de délégation en toute sécurité
+  - en: >-
+      The speaker’s analysis, not security advice from Ethereum TV. EIP-7702 has been live since May
+      2025.
+    fr: >-
+      C’est l’analyse de Louis Tsai, pas un conseil de sécurité d’Ethereum TV. L’EIP-7702 est en
+      service depuis mai 2025.
+  - en: EIP-7702 goes live on mainnet with the Pectra upgrade
+    fr: L’EIP-7702 est activée sur le réseau principal avec la mise à niveau Pectra
+  - en: Fusaka adds a P-256 precompile, the curve passkeys use
+    fr: Fusaka ajoute un contrat précompilé pour P-256, la courbe des clés d’accès
+  - en: EIP-8141 is scheduled for Hegotá, which has no mainnet date
+    fr: L’EIP-8141 est programmée pour Hegotá, qui n’a pas de date sur le réseau principal
+  - en: Smart accounts without protocol changes
+    fr: Des comptes intelligents sans modifier le protocole
+  - en: Final
+    fr: Final
+  - en: A document status, not a promise that every wallet or chain runs the same version.
+    fr: >-
+      C’est le statut du document, pas la garantie que tous les portefeuilles ou toutes les chaînes
+      utilisent la même version.
+  - en: Native account abstraction, first design
+    fr: Abstraction de compte native, première version
+  - en: Withdrawn
+    fr: Retiré
+  - en: Replaced by EIP-8141.
+    fr: L’EIP-8141 a pris sa place.
+  - en: Frame transactions
+    fr: Transactions à cadres (frame transactions)
+  - en: Draft · Hegotá
+    fr: Brouillon · Hegotá
+  - en: Scheduled for a future upgrade with no mainnet date. Not live.
+    fr: >-
+      Au programme d’une future mise à niveau, sans date sur le réseau principal. N’est pas en
+      service.

@@ -1,6 +1,6 @@
 name: publish
 
-# Publishes guides.json to the "published" branch, which the site reads. It runs only after the
+# Publishes guides.json, and guides.<language>.json for each translation, to the "published" branch, which the site reads. It runs only after the
 # checks workflow finishes on main in this repository for a push or the weekly re-check, never for a
 # pull request or a manual run, and only for the commit that is still the tip of main, so an older
 # run can never replace newer guides.
@@ -60,7 +60,9 @@ jobs:
         run: |
           if git ls-remote --exit-code origin refs/heads/published >/dev/null; then
             git fetch origin published
-            git show origin/published:guides.json > "$RUNNER_TEMP/previous.json"
+            for file in $(git ls-tree --name-only origin/published | grep -E '^guides(\.[A-Za-z-]+)?\.json$'); do
+              git show "origin/published:$file" > "$RUNNER_TEMP/previous${file#guides}"
+            done
           fi
       # A malformed guide is never published; the site keeps the last good file.
       - if: steps.tip.outputs.current == 'true' && github.event.workflow_run.conclusion == 'success'
@@ -93,8 +95,8 @@ jobs:
             git rm -rf --quiet . || true
           fi
           git clean -fdx --quiet
-          cp "$RUNNER_TEMP/guides.json" guides.json
-          git add guides.json
+          cp "$RUNNER_TEMP"/guides*.json .
+          git add guides*.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit --quiet -m "Publish guides from ${{ github.event.workflow_run.head_sha }}"
           git push origin published

@@ -1,0 +1,142 @@
+# Translation of guides/interop.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: interop
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Bridging and interoperability
+    hi: ब्रिज और इंटरऑपरेबिलिटी
+  - en: How bridges connect Ethereum’s chains
+    hi: ब्रिज Ethereum की चेन को कैसे जोड़ते हैं
+  - en: Ethereum Bridges and Interoperability, Explained
+    hi: Ethereum ब्रिज और इंटरऑपरेबिलिटी क्या हैं, आसान भाषा में
+  - en: >-
+      How bridges link blockchains, including layer 2s, trusted versus trustless designs, and three
+      cross-chain ERCs from 2024 and 2025, with dated talks.
+    hi: >-
+      ब्रिज Layer 2 समेत अलग-अलग ब्लॉकचेन को कैसे जोड़ते हैं, ट्रस्टेड और ट्रस्टलेस डिज़ाइन का
+      फ़र्क, 2024 और 2025 के तीन क्रॉस-चेन ERC, और तारीख वाली टॉक।
+  - en: >-
+      A bridge connects two blockchains so that information and assets can move between them. As the
+      number of chains and layer 2 networks has grown, so has the demand to move assets between
+      them.
+    hi: >-
+      ब्रिज दो ब्लॉकचेन को जोड़ता है, ताकि जानकारी और एसेट एक से दूसरी पर जा सकें। जैसे-जैसे चेन और
+      Layer 2 नेटवर्क की संख्या बढ़ी है, उनके बीच एसेट भेजने की माँग भी बढ़ी है।
+  - en: >-
+      Bridges differ in whom you must trust. A trusted bridge depends on a central operator. A
+      trustless one runs on smart contracts and adds no trust assumptions beyond those of the chains
+      it connects.
+    hi: >-
+      ब्रिज में फ़र्क इस बात का है कि आपको किस पर भरोसा करना पड़ता है। ट्रस्टेड ब्रिज एक केंद्रीय
+      ऑपरेटर पर निर्भर होता है। ट्रस्टलेस ब्रिज smart contract पर चलता है: जिन चेन को वह जोड़ता है,
+      उन पर किए जाने वाले भरोसे के अलावा इसमें किसी और भरोसे की ज़रूरत नहीं पड़ती।
+  - en: A better mental model for rollups, Plasma and validating bridges
+    hi: Rollup, Plasma और वैलिडेटिंग ब्रिज के लिए एक बेहतर मानसिक मॉडल
+  - en: >-
+      Treats every rollup as a bridge and asks the question that matters most: if everything goes
+      offline, can you still get your funds out?
+    hi: >-
+      यह टॉक हर rollup को एक ब्रिज मानती है और सबसे अहम सवाल पूछती है: अगर सब कुछ ऑफ़लाइन हो जाए, तो
+      क्या आप अपना पैसा फिर भी निकाल सकते हैं?
+  - en: The 2014 sidechains paper and the two-way peg
+    hi: 2014 का साइडचेन पेपर और दोतरफ़ा पेग
+  - en: Getting funds out when operators disappear
+    hi: ऑपरेटर गायब हो जाएँ तो पैसा कैसे निकालें
+  - en: >-
+      Recorded in October 2022, before rollups could post data in blobs (live since 13 March 2024).
+      The exchange and bridge failures McCorry cites date from 2022 and earlier.
+    hi: >-
+      यह रिकॉर्डिंग अक्टूबर 2022 की है, जब rollup ब्लॉब में डेटा पोस्ट नहीं कर सकते थे (यह सुविधा 13
+      मार्च 2024 से लाइव है)। McCorry ने एक्सचेंज और ब्रिज की जिन नाकामियों का ज़िक्र किया है, वे
+      2022 और उससे पहले की हैं।
+  - en: Unifying Ethereum through intents and ERC-7683
+    hi: इंटेंट और ERC-7683 के ज़रिए Ethereum को एकजुट करना
+  - en: >-
+      Why traditional bridges are slow (they wait for finality before sending a message), and how
+      intents let someone else deliver the funds first and settle later.
+    hi: >-
+      पारंपरिक ब्रिज धीमे क्यों हैं (वे मैसेज भेजने से पहले फ़ाइनैलिटी का इंतज़ार करते हैं), और
+      इंटेंट में कोई और पहले पैसा कैसे पहुँचा देता है और सेटलमेंट बाद में होता है।
+  - en: The traditional bridging flow
+    hi: पारंपरिक ब्रिज की प्रक्रिया
+  - en: How intents work
+    hi: इंटेंट कैसे काम करते हैं
+  - en: ERC-7683 as an order ticket
+    hi: ऑर्डर टिकट के रूप में ERC-7683
+  - en: >-
+      The talk openly favours Across, the protocol it presents. Figures are from November 2024.
+      ERC-7683 is still a Draft and has since been redesigned around a solver-facing interface, so
+      it differs from the version described here.
+    hi: >-
+      टॉक खुलकर Across के पक्ष में है, यानी उसी प्रोटोकॉल के जिसे यह पेश करती है। आँकड़े नवंबर 2024
+      के हैं। ERC-7683 अब भी ड्राफ़्ट है और उसके बाद इसे सॉल्वर के लिए बने इंटरफ़ेस के इर्द-गिर्द नए
+      सिरे से डिज़ाइन किया गया है, इसलिए यह यहाँ बताए गए वर्शन से अलग है।
+  - en: An interop risk framework
+    hi: इंटरऑप जोखिम का फ़्रेमवर्क
+  - en: >-
+      The founder of L2BEAT on what users actually trust when they bridge today, and a plan to rate
+      interop protocols the way L2BEAT rates rollups.
+    hi: >-
+      आज ब्रिज इस्तेमाल करते समय यूज़र असल में किस पर भरोसा करते हैं, इस पर L2BEAT के संस्थापक की
+      राय, और इंटरऑप प्रोटोकॉल को उसी तरह रेटिंग देने की योजना जैसे L2BEAT rollup को देता है।
+  - en: From trusting an operator to trusting nothing
+    hi: ऑपरेटर पर भरोसे से किसी पर भरोसा न करने तक
+  - en: Applying lessons from rollup ratings to interop
+    hi: Rollup रेटिंग के सबक इंटरऑप पर लागू करना
+  - en: Usage figures and ratings describe November 2025.
+    hi: इस्तेमाल के आँकड़े और रेटिंग नवंबर 2025 के हैं।
+  - en: Updates on Ethereum interoperability
+    hi: Ethereum इंटरऑपरेबिलिटी पर अपडेट
+  - en: >-
+      The Ethereum Foundation's interop work in one talk: a shared market for fast cross-chain
+      liquidity, human-readable chain-specific addresses, and faster confirmations.
+    hi: >-
+      इंटरऑप पर Ethereum Foundation का काम एक ही टॉक में: तेज़ क्रॉस-चेन लिक्विडिटी का साझा बाज़ार,
+      चेन बताने वाले ऐसे एड्रेस जिन्हें पढ़ना आसान हो, और जल्दी मिलने वाली पुष्टि।
+  - en: The Open Intents Framework
+    hi: Open Intents Framework
+  - en: Interop addresses
+    hi: इंटरऑप एड्रेस
+  - en: A fast confirmation rule
+    hi: जल्दी पुष्टि का नियम
+  - en: >-
+      An update from March 2026, when the fast confirmation rule was not yet production-ready. The
+      interop addresses Monnot describes build on ERC-7930 and ERC-7828, both still in Review.
+    hi: >-
+      यह मार्च 2026 का अपडेट है, जब जल्दी पुष्टि का नियम असल इस्तेमाल के लिए तैयार नहीं था। Monnot
+      ने जिन इंटरऑप एड्रेस के बारे में बताया है, वे ERC-7930 और ERC-7828 पर आधारित हैं। दोनों अब भी
+      रिव्यू में हैं।
+  - en: Dencun adds blobs, a cheaper place for rollups to post their data (EIP-4844)
+    hi: Dencun से ब्लॉब जुड़े, जहाँ rollup अपना डेटा ज़्यादा सस्ते में पोस्ट कर सकते हैं (EIP-4844)
+  - en: ERC-7683, a standard for cross-chain intents, is proposed
+    hi: क्रॉस-चेन इंटेंट के स्टैंडर्ड ERC-7683 का प्रस्ताव आया
+  - en: ERC-7786, a common interface for cross-chain messages, is proposed
+    hi: क्रॉस-चेन मैसेज के साझा इंटरफ़ेस ERC-7786 का प्रस्ताव आया
+  - en: ERC-7930, a format for chain-specific addresses, is proposed
+    hi: चेन बताने वाले एड्रेस के फ़ॉर्मैट ERC-7930 का प्रस्ताव आया
+  - en: Cross-chain intents
+    hi: क्रॉस-चेन इंटेंट
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: Still open to change.
+    hi: इसमें अब भी बदलाव हो सकते हैं।
+  - en: Interoperable addresses
+    hi: इंटरऑपरेबल एड्रेस
+  - en: Review
+    hi: रिव्यू
+  - en: Not yet final.
+    hi: अभी फ़ाइनल नहीं है।
+  - en: Interoperable names, in the form address@chain
+    hi: address@chain के रूप में इंटरऑपरेबल नाम
+  - en: Cross-chain messaging gateway
+    hi: क्रॉस-चेन मैसेजिंग गेटवे
+  - en: Final
+    hi: फ़ाइनल
+  - en: >-
+      A finished standard. A receiving contract must still trust the messaging protocol behind each
+      gateway.
+    hi: >-
+      यह स्टैंडर्ड पूरा हो चुका है। मैसेज पाने वाले कॉन्ट्रैक्ट को फिर भी हर गेटवे के पीछे के
+      मैसेजिंग प्रोटोकॉल पर भरोसा करना पड़ता है।
+  - en: trustless:// at Devconnect Argentina 2025
+    hi: trustless://, Devconnect Argentina 2025

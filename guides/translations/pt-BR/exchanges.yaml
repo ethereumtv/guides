@@ -1,0 +1,140 @@
+# Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: exchanges
+language: pt-BR
+reviewed: '2026-12-27'
+strings:
+  - en: Exchanges & AMMs
+    pt-BR: Exchanges e AMMs
+  - en: How decentralized exchanges work
+    pt-BR: Como funcionam as exchanges descentralizadas
+  - en: 'How Uniswap Works: Liquidity Pools, AMMs and MEV'
+    pt-BR: 'Como funciona a Uniswap: pools de liquidez, AMMs e MEV'
+  - en: >-
+      How Uniswap prices trades with liquidity pools, what liquidity providers earn and risk, and
+      how its design changed, with dated DEX talks to watch.
+    pt-BR: >-
+      Como a Uniswap define preços com pools de liquidez, o que os provedores de liquidez ganham e
+      arriscam, como seu design mudou, e palestras com data sobre DEXs.
+  - en: >-
+      Decentralized exchanges (DEXs) let people trade tokens on Ethereum whenever they want without
+      giving up control of their assets, and their markets never close. Uniswap, one such exchange,
+      is an automated market maker (AMM): in place of an order book matching buyers and sellers, a
+      trader swaps directly against a pool that holds two tokens, and the price moves as one is
+      traded for the other.
+    pt-BR: >-
+      As exchanges descentralizadas (DEXs) permitem negociar tokens no Ethereum quando você quiser,
+      sem abrir mão do controle dos seus ativos, e seus mercados nunca fecham. A Uniswap, uma delas,
+      é um formador de mercado automatizado (AMM): em vez de um livro de ofertas que casa
+      compradores e vendedores, quem negocia faz a troca diretamente com um pool que guarda dois
+      tokens, e o preço se move à medida que um é trocado pelo outro.
+  - en: >-
+      Uniswap's basic pricing rule is the constant product formula, x × y = k, where x and y are the
+      two reserves. Small trades get close to the current price, while large trades compared with
+      the size of the pool move the price more. In v3 and v4 the formula applies within each
+      liquidity provider's chosen price range.
+    pt-BR: >-
+      A regra básica de preço da Uniswap é a fórmula do produto constante, x × y = k, em que x e y
+      são as duas reservas. Trocas pequenas saem perto do preço atual, enquanto trocas grandes em
+      relação ao tamanho do pool movem mais o preço. Na v3 e na v4, a fórmula se aplica dentro da
+      faixa de preço escolhida por cada provedor de liquidez.
+  - en: >-
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
+    pt-BR: >-
+      Na Uniswap, qualquer pessoa pode fornecer os tokens de um pool, e as taxas das trocas vão para
+      os provedores de liquidez. O porém é que, quando os preços se movem, um provedor de liquidez
+      pode acabar em situação pior do que se tivesse simplesmente mantido os tokens, o que é
+      conhecido como perda impermanente.
+  - en: >-
+      Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
+      in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate
+      contracts that can change how a pool behaves when it is created, when liquidity changes and
+      when trades happen.
+    pt-BR: >-
+      O design da Uniswap continuou evoluindo. A Uniswap v3 permitiu que os provedores de liquidez
+      concentrassem seus fundos em uma faixa de preço à sua escolha. A Uniswap v4 manteve esse
+      modelo e acrescentou os hooks: contratos separados que podem mudar o comportamento de um pool
+      quando ele é criado, quando a liquidez muda e quando há trocas.
+  - en: >-
+      Trading on DEXs also creates opportunities for MEV (maximal extractable value). Searchers,
+      often using bots, buy a token where it is cheaper and sell it where it costs more in one
+      transaction, or sandwich a large trade by buying just before it and selling just after it.
+    pt-BR: >-
+      As negociações em DEXs também criam oportunidades de MEV (valor máximo extraível). Os
+      buscadores (searchers), muitas vezes com bots, compram um token onde está mais barato e o
+      vendem onde está mais caro em uma única transação, ou fazem um “sanduíche” com uma troca
+      grande, comprando logo antes dela e vendendo logo depois.
+  - en: An overview of AMM mechanisms
+    pt-BR: Uma visão geral dos mecanismos de AMM
+  - en: >-
+      A clear tour of the main pricing curves, from constant product to the stablecoin curves Curve
+      introduced, and how virtual reserves lead to concentrated liquidity.
+    pt-BR: >-
+      Um passeio claro pelas principais curvas de preço, do produto constante às curvas para
+      stablecoins introduzidas pela Curve, e como as reservas virtuais levam à liquidez concentrada.
+  - en: Reading a trading function
+    pt-BR: Como ler uma função de negociação
+  - en: StableSwap, between constant sum and constant product
+    pt-BR: StableSwap, entre a soma constante e o produto constante
+  - en: Letting liquidity providers choose their risk
+    pt-BR: Deixar que os provedores de liquidez escolham seu risco
+  - en: Recorded in 2022, before Uniswap v4 and its hooks.
+    pt-BR: Gravada em 2022, antes da Uniswap v4 e de seus hooks.
+  - en: Uniswap v3 and concentrated liquidity
+    pt-BR: Uniswap v3 e a liquidez concentrada
+  - en: >-
+      One of the people who worked on Uniswap v3 explains the thinking behind concentrated liquidity
+      and defends just-in-time liquidity against its critics. It assumes you already know how v3
+      works.
+    pt-BR: >-
+      Uma das pessoas que trabalharam na Uniswap v3 explica o raciocínio por trás da liquidez
+      concentrada e defende a liquidez just-in-time das críticas. Pressupõe que você já saiba como a
+      v3 funciona.
+  - en: From x × y = k to price ranges
+    pt-BR: De x × y = k às faixas de preço
+  - en: Just-in-time liquidity
+    pt-BR: Liquidez just-in-time
+  - en: Protecting passive liquidity providers
+    pt-BR: Como proteger os provedores de liquidez passivos
+  - en: >-
+      The speaker worked on Uniswap v3 and says up front that the talk is not neutral: their firm,
+      Paradigm, is invested in Uniswap.
+    pt-BR: >-
+      Quem apresenta trabalhou na Uniswap v3 e avisa logo no início que a palestra não é neutra: sua
+      empresa, a Paradigm, é investidora da Uniswap.
+  - en: Introducing Uniswap v4
+    pt-BR: Apresentando a Uniswap v4
+  - en: Two Uniswap engineers present v4's hooks and its single contract for all pools.
+    pt-BR: >-
+      Duas pessoas da engenharia da Uniswap apresentam os hooks da v4 e seu contrato único para
+      todos os pools.
+  - en: What v3 changed
+    pt-BR: O que a v3 mudou
+  - en: How hooks work
+    pt-BR: Como funcionam os hooks
+  - en: One contract for every pool
+    pt-BR: Um só contrato para todos os pools
+  - en: Recorded before v4 launched, while it was still in development. Details may have changed.
+    pt-BR: >-
+      Gravada antes do lançamento da v4, quando ela ainda estava em desenvolvimento. Os detalhes
+      podem ter mudado.
+  - en: Measuring what liquidity providers lose to arbitrage
+    pt-BR: Quanto os provedores de liquidez perdem com a arbitragem
+  - en: >-
+      A measured look at loss versus rebalancing (LVR), what arbitrage costs liquidity providers on
+      Ethereum and on layer 2 chains, and what reduces it.
+    pt-BR: >-
+      Um olhar baseado em medições sobre a perda versus rebalanceamento (LVR), ou seja, o que a
+      arbitragem custa aos provedores de liquidez no Ethereum e em redes de layer 2, e o que a
+      reduz.
+  - en: What loss versus rebalancing is
+    pt-BR: O que é a perda versus rebalanceamento
+  - en: Measuring it on Ethereum and layer 2s
+    pt-BR: Medições no Ethereum e em L2s
+  - en: Ways to reduce it
+    pt-BR: Formas de reduzi-la
+  - en: Based on a small set of pools. The speaker calls some of the results inconclusive.
+    pt-BR: >-
+      Baseada em um conjunto pequeno de pools. Quem apresenta considera alguns dos resultados
+      inconclusivos.

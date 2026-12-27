@@ -1,0 +1,122 @@
+# Translation of guides/institutions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: institutions
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Institutional adoption
+    hi: संस्थागत एडॉप्शन
+  - en: How institutions use Ethereum
+    hi: संस्थान Ethereum का इस्तेमाल कैसे करते हैं
+  - en: 'Tokenized Assets on Ethereum: ERC-3643, 4626 and 7540'
+    hi: 'Ethereum पर टोकनाइज़्ड एसेट: ERC-3643, 4626 और 7540'
+  - en: >-
+      What real-world asset tokens are, the Ethereum standards for regulated tokens and vaults, and
+      the limits to know about, with dated talks to watch.
+    hi: >-
+      असल दुनिया के एसेट के टोकन (RWA) क्या हैं, रेगुलेटेड टोकन और वॉल्ट के Ethereum स्टैंडर्ड,
+      जानने लायक सीमाएँ, और देखने लायक टॉक, तारीख के साथ।
+  - en: >-
+      Real-world assets (RWAs) are tokens that stand for something that already exists off the
+      chain, such as stocks, gold or property. Putting them on Ethereum lets them be split between
+      many owners and traded more easily, but the token has no value of its own: it follows the
+      value of what it represents.
+    hi: >-
+      असल दुनिया के एसेट (RWA) ऐसे टोकन हैं जो चेन के बाहर पहले से मौजूद किसी चीज़ को दर्शाते हैं,
+      जैसे कंपनियों के शेयर, सोना या प्रॉपर्टी। Ethereum पर लाने से इन्हें कई मालिकों में बाँटना और
+      ट्रेड करना आसान हो जाता है। लेकिन टोकन की अपनी कोई कीमत नहीं होती: उसकी कीमत उस चीज़ के साथ
+      चलती है जिसे वह दर्शाता है।
+  - en: >-
+      Ethereum has standards for regulated tokens and for vaults. ERC-3643 is a standard for
+      regulated securities: an ordinary transfer only goes through if the receiver's onchain
+      identity is verified and the asset's compliance rules allow it. ERC-4626 is a standard
+      interface for vaults that hold one token and issue shares, and ERC-7540 extends it for
+      deposits and redemptions that cannot settle instantly, as with real-world asset protocols.
+    hi: >-
+      Ethereum पर रेगुलेटेड टोकन और वॉल्ट, दोनों के लिए स्टैंडर्ड हैं। ERC-3643 रेगुलेटेड
+      सिक्योरिटीज़ का स्टैंडर्ड है: इसमें आम ट्रांसफ़र तभी पूरा होता है जब पाने वाले की ऑनचेन पहचान
+      की पुष्टि हो चुकी हो और एसेट के कंप्लायंस नियम इसकी इजाज़त दें। ERC-4626 उन वॉल्ट का स्टैंडर्ड
+      इंटरफ़ेस है जो एक टोकन रखते हैं और उसके बदले वॉल्ट शेयर जारी करते हैं। ERC-7540 इसे ऐसे
+      डिपॉज़िट और रिडेम्पशन (शेयर वापस भुनाना) तक बढ़ाता है जो तुरंत सेटल नहीं हो सकते, जैसा असल
+      दुनिया के एसेट वाले प्रोटोकॉल में होता है।
+  - en: >-
+      One challenge is linking tokens to real assets, for example by proving that the project
+      legally owns what backs them. Another is whether legal systems recognise holding the token as
+      owning the item.
+    hi: >-
+      एक चुनौती टोकन को असली एसेट से जोड़ने की है, जैसे यह साबित करना कि टोकन के पीछे रखी चीज़ें
+      कानूनी तौर पर प्रोजेक्ट की ही हैं। दूसरा सवाल यह है कि क्या कानूनी व्यवस्थाएँ टोकन रखने को उस
+      चीज़ का मालिक होना मानती हैं।
+  - en: BlackRock's tokenized fund on Ethereum
+    hi: Ethereum पर BlackRock का टोकनाइज़्ड फ़ंड
+  - en: >-
+      Securitize's chief executive explains what the BlackRock fund held, how its tokens worked and
+      who handled its administration.
+    hi: >-
+      Securitize के चीफ़ एग्ज़ीक्यूटिव से जानें कि BlackRock के फ़ंड में क्या रखा था, उसके टोकन कैसे
+      काम करते थे और एडमिनिस्ट्रेशन किसके हाथ में था।
+  - en: What kind of fund this is
+    hi: यह किस तरह का फ़ंड है
+  - en: Transfer agent and fund administrator
+    hi: ट्रांसफ़र एजेंट और फ़ंड एडमिनिस्ट्रेटर
+  - en: >-
+      Details are as of recording. The speaker's company has a role in the fund. Securitize
+      partnered with BlackRock to launch a real-world asset fund in 2024.
+    hi: >-
+      जानकारी रिकॉर्डिंग के समय की है। फ़ंड में वक्ता की कंपनी की भी भूमिका है। Securitize ने 2024
+      में BlackRock के साथ मिलकर असल दुनिया के एसेट का एक फ़ंड लॉन्च किया।
+  - en: Building compliant real-world asset infrastructure
+    hi: RWA के लिए नियमों के मुताबिक इन्फ़्रास्ट्रक्चर बनाना
+  - en: >-
+      The people behind ERC-3643 walk through its parts: onchain identity, the compliance module,
+      and agent powers, such as forced transfers, that the standard includes for regulated assets.
+    hi: >-
+      ERC-3643 के पीछे के लोगों ने इसके हिस्से एक-एक कर समझाए हैं: ऑनचेन पहचान, कंप्लायंस मॉड्यूल,
+      और एजेंट के अधिकार, जैसे जबरन ट्रांसफ़र, जो स्टैंडर्ड में रेगुलेटेड एसेट के लिए रखे गए हैं।
+  - en: What ERC-3643 adds to a token
+    hi: ERC-3643 टोकन में क्या जोड़ता है
+  - en: An onchain identity for every investor
+    hi: हर निवेशक के लिए ऑनचेन पहचान
+  - en: Frozen tokens and forced transfers
+    hi: फ़्रीज़ किए गए टोकन और जबरन ट्रांसफ़र
+  - en: >-
+      Presented by the standard's own association, so it makes the case for it. ERC-3643 is a Final
+      standard.
+    hi: >-
+      इसे स्टैंडर्ड की अपनी एसोसिएशन ने पेश किया है, इसलिए यह उसके पक्ष में बात रखती है। ERC-3643 का
+      स्टेटस फ़ाइनल है।
+  - en: 1,014 or 1.014, what breaks in tokenized asset feeds
+    hi: '1,014 या 1.014: टोकनाइज़्ड एसेट के डेटा फ़ीड में क्या गड़बड़ होती है'
+  - en: >-
+      A short, practical talk on the data tokenized assets need, and questions for evaluating an
+      oracle before relying on it.
+    hi: >-
+      एक छोटी, काम की टॉक: टोकनाइज़्ड एसेट को कौन-सा डेटा चाहिए, और किसी ओरेकल पर भरोसा करने से पहले
+      उसे परखने के लिए क्या सवाल पूछें।
+  - en: Why tokenized assets need richer data
+    hi: टोकनाइज़्ड एसेट को ब्योरेवार डेटा क्यों चाहिए
+  - en: Circuit breakers and other safeguards
+    hi: सर्किट ब्रेकर और बचाव के दूसरे इंतज़ाम
+  - en: The speaker works for an oracle provider, so the checklist is one team's view, not a standard.
+    hi: >-
+      वक्ता एक ओरेकल प्रोवाइडर के लिए काम करते हैं, इसलिए यह चेकलिस्ट एक टीम का नज़रिया है, कोई
+      स्टैंडर्ड नहीं।
+  - en: ERC-3643, a standard for regulated security tokens, is created
+    hi: रेगुलेटेड सिक्योरिटी टोकन का स्टैंडर्ड, ERC-3643, बनाया गया
+  - en: ERC-4626, the tokenized vault standard, is created
+    hi: टोकनाइज़्ड वॉल्ट का स्टैंडर्ड, ERC-4626, बनाया गया
+  - en: ERC-7540 extends vaults to deposits and redemptions that settle later
+    hi: ERC-7540 ने वॉल्ट को बाद में सेटल होने वाले डिपॉज़िट और रिडेम्पशन तक बढ़ाया
+  - en: Permissioned tokens for regulated securities
+    hi: रेगुलेटेड सिक्योरिटीज़ के लिए अनुमति वाले टोकन
+  - en: Final
+    hi: फ़ाइनल
+  - en: A document status, not a sign of how widely it is used.
+    hi: यह दस्तावेज़ का स्टेटस है; इससे पता नहीं चलता कि इस्तेमाल कितना है।
+  - en: Tokenized vaults
+    hi: टोकनाइज़्ड वॉल्ट
+  - en: A standard interface for tokenized vaults.
+    hi: टोकनाइज़्ड वॉल्ट के लिए एक स्टैंडर्ड इंटरफ़ेस।
+  - en: Asynchronous ERC-4626 vaults
+    hi: एसिंक्रोनस ERC-4626 वॉल्ट
+  - en: Adds request-then-claim flows for assets that cannot settle instantly.
+    hi: तुरंत सेटल न हो सकने वाले एसेट के लिए “पहले रिक्वेस्ट, फिर क्लेम” वाली प्रक्रिया जोड़ता है।

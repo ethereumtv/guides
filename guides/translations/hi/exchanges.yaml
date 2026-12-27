@@ -1,0 +1,135 @@
+# Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: exchanges
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Exchanges & AMMs
+    hi: एक्सचेंज और AMM
+  - en: How decentralized exchanges work
+    hi: विकेंद्रीकृत एक्सचेंज कैसे काम करते हैं
+  - en: 'How Uniswap Works: Liquidity Pools, AMMs and MEV'
+    hi: 'Uniswap कैसे काम करता है: लिक्विडिटी पूल, AMM और MEV'
+  - en: >-
+      How Uniswap prices trades with liquidity pools, what liquidity providers earn and risk, and
+      how its design changed, with dated DEX talks to watch.
+    hi: >-
+      Uniswap लिक्विडिटी पूल से कीमत कैसे तय करता है, लिक्विडिटी प्रोवाइडर की कमाई और जोखिम क्या
+      हैं, डिज़ाइन कैसे बदला, और देखने लायक DEX टॉक, तारीख के साथ।
+  - en: >-
+      Decentralized exchanges (DEXs) let people trade tokens on Ethereum whenever they want without
+      giving up control of their assets, and their markets never close. Uniswap, one such exchange,
+      is an automated market maker (AMM): in place of an order book matching buyers and sellers, a
+      trader swaps directly against a pool that holds two tokens, and the price moves as one is
+      traded for the other.
+    hi: >-
+      विकेंद्रीकृत एक्सचेंज (DEX) पर लोग Ethereum पर टोकन जब चाहें ट्रेड कर सकते हैं, और इसके लिए
+      उन्हें अपने एसेट का कंट्रोल नहीं छोड़ना पड़ता। ये बाज़ार कभी बंद नहीं होते। ऐसा ही एक
+      एक्सचेंज, Uniswap, ऑटोमेटेड मार्केट मेकर (AMM) है। इसमें खरीदारों और बेचने वालों को मिलाने
+      वाली ऑर्डर बुक नहीं होती। ट्रेडर सीधे दो टोकन वाले एक पूल से स्वैप करता है, और एक टोकन के बदले
+      दूसरा लेने पर कीमत बदलती जाती है।
+  - en: >-
+      Uniswap's basic pricing rule is the constant product formula, x × y = k, where x and y are the
+      two reserves. Small trades get close to the current price, while large trades compared with
+      the size of the pool move the price more. In v3 and v4 the formula applies within each
+      liquidity provider's chosen price range.
+    hi: >-
+      Uniswap में कीमत तय करने का बुनियादी नियम कॉन्स्टेंट प्रोडक्ट फ़ॉर्मूला है: x × y = k, जहाँ x
+      और y पूल में रखे दोनों टोकन के रिज़र्व हैं। छोटे ट्रेड मौजूदा कीमत के आसपास ही हो जाते हैं,
+      जबकि पूल के आकार के मुकाबले बड़े ट्रेड कीमत को ज़्यादा बदल देते हैं। v3 और v4 में यह फ़ॉर्मूला
+      हर लिक्विडिटी प्रोवाइडर के चुने हुए कीमत के दायरे के भीतर लागू होता है।
+  - en: >-
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
+    hi: >-
+      Uniswap पर कोई भी व्यक्ति पूल में टोकन डाल सकता है, और स्वैप की फ़ीस इन्हीं लिक्विडिटी
+      प्रोवाइडर को मिलती है। पेच यह है कि कीमतें बदलने पर लिक्विडिटी प्रोवाइडर उस स्थिति से घाटे में
+      रह सकता है जिसमें वह टोकन बस अपने पास रखे रहता। इसे इम्परमानेंट लॉस कहते हैं।
+  - en: >-
+      Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
+      in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate
+      contracts that can change how a pool behaves when it is created, when liquidity changes and
+      when trades happen.
+    hi: >-
+      Uniswap का डिज़ाइन लगातार बदलता रहा है। Uniswap v3 ने लिक्विडिटी प्रोवाइडर को अपना पैसा अपने
+      चुने हुए कीमत के दायरे में केंद्रित करने की सुविधा दी। Uniswap v4 ने यही मॉडल रखा और उसमें हुक
+      जोड़े: ऐसे अलग कॉन्ट्रैक्ट जो पूल बनने, लिक्विडिटी बदलने और ट्रेड होने के समय पूल का बर्ताव
+      बदल सकते हैं।
+  - en: >-
+      Trading on DEXs also creates opportunities for MEV (maximal extractable value). Searchers,
+      often using bots, buy a token where it is cheaper and sell it where it costs more in one
+      transaction, or sandwich a large trade by buying just before it and selling just after it.
+    hi: >-
+      DEX पर ट्रेडिंग से MEV (मैक्सिमल एक्सट्रैक्टेबल वैल्यू) के मौके भी बनते हैं। सर्चर, जो अक्सर
+      बॉट इस्तेमाल करते हैं, एक ही ट्रांज़ैक्शन में टोकन को सस्ती जगह से खरीदकर महँगी जगह बेच देते
+      हैं। या वे किसी बड़े ट्रेड को सैंडविच करते हैं, यानी उससे ठीक पहले खरीदते हैं और ठीक बाद बेच
+      देते हैं।
+  - en: An overview of AMM mechanisms
+    hi: AMM मैकेनिज़्म का परिचय
+  - en: >-
+      A clear tour of the main pricing curves, from constant product to the stablecoin curves Curve
+      introduced, and how virtual reserves lead to concentrated liquidity.
+    hi: >-
+      कीमत तय करने वाले मुख्य कर्व को साफ़-साफ़ समझाती टॉक: कॉन्स्टेंट प्रोडक्ट से लेकर Curve के लाए
+      स्टेबलकॉइन कर्व तक, और यह भी कि वर्चुअल रिज़र्व से कंसन्ट्रेटेड लिक्विडिटी तक कैसे पहुँचा जाता
+      है।
+  - en: Reading a trading function
+    hi: ट्रेडिंग फ़ंक्शन को पढ़ना
+  - en: StableSwap, between constant sum and constant product
+    hi: 'StableSwap: कॉन्स्टेंट सम और कॉन्स्टेंट प्रोडक्ट के बीच'
+  - en: Letting liquidity providers choose their risk
+    hi: लिक्विडिटी प्रोवाइडर को अपना जोखिम चुनने देना
+  - en: Recorded in 2022, before Uniswap v4 and its hooks.
+    hi: यह रिकॉर्डिंग 2022 की है, Uniswap v4 और उसके हुक आने से पहले की।
+  - en: Uniswap v3 and concentrated liquidity
+    hi: Uniswap v3 और कंसन्ट्रेटेड लिक्विडिटी
+  - en: >-
+      One of the people who worked on Uniswap v3 explains the thinking behind concentrated liquidity
+      and defends just-in-time liquidity against its critics. It assumes you already know how v3
+      works.
+    hi: >-
+      Uniswap v3 पर काम कर चुके एक व्यक्ति से जानें कि कंसन्ट्रेटेड लिक्विडिटी के पीछे क्या सोच थी,
+      और आलोचकों के सामने जस्ट-इन-टाइम लिक्विडिटी के पक्ष में क्या दलील है। टॉक मानकर चलती है कि आप
+      v3 को पहले से समझते हैं।
+  - en: From x × y = k to price ranges
+    hi: x × y = k से कीमत के दायरे तक
+  - en: Just-in-time liquidity
+    hi: जस्ट-इन-टाइम लिक्विडिटी
+  - en: Protecting passive liquidity providers
+    hi: पैसिव लिक्विडिटी प्रोवाइडर की सुरक्षा
+  - en: >-
+      The speaker worked on Uniswap v3 and says up front that the talk is not neutral: their firm,
+      Paradigm, is invested in Uniswap.
+    hi: >-
+      वक्ता ने Uniswap v3 पर काम किया है और शुरू में ही कहा है कि टॉक निष्पक्ष नहीं है: उनकी फ़र्म
+      Paradigm का Uniswap में निवेश है।
+  - en: Introducing Uniswap v4
+    hi: Uniswap v4 का परिचय
+  - en: Two Uniswap engineers present v4's hooks and its single contract for all pools.
+    hi: Uniswap के दो इंजीनियरों की ओर से v4 के हुक और सभी पूल के लिए उसके एक ही कॉन्ट्रैक्ट का परिचय।
+  - en: What v3 changed
+    hi: v3 ने क्या बदला
+  - en: How hooks work
+    hi: हुक कैसे काम करते हैं
+  - en: One contract for every pool
+    hi: हर पूल के लिए एक ही कॉन्ट्रैक्ट
+  - en: Recorded before v4 launched, while it was still in development. Details may have changed.
+    hi: >-
+      यह रिकॉर्डिंग v4 के लॉन्च से पहले की है, जब उस पर काम चल रहा था। हो सकता है कि कुछ बातें बदल
+      गई हों।
+  - en: Measuring what liquidity providers lose to arbitrage
+    hi: आर्बिट्राज से लिक्विडिटी प्रोवाइडर का नुकसान कैसे मापें
+  - en: >-
+      A measured look at loss versus rebalancing (LVR), what arbitrage costs liquidity providers on
+      Ethereum and on layer 2 chains, and what reduces it.
+    hi: >-
+      लॉस वर्सस रीबैलेंसिंग (LVR) पर नपी-तुली नज़र: Ethereum और Layer 2 चेन पर आर्बिट्राज लिक्विडिटी
+      प्रोवाइडर को कितना महँगा पड़ता है, और यह नुकसान किससे घटता है।
+  - en: What loss versus rebalancing is
+    hi: लॉस वर्सस रीबैलेंसिंग क्या है
+  - en: Measuring it on Ethereum and layer 2s
+    hi: Ethereum और Layer 2 पर इसे मापना
+  - en: Ways to reduce it
+    hi: इसे घटाने के तरीके
+  - en: Based on a small set of pools. The speaker calls some of the results inconclusive.
+    hi: यह कुछ ही पूल पर आधारित है। वक्ता के मुताबिक कुछ नतीजों से कोई पक्का निष्कर्ष नहीं निकलता।

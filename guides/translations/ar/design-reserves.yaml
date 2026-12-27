@@ -1,0 +1,117 @@
+# Translation of guides/design-reserves.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: design-reserves
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Design & Reserves
+    ar: التصميم والاحتياطيات
+  - en: How stablecoins hold their value
+    ar: كيف تحافظ العملات المستقرة على قيمتها
+  - en: 'How Stablecoins Work: Reserves, Collateral and Pegs'
+    ar: 'كيف تعمل العملات المستقرة: الاحتياطيات والضمانات وربط السعر'
+  - en: >-
+      How stablecoins keep a steady value: fiat and gold reserves, overcollateralized crypto backing
+      and algorithms, their trade-offs, and dated talks on design.
+    ar: >-
+      كيف تحافظ العملات المستقرة على قيمة ثابتة: احتياطيات العملات الورقية والذهب، والضمان الزائد
+      بالعملات المشفرة، والخوارزميات، ومزاياها وعيوبها، مع محاضرات مؤرّخة.
+  - en: >-
+      Stablecoins use different methods to maintain a steady value. Most are backed by collateral
+      held in reserve, while others rely on smart contract algorithms.
+    ar: >-
+      تستخدم العملات المستقرة أساليب مختلفة للحفاظ على قيمة ثابتة. فمعظمها مدعوم بضمانات محفوظة في
+      الاحتياطي، بينما يعتمد بعضها الآخر على خوارزميات في عقود ذكية.
+  - en: >-
+      Fiat-backed stablecoins are digital versions of currencies such as the US dollar. You buy them
+      one-for-one and can later redeem them with the issuer, who holds the currency in reserve. That
+      makes them centralized, and they require auditing to ensure the issuer has sufficient
+      reserves. Similarly, some stablecoins use resources such as gold to maintain their value.
+    ar: >-
+      العملات المستقرة المدعومة بالعملات الورقية هي نسخ رقمية من عملات مثل الدولار الأمريكي. تشتريها
+      بنسبة واحد إلى واحد، ويمكنك لاحقًا استردادها لدى جهة الإصدار التي تحتفظ بالعملة في الاحتياطي.
+      وهذا يجعلها مركزية، وتحتاج إلى تدقيق للتأكد من أن لدى جهة الإصدار احتياطيات كافية. وعلى نحو
+      مشابه، تستخدم بعض العملات المستقرة موارد مثل الذهب للحفاظ على قيمتها.
+  - en: >-
+      Crypto-backed stablecoins are backed by assets such as ETH, whose value can swing, so they are
+      overcollateralized. ethereum.org's rough picture is that a $1 stablecoin of this kind has at
+      least $2 of crypto behind it. If the collateral falls, more of it is needed, or the stablecoin
+      loses value. Some, like DAI, also hold centralized stablecoins as part of their backing.
+    ar: >-
+      العملات المستقرة المدعومة بالعملات المشفرة تستند إلى أصول مثل ETH قد تتقلب قيمتها، ولذلك تُدعم
+      بضمان زائد (overcollateralization)، أي بضمانات تفوق قيمتها. وبحسب التقدير التقريبي لموقع
+      ethereum.org، فإن عملة مستقرة من هذا النوع قيمتها 1 دولار تقف وراءها أصول مشفرة لا تقل قيمتها
+      عن 2 دولار. وإذا هبطت قيمة الضمان، لزم المزيد منه، وإلا فقدت العملة المستقرة من قيمتها. ويحتفظ
+      بعضها، مثل DAI، أيضًا بعملات مستقرة مركزية ضمن ما يدعمها.
+  - en: >-
+      In the design ethereum.org calls algorithmic, the coin is not backed by any other asset. An
+      algorithm changes the supply in response to the price, so the number of tokens a holder has
+      changes over time.
+    ar: >-
+      في التصميم الذي يسميه موقع ethereum.org «خوارزميًا»، لا يدعم العملة أي أصل آخر. بل تغيّر
+      خوارزمية حجم المعروض تبعًا للسعر، فيتغير مع الوقت عدد الرموز لدى الحامل.
+  - en: Deleveraging spirals and stablecoin attacks
+    ar: دوامات خفض المديونية والهجمات على العملات المستقرة
+  - en: >-
+      Early research on how crypto-backed stablecoins can become unstable when falling prices set
+      off waves of liquidations, and how an attacker could exploit that.
+    ar: >-
+      بحث مبكر في كيفية اضطراب العملات المستقرة المدعومة بالعملات المشفرة حين يطلق هبوط الأسعار
+      موجات من التصفية، وكيف يمكن لمهاجم أن يستغل ذلك.
+  - en: Early stablecoins and their risks
+    ar: العملات المستقرة الأولى ومخاطرها
+  - en: Liquidating the speculators
+    ar: تصفية مراكز المضاربين
+  - en: Deleveraging spirals
+    ar: دوامات خفض المديونية
+  - en: Recorded in 2019, before many of today's designs. The models are the authors' own research.
+    ar: سُجّلت في 2019، قبل كثير من تصاميم اليوم. والنماذج ثمرة أبحاث الثنائي الذي يقدّم المحاضرة.
+  - en: Risk factors in stablecoin design
+    ar: عوامل الخطر في تصميم العملات المستقرة
+  - en: >-
+      Compares how different stablecoin designs held their peg, and the trade-offs between
+      stability, efficiency and decentralization.
+    ar: >-
+      مقارنة بين مدى نجاح تصاميم مختلفة للعملات المستقرة في الحفاظ على ربط سعرها، والمفاضلة بين
+      الاستقرار والكفاءة واللامركزية.
+  - en: Doubts about Tether's attestations
+    ar: شكوك حول تقارير التصديق لدى Tether
+  - en: Why onchain stablecoins appeared
+    ar: لماذا ظهرت العملات المستقرة على السلسلة
+  - en: Which designs held their peg
+    ar: أي التصاميم حافظ على ربط السعر
+  - en: >-
+      The speaker says their own audience leans toward Curve, and presents Curve's crvUSD favorably.
+      The peg comparison covers a short period that leaves out the March 2023 USDC depeg.
+    ar: >-
+      يرد في المحاضرة أن جمهور مقدّمها يميل إلى Curve، وهي تعرض crvUSD، عملة Curve، بصورة إيجابية.
+      وتغطي مقارنة ربط السعر فترة قصيرة لا تشمل فقدان USDC ربط سعرها في مارس 2023.
+  - en: How stablecoins regain their peg
+    ar: كيف تستعيد العملات المستقرة ربط سعرها
+  - en: Looks at stablecoins that lost their peg, and what decided whether they got it back.
+    ar: نظرة إلى عملات مستقرة فقدت ربط سعرها، وما الذي حسم استعادتها له أو عدمها.
+  - en: How do stablecoins get back to their peg?
+    ar: كيف تعود العملات المستقرة إلى ربط سعرها؟
+  - en: When market rates outpace a stablecoin's rate
+    ar: حين تتجاوز معدلات السوق معدل العملة المستقرة
+  - en: Dealing with bad debt
+    ar: التعامل مع الديون المعدومة
+  - en: >-
+      The speaker's team issued MAI, which lost its peg and is presented here as a recovery example.
+      Examples are as of recording.
+    ar: >-
+      الفريق الذي يقدّم المحاضرة هو من أصدر عملة MAI التي فقدت ربط سعرها، وتُعرض هنا مثالًا على
+      التعافي. والأمثلة كما كانت وقت التسجيل.
+  - en: Designing resilient stablecoins
+    ar: تصميم عملات مستقرة قادرة على الصمود
+  - en: Security and stability practices for stablecoin design, with lessons from past collapses.
+    ar: ممارسات الأمان والاستقرار في تصميم العملات المستقرة، مع دروس من انهيارات سابقة.
+  - en: IRON and a crypto bank run
+    ar: عملة IRON والتهافت على السحب
+  - en: Why a governance token is a weak anchor
+    ar: لماذا يُعد رمز الحوكمة مرتكزًا ضعيفًا
+  - en: >-
+      The speaker works on M0, a stablecoin platform, and the later part of the talk presents its
+      design.
+    ar: >-
+      المحاضرة من تقديم عضو في فريق M0، وهي منصة للعملات المستقرة، ويعرض الجزء الأخير منها تصميم
+      المنصة.

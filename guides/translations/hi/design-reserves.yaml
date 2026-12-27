@@ -1,0 +1,123 @@
+# Translation of guides/design-reserves.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: design-reserves
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Design & Reserves
+    hi: डिज़ाइन और रिज़र्व
+  - en: How stablecoins hold their value
+    hi: स्टेबलकॉइन अपनी कीमत कैसे बनाए रखते हैं
+  - en: 'How Stablecoins Work: Reserves, Collateral and Pegs'
+    hi: 'स्टेबलकॉइन कैसे काम करते हैं: रिज़र्व, कोलैटरल और पेग'
+  - en: >-
+      How stablecoins keep a steady value: fiat and gold reserves, overcollateralized crypto backing
+      and algorithms, their trade-offs, and dated talks on design.
+    hi: >-
+      स्टेबलकॉइन की कीमत स्थिर कैसे रहती है: मुद्रा और सोने के रिज़र्व, ज़रूरत से ज़्यादा क्रिप्टो
+      कोलैटरल, एल्गोरिदम, इनके फ़ायदे-नुकसान, डिज़ाइन पर तारीख वाली टॉक।
+  - en: >-
+      Stablecoins use different methods to maintain a steady value. Most are backed by collateral
+      held in reserve, while others rely on smart contract algorithms.
+    hi: >-
+      स्टेबलकॉइन अपनी कीमत स्थिर रखने के लिए अलग-अलग तरीके अपनाते हैं। ज़्यादातर के पीछे रिज़र्व में
+      रखा कोलैटरल होता है, यानी गारंटी के तौर पर रखे गए एसेट। बाकी smart contract एल्गोरिदम पर
+      निर्भर रहते हैं।
+  - en: >-
+      Fiat-backed stablecoins are digital versions of currencies such as the US dollar. You buy them
+      one-for-one and can later redeem them with the issuer, who holds the currency in reserve. That
+      makes them centralized, and they require auditing to ensure the issuer has sufficient
+      reserves. Similarly, some stablecoins use resources such as gold to maintain their value.
+    hi: >-
+      सरकारी मुद्रा पर आधारित स्टेबलकॉइन अमेरिकी डॉलर जैसी मुद्राओं के डिजिटल रूप हैं। आप इन्हें एक
+      के बदले एक के भाव पर खरीदते हैं और बाद में इश्यूअर, यानी इन्हें जारी करने वाले, के पास वापस
+      भुना सकते हैं। इश्यूअर वह मुद्रा रिज़र्व में रखता है। इसी वजह से ये केंद्रीकृत होते हैं, और
+      इश्यूअर के पास पर्याप्त रिज़र्व है, यह पक्का करने के लिए ऑडिट ज़रूरी होता है। इसी तरह कुछ
+      स्टेबलकॉइन अपनी कीमत बनाए रखने के लिए सोने जैसी चीज़ों का सहारा लेते हैं।
+  - en: >-
+      Crypto-backed stablecoins are backed by assets such as ETH, whose value can swing, so they are
+      overcollateralized. ethereum.org's rough picture is that a $1 stablecoin of this kind has at
+      least $2 of crypto behind it. If the collateral falls, more of it is needed, or the stablecoin
+      loses value. Some, like DAI, also hold centralized stablecoins as part of their backing.
+    hi: >-
+      क्रिप्टो पर आधारित स्टेबलकॉइन के पीछे ETH जैसे एसेट होते हैं। इनकी कीमत ऊपर-नीचे हो सकती है,
+      इसलिए इनमें स्टेबलकॉइन की कीमत से ज़्यादा कोलैटरल रखा जाता है। ethereum.org के मोटे अनुमान के
+      मुताबिक ऐसे 1 डॉलर के स्टेबलकॉइन के पीछे कम से कम 2 डॉलर की क्रिप्टो होती है। कोलैटरल की कीमत
+      गिरे तो और कोलैटरल चाहिए, नहीं तो स्टेबलकॉइन की कीमत घट जाती है। DAI जैसे कुछ स्टेबलकॉइन अपने
+      कोलैटरल में केंद्रीकृत स्टेबलकॉइन भी रखते हैं।
+  - en: >-
+      In the design ethereum.org calls algorithmic, the coin is not backed by any other asset. An
+      algorithm changes the supply in response to the price, so the number of tokens a holder has
+      changes over time.
+    hi: >-
+      जिस डिज़ाइन को ethereum.org एल्गोरिदमिक कहता है, उसमें कॉइन के पीछे कोई दूसरा एसेट नहीं होता।
+      एक एल्गोरिदम कीमत के हिसाब से सप्लाई बदलता है, इसलिए होल्डर के पास मौजूद टोकन की संख्या समय के
+      साथ बदलती रहती है।
+  - en: Deleveraging spirals and stablecoin attacks
+    hi: डीलेवरेजिंग स्पाइरल और स्टेबलकॉइन पर हमले
+  - en: >-
+      Early research on how crypto-backed stablecoins can become unstable when falling prices set
+      off waves of liquidations, and how an attacker could exploit that.
+    hi: >-
+      इस पर शुरुआती रिसर्च कि गिरती कीमतों से लिक्विडेशन की लहरें उठने पर क्रिप्टो पर आधारित
+      स्टेबलकॉइन कैसे अस्थिर हो सकते हैं, और कोई हमलावर इसका फ़ायदा कैसे उठा सकता है।
+  - en: Early stablecoins and their risks
+    hi: शुरुआती स्टेबलकॉइन और उनके जोखिम
+  - en: Liquidating the speculators
+    hi: सट्टेबाज़ों का लिक्विडेशन
+  - en: Deleveraging spirals
+    hi: डीलेवरेजिंग स्पाइरल
+  - en: Recorded in 2019, before many of today's designs. The models are the authors' own research.
+    hi: यह रिकॉर्डिंग 2019 की है, आज के कई डिज़ाइन आने से पहले की। मॉडल लेखकों की अपनी रिसर्च के हैं।
+  - en: Risk factors in stablecoin design
+    hi: स्टेबलकॉइन डिज़ाइन में जोखिम के कारण
+  - en: >-
+      Compares how different stablecoin designs held their peg, and the trade-offs between
+      stability, efficiency and decentralization.
+    hi: >-
+      यह टॉक तुलना करती है कि स्टेबलकॉइन के अलग-अलग डिज़ाइन अपना पेग कितना बनाए रख पाए, और स्थिरता,
+      किफ़ायत और विकेंद्रीकरण के बीच क्या समझौते करने पड़ते हैं।
+  - en: Doubts about Tether's attestations
+    hi: Tether के अटेस्टेशन पर शक
+  - en: Why onchain stablecoins appeared
+    hi: ऑनचेन स्टेबलकॉइन क्यों आए
+  - en: Which designs held their peg
+    hi: किन डिज़ाइन का पेग बना रहा
+  - en: >-
+      The speaker says their own audience leans toward Curve, and presents Curve's crvUSD favorably.
+      The peg comparison covers a short period that leaves out the March 2023 USDC depeg.
+    hi: >-
+      वक्ता का कहना है कि उनके अपने दर्शकों का झुकाव Curve की ओर है, और टॉक में Curve के crvUSD की
+      अच्छी तस्वीर पेश की गई है। पेग की तुलना छोटी अवधि की है, जिसमें मार्च 2023 में USDC का पेग
+      टूटना शामिल नहीं है।
+  - en: How stablecoins regain their peg
+    hi: स्टेबलकॉइन अपना पेग वापस कैसे पाते हैं
+  - en: Looks at stablecoins that lost their peg, and what decided whether they got it back.
+    hi: उन स्टेबलकॉइन पर एक नज़र जिनका पेग टूटा, और किस बात से तय हुआ कि वह वापस मिला या नहीं।
+  - en: How do stablecoins get back to their peg?
+    hi: स्टेबलकॉइन अपने पेग पर कैसे लौटते हैं?
+  - en: When market rates outpace a stablecoin's rate
+    hi: जब बाज़ार की दरें स्टेबलकॉइन की दर से आगे निकल जाएँ
+  - en: Dealing with bad debt
+    hi: डूबे कर्ज़ से निपटना
+  - en: >-
+      The speaker's team issued MAI, which lost its peg and is presented here as a recovery example.
+      Examples are as of recording.
+    hi: >-
+      वक्ता की टीम ने MAI जारी किया था, जिसका पेग टूटा और जिसे यहाँ वापसी के उदाहरण के तौर पर पेश
+      किया गया है। उदाहरण रिकॉर्डिंग के समय के हैं।
+  - en: Designing resilient stablecoins
+    hi: मज़बूत स्टेबलकॉइन डिज़ाइन करना
+  - en: Security and stability practices for stablecoin design, with lessons from past collapses.
+    hi: >-
+      स्टेबलकॉइन डिज़ाइन में सुरक्षा और स्थिरता के तरीके, पुराने स्टेबलकॉइन के ढहने से मिले सबक के
+      साथ।
+  - en: IRON and a crypto bank run
+    hi: IRON और क्रिप्टो में बैंक जैसी भगदड़
+  - en: Why a governance token is a weak anchor
+    hi: गवर्नेंस टोकन कमज़ोर सहारा क्यों है
+  - en: >-
+      The speaker works on M0, a stablecoin platform, and the later part of the talk presents its
+      design.
+    hi: >-
+      वक्ता स्टेबलकॉइन प्लेटफ़ॉर्म M0 में काम करते हैं, और टॉक के बाद वाले हिस्से में उसी का डिज़ाइन
+      पेश किया गया है।

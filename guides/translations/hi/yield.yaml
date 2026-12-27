@@ -1,0 +1,98 @@
+# Translation of guides/yield.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: yield
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Yield & Vaults
+    hi: यील्ड और वॉल्ट
+  - en: Where onchain yield comes from
+    hi: ऑनचेन यील्ड कहाँ से आती है
+  - en: 'Where DeFi Yield Comes From: Staking, Lending and Fees'
+    hi: 'DeFi यील्ड कहाँ से आती है: staking, लेंडिंग और फ़ीस'
+  - en: >-
+      Where onchain yield comes from on Ethereum: staking rewards, lending interest, trading fees,
+      vaults and tokenized assets, with dated talks to watch.
+    hi: >-
+      Ethereum पर ऑनचेन यील्ड कहाँ से आती है: staking रिवॉर्ड, लेंडिंग का ब्याज, ट्रेडिंग फ़ीस,
+      वॉल्ट और टोकनाइज़्ड एसेट, और देखने लायक टॉक, तारीख के साथ।
+  - en: >-
+      Yield on Ethereum comes from a few different places. Home stakers receive rewards directly
+      from the protocol for keeping their validator working and online. Staking pools distribute
+      rewards to contributors minus a fee, and many give depositors a liquid staking token that
+      represents a claim on staked ETH and the rewards it earns.
+    hi: >-
+      Ethereum पर यील्ड, यानी एसेट पर होने वाली कमाई, कुछ अलग-अलग जगहों से आती है। घर से staking
+      करने वालों को अपना वैलिडेटर ठीक से चालू और ऑनलाइन रखने के लिए सीधे प्रोटोकॉल से रिवॉर्ड मिलते
+      हैं। Staking पूल अपनी फ़ीस काटकर रिवॉर्ड योगदान देने वालों में बाँटते हैं। कई पूल जमा करने
+      वालों को एक लिक्विड staking टोकन भी देते हैं, जो stake किए गए ETH और उससे मिलने वाले रिवॉर्ड
+      पर उनके हक को दर्शाता है।
+  - en: >-
+      Lenders can earn interest on the crypto they lend. On the Uniswap exchange, swap fees accrue
+      to liquidity providers, and a protocol fee may also apply when governance enables it. ERC-4626
+      is a standard interface for tokenized vaults, whose shares represent a single underlying
+      token.
+    hi: >-
+      कर्ज़ देने वाले अपनी दी हुई क्रिप्टो पर ब्याज कमा सकते हैं। Uniswap एक्सचेंज पर स्वैप की फ़ीस
+      लिक्विडिटी प्रोवाइडर को मिलती है, और गवर्नेंस इसे चालू करे तो प्रोटोकॉल फ़ीस भी लग सकती है।
+      ERC-4626 टोकनाइज़्ड वॉल्ट का एक स्टैंडर्ड इंटरफ़ेस है। इन वॉल्ट के शेयर अंदर रखे किसी एक टोकन
+      को दर्शाते हैं।
+  - en: >-
+      Some projects also bring traditional financial instruments, such as stocks and bonds, onto the
+      blockchain.
+    hi: कुछ प्रोजेक्ट कंपनियों के शेयर और बॉन्ड जैसे पारंपरिक वित्तीय साधन भी ब्लॉकचेन पर लाते हैं।
+  - en: The rise of yield-bearing stablecoins
+    hi: यील्ड देने वाले स्टेबलकॉइन का उभार
+  - en: >-
+      Argues that yield has become a baseline expectation for stablecoins, links this to US Treasury
+      rates, and says a higher yield usually reflects more risk.
+    hi: >-
+      इस टॉक की दलील है कि स्टेबलकॉइन से यील्ड की उम्मीद अब आम हो गई है। यह इसे अमेरिकी ट्रेज़री की
+      दरों से जोड़ती है और कहती है कि ज़्यादा यील्ड आम तौर पर ज़्यादा जोखिम दिखाती है।
+  - en: Stablecoins that pay yield
+    hi: यील्ड देने वाले स्टेबलकॉइन
+  - en: When Treasury rates were near zero
+    hi: जब ट्रेज़री की दरें लगभग शून्य थीं
+  - en: Yield as a measure of risk
+    hi: जोखिम के पैमाने के रूप में यील्ड
+  - en: The speaker represents Curve, which sponsored the event. Rates mentioned are as of recording.
+    hi: >-
+      वक्ता Curve के प्रतिनिधि हैं, जो इस इवेंट का स्पॉन्सर था। बताई गई दरें रिकॉर्डिंग के समय की
+      हैं।
+  - en: New sources of stablecoin yield, and their risks
+    hi: स्टेबलकॉइन यील्ड के नए स्रोत और उनके जोखिम
+  - en: >-
+      A risk analyst looks at yield that comes from outside the chain, how to check the assets
+      behind it, and who loses if it goes wrong.
+    hi: >-
+      जोखिम के एक विश्लेषक की नज़र से: चेन के बाहर से आने वाली यील्ड, उसके पीछे के एसेट कैसे जाँचें,
+      और बात बिगड़े तो नुकसान किसका होता है।
+  - en: Newer yield sources and added risk
+    hi: यील्ड के नए स्रोत और बढ़ा हुआ जोखिम
+  - en: Ways to check offchain assets
+    hi: ऑफ़चेन एसेट जाँचने के तरीके
+  - en: Who takes the loss
+    hi: नुकसान कौन उठाता है
+  - en: >-
+      The speaker works at Block Analytica, which says it is the risk team for Sky Protocol, an
+      issuer of a yield-bearing stablecoin. Examples are as of recording.
+    hi: >-
+      वक्ता Block Analytica में काम करते हैं। यह कंपनी खुद को Sky Protocol की जोखिम टीम बताती है, जो
+      यील्ड देने वाला एक स्टेबलकॉइन जारी करता है। उदाहरण रिकॉर्डिंग के समय के हैं।
+  - en: Staking yield in DeFi, from stETH to vaults
+    hi: 'DeFi में staking यील्ड: stETH से वॉल्ट तक'
+  - en: >-
+      How Lido grew, how much stETH is used across DeFi, and why Lido added vaults for tailored
+      staking.
+    hi: >-
+      Lido कैसे बढ़ा, DeFi में stETH का कितना इस्तेमाल होता है, और Lido ने ज़रूरत के हिसाब से
+      staking के लिए वॉल्ट क्यों जोड़े।
+  - en: How Lido started
+    hi: Lido की शुरुआत कैसे हुई
+  - en: stETH across DeFi
+    hi: DeFi में stETH
+  - en: Why staking vaults
+    hi: Staking वॉल्ट क्यों
+  - en: Presented by Lido, so this is the case for its products. Figures are as of recording.
+    hi: >-
+      इसे Lido ने पेश किया है, इसलिए यह उसके प्रोडक्ट के पक्ष में दलील है। आँकड़े रिकॉर्डिंग के समय
+      के हैं।
