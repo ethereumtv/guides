@@ -2,10 +2,10 @@
   "language": "fr",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "0deb9aca49c5d3b8b047b8e31882fffdeaee773f",
+    "commit": "db23070ccf6f06d1617d61a34286b06cd67bafb5",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-27T13:26:17Z"
+      "completed_at": "2026-12-27T13:28:13Z"
     }
   },
   "guides": [
@@ -3408,6 +3408,40 @@
           ]
         },
         {
+          "talk": "you-cant-withdraw-your-privacy-pq-analysis-kohaku-masson",
+          "title": "Tornado Cash, Privacy Pools et RAILGUN comparés",
+          "speaker": "Simon Masson",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "why": "Détaille le fonctionnement interne de trois protocoles de confidentialité et pose à chacun la même question : que pourrait apprendre plus tard, sur les paiements d’aujourd’hui, quelqu’un disposant d’un ordinateur quantique ?",
+          "moments": [
+            {
+              "at": 215,
+              "label": "Stocké maintenant, déchiffré plus tard"
+            },
+            {
+              "at": 259,
+              "label": "Le fonctionnement de Tornado Cash"
+            },
+            {
+              "at": 452,
+              "label": "Ce qui distingue Privacy Pools"
+            },
+            {
+              "at": 823,
+              "label": "Le fonctionnement de RAILGUN"
+            },
+            {
+              "at": 993,
+              "label": "Bilan des trois protocoles"
+            }
+          ],
+          "note": "Enregistré un mois avant l’avertissement de la Fondation Ethereum, en décembre 2026, sur la courbe qu’utilisent beaucoup de ces systèmes. Lisez l’avertissement de sécurité sur BN254 publié sur cette page avant d’utiliser l’un d’entre eux.",
+          "note_depends_on": [
+            "pt.cur.01"
+          ]
+        },
+        {
           "talk": "ethereum-privacy-stack-private-reads-networking-hidden-guzma",
           "title": "Ce que votre portefeuille révèle avant même de payer",
           "speaker": "Andy Guzman",
@@ -3522,6 +3556,18 @@
         }
       ],
       "status": [
+        {
+          "name": "Avertissement de sécurité sur BN254",
+          "what": "La courbe de nombreuses applications de confidentialité, dont Tornado Cash",
+          "status": "Avertissement",
+          "text": "La Fondation Ethereum dit que BN254 doit désormais être considérée comme non sûre. En décembre 2026, ethereum.org a conseillé aux utilisateurs de Tornado Cash de retirer leurs fonds calmement dans les semaines suivantes. L’ETH et les jetons détenus dans des portefeuilles ordinaires n’exigent aucune action.",
+          "link": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+          "claims": [
+            "pt.cur.01",
+            "pt.cur.02"
+          ],
+          "status_en": "Warning"
+        },
         {
           "name": "Transferts privés dans le protocole (EIP-8182)",
           "what": "Un pool commun pour l’ETH et les jetons",
@@ -4070,6 +4116,18 @@
         }
       ],
       "status": [
+        {
+          "name": "Suspension du slashing pour votes contradictoires (EIP-8560)",
+          "what": "Une règle de sécurité temporaire dans les logiciels clients",
+          "status": "Dernier appel",
+          "text": "Il est prévu qu’à partir du 7 janvier 2027, et jusqu’à une mise à niveau ultérieure appelée Izar, les blocs qui infligent un slashing à des validateurs pour votes contradictoires soient rejetés. La raison : une faiblesse des signatures actuelles pourrait permettre à un attaquant d’infliger d’un coup un slashing à de nombreux validateurs honnêtes. Le slashing pour proposition de deux blocs dans le même créneau reste en vigueur.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8560",
+          "claims": [
+            "st.cur.01",
+            "st.cur.02"
+          ],
+          "status_en": "Last call"
+        },
         {
           "name": "Sorties plus rapides (EIP-8061)",
           "what": "Un plafond relevé pour l’ETH staké qui peut sortir",
@@ -5010,6 +5068,13 @@
           ]
         },
         {
+          "text": "Un contrat sur Ethereum vérifie cette preuve avant d’accepter le nouvel état du rollup. Tant que le système de preuve est solide, un résultat faux ne peut pas être prouvé ; l’opérateur ne peut donc pas simplement inventer des soldes. Comme la preuve tranche la question, il n’y a pas de délai de contestation, même si certains ZK-rollups ajoutent un court délai qui leur est propre. Dans un rollup optimiste, les retraits sont retardés pour que d’autres puissent s’y opposer.",
+          "claims": [
+            "zr.def.02",
+            "zr.def.03"
+          ]
+        },
+        {
           "text": "Le rollup publie aussi sur Ethereum assez de données pour que n’importe qui puisse reconstituer son état. Sans elles, même avec une preuve correcte, les gens ne pourraient pas prouver ce qu’ils possèdent. Un modèle proche, qui conserve les données ailleurs, s’appelle un validium : il coûte moins cher, mais les retraits peuvent être bloqués si les données sont retenues.",
           "claims": [
             "zr.def.04",
@@ -5020,6 +5085,13 @@
           "text": "Deux familles de preuves sont utilisées. Les SNARKs sont petits et peu coûteux à vérifier, mais beaucoup exigent une configuration de confiance (trusted setup), et ceux qui reposent sur des courbes elliptiques pourraient être cassés par un ordinateur quantique. Les STARKs se passent de configuration de confiance et résistent aux ordinateurs quantiques, mais ils sont plus volumineux et coûtent plus cher à vérifier.",
           "claims": [
             "zr.def.06"
+          ]
+        },
+        {
+          "text": "Deux malentendus fréquents. Ici, ZK est une affaire d’exactitude, pas de secret : les données d’un rollup sont publiques, sauf s’il ajoute délibérément de la confidentialité. Et une preuve n’empêche pas un opérateur de vous ignorer. La plupart des ZK-rollups s’appuient sur un opérateur pour exécuter les transactions et soumettre les blocs ; c’est pourquoi ils vous permettent de forcer votre sortie en passant par Ethereum.",
+          "claims": [
+            "zr.def.07",
+            "zr.def.08"
           ]
         }
       ],
