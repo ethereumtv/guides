@@ -220,11 +220,11 @@ strings:
       The longer-term design. It would extend the data in two directions and still needs substantial
       work.
     ar: التصميم الأبعد مدى. من شأنه أن يوسّع البيانات في اتجاهين، ولا يزال يحتاج إلى عمل كبير.
+  - en: Ethereum Day at Devconnect Argentina 2025
+    ar: فعالية Ethereum Day ضمن Devconnect Argentina 2025
   - en: Blobs per block
     ar: وحدات blob لكل كتلة
   - en: Sparse blobpool (EIP-8070)
     ar: مجمع blob المتناثر (EIP-8070)
   - en: Full Danksharding
     ar: نظام Danksharding الكامل
-  - en: Ethereum Day at Devconnect Argentina 2025
-    ar: فعالية Ethereum Day ضمن Devconnect Argentina 2025

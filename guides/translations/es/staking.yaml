@@ -103,8 +103,8 @@ strings:
       of solo stakers has fallen, and how operators can make a validator harder to break.
     es: >-
       Examina hasta qué punto están repartidos de verdad los validadores: qué clientes usan, cómo ha
-      bajado la proporción de quienes hacen staking en solitario y cómo pueden los operadores
-      lograr que un validador sea más difícil de tumbar.
+      bajado la proporción de quienes hacen staking en solitario y cómo pueden los operadores lograr
+      que un validador sea más difícil de tumbar.
   - en: Why running one client is risky
     es: Por qué es arriesgado usar un solo cliente
   - en: Where the solo stakers went
@@ -202,21 +202,23 @@ strings:
     es: Está prevista Glamsterdam, con colas de salida más cortas
   - en: A temporary safety rule in client software
     es: Una regla de seguridad temporal en los clientes
-  - en: Scheduled
-    es: Programada
+  - en: Last call
+    es: Última llamada
   - en: >-
       From 7 January 2027, blocks that slash validators for contradictory votes are due to be
       rejected, until a later upgrade called Izar. The reason is that a weakness in today's
       signatures could let an attacker slash many honest validators at once. Slashing for proposing
-      two blocks stays on.
+      two blocks in the same slot stays on.
     es: >-
       Está previsto que, desde el 7 de enero de 2027, se rechacen los bloques que apliquen slashing
       a validadores por votos contradictorios, hasta una actualización posterior llamada Izar. El
       motivo es que una debilidad de las firmas actuales podría permitir que un atacante provocara
-      el slashing de muchos validadores honestos a la vez. El slashing por proponer dos bloques
-      sigue activo.
+      el slashing de muchos validadores honestos a la vez. El slashing por proponer dos bloques en
+      el mismo slot sigue activo.
   - en: A higher limit on how much stake can leave
     es: Un límite más alto a cuánto ETH en staking puede salir
+  - en: Scheduled
+    es: Programada
   - en: >-
       Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
       validators can exit and doubles how fast they can merge into larger ones.

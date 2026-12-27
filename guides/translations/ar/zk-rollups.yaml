@@ -26,13 +26,14 @@ strings:
       A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as
       the proof system is sound, a wrong result cannot be proved, so the operator cannot simply
       invent balances. Because the proof settles the question, there is no waiting period for
-      challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can
-      object.
+      challenges, though some ZK rollups add a short delay of their own. In an optimistic rollup,
+      withdrawals are delayed so that others can object.
     ar: >-
       يتحقق عقد على إيثيريوم من هذا الإثبات قبل أن يقبل الحالة الجديدة لشبكة rollup. وما دام نظام
       الإثبات سليمًا، فلا يمكن إثبات نتيجة خاطئة، ولذلك لا يستطيع المشغّل ببساطة أن يختلق أرصدة.
-      ولأن الإثبات يحسم المسألة، لا توجد فترة انتظار للطعون، بخلاف شبكات rollup المتفائلة
-      (optimistic)، حيث يتأخر السحب كي يتمكن الآخرون من الاعتراض.
+      ولأن الإثبات يحسم المسألة، لا توجد فترة انتظار للطعون، وإن كانت بعض شبكات ZK rollup تضيف
+      تأخيرًا قصيرًا خاصًا بها. أما في شبكات rollup المتفائلة (optimistic)، فيتأخر السحب كي يتمكن
+      الآخرون من الاعتراض.
   - en: >-
       The rollup also publishes enough data on Ethereum for anyone to rebuild its state. Without
       that data, a correct proof would still leave people unable to show what they own. A similar
@@ -54,12 +55,12 @@ strings:
   - en: >-
       Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is
       public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring
-      you. Many rollups have one operator that orders transactions, which is why they let you force
-      an exit through Ethereum.
+      you. Most ZK rollups use an operator to run transactions and submit blocks, which is why they
+      let you force an exit through Ethereum.
     ar: >-
       هناك فكرتان خاطئتان شائعتان. فالمقصود بتقنية ZK هنا هو الصحة لا السرية: بيانات شبكة rollup
-      علنية ما لم تُضف الشبكة الخصوصية عن قصد. كما أن الإثبات لا يمنع المشغّل من تجاهلك. فلدى كثير
-      من شبكات rollup مشغّل واحد يرتّب المعاملات، ولهذا تتيح لك فرض الخروج عبر إيثيريوم.
+      علنية ما لم تُضف الشبكة الخصوصية عن قصد. كما أن الإثبات لا يمنع المشغّل من تجاهلك. وتعتمد معظم
+      شبكات ZK rollup على مشغّل ينفّذ المعاملات ويقدّم الكتل، ولهذا تتيح لك فرض الخروج عبر إيثيريوم.
   - en: A beginner's guide to layer 2 and ZK
     ar: دليل المبتدئين إلى الطبقة 2 وتقنية ZK
   - en: >-
@@ -215,11 +216,11 @@ strings:
       The target is 14 blobs per block and the maximum is 21. No further increases of this kind are
       scheduled.
     ar: الهدف 14 وحدة blob لكل كتلة، والحد الأقصى 21. ولا توجد زيادات أخرى مجدولة من هذا النوع.
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    ar: يوم Ethproofs ضمن Devconnect Argentina 2025
   - en: BN254 security warning
     ar: تحذير أمني بشأن BN254
   - en: Native rollups (EIP-8079)
     ar: شبكات rollup الأصيلة (EIP-8079)
   - en: Space for rollup data
     ar: مساحة لبيانات شبكات rollup
-  - en: Ethproofs Day at Devconnect Argentina 2025
-    ar: يوم Ethproofs ضمن Devconnect Argentina 2025

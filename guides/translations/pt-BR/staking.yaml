@@ -76,9 +76,9 @@ strings:
       which ones were mistakes, from the 32 ETH cap to the reward curve. A good way to learn why the
       rules are what they are.
     pt-BR: >-
-      Um pesquisador da Ethereum Foundation percorre as escolhas de projeto por trás do
-      staking e diz quais foram erros, do teto de 32 ETH à curva de recompensas. Uma boa forma de
-      entender por que as regras são como são.
+      Um pesquisador da Ethereum Foundation percorre as escolhas de projeto por trás do staking e
+      diz quais foram erros, do teto de 32 ETH à curva de recompensas. Uma boa forma de entender por
+      que as regras são como são.
   - en: The 32 ETH cap
     pt-BR: O teto de 32 ETH
   - en: Uneven rewards for proposers
@@ -93,8 +93,8 @@ strings:
       One researcher's opinions. The 32 ETH cap criticised here was raised to 2,048 ETH for
       validators that opt in, with the Pectra upgrade in May 2025.
     pt-BR: >-
-      São as opiniões de um só pesquisador. O teto de 32 ETH criticado aqui subiu para 2.048
-      ETH para os validadores que optam por isso, com a atualização Pectra, em maio de 2025.
+      São as opiniões de um só pesquisador. O teto de 32 ETH criticado aqui subiu para 2.048 ETH
+      para os validadores que optam por isso, com a atualização Pectra, em maio de 2025.
   - en: 'Five years of proof of stake: who runs Ethereum'
     pt-BR: 'Cinco anos de prova de participação: quem opera o Ethereum'
   - en: >-
@@ -201,21 +201,23 @@ strings:
     pt-BR: 'Previsto: Glamsterdam, com filas de saída mais curtas'
   - en: A temporary safety rule in client software
     pt-BR: Uma regra de segurança temporária nos clientes
-  - en: Scheduled
-    pt-BR: Programada
+  - en: Last call
+    pt-BR: Última chamada
   - en: >-
       From 7 January 2027, blocks that slash validators for contradictory votes are due to be
       rejected, until a later upgrade called Izar. The reason is that a weakness in today's
       signatures could let an attacker slash many honest validators at once. Slashing for proposing
-      two blocks stays on.
+      two blocks in the same slot stays on.
     pt-BR: >-
       A partir de 7 de janeiro de 2027, está previsto que blocos que aplicam slashing a validadores
       por votos contraditórios sejam rejeitados, até uma atualização posterior chamada Izar. O
       motivo é que uma fraqueza nas assinaturas atuais poderia permitir que um atacante causasse o
-      slashing de muitos validadores honestos de uma vez. O slashing por propor dois blocos continua
-      valendo.
+      slashing de muitos validadores honestos de uma vez. O slashing por propor dois blocos no mesmo
+      slot continua valendo.
   - en: A higher limit on how much stake can leave
     pt-BR: Um limite maior para a saída de ETH em staking
+  - en: Scheduled
+    pt-BR: Programada
   - en: >-
       Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
       validators can exit and doubles how fast they can merge into larger ones.

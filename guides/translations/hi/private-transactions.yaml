@@ -104,11 +104,11 @@ strings:
     hi: तीनों का सार
   - en: >-
       Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
-      of these systems use. Read the notice on this page before using any of them.
+      of these systems use. Read the BN254 security warning on this page before using any of them.
     hi: >-
       इनमें से कई सिस्टम जिस कर्व का इस्तेमाल करते हैं, उस पर Ethereum Foundation की चेतावनी दिसंबर
       2026 में आई। यह रिकॉर्डिंग उससे एक महीना पहले की है। इनमें से कोई भी सिस्टम इस्तेमाल करने से
-      पहले इस पेज पर दी गई सूचना पढ़ें।
+      पहले इस पेज पर BN254 की सुरक्षा चेतावनी पढ़ें।
   - en: What your wallet gives away before you pay
     hi: भुगतान से पहले ही आपका वॉलेट क्या बता देता है
   - en: >-
@@ -180,8 +180,7 @@ strings:
   - en: Proofs, not backdoors
     hi: प्रूफ़ चाहिए, बैकडोर नहीं
   - en: One researcher's view of the field and where it should go. The timing estimates are opinions.
-    hi: >-
-      यह क्षेत्र कहाँ है और इसे किधर जाना चाहिए, इस पर एक रिसर्चर का नज़रिया। समय के अनुमान राय हैं।
+    hi: यह क्षेत्र कहाँ है और इसे किधर जाना चाहिए, इस पर एक रिसर्चर का नज़रिया। समय के अनुमान राय हैं।
   - en: ERC-5564, the stealth address standard, is created
     hi: स्टेल्थ एड्रेस का स्टैंडर्ड ERC-5564 बनाया गया
   - en: ERC-6538, a public registry for stealth addresses, is created
@@ -193,13 +192,13 @@ strings:
   - en: Warning
     hi: चेतावनी
   - en: >-
-      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
-      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
-      action.
+      The Ethereum Foundation says BN254 should now be treated as insecure. In December 2026,
+      ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and tokens
+      in ordinary wallets need no action.
     hi: >-
-      Ethereum Foundation का कहना है कि BN254 को अब असुरक्षित माना जाना चाहिए। Tornado Cash के यूज़र
-      को सलाह दी गई है कि वे आने वाले हफ़्तों में, बिना घबराए, अपना पैसा निकाल लें। आम वॉलेट में रखे
-      ETH और टोकन के लिए कुछ करने की ज़रूरत नहीं है।
+      Ethereum Foundation का कहना है कि BN254 को अब असुरक्षित माना जाना चाहिए। दिसंबर 2026 में
+      ethereum.org ने Tornado Cash के यूज़र को सलाह दी कि वे उसके बाद के हफ़्तों में, बिना घबराए,
+      अपना पैसा निकाल लें। आम वॉलेट में रखे ETH और टोकन के लिए कुछ करने की ज़रूरत नहीं है।
   - en: One shared pool for ETH and tokens
     hi: ETH और टोकन के लिए एक साझा पूल
   - en: Draft

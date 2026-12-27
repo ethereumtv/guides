@@ -170,16 +170,18 @@ strings:
     fr: Glamsterdam prévue, avec des files de sortie plus courtes
   - en: A temporary safety rule in client software
     fr: Une règle de sécurité temporaire dans les logiciels clients
-  - en: Scheduled
-    fr: Programmée
+  - en: Last call
+    fr: Dernier appel
   - en: >-
       From 7 January 2027, blocks that slash validators for contradictory votes are due to be
       rejected, until a later upgrade called Izar. The reason is that a weakness in today's
       signatures could let an attacker slash many honest validators at once. Slashing for proposing
-      two blocks stays on.
-    fr: "Il est prévu qu’à partir du 7 janvier 2027, et jusqu’à une mise à niveau ultérieure appelée Izar, les blocs qui infligent un slashing à des validateurs pour votes contradictoires soient rejetés. La raison\_: une faiblesse des signatures actuelles pourrait permettre à un attaquant d’infliger d’un coup un slashing à de nombreux validateurs honnêtes. Le slashing pour proposition de deux blocs reste en vigueur."
+      two blocks in the same slot stays on.
+    fr: "Il est prévu qu’à partir du 7 janvier 2027, et jusqu’à une mise à niveau ultérieure appelée Izar, les blocs qui infligent un slashing à des validateurs pour votes contradictoires soient rejetés. La raison\_: une faiblesse des signatures actuelles pourrait permettre à un attaquant d’infliger d’un coup un slashing à de nombreux validateurs honnêtes. Le slashing pour proposition de deux blocs dans le même créneau reste en vigueur."
   - en: A higher limit on how much stake can leave
     fr: Un plafond relevé pour l’ETH staké qui peut sortir
+  - en: Scheduled
+    fr: Programmée
   - en: >-
       Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
       validators can exit and doubles how fast they can merge into larger ones.
