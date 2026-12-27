@@ -105,10 +105,11 @@ strings:
     pt-BR: Resumo dos três
   - en: >-
       Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
-      of these systems use. Read the notice on this page before using any of them.
+      of these systems use. Read the BN254 security warning on this page before using any of them.
     pt-BR: >-
       Gravada um mês antes do alerta da Ethereum Foundation, de dezembro de 2026, sobre a curva que
-      muitos desses sistemas usam. Leia o aviso nesta página antes de usar qualquer um deles.
+      muitos desses sistemas usam. Leia o alerta de segurança sobre a BN254 nesta página antes de
+      usar qualquer um deles.
   - en: What your wallet gives away before you pay
     pt-BR: O que sua carteira revela antes de você pagar
   - en: >-
@@ -181,8 +182,8 @@ strings:
     pt-BR: Provas, não backdoors
   - en: One researcher's view of the field and where it should go. The timing estimates are opinions.
     pt-BR: >-
-      A visão de um pesquisador sobre a área e sobre o rumo que esta deveria tomar. As
-      estimativas de prazo são opiniões.
+      A visão de um pesquisador sobre a área e sobre o rumo que esta deveria tomar. As estimativas
+      de prazo são opiniões.
   - en: ERC-5564, the stealth address standard, is created
     pt-BR: A ERC-5564, o padrão de endereços furtivos, é criada
   - en: ERC-6538, a public registry for stealth addresses, is created
@@ -194,13 +195,13 @@ strings:
   - en: Warning
     pt-BR: Alerta
   - en: >-
-      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
-      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
-      action.
+      The Ethereum Foundation says BN254 should now be treated as insecure. In December 2026,
+      ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and tokens
+      in ordinary wallets need no action.
     pt-BR: >-
-      A Ethereum Foundation diz que a BN254 agora deve ser tratada como insegura. A orientação para
-      quem usa o Tornado Cash é sacar com calma nas próximas semanas. ETH e tokens em carteiras
-      comuns não exigem nenhuma ação.
+      A Ethereum Foundation diz que a BN254 agora deve ser tratada como insegura. Em dezembro de
+      2026, o ethereum.org orientou quem usa o Tornado Cash a sacar com calma nas semanas seguintes.
+      ETH e tokens em carteiras comuns não exigem nenhuma ação.
   - en: One shared pool for ETH and tokens
     pt-BR: Um pool comum para ETH e tokens
   - en: Draft

@@ -226,11 +226,11 @@ strings:
     hi: >-
       यह लंबी अवधि का डिज़ाइन है। लागू होने पर यह डेटा को दो दिशाओं में बढ़ाएगा, और इस पर अभी काफ़ी
       काम बाकी है।
+  - en: Ethereum Day at Devconnect Argentina 2025
+    hi: Ethereum Day, Devconnect Argentina 2025
   - en: Blobs per block
     hi: हर ब्लॉक में ब्लॉब
   - en: Sparse blobpool (EIP-8070)
     hi: स्पार्स ब्लॉबपूल (EIP-8070)
   - en: Full Danksharding
     hi: पूरी Danksharding
-  - en: Ethereum Day at Devconnect Argentina 2025
-    hi: Ethereum Day, Devconnect Argentina 2025

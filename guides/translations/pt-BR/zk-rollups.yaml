@@ -27,14 +27,15 @@ strings:
       A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as
       the proof system is sound, a wrong result cannot be proved, so the operator cannot simply
       invent balances. Because the proof settles the question, there is no waiting period for
-      challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can
-      object.
+      challenges, though some ZK rollups add a short delay of their own. In an optimistic rollup,
+      withdrawals are delayed so that others can object.
     pt-BR: >-
       Um contrato no Ethereum verifica essa prova antes de aceitar o novo estado do rollup. Desde
       que o sistema de prova seja sólido, não é possível provar um resultado errado, e por isso o
       operador não pode simplesmente inventar saldos. Como a prova resolve a questão, não há período
-      de espera para contestações, ao contrário do que ocorre em um rollup otimista (optimistic
-      rollup), em que os saques sofrem um atraso para que outros possam contestar.
+      de espera para contestações, embora alguns rollups ZK acrescentem um pequeno atraso próprio.
+      Em um rollup otimista (optimistic rollup), os saques sofrem um atraso para que outros possam
+      contestar.
   - en: >-
       The rollup also publishes enough data on Ethereum for anyone to rebuild its state. Without
       that data, a correct proof would still leave people unable to show what they own. A similar
@@ -58,13 +59,13 @@ strings:
   - en: >-
       Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is
       public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring
-      you. Many rollups have one operator that orders transactions, which is why they let you force
-      an exit through Ethereum.
+      you. Most ZK rollups use an operator to run transactions and submit blocks, which is why they
+      let you force an exit through Ethereum.
     pt-BR: >-
       Há dois mal-entendidos comuns. Aqui, ZK tem a ver com correção, não com sigilo: os dados de um
       rollup são públicos, a menos que ele acrescente privacidade de propósito. E uma prova não
-      impede que um operador ignore você. Muitos rollups têm um único operador que ordena as
-      transações, e é por isso que permitem forçar uma saída pelo Ethereum.
+      impede que um operador ignore você. A maioria dos rollups ZK usa um operador para executar as
+      transações e enviar os blocos, e é por isso que permite forçar uma saída pelo Ethereum.
   - en: A beginner's guide to layer 2 and ZK
     pt-BR: Guia para iniciantes sobre layer 2 e ZK
   - en: >-

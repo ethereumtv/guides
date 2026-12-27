@@ -103,11 +103,11 @@ strings:
     es: Resumen de los tres
   - en: >-
       Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
-      of these systems use. Read the notice on this page before using any of them.
+      of these systems use. Read the BN254 security warning on this page before using any of them.
     es: >-
       Grabada un mes antes de la advertencia de la Ethereum Foundation, en diciembre de 2026, sobre
-      la curva que usan muchos de estos sistemas. Lee el aviso de esta página antes de usar
-      cualquiera de ellos.
+      la curva que usan muchos de estos sistemas. Lee la advertencia de seguridad sobre BN254 en
+      esta página antes de usar cualquiera de ellos.
   - en: What your wallet gives away before you pay
     es: Lo que revela tu billetera antes de que pagues
   - en: >-
@@ -193,13 +193,14 @@ strings:
   - en: Warning
     es: Advertencia
   - en: >-
-      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
-      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
-      action.
+      The Ethereum Foundation says BN254 should now be treated as insecure. In December 2026,
+      ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and tokens
+      in ordinary wallets need no action.
     es: >-
-      La Ethereum Foundation dice que BN254 ya debería considerarse insegura. Se aconseja a los
-      usuarios de Tornado Cash que retiren sus fondos con calma en las próximas semanas. El ETH y
-      los tokens que están en billeteras corrientes no requieren ninguna acción.
+      La Ethereum Foundation dice que BN254 ya debería considerarse insegura. En diciembre de 2026,
+      ethereum.org aconsejó a los usuarios de Tornado Cash que retiraran sus fondos con calma en las
+      semanas siguientes. El ETH y los tokens que están en billeteras corrientes no requieren
+      ninguna acción.
   - en: One shared pool for ETH and tokens
     es: Un solo pool compartido para ETH y tokens
   - en: Draft

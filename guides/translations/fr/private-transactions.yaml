@@ -91,11 +91,11 @@ strings:
     fr: Bilan des trois protocoles
   - en: >-
       Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
-      of these systems use. Read the notice on this page before using any of them.
+      of these systems use. Read the BN254 security warning on this page before using any of them.
     fr: >-
       Enregistré un mois avant l’avertissement de la Fondation Ethereum, en décembre 2026, sur la
-      courbe qu’utilisent beaucoup de ces systèmes. Lisez l’avis publié sur cette page avant
-      d’utiliser l’un d’entre eux.
+      courbe qu’utilisent beaucoup de ces systèmes. Lisez l’avertissement de sécurité sur BN254
+      publié sur cette page avant d’utiliser l’un d’entre eux.
   - en: What your wallet gives away before you pay
     fr: Ce que votre portefeuille révèle avant même de payer
   - en: >-
@@ -175,14 +175,14 @@ strings:
   - en: Warning
     fr: Avertissement
   - en: >-
-      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
-      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
-      action.
+      The Ethereum Foundation says BN254 should now be treated as insecure. In December 2026,
+      ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and tokens
+      in ordinary wallets need no action.
     fr: >-
-      La Fondation Ethereum dit que BN254 doit désormais être considérée comme non sûre. Il est
-      conseillé aux utilisateurs de Tornado Cash de retirer leurs fonds calmement dans les
-      prochaines semaines. L’ETH et les jetons détenus dans des portefeuilles ordinaires n’exigent
-      aucune action.
+      La Fondation Ethereum dit que BN254 doit désormais être considérée comme non sûre. En décembre
+      2026, ethereum.org a conseillé aux utilisateurs de Tornado Cash de retirer leurs fonds
+      calmement dans les semaines suivantes. L’ETH et les jetons détenus dans des portefeuilles
+      ordinaires n’exigent aucune action.
   - en: One shared pool for ETH and tokens
     fr: Un pool commun pour l’ETH et les jetons
   - en: Draft

@@ -100,10 +100,10 @@ strings:
     ar: خلاصة عن الثلاثة
   - en: >-
       Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
-      of these systems use. Read the notice on this page before using any of them.
+      of these systems use. Read the BN254 security warning on this page before using any of them.
     ar: >-
       سُجّلت قبل شهر من تحذير Ethereum Foundation في ديسمبر 2026 بشأن المنحنى الذي يستخدمه كثير من
-      هذه الأنظمة. اقرأ التنبيه في هذه الصفحة قبل استخدام أي منها.
+      هذه الأنظمة. اقرأ التحذير الأمني بشأن BN254 في هذه الصفحة قبل استخدام أي منها.
   - en: What your wallet gives away before you pay
     ar: ما تكشفه محفظتك قبل أن تدفع
   - en: >-
@@ -183,12 +183,13 @@ strings:
   - en: Warning
     ar: تحذير
   - en: >-
-      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
-      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
-      action.
+      The Ethereum Foundation says BN254 should now be treated as insecure. In December 2026,
+      ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and tokens
+      in ordinary wallets need no action.
     ar: >-
-      تقول Ethereum Foundation إنه ينبغي اعتبار BN254 الآن غير آمن. ويُنصح مستخدمو Tornado Cash بسحب
-      أموالهم بهدوء في الأسابيع المقبلة. أما ETH والرموز في المحافظ العادية فلا تتطلب أي إجراء.
+      تقول Ethereum Foundation إنه ينبغي اعتبار BN254 الآن غير آمن. وفي ديسمبر 2026، نصح موقع
+      ethereum.org مستخدمي Tornado Cash بسحب أموالهم بهدوء في الأسابيع التالية. أما ETH والرموز في
+      المحافظ العادية فلا تتطلب أي إجراء.
   - en: One shared pool for ETH and tokens
     ar: مجمع مشترك واحد لعملة ETH والرموز
   - en: Draft

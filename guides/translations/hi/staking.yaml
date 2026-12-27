@@ -200,20 +200,22 @@ strings:
     hi: Glamsterdam आने वाला है; निकास की कतारें छोटी होंगी
   - en: A temporary safety rule in client software
     hi: क्लाइंट सॉफ़्टवेयर में सुरक्षा का एक अस्थायी नियम
-  - en: Scheduled
-    hi: शेड्यूल में
+  - en: Last call
+    hi: अंतिम रिव्यू
   - en: >-
       From 7 January 2027, blocks that slash validators for contradictory votes are due to be
       rejected, until a later upgrade called Izar. The reason is that a weakness in today's
       signatures could let an attacker slash many honest validators at once. Slashing for proposing
-      two blocks stays on.
+      two blocks in the same slot stays on.
     hi: >-
       7 जनवरी 2027 से वे ब्लॉक अस्वीकार किए जाने हैं जो परस्पर विरोधी वोट के लिए वैलिडेटर को स्लैश
       करते हैं। यह Izar नाम के एक बाद वाले अपग्रेड तक चलेगा। वजह यह है कि आज के सिग्नेचर की एक
-      कमज़ोरी से हमलावर कई ईमानदार वैलिडेटर को एक साथ स्लैश करवा सकता है। दो ब्लॉक प्रपोज़ करने पर
-      स्लैशिंग जारी रहेगी।
+      कमज़ोरी से हमलावर कई ईमानदार वैलिडेटर को एक साथ स्लैश करवा सकता है। एक ही स्लॉट में दो ब्लॉक
+      प्रपोज़ करने पर स्लैशिंग जारी रहेगी।
   - en: A higher limit on how much stake can leave
     hi: कितना stake बाहर जा सकता है, इसकी ऊँची सीमा
+  - en: Scheduled
+    hi: शेड्यूल में
   - en: >-
       Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
       validators can exit and doubles how fast they can merge into larger ones.
@@ -240,6 +242,8 @@ strings:
     hi: >-
       Hegotá के लिए शेड्यूल में है। सिग्नेचर में आगे होने वाले बदलाव से पहले ही, इससे वैलिडेटर का
       विदड्रॉल एड्रेस क्वांटम-सुरक्षित-की का डेटा रजिस्टर कर सकता है।
+  - en: EthStaker at Devconnect Istanbul 2023
+    hi: EthStaker, Devconnect Istanbul 2023
   - en: Pause on attester slashings (EIP-8560)
     hi: अटेस्टर स्लैशिंग पर रोक (EIP-8560)
   - en: Faster exits (EIP-8061)
@@ -248,5 +252,3 @@ strings:
     hi: भुगतान की अपनी सीमा (EIP-8148)
   - en: Post-quantum validator keys (EIP-8483)
     hi: वैलिडेटर के लिए पोस्ट-क्वांटम-की (EIP-8483)
-  - en: EthStaker at Devconnect Istanbul 2023
-    hi: EthStaker, Devconnect Istanbul 2023

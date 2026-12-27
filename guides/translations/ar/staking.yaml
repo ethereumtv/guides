@@ -193,20 +193,22 @@ strings:
     ar: موعد Glamsterdam المقرر، مع طوابير خروج أقصر
   - en: A temporary safety rule in client software
     ar: قاعدة أمان مؤقتة في برامج العميل
-  - en: Scheduled
-    ar: مجدول
+  - en: Last call
+    ar: النداء الأخير
   - en: >-
       From 7 January 2027, blocks that slash validators for contradictory votes are due to be
       rejected, until a later upgrade called Izar. The reason is that a weakness in today's
       signatures could let an attacker slash many honest validators at once. Slashing for proposing
-      two blocks stays on.
+      two blocks in the same slot stays on.
     ar: >-
       اعتبارًا من 7 يناير 2027، من المقرر رفض الكتل التي تنفّذ الاقتطاع من مدققين بسبب أصوات
       متناقضة، وذلك حتى ترقية لاحقة اسمها Izar. والسبب أن ضعفًا في التوقيعات المستخدمة اليوم قد يتيح
       لمهاجم أن يتسبب في الاقتطاع من عدد كبير من المدققين النزهاء دفعة واحدة. أما الاقتطاع بسبب
-      اقتراح كتلتين فيبقى ساريًا.
+      اقتراح كتلتين في الفتحة نفسها فيبقى ساريًا.
   - en: A higher limit on how much stake can leave
     ar: رفع حد ما يمكن أن يخرج من ETH المخزّن
+  - en: Scheduled
+    ar: مجدول
   - en: >-
       Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
       validators can exit and doubles how fast they can merge into larger ones.
@@ -233,6 +235,8 @@ strings:
     ar: >-
       مجدول لترقية Hegotá. يتيح لعنوان السحب الخاص بالمدقق تسجيل مفاتيح آمنة من الحوسبة الكمومية قبل
       تغيير مقبل في التوقيعات.
+  - en: EthStaker at Devconnect Istanbul 2023
+    ar: فعالية EthStaker ضمن Devconnect Istanbul 2023
   - en: Pause on attester slashings (EIP-8560)
     ar: تعليق الاقتطاع بسبب التصويت المتناقض (EIP-8560)
   - en: Faster exits (EIP-8061)
@@ -241,5 +245,3 @@ strings:
     ar: عتبة صرف مخصّصة (EIP-8148)
   - en: Post-quantum validator keys (EIP-8483)
     ar: مفاتيح ما بعد الكم للمدققين (EIP-8483)
-  - en: EthStaker at Devconnect Istanbul 2023
-    ar: فعالية EthStaker ضمن Devconnect Istanbul 2023

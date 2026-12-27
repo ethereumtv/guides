@@ -27,14 +27,14 @@ strings:
       A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as
       the proof system is sound, a wrong result cannot be proved, so the operator cannot simply
       invent balances. Because the proof settles the question, there is no waiting period for
-      challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can
-      object.
+      challenges, though some ZK rollups add a short delay of their own. In an optimistic rollup,
+      withdrawals are delayed so that others can object.
     hi: >-
       Ethereum पर मौजूद एक कॉन्ट्रैक्ट पहले उस प्रूफ़ को जाँचता है, तभी rollup की नई स्टेट मानता है।
       जब तक प्रूफ़ सिस्टम पुख्ता है, गलत नतीजा साबित नहीं किया जा सकता, इसलिए ऑपरेटर मनमाने बैलेंस
       नहीं गढ़ सकता। फ़ैसला प्रूफ़ से ही हो जाता है, इसलिए चुनौती के लिए इंतज़ार की कोई अवधि नहीं
-      होती। ऑप्टिमिस्टिक rollup में ऐसा नहीं है: वहाँ पैसा देर से निकलता है, ताकि दूसरे लोग आपत्ति
-      कर सकें।
+      होती, हालाँकि कुछ ZK rollup अपनी ओर से थोड़ी देरी जोड़ते हैं। ऑप्टिमिस्टिक rollup में पैसा देर
+      से निकलता है, ताकि दूसरे लोग आपत्ति कर सकें।
   - en: >-
       The rollup also publishes enough data on Ethereum for anyone to rebuild its state. Without
       that data, a correct proof would still leave people unable to show what they own. A similar
@@ -58,13 +58,14 @@ strings:
   - en: >-
       Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is
       public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring
-      you. Many rollups have one operator that orders transactions, which is why they let you force
-      an exit through Ethereum.
+      you. Most ZK rollups use an operator to run transactions and submit blocks, which is why they
+      let you force an exit through Ethereum.
     hi: >-
       दो बातें अक्सर गलत समझी जाती हैं। पहली, यहाँ ZK का मतलब नतीजे का सही होना है, चीज़ें छिपाना
       नहीं: rollup का डेटा सार्वजनिक होता है, जब तक वह अलग से प्राइवेसी न जोड़े। दूसरी, प्रूफ़
-      ऑपरेटर को आपकी अनदेखी करने से नहीं रोकता। कई rollup में ट्रांज़ैक्शन का क्रम एक ही ऑपरेटर तय
-      करता है। इसीलिए वे आपको Ethereum के ज़रिए जबरन बाहर निकलने देते हैं।
+      ऑपरेटर को आपकी अनदेखी करने से नहीं रोकता। ज़्यादातर ZK rollup ट्रांज़ैक्शन चलाने और ब्लॉक
+      सबमिट करने के लिए एक ऑपरेटर का इस्तेमाल करते हैं। इसीलिए वे आपको Ethereum के ज़रिए जबरन बाहर
+      निकलने देते हैं।
   - en: A beginner's guide to layer 2 and ZK
     hi: Layer 2 और ZK की शुरुआती गाइड
   - en: >-
@@ -223,11 +224,11 @@ strings:
     hi: >-
       लक्ष्य हर ब्लॉक में 14 ब्लॉब का है और अधिकतम सीमा 21 है। इस तरह की कोई और बढ़ोतरी शेड्यूल में
       नहीं है।
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    hi: Ethproofs Day, Devconnect Argentina 2025
   - en: BN254 security warning
     hi: BN254 पर सुरक्षा चेतावनी
   - en: Native rollups (EIP-8079)
     hi: नेटिव rollup (EIP-8079)
   - en: Space for rollup data
     hi: Rollup के डेटा के लिए जगह
-  - en: Ethproofs Day at Devconnect Argentina 2025
-    hi: Ethproofs Day, Devconnect Argentina 2025
