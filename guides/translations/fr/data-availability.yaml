@@ -1,0 +1,212 @@
+# Translation of guides/data-availability.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: data-availability
+language: fr
+reviewed: '2026-12-27'
+strings:
+  - en: Data Availability
+    fr: Disponibilité des données
+  - en: How data availability works on Ethereum
+    fr: Comment fonctionne la disponibilité des données sur Ethereum
+  - en: 'Data Availability on Ethereum: Blobs and PeerDAS'
+    fr: "Disponibilité des données sur Ethereum\_: blobs et PeerDAS"
+  - en: >-
+      What data availability means and why rollups depend on it: blobs, KZG commitments, data
+      availability sampling and PeerDAS, with dated talks and sources.
+    fr: "La disponibilité des données et pourquoi les rollups en dépendent\_: blobs, engagements KZG, échantillonnage, PeerDAS. Conférences datées et sources."
+  - en: >-
+      Data availability is the assurance that the data behind a block has really been published, so
+      that anyone can check it. Ethereum's rule is to verify and not trust, and you cannot verify
+      what you cannot see.
+    fr: >-
+      La disponibilité des données, c’est l’assurance que les données d’un bloc ont réellement été
+      publiées, de sorte que chacun puisse les vérifier. La règle d’Ethereum est de vérifier plutôt
+      que de faire confiance, et on ne peut pas vérifier ce qu’on ne voit pas.
+  - en: >-
+      It matters most for rollups, which run transactions elsewhere and post the data to Ethereum.
+      If an operator kept the data to itself, nobody could challenge a false result in an optimistic
+      rollup, and users of a ZK rollup could not work out their own balances.
+    fr: >-
+      Elle compte surtout pour les rollups, qui exécutent les transactions ailleurs et publient les
+      données sur Ethereum. Si un opérateur gardait les données pour lui, personne ne pourrait
+      contester un résultat faux dans un rollup optimiste, et les utilisateurs d’un ZK-rollup ne
+      pourraient pas établir leur propre solde.
+  - en: >-
+      Rollups can post this data in blobs: large packets attached to blocks that Ethereum's virtual
+      machine (the EVM) cannot read. The network must serve them for about 18 days, which is long
+      enough to download and check them. They are not permanent storage, so whoever needs the data
+      later has to keep it.
+    fr: "Les rollups peuvent publier ces données dans des blobs\_: de gros paquets attachés aux blocs, que la machine virtuelle d’Ethereum (l’EVM) ne peut pas lire. Le réseau doit les garder disponibles pendant environ 18 jours, assez longtemps pour les télécharger et les vérifier. Ce n’est pas un stockage permanent\_: c’est à ceux qui auront besoin des données plus tard de les conserver."
+  - en: >-
+      Nodes no longer need to download every blob in full. Each blob is extended with extra data so
+      that any half is enough to rebuild all of it, then cut into columns. A regular node keeps an
+      amount equal to one-eighth of the original data and checks small samples. If enough samples
+      arrive, the whole is almost certainly there. Ethereum's version of this is called PeerDAS.
+    fr: >-
+      Les nœuds n’ont plus besoin de télécharger chaque blob en entier. Chaque blob est complété par
+      des données supplémentaires, de sorte que n’importe quelle moitié suffit à le reconstituer
+      entièrement, puis découpé en colonnes. Un nœud ordinaire conserve l’équivalent d’un huitième
+      des données d’origine et vérifie de petits échantillons. Si assez d’échantillons arrivent,
+      l’ensemble est presque certainement là. La version qu’en a retenue Ethereum s’appelle PeerDAS.
+  - en: >-
+      Some networks keep their data off Ethereum, with a committee that vouches for it. That is
+      cheaper but adds trust: if those holding the data withhold it, users can be stopped from
+      withdrawing.
+    fr: "Certains réseaux gardent leurs données hors d’Ethereum, avec un comité qui se porte garant de leur disponibilité. C’est moins cher, mais il faut faire davantage confiance\_: si ceux qui détiennent les données les retiennent, les utilisateurs peuvent se retrouver dans l’impossibilité de retirer leurs fonds."
+  - en: The data availability problem, explained in 2017
+    fr: Le problème de la disponibilité des données, expliqué en 2017
+  - en: >-
+      An early and still very clear explanation of the problem: why missing data is worse than wrong
+      data, why nobody can prove who hid it, and how random sampling with erasure codes gets around
+      that.
+    fr: "Une explication ancienne et toujours très claire du problème\_: pourquoi des données manquantes sont pires que des données fausses, pourquoi personne ne peut prouver qui les a cachées, et comment un échantillonnage aléatoire associé à des codes d’effacement permet de contourner la difficulté."
+  - en: 'The attack: a block with a missing piece'
+    fr: "L’attaque\_: un bloc auquel il manque un morceau"
+  - en: Why hidden data does damage
+    fr: Les dégâts que causent des données cachées
+  - en: Why you cannot prove who hid it
+    fr: Pourquoi on ne peut pas prouver qui les a cachées
+  - en: Checking by random samples
+    fr: Vérifier par échantillons aléatoires
+  - en: Erasure codes
+    fr: Les codes d’effacement
+  - en: >-
+      Recorded under proof of work, when sharding was the plan. The principles still hold; the plans
+      in the talk were replaced.
+    fr: "Enregistré à l’époque de la preuve de travail, quand le plan était le sharding (fragmentation). Les principes restent valables\_; les plans évoqués dans la conférence ont été remplacés."
+  - en: When a network keeps its data somewhere else
+    fr: Quand un réseau garde ses données ailleurs
+  - en: >-
+      Shows what goes wrong when the data is not published, how data committees work, and how some
+      projects shrank the idea until one member was enough.
+    fr: >-
+      Montre ce qui tourne mal quand les données ne sont pas publiées, comment fonctionnent les
+      comités de données et comment certains projets ont réduit l’idée au point qu’un seul membre
+      suffise.
+  - en: What the first rollups promised
+    fr: Ce que promettaient les premiers rollups
+  - en: If the data is never published
+    fr: Si les données ne sont jamais publiées
+  - en: Data availability committees
+    fr: Les comités de disponibilité des données
+  - en: Committees of one
+    fr: Des comités d’un seul membre
+  - en: How many projects lost the name rollup
+    fr: Combien de projets ont perdu le nom de rollup
+  - en: The speaker founded L2BEAT, which decides these categories. The counts are as of June 2025.
+    fr: >-
+      Bartek Kiepuszewski a fondé L2BEAT, qui décide de ces catégories. Les décomptes datent de juin
+      2025.
+  - en: Why blobs needed a public ceremony
+    fr: Pourquoi les blobs ont exigé une cérémonie publique
+  - en: >-
+      Explains blobs, then the unusual step they needed first: thousands of strangers mixing secrets
+      together, where one honest person is enough to keep the result safe.
+    fr: "Explique les blobs, puis l’étape insolite qu’il leur fallait d’abord\_: des milliers d’inconnus y mêlent leurs secrets, et une seule personne honnête suffit à garantir la sûreté du résultat."
+  - en: What blobs are for
+    fr: À quoi servent les blobs
+  - en: Who keeps the data afterwards
+    fr: Qui conserve les données ensuite
+  - en: Why a trusted setup is needed
+    fr: Pourquoi une configuration de confiance
+  - en: One honest person is enough
+    fr: Une seule personne honnête suffit
+  - en: How the secrets are mixed
+    fr: Comment les secrets sont mêlés
+  - en: >-
+      Recorded before the ceremony took place. It went on to collect more than 140,000
+      contributions, and blobs went live in March 2024.
+    fr: >-
+      Enregistré avant la tenue de la cérémonie. Elle a ensuite réuni plus de 140 000 contributions,
+      et les blobs sont entrés en service en mars 2024.
+  - en: How PeerDAS was designed, step by step
+    fr: Comment PeerDAS a été conçu, étape par étape
+  - en: >-
+      One of the designers goes from the general idea of sampling to the exact version Ethereum
+      chose: rows, columns, and who downloads what. The most technical talk here, and worth the
+      effort.
+    fr: "L’un des concepteurs va de l’idée générale de l’échantillonnage à la version précise choisie par Ethereum\_: des lignes, des colonnes, et qui télécharge quoi. La conférence la plus technique de cette page, et elle en vaut la peine."
+  - en: What sampling is
+    fr: Ce qu’est l’échantillonnage
+  - en: Extending blobs and sampling columns
+    fr: Étendre les blobs et échantillonner les colonnes
+  - en: Who downloads which column
+    fr: Qui télécharge quelle colonne
+  - en: Where the eightfold gain comes from
+    fr: D’où vient le gain d’un facteur huit
+  - en: What could come next
+    fr: Ce qui pourrait venir ensuite
+  - en: >-
+      The speaker is a co-author of PeerDAS (EIP-7594). Recorded a year before it went live; the
+      blob numbers in the talk were later changed.
+    fr: "Francesco D’Amato a coécrit PeerDAS (EIP-7594). Enregistré un an avant la mise en service\_; les nombres de blobs cités dans la conférence ont changé depuis."
+  - en: From calldata to blobs to PeerDAS in five minutes
+    fr: Du calldata aux blobs, puis à PeerDAS, en cinq minutes
+  - en: >-
+      The first moment below starts a short tour of how rollup data has moved: first inside ordinary
+      transactions, then into blobs, then into samples. The shortest way to see how the pieces fit.
+    fr: "Le premier passage ci-dessous ouvre un bref tour d’horizon du parcours des données des rollups\_: d’abord dans des transactions ordinaires, puis dans des blobs, puis en échantillons. Le moyen le plus court de voir comment tout s’articule."
+  - en: What a layer 2 needs from Ethereum
+    fr: Ce qu’un L2 attend d’Ethereum
+  - en: 'The first way: calldata'
+    fr: "La première méthode\_: le calldata"
+  - en: 'The second way: blobs'
+    fr: "La deuxième méthode\_: les blobs"
+  - en: 'The third way: sampling'
+    fr: "La troisième méthode\_: l’échantillonnage"
+  - en: Why doubling the data helps
+    fr: L’intérêt de doubler les données
+  - en: Sampling before the block
+    fr: Échantillonner avant le bloc
+  - en: >-
+      The speakers work at the Ethereum Foundation. Recorded two weeks before Fusaka, which they
+      describe as upcoming; it went live on 3 December 2025.
+    fr: "Ansgar Dietrichs et Barnabé Monnot travaillent à la Fondation Ethereum. Enregistré deux semaines avant Fusaka, présentée ici comme à venir\_; elle est entrée en service le 3 décembre 2025."
+  - en: Dencun introduces blobs, with a target of 3 per block
+    fr: Dencun introduit les blobs, avec une cible de 3 par bloc
+  - en: Pectra raises the target to 6 blobs per block
+    fr: Pectra porte la cible à 6 blobs par bloc
+  - en: PeerDAS goes live with the Fusaka upgrade
+    fr: PeerDAS entre en service avec la mise à niveau Fusaka
+  - en: The target rises to 10 blobs per block
+    fr: La cible passe à 10 blobs par bloc
+  - en: The target rises to 14 blobs per block
+    fr: La cible passe à 14 blobs par bloc
+  - en: Glamsterdam is due, with sampling for waiting blobs
+    fr: Glamsterdam prévue, avec l’échantillonnage des blobs en attente
+  - en: Room for rollup data on mainnet
+    fr: La place des données de rollups sur le réseau principal
+  - en: Live
+    fr: En service
+  - en: >-
+      The target is 14 and the maximum is 21. No further increases of this kind are scheduled; a
+      draft for a third one leaves the numbers and the date open.
+    fr: "La cible est de 14 et le maximum de 21. Aucune autre augmentation de ce type n’est programmée\_; un brouillon pour une troisième laisse ouverts les chiffres et la date."
+  - en: Sampling before a blob is in a block
+    fr: Échantillonner un blob avant son inclusion dans un bloc
+  - en: Scheduled
+    fr: Programmée
+  - en: >-
+      Listed for the Glamsterdam upgrade, set for 26 January 2027. Nodes would fetch waiting blobs
+      in full only some of the time and sample the rest, using roughly a quarter of the bandwidth.
+    fr: >-
+      Figure au programme de la mise à niveau Glamsterdam, fixée au 26 janvier 2027. Les nœuds ne
+      récupéreraient les blobs en attente en entier qu’une partie du temps et échantillonneraient le
+      reste, en utilisant environ un quart de la bande passante.
+  - en: Sampling across all blobs together
+    fr: Échantillonner tous les blobs ensemble
+  - en: Research
+    fr: Recherche
+  - en: >-
+      The longer-term design. It would extend the data in two directions and still needs substantial
+      work.
+    fr: >-
+      Le modèle à plus long terme. Il étendrait les données dans deux directions et demande encore
+      un travail considérable.
+  - en: Ethereum Day at Devconnect Argentina 2025
+    fr: Ethereum Day, à Devconnect Argentina 2025
+  - en: Blobs per block
+    fr: Blobs par bloc
+  - en: Sparse blobpool (EIP-8070)
+    fr: Mempool de blobs allégée (EIP-8070)
+  - en: Full Danksharding
+    fr: Danksharding complet

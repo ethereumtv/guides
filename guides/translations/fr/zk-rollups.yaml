@@ -1,0 +1,209 @@
+# Translation of guides/zk-rollups.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-rollups
+language: fr
+reviewed: '2026-12-27'
+strings:
+  - en: ZK Rollups
+    fr: ZK-rollups
+  - en: How ZK rollups work on Ethereum
+    fr: Comment fonctionnent les ZK-rollups sur Ethereum
+  - en: What Is a ZK Rollup? How ZK Rollups Work on Ethereum
+    fr: "Qu’est-ce qu’un ZK-rollup\_? Fonctionnement sur Ethereum"
+  - en: >-
+      How ZK rollups scale Ethereum: batches, validity proofs, withdrawals, SNARKs and STARKs,
+      sequencers and what can go wrong, with dated talks and sources.
+    fr: "Les ZK-rollups font passer Ethereum à l’échelle\_: lots, preuves de validité, retraits, SNARKs, STARKs, séquenceurs, risques. Conférences datées et sources."
+  - en: >-
+      A ZK rollup is a separate chain that does its work away from Ethereum and reports back. It
+      gathers thousands of transactions into a batch, runs them, and sends Ethereum a short summary
+      with a proof that the result is correct.
+    fr: >-
+      Un ZK-rollup est une chaîne distincte qui fait son travail en dehors d’Ethereum, puis lui en
+      rend compte. Il réunit des milliers de transactions en un lot, les exécute, puis envoie à
+      Ethereum un court résumé accompagné d’une preuve que le résultat est correct.
+  - en: >-
+      A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as
+      the proof system is sound, a wrong result cannot be proved, so the operator cannot simply
+      invent balances. Because the proof settles the question, there is no waiting period for
+      challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can
+      object.
+    fr: "Un contrat sur Ethereum vérifie cette preuve avant d’accepter le nouvel état du rollup. Tant que le système de preuve est solide, un résultat faux ne peut pas être prouvé\_; l’opérateur ne peut donc pas simplement inventer des soldes. Comme la preuve tranche la question, il n’y a pas de délai de contestation, contrairement à un rollup optimiste, où les retraits sont retardés pour que d’autres puissent s’y opposer."
+  - en: >-
+      The rollup also publishes enough data on Ethereum for anyone to rebuild its state. Without
+      that data, a correct proof would still leave people unable to show what they own. A similar
+      design that keeps the data elsewhere is called a validium: it is cheaper, but withdrawals can
+      be frozen if the data is withheld.
+    fr: "Le rollup publie aussi sur Ethereum assez de données pour que n’importe qui puisse reconstituer son état. Sans elles, même avec une preuve correcte, les gens ne pourraient pas prouver ce qu’ils possèdent. Un modèle proche, qui conserve les données ailleurs, s’appelle un validium\_: il coûte moins cher, mais les retraits peuvent être bloqués si les données sont retenues."
+  - en: >-
+      Two families of proof are used. SNARKs are small and cheap to check, but many need a trusted
+      setup, and the ones built on elliptic curves could be broken by a quantum computer. STARKs
+      need no trusted setup and resist quantum computers, but are larger and cost more to check.
+    fr: >-
+      Deux familles de preuves sont utilisées. Les SNARKs sont petits et peu coûteux à vérifier,
+      mais beaucoup exigent une configuration de confiance (trusted setup), et ceux qui reposent sur
+      des courbes elliptiques pourraient être cassés par un ordinateur quantique. Les STARKs se
+      passent de configuration de confiance et résistent aux ordinateurs quantiques, mais ils sont
+      plus volumineux et coûtent plus cher à vérifier.
+  - en: >-
+      Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is
+      public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring
+      you. Many rollups have one operator that orders transactions, which is why they let you force
+      an exit through Ethereum.
+    fr: "Deux malentendus fréquents. Ici, ZK est une affaire d’exactitude, pas de secret\_: les données d’un rollup sont publiques, sauf s’il ajoute délibérément de la confidentialité. Et une preuve n’empêche pas un opérateur de vous ignorer. Beaucoup de rollups n’ont qu’un opérateur pour ordonner les transactions\_; c’est pourquoi ils vous permettent de forcer votre sortie en passant par Ethereum."
+  - en: A beginner's guide to layer 2 and ZK
+    fr: "L2 et ZK\_: le guide du débutant"
+  - en: >-
+      Start here if the words are new. Covers what a layer 2 is, how the two kinds of rollup differ,
+      the types of zkEVM, and SNARKs and STARKs, with no maths needed.
+    fr: "Commencez ici si ces mots sont nouveaux pour vous. Au programme\_: ce qu’est un L2, ce qui distingue les deux sortes de rollup, les types de zkEVM, les SNARKs et les STARKs, le tout sans maths."
+  - en: What a layer 2 is
+    fr: Ce qu’est un L2
+  - en: Optimistic and ZK rollups
+    fr: Rollups optimistes et ZK-rollups
+  - en: What a zkEVM is
+    fr: Ce qu’est une zkEVM
+  - en: SNARKs and STARKs
+    fr: SNARKs et STARKs
+  - en: Using both together
+    fr: Combiner les deux
+  - en: >-
+      The speaker worked in developer relations at Scroll, a ZK rollup. The state of individual
+      projects is as of November 2024.
+    fr: >-
+      Emily Lin travaillait aux relations avec les développeurs chez Scroll, un ZK-rollup. L’état
+      des différents projets est celui de novembre 2024.
+  - en: What a rollup really is, underneath the proofs
+    fr: Ce qu’est vraiment un rollup, derrière les preuves
+  - en: >-
+      Takes the rollup apart: ordered data goes in, a state comes out, and the bridge is only an
+      observer. It changes how you think about what the ZK part does and does not do.
+    fr: "Démonte le rollup pièce par pièce\_: des données ordonnées entrent, un état sort, et le pont n’est qu’un observateur. De quoi changer votre regard sur ce que la partie ZK fait et ne fait pas."
+  - en: Forget what you have learned
+    fr: Oubliez ce que vous avez appris
+  - en: Ordering and available data
+    fr: Ordre et disponibilité des données
+  - en: What the sequencer does
+    fr: Ce que fait le séquenceur
+  - en: Deposits and withdrawals
+    fr: Dépôts et retraits
+  - en: A broken bridge is not a broken rollup
+    fr: Un pont cassé n’est pas un rollup cassé
+  - en: Why ZK is not the fundamental part
+    fr: Pourquoi le ZK n’est pas l’essentiel
+  - en: >-
+      The speaker worked on Optimism, an optimistic rollup, and argues from that side. Recorded
+      before rollups could use blobs, which arrived in March 2024.
+    fr: >-
+      Kelvin Fichter travaillait sur Optimism, un rollup optimiste, et défend ce point de vue.
+      Enregistré avant que les rollups puissent utiliser les blobs, arrivés en mars 2024.
+  - en: Turning an optimistic rollup into a ZK rollup
+    fr: Transformer un rollup optimiste en ZK-rollup
+  - en: >-
+      Shows what changes when fault proofs are swapped for validity proofs in an existing rollup,
+      and how general-purpose proving programs made that far less work.
+    fr: >-
+      Montre ce qui change quand on remplace les preuves de fraude (fault proofs) par des preuves de
+      validité dans un rollup existant, et comment des programmes de preuve généralistes ont
+      beaucoup allégé ce travail.
+  - en: What ZK would improve
+    fr: Ce que le ZK améliorerait
+  - en: Proving ordinary programs
+    fr: Prouver des programmes ordinaires
+  - en: What a rollup needs besides the proof
+    fr: Ce qu’il faut à un rollup en plus de la preuve
+  - en: Swapping the proof system
+    fr: Changer de système de preuve
+  - en: Finality in about an hour
+    fr: La finalité en une heure environ
+  - en: >-
+      A product talk: the speaker co-founded Succinct, which sells the proving software (SP1) shown
+      here. Its Ethereum verifier uses the BN254 curve named in the December 2026 security warning.
+    fr: "Une présentation de produit\_: Uma Roy a cofondé Succinct, qui vend le logiciel de preuve (SP1) montré ici. Son vérificateur sur Ethereum utilise la courbe BN254, visée par l’avertissement de sécurité de décembre 2026."
+  - en: Can you check what a verifier really checks?
+    fr: "Peut-on vérifier ce que vérifie vraiment un vérificateur\_?"
+  - en: >-
+      Eight minutes on the part users rarely hear about: even with a perfect proof, someone has to
+      confirm that the contract on Ethereum is checking the right thing, and that is hard.
+    fr: "Huit minutes sur un aspect dont les utilisateurs entendent rarement parler\_: même avec une preuve parfaite, quelqu’un doit confirmer que le contrat sur Ethereum vérifie la bonne chose, et c’est difficile."
+  - en: Trusted setups in practice
+    fr: Les configurations de confiance en pratique
+  - en: Why verifiers are hard to verify
+    fr: Pourquoi les vérificateurs sont difficiles à vérifier
+  - en: What projects should publish
+    fr: Ce que les projets devraient publier
+  - en: >-
+      The speaker works at L2BEAT, which reviews layer 2 networks and wrote the catalog described
+      here. Findings are as of November 2025.
+    fr: >-
+      Sergey Shemyakov travaille chez L2BEAT, qui évalue les réseaux L2 et a rédigé le catalogue
+      décrit ici. Les constats datent de novembre 2025.
+  - en: 'Native rollups: letting Ethereum check the work'
+    fr: "Rollups natifs\_: laisser Ethereum vérifier le travail"
+  - en: >-
+      Explains the idea of a rollup that reuses Ethereum's own rules in place of a proof system it
+      has to build and maintain itself.
+    fr: >-
+      Explique l’idée d’un rollup qui réutilise les règles mêmes d’Ethereum, au lieu d’un système de
+      preuve qu’il doit construire et maintenir lui-même.
+  - en: How a ZK rollup works today
+    fr: Comment fonctionne un ZK-rollup aujourd’hui
+  - en: The execute precompile
+    fr: "Le contrat précompilé «\_execute\_»"
+  - en: What rollups have to maintain
+    fr: Ce que les rollups doivent maintenir
+  - en: How much simpler it could be
+    fr: Le gain de simplicité possible
+  - en: Questions about security
+    fr: Questions sur la sécurité
+  - en: >-
+      The speaker is a co-author of the proposal presented here (EIP-8079) and works at L2BEAT. It
+      is a draft, not part of any scheduled upgrade.
+    fr: >-
+      Luca Donno a coécrit la proposition présentée ici (EIP-8079) et travaille chez L2BEAT. C’est
+      un brouillon, qui ne fait partie d’aucune mise à niveau programmée.
+  - en: Dencun gives rollups blobs, a cheaper place for their data
+    fr: Dencun apporte aux rollups les blobs, un espace moins cher pour leurs données
+  - en: EIP-8079, native rollups, is created
+    fr: Création de l’EIP-8079, les rollups natifs
+  - en: Fusaka brings PeerDAS, making room for more rollup data
+    fr: Fusaka apporte PeerDAS, qui fait de la place pour davantage de données de rollups
+  - en: A curve used by many proof verifiers
+    fr: Une courbe utilisée par de nombreux vérificateurs de preuves
+  - en: Warning
+    fr: Avertissement
+  - en: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. ethereum.org tells
+      rollups and bridges that rely on it to re-examine their defenses now. If you use a rollup,
+      follow its own announcements.
+    fr: >-
+      La Fondation Ethereum dit que BN254 doit désormais être considérée comme non sûre.
+      ethereum.org demande aux rollups et aux ponts qui en dépendent de réexaminer leurs défenses
+      dès maintenant. Si vous utilisez un rollup, suivez ses propres annonces.
+  - en: Rollups checked by Ethereum itself
+    fr: Des rollups vérifiés par Ethereum lui-même
+  - en: Draft
+    fr: Brouillon
+  - en: >-
+      Would let rollups reuse Ethereum's own verification in place of maintaining a proof system.
+      Not listed for the Glamsterdam or Hegotá upgrades.
+    fr: >-
+      Permettrait aux rollups de réutiliser la vérification propre à Ethereum au lieu de maintenir
+      un système de preuve. Ne figure au programme ni de Glamsterdam ni de Hegotá.
+  - en: Blobs per block on mainnet
+    fr: Blobs par bloc sur le réseau principal
+  - en: Live
+    fr: En service
+  - en: >-
+      The target is 14 blobs per block and the maximum is 21. No further increases of this kind are
+      scheduled.
+    fr: >-
+      La cible est de 14 blobs par bloc et le maximum de 21. Aucune autre augmentation de ce type
+      n’est programmée.
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    fr: Ethproofs Day, à Devconnect Argentina 2025
+  - en: BN254 security warning
+    fr: Avertissement de sécurité sur BN254
+  - en: Native rollups (EIP-8079)
+    fr: Rollups natifs (EIP-8079)
+  - en: Space for rollup data
+    fr: Espace pour les données des rollups

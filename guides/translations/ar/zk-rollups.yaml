@@ -1,0 +1,225 @@
+# Translation of guides/zk-rollups.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-rollups
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: ZK Rollups
+    ar: تقنيات ZK rollup
+  - en: How ZK rollups work on Ethereum
+    ar: كيف تعمل تقنيات ZK rollup على إيثيريوم
+  - en: What Is a ZK Rollup? How ZK Rollups Work on Ethereum
+    ar: ما هي شبكة ZK rollup؟ وكيف تعمل على إيثيريوم؟
+  - en: >-
+      How ZK rollups scale Ethereum: batches, validity proofs, withdrawals, SNARKs and STARKs,
+      sequencers and what can go wrong, with dated talks and sources.
+    ar: >-
+      كيف توسّع شبكات ZK rollup إيثيريوم: الدفعات وإثباتات الصحة والسحب، وإثباتات SNARK مع STARK،
+      وجهات الترتيب والمخاطر، مع محاضرات مؤرّخة ومصادر.
+  - en: >-
+      A ZK rollup is a separate chain that does its work away from Ethereum and reports back. It
+      gathers thousands of transactions into a batch, runs them, and sends Ethereum a short summary
+      with a proof that the result is correct.
+    ar: >-
+      شبكة ZK rollup سلسلة منفصلة تؤدي عملها بعيدًا عن إيثيريوم ثم تبلّغه بالنتيجة. فهي تجمع آلاف
+      المعاملات في دفعة واحدة وتنفّذها، ثم ترسل إلى إيثيريوم ملخصًا قصيرًا مع إثبات على صحة النتيجة.
+  - en: >-
+      A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as
+      the proof system is sound, a wrong result cannot be proved, so the operator cannot simply
+      invent balances. Because the proof settles the question, there is no waiting period for
+      challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can
+      object.
+    ar: >-
+      يتحقق عقد على إيثيريوم من هذا الإثبات قبل أن يقبل الحالة الجديدة لشبكة rollup. وما دام نظام
+      الإثبات سليمًا، فلا يمكن إثبات نتيجة خاطئة، ولذلك لا يستطيع المشغّل ببساطة أن يختلق أرصدة.
+      ولأن الإثبات يحسم المسألة، لا توجد فترة انتظار للطعون، بخلاف شبكات rollup المتفائلة
+      (optimistic)، حيث يتأخر السحب كي يتمكن الآخرون من الاعتراض.
+  - en: >-
+      The rollup also publishes enough data on Ethereum for anyone to rebuild its state. Without
+      that data, a correct proof would still leave people unable to show what they own. A similar
+      design that keeps the data elsewhere is called a validium: it is cheaper, but withdrawals can
+      be frozen if the data is withheld.
+    ar: >-
+      تنشر الشبكة أيضًا على إيثيريوم بيانات تكفي أي شخص لإعادة بناء حالتها. ومن دون هذه البيانات، قد
+      يكون الإثبات صحيحًا ومع ذلك يعجز الناس عن إظهار ما يملكونه. وهناك تصميم مشابه يحفظ البيانات في
+      مكان آخر ويسمى validium: وهو أرخص، لكن عمليات السحب قد تُجمَّد إذا حُجبت البيانات.
+  - en: >-
+      Two families of proof are used. SNARKs are small and cheap to check, but many need a trusted
+      setup, and the ones built on elliptic curves could be broken by a quantum computer. STARKs
+      need no trusted setup and resist quantum computers, but are larger and cost more to check.
+    ar: >-
+      تُستخدم عائلتان من الإثباتات. إثباتات SNARK صغيرة والتحقق منها رخيص، لكن كثيرًا منها يحتاج إلى
+      إعداد موثوق (trusted setup)، وما بُني منها على المنحنيات الإهليلجية قد يكسره حاسوب كمومي. أما
+      إثباتات STARK فلا تحتاج إلى إعداد موثوق وتقاوم الحواسيب الكمومية، لكنها أكبر حجمًا والتحقق
+      منها أعلى تكلفة.
+  - en: >-
+      Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is
+      public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring
+      you. Many rollups have one operator that orders transactions, which is why they let you force
+      an exit through Ethereum.
+    ar: >-
+      هناك فكرتان خاطئتان شائعتان. فالمقصود بتقنية ZK هنا هو الصحة لا السرية: بيانات شبكة rollup
+      علنية ما لم تُضف الشبكة الخصوصية عن قصد. كما أن الإثبات لا يمنع المشغّل من تجاهلك. فلدى كثير
+      من شبكات rollup مشغّل واحد يرتّب المعاملات، ولهذا تتيح لك فرض الخروج عبر إيثيريوم.
+  - en: A beginner's guide to layer 2 and ZK
+    ar: دليل المبتدئين إلى الطبقة 2 وتقنية ZK
+  - en: >-
+      Start here if the words are new. Covers what a layer 2 is, how the two kinds of rollup differ,
+      the types of zkEVM, and SNARKs and STARKs, with no maths needed.
+    ar: >-
+      ابدأ من هنا إذا كانت المصطلحات جديدة عليك. تشرح ما هي الطبقة 2، والفرق بين نوعي rollup، وأنواع
+      zkEVM، وإثباتات SNARK مع STARK، دون حاجة إلى الرياضيات.
+  - en: What a layer 2 is
+    ar: ما هي الطبقة 2
+  - en: Optimistic and ZK rollups
+    ar: 'نوعا rollup: المتفائل ونوع ZK'
+  - en: What a zkEVM is
+    ar: ما هي zkEVM
+  - en: SNARKs and STARKs
+    ar: إثباتات SNARK مع STARK
+  - en: Using both together
+    ar: استخدام الاثنين معًا
+  - en: >-
+      The speaker worked in developer relations at Scroll, a ZK rollup. The state of individual
+      projects is as of November 2024.
+    ar: >-
+      المحاضرة من تقديم أحد من عملوا في علاقات المطوّرين لدى Scroll، وهي شبكة ZK rollup. وحال كل
+      مشروع كما كان في نوفمبر 2024.
+  - en: What a rollup really is, underneath the proofs
+    ar: ما هي شبكة rollup حقًا، وراء الإثباتات
+  - en: >-
+      Takes the rollup apart: ordered data goes in, a state comes out, and the bridge is only an
+      observer. It changes how you think about what the ZK part does and does not do.
+    ar: >-
+      تفكّك شبكة rollup إلى أجزائها: تدخل بيانات مرتّبة، وتخرج حالة، وليس الجسر سوى مراقب. وتغيّر
+      نظرتك إلى ما يفعله جزء ZK وما لا يفعله.
+  - en: Forget what you have learned
+    ar: انسَ ما تعلمته
+  - en: Ordering and available data
+    ar: الترتيب والبيانات المتاحة
+  - en: What the sequencer does
+    ar: دور جهة الترتيب (sequencer)
+  - en: Deposits and withdrawals
+    ar: الإيداع والسحب
+  - en: A broken bridge is not a broken rollup
+    ar: تعطّل الجسر لا يعني تعطّل شبكة rollup
+  - en: Why ZK is not the fundamental part
+    ar: لماذا ليست ZK هي الجزء الأساسي
+  - en: >-
+      The speaker worked on Optimism, an optimistic rollup, and argues from that side. Recorded
+      before rollups could use blobs, which arrived in March 2024.
+    ar: >-
+      المحاضرة من تقديم أحد من عملوا على Optimism، وهي شبكة rollup متفائلة، وتنطلق حججها من هذا
+      الجانب. سُجّلت قبل أن تتمكن شبكات rollup من استخدام مساحة blob، التي أُتيحت في مارس 2024.
+  - en: Turning an optimistic rollup into a ZK rollup
+    ar: تحويل شبكة rollup متفائلة إلى شبكة ZK rollup
+  - en: >-
+      Shows what changes when fault proofs are swapped for validity proofs in an existing rollup,
+      and how general-purpose proving programs made that far less work.
+    ar: >-
+      تبيّن ما يتغير حين تحل إثباتات الصحة (validity proofs) محل إثباتات الخطأ (fault proofs) في
+      شبكة rollup قائمة، وكيف قلّلت برامج الإثبات العامة الجهد اللازم لذلك كثيرًا.
+  - en: What ZK would improve
+    ar: ما الذي ستحسّنه ZK
+  - en: Proving ordinary programs
+    ar: إثبات البرامج العادية
+  - en: What a rollup needs besides the proof
+    ar: ما تحتاج إليه شبكة rollup غير الإثبات
+  - en: Swapping the proof system
+    ar: استبدال نظام الإثبات
+  - en: Finality in about an hour
+    ar: نهائية في نحو ساعة
+  - en: >-
+      A product talk: the speaker co-founded Succinct, which sells the proving software (SP1) shown
+      here. Its Ethereum verifier uses the BN254 curve named in the December 2026 security warning.
+    ar: >-
+      محاضرة عن منتج، من تقديم أحد مؤسسي Succinct، التي تبيع برنامج الإثبات (SP1) المعروض هنا.
+      ويستخدم عقد التحقق الخاص به على إيثيريوم المنحنى BN254 المذكور في التحذير الأمني الصادر في
+      ديسمبر 2026.
+  - en: Can you check what a verifier really checks?
+    ar: هل يمكنك التأكد مما يتحقق منه عقد التحقق فعلًا؟
+  - en: >-
+      Eight minutes on the part users rarely hear about: even with a perfect proof, someone has to
+      confirm that the contract on Ethereum is checking the right thing, and that is hard.
+    ar: >-
+      ثماني دقائق عن جانب نادرًا ما يسمع به المستخدمون: حتى مع إثبات مثالي، يجب أن يتأكد أحد من أن
+      العقد على إيثيريوم يتحقق من الشيء الصحيح، وهذا صعب.
+  - en: Trusted setups in practice
+    ar: الإعداد الموثوق عمليًا
+  - en: Why verifiers are hard to verify
+    ar: لماذا يصعب التحقق من عقود التحقق
+  - en: What projects should publish
+    ar: ما الذي ينبغي للمشاريع نشره
+  - en: >-
+      The speaker works at L2BEAT, which reviews layer 2 networks and wrote the catalog described
+      here. Findings are as of November 2025.
+    ar: >-
+      المحاضرة من تقديم عضو في فريق L2BEAT، التي تراجع شبكات الطبقة 2 وأعدّت الفهرس الموصوف هنا.
+      والنتائج كما كانت في نوفمبر 2025.
+  - en: 'Native rollups: letting Ethereum check the work'
+    ar: 'شبكات rollup الأصيلة: ترك التحقق لإيثيريوم'
+  - en: >-
+      Explains the idea of a rollup that reuses Ethereum's own rules in place of a proof system it
+      has to build and maintain itself.
+    ar: >-
+      تشرح فكرة شبكة rollup تعيد استخدام قواعد إيثيريوم نفسها بدلًا من نظام إثبات عليها أن تبنيه
+      وتصونه بنفسها.
+  - en: How a ZK rollup works today
+    ar: كيف تعمل شبكة ZK rollup اليوم
+  - en: The execute precompile
+    ar: العقد المسبق التصريف execute
+  - en: What rollups have to maintain
+    ar: ما الذي على شبكات rollup صيانته
+  - en: How much simpler it could be
+    ar: كم يمكن أن يصبح الأمر أبسط
+  - en: Questions about security
+    ar: أسئلة عن الأمان
+  - en: >-
+      The speaker is a co-author of the proposal presented here (EIP-8079) and works at L2BEAT. It
+      is a draft, not part of any scheduled upgrade.
+    ar: >-
+      المحاضرة من تقديم أحد مؤلفي المقترح المعروض هنا (EIP-8079)، وهو عضو في فريق L2BEAT. والمقترح
+      مسودة، وليس جزءًا من أي ترقية مجدولة.
+  - en: Dencun gives rollups blobs, a cheaper place for their data
+    ar: ترقية Dencun تمنح شبكات rollup مساحة blob، وهي مكان أرخص لبياناتها
+  - en: EIP-8079, native rollups, is created
+    ar: إنشاء EIP-8079، شبكات rollup الأصيلة
+  - en: Fusaka brings PeerDAS, making room for more rollup data
+    ar: ترقية Fusaka تجلب PeerDAS، فتتسع لمزيد من بيانات شبكات rollup
+  - en: A curve used by many proof verifiers
+    ar: منحنى تستخدمه عقود تحقق كثيرة
+  - en: Warning
+    ar: تحذير
+  - en: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. ethereum.org tells
+      rollups and bridges that rely on it to re-examine their defenses now. If you use a rollup,
+      follow its own announcements.
+    ar: >-
+      تقول Ethereum Foundation إنه ينبغي اعتبار BN254 الآن غير آمن. ويدعو موقع ethereum.org شبكات
+      rollup والجسور التي تعتمد عليه إلى إعادة فحص دفاعاتها الآن. وإذا كنت تستخدم شبكة rollup، فتابع
+      ما تعلنه هذه الشبكة نفسها.
+  - en: Rollups checked by Ethereum itself
+    ar: شبكات rollup يتحقق منها إيثيريوم نفسه
+  - en: Draft
+    ar: مسودة
+  - en: >-
+      Would let rollups reuse Ethereum's own verification in place of maintaining a proof system.
+      Not listed for the Glamsterdam or Hegotá upgrades.
+    ar: >-
+      من شأنه أن يتيح لشبكات rollup إعادة استخدام آلية التحقق الخاصة بإيثيريوم بدلًا من صيانة نظام
+      إثبات. وهو غير مدرج في ترقية Glamsterdam ولا في ترقية Hegotá.
+  - en: Blobs per block on mainnet
+    ar: وحدات blob لكل كتلة على الشبكة الرئيسية
+  - en: Live
+    ar: مفعّل
+  - en: >-
+      The target is 14 blobs per block and the maximum is 21. No further increases of this kind are
+      scheduled.
+    ar: الهدف 14 وحدة blob لكل كتلة، والحد الأقصى 21. ولا توجد زيادات أخرى مجدولة من هذا النوع.
+  - en: BN254 security warning
+    ar: تحذير أمني بشأن BN254
+  - en: Native rollups (EIP-8079)
+    ar: شبكات rollup الأصيلة (EIP-8079)
+  - en: Space for rollup data
+    ar: مساحة لبيانات شبكات rollup
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    ar: يوم Ethproofs ضمن Devconnect Argentina 2025

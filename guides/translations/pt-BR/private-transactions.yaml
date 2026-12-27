@@ -1,0 +1,240 @@
+# Translation of guides/private-transactions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: private-transactions
+language: pt-BR
+reviewed: '2026-12-27'
+strings:
+  - en: Private Transactions
+    pt-BR: Transações privadas
+  - en: How private transactions work on Ethereum
+    pt-BR: Como funcionam as transações privadas no Ethereum
+  - en: 'Private Transactions on Ethereum: How They Work'
+    pt-BR: 'Transações privadas no Ethereum: como funcionam'
+  - en: >-
+      How private transactions work on Ethereum: stealth addresses, mixers, privacy pools and what
+      still leaks, with dated talks, sources and known risks.
+    pt-BR: >-
+      Como funcionam as transações privadas no Ethereum: endereços furtivos, mixers, pools de
+      privacidade, o que ainda vaza e riscos, com fontes e palestras com data.
+  - en: >-
+      Ethereum is public by design. Anyone can look up an address and see its balance, its payments
+      and everyone it has dealt with. An address is not a name, but one link to a real person is
+      often enough to connect the rest. Private transactions are ways to break those links while the
+      network can still check that every payment is valid.
+    pt-BR: >-
+      O Ethereum foi projetado para ser público. Qualquer pessoa pode consultar um endereço e ver
+      seu saldo, seus pagamentos e todos com quem ele já transacionou. Um endereço não é um nome,
+      mas uma única ligação com uma pessoa real muitas vezes basta para conectar o resto. As
+      transações privadas são formas de romper essas ligações sem impedir que a rede verifique se
+      cada pagamento é válido.
+  - en: >-
+      Stealth addresses hide who is being paid. The sender's wallet creates a fresh, one-time
+      address that only the recipient can spend from, so an observer cannot tell whose it is. It
+      does not hide the sending address or the amount.
+    pt-BR: >-
+      Os endereços furtivos (stealth addresses) ocultam quem está recebendo. A carteira de quem
+      envia cria um endereço novo, de uso único, do qual só o destinatário pode gastar, e assim um
+      observador não consegue saber de quem ele é. Isso não oculta o endereço de envio nem o valor.
+  - en: >-
+      Shielded pools hide which deposit belongs to which withdrawal. You deposit alongside other
+      people, then later withdraw to a new address with a zero-knowledge proof that you own one of
+      the deposits, without saying which one. A one-time code called a nullifier stops anyone
+      withdrawing twice. The more people in the pool, the better you are hidden.
+    pt-BR: >-
+      Os pools blindados (shielded pools) ocultam qual depósito corresponde a qual saque. Você
+      deposita junto com outras pessoas e, mais tarde, saca para um endereço novo com uma prova de
+      conhecimento zero de que um dos depósitos é seu, sem dizer qual. Um código de uso único
+      chamado anulador (nullifier) impede que alguém saque duas vezes. Quanto mais pessoas no pool,
+      melhor você se esconde.
+  - en: >-
+      Privacy pools add a condition: when you withdraw, you also prove that your money came from an
+      approved set of deposits. The aim is to keep the crowd's protection while leaving out funds
+      linked to crime.
+    pt-BR: >-
+      Os pools de privacidade (privacy pools) acrescentam uma condição: ao sacar, você também prova
+      que seu dinheiro veio de um conjunto aprovado de depósitos. O objetivo é manter a proteção da
+      multidão e, ao mesmo tempo, deixar de fora fundos ligados a crimes.
+  - en: >-
+      The proof is not the whole story. Reusing a wallet, paying fees from a known address, or
+      sending requests through one provider that sees your internet address can give you away.
+      Privacy also has to last, because what is published today can still be read when today's
+      cryptography is broken.
+    pt-BR: >-
+      A prova não é tudo. Reutilizar uma carteira, pagar taxas a partir de um endereço conhecido ou
+      enviar solicitações por um único provedor que vê seu endereço IP pode revelar quem você é. A
+      privacidade também precisa durar, porque o que é publicado hoje ainda poderá ser lido quando a
+      criptografia atual for quebrada.
+  - en: Stealth addresses, explained by a co-author
+    pt-BR: Endereços furtivos, explicados por quem coescreveu o padrão
+  - en: >-
+      Starts with a simple payment from Alice to Bob that everybody can watch, then builds up to
+      stealth addresses. Clear about what they do not hide and where they are awkward to use.
+    pt-BR: >-
+      Começa com um pagamento simples de Alice a Bob, que todo mundo pode ver, e avança até os
+      endereços furtivos. Deixa claro o que eles não ocultam e em que situações são incômodos de
+      usar.
+  - en: 'The problem: everyone is watching'
+    pt-BR: 'O problema: todos estão olhando'
+  - en: How stealth addresses work
+    pt-BR: Como funcionam os endereços furtivos
+  - en: How this differs from mixing
+    pt-BR: Em que isso difere dos mixers
+  - en: The problem of paying fees
+    pt-BR: O problema de pagar as taxas
+  - en: Why a shared standard helps
+    pt-BR: Por que um padrão comum ajuda
+  - en: The speaker is a co-author of the standard in this talk, ERC-5564, which is now final.
+    pt-BR: Quem apresenta coescreveu o padrão tratado nesta palestra, a ERC-5564, que hoje é final.
+  - en: Tornado Cash, Privacy Pools and RAILGUN compared
+    pt-BR: 'Comparação: Tornado Cash, Privacy Pools e RAILGUN'
+  - en: >-
+      Walks through how three privacy protocols work inside and asks the same question of each: what
+      could someone with a quantum computer learn later about payments made today?
+    pt-BR: >-
+      Mostra como três protocolos de privacidade funcionam por dentro e faz a mesma pergunta sobre
+      cada um: o que alguém com um computador quântico poderia descobrir no futuro sobre pagamentos
+      feitos hoje?
+  - en: Stored now, decrypted later
+    pt-BR: Guardar agora, decifrar depois
+  - en: How Tornado Cash works
+    pt-BR: Como funciona o Tornado Cash
+  - en: How Privacy Pools differ
+    pt-BR: O que muda no Privacy Pools
+  - en: How RAILGUN works
+    pt-BR: Como funciona o RAILGUN
+  - en: Summary of the three
+    pt-BR: Resumo dos três
+  - en: >-
+      Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
+      of these systems use. Read the notice on this page before using any of them.
+    pt-BR: >-
+      Gravada um mês antes do alerta da Ethereum Foundation, de dezembro de 2026, sobre a curva que
+      muitos desses sistemas usam. Leia o aviso nesta página antes de usar qualquer um deles.
+  - en: What your wallet gives away before you pay
+    pt-BR: O que sua carteira revela antes de você pagar
+  - en: >-
+      Opens with an imagined letter from the company that runs your wallet's connection, listing
+      what it knows about you. Then maps the layers that all need privacy, not only the payment
+      itself.
+    pt-BR: >-
+      Abre com uma carta imaginária da empresa que opera a conexão da sua carteira, listando o que
+      ela sabe sobre você. Depois mapeia todas as camadas que precisam de privacidade, não só o
+      pagamento em si.
+  - en: A letter from your provider
+    pt-BR: Uma carta do seu provedor
+  - en: Why reading also leaks
+    pt-BR: Por que ler também vaza dados
+  - en: The layers that need privacy
+    pt-BR: As camadas que precisam de privacidade
+  - en: Asking without revealing the question
+    pt-BR: Perguntar sem revelar a pergunta
+  - en: Hiding the traffic itself
+    pt-BR: Como ocultar o próprio tráfego
+  - en: >-
+      The speaker works on privacy at the Ethereum Foundation. A map of research and tools, not a
+      guide to what your wallet does today.
+    pt-BR: >-
+      Quem apresenta trabalha com privacidade na Ethereum Foundation. É um mapa de pesquisas e
+      ferramentas, não um guia do que sua carteira faz hoje.
+  - en: 'A town of glass houses: why privacy matters'
+    pt-BR: 'Uma cidade de casas de vidro: por que a privacidade importa'
+  - en: >-
+      A bedtime story about a town where every wall is glass, followed by the legal questions it
+      raises: when does publishing privacy software make you responsible for what others do with it?
+    pt-BR: >-
+      Uma história de ninar sobre uma cidade em que todas as paredes são de vidro, seguida das
+      questões jurídicas que ela levanta: quando publicar software de privacidade torna você
+      responsável pelo que outros fazem com ele?
+  - en: The town of Clearville
+    pt-BR: A cidade de Clearville
+  - en: What the story is about
+    pt-BR: Sobre o que é a história
+  - en: When is a developer responsible?
+    pt-BR: Quando quem desenvolve é responsável?
+  - en: Lawful reasons to want privacy
+    pt-BR: Razões lícitas para querer privacidade
+  - en: >-
+      Advocacy: the speaker works at Coin Center, which was suing the US Treasury over its sanctions
+      on Tornado Cash. The talk describes the law as it stood in November 2024.
+    pt-BR: >-
+      Defesa de uma causa: quem apresenta trabalha no Coin Center, que processava o Tesouro dos EUA
+      por causa das sanções impostas por ele ao Tornado Cash. A palestra descreve a lei tal como
+      estava em novembro de 2024.
+  - en: The state of privacy on Ethereum in 2026
+    pt-BR: A situação da privacidade no Ethereum em 2026
+  - en: >-
+      Looks at which kinds of cryptography may fail, why lost privacy cannot be repaired the way
+      lost security can, and how ordinary behaviour identifies people even when the cryptography
+      holds.
+    pt-BR: >-
+      Examina quais tipos de criptografia podem falhar, por que a privacidade perdida não pode ser
+      recuperada como a segurança perdida e como o comportamento cotidiano identifica as pessoas
+      mesmo quando a criptografia resiste.
+  - en: Which cryptography may break
+    pt-BR: Qual criptografia pode ser quebrada
+  - en: Why privacy cannot be taken back
+    pt-BR: Por que não dá para recuperar a privacidade
+  - en: Telling the recipient about a payment
+    pt-BR: Como avisar o destinatário de um pagamento
+  - en: How your actions identify you
+    pt-BR: Como suas ações identificam você
+  - en: Proofs, not backdoors
+    pt-BR: Provas, não backdoors
+  - en: One researcher's view of the field and where it should go. The timing estimates are opinions.
+    pt-BR: >-
+      A visão de um pesquisador sobre a área e sobre o rumo que esta deveria tomar. As
+      estimativas de prazo são opiniões.
+  - en: ERC-5564, the stealth address standard, is created
+    pt-BR: A ERC-5564, o padrão de endereços furtivos, é criada
+  - en: ERC-6538, a public registry for stealth addresses, is created
+    pt-BR: A ERC-6538, um registro público para endereços furtivos, é criada
+  - en: EIP-8182 proposes private transfers built into Ethereum
+    pt-BR: A EIP-8182 propõe transferências privadas integradas ao Ethereum
+  - en: The curve behind many privacy apps, Tornado Cash included
+    pt-BR: A curva de muitos aplicativos de privacidade, como o Tornado Cash
+  - en: Warning
+    pt-BR: Alerta
+  - en: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
+      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
+      action.
+    pt-BR: >-
+      A Ethereum Foundation diz que a BN254 agora deve ser tratada como insegura. A orientação para
+      quem usa o Tornado Cash é sacar com calma nas próximas semanas. ETH e tokens em carteiras
+      comuns não exigem nenhuma ação.
+  - en: One shared pool for ETH and tokens
+    pt-BR: Um pool comum para ETH e tokens
+  - en: Draft
+    pt-BR: Rascunho
+  - en: >-
+      Declined for the Hegotá upgrade and still an open proposal. Today, private transfers come from
+      apps, wallets and layer 2 networks, not from Ethereum itself.
+    pt-BR: >-
+      Recusada para a atualização Hegotá, segue como proposta em aberto. Hoje, as transferências
+      privadas vêm de aplicativos, carteiras e redes de layer 2, não do próprio Ethereum.
+  - en: Shared standards for wallets
+    pt-BR: Padrões comuns para carteiras
+  - en: Final
+    pt-BR: Final
+  - en: The standards are finished. A wallet still has to support them before you can use them.
+    pt-BR: >-
+      Os padrões estão concluídos. Uma carteira ainda precisa oferecer suporte a eles para que você
+      possa usá-los.
+  - en: Lets privacy apps cover fees
+    pt-BR: Para que aplicativos de privacidade cubram taxas
+  - en: Draft · Hegotá
+    pt-BR: Rascunho · Hegotá
+  - en: >-
+      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      without exposing an address, but does not hide the sender or amount by itself.
+    pt-BR: >-
+      Programada para a atualização Hegotá, que ainda não tem data. Pode ajudar ferramentas de
+      privacidade a pagar taxas sem expor um endereço, mas, por si só, não oculta o remetente nem o
+      valor.
+  - en: BN254 security warning
+    pt-BR: 'Alerta de segurança: BN254'
+  - en: Private transfers in the protocol (EIP-8182)
+    pt-BR: Transferências privadas no protocolo (EIP-8182)
+  - en: Stealth addresses (ERC-5564 and ERC-6538)
+    pt-BR: Endereços furtivos (ERC-5564 e ERC-6538)
+  - en: Frame transactions (EIP-8141)
+    pt-BR: Transações em quadros (EIP-8141)

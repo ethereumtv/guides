@@ -1,0 +1,239 @@
+# Translation of guides/private-transactions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: private-transactions
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Private Transactions
+    hi: प्राइवेट ट्रांज़ैक्शन
+  - en: How private transactions work on Ethereum
+    hi: Ethereum पर प्राइवेट ट्रांज़ैक्शन कैसे काम करते हैं
+  - en: 'Private Transactions on Ethereum: How They Work'
+    hi: 'Ethereum पर प्राइवेट ट्रांज़ैक्शन: ये कैसे काम करते हैं'
+  - en: >-
+      How private transactions work on Ethereum: stealth addresses, mixers, privacy pools and what
+      still leaks, with dated talks, sources and known risks.
+    hi: >-
+      Ethereum पर प्राइवेट ट्रांज़ैक्शन कैसे काम करते हैं: स्टेल्थ एड्रेस, मिक्सर, प्राइवेसी पूल,
+      क्या फिर भी लीक होता है, ज्ञात जोखिम, और तारीख वाली टॉक व स्रोत।
+  - en: >-
+      Ethereum is public by design. Anyone can look up an address and see its balance, its payments
+      and everyone it has dealt with. An address is not a name, but one link to a real person is
+      often enough to connect the rest. Private transactions are ways to break those links while the
+      network can still check that every payment is valid.
+    hi: >-
+      Ethereum को सार्वजनिक ही बनाया गया है। कोई भी किसी एड्रेस को खोजकर उसका बैलेंस, उसके भुगतान और
+      वे सभी पक्ष देख सकता है जिनसे उसका लेन-देन हुआ है। एड्रेस कोई नाम नहीं है, लेकिन किसी असली
+      व्यक्ति से जुड़ी एक कड़ी ही अक्सर बाकी सब जोड़ने के लिए काफ़ी होती है। प्राइवेट ट्रांज़ैक्शन
+      इन कड़ियों को तोड़ने के तरीके हैं, और इनमें नेटवर्क फिर भी जाँच सकता है कि हर भुगतान वैध है।
+  - en: >-
+      Stealth addresses hide who is being paid. The sender's wallet creates a fresh, one-time
+      address that only the recipient can spend from, so an observer cannot tell whose it is. It
+      does not hide the sending address or the amount.
+    hi: >-
+      स्टेल्थ एड्रेस यह छिपाते हैं कि पैसा किसे मिल रहा है। भेजने वाले का वॉलेट एक नया, सिर्फ़ एक
+      बार इस्तेमाल होने वाला एड्रेस बनाता है, जिससे सिर्फ़ पाने वाला पैसा खर्च कर सकता है। इसलिए
+      बाहर से देखने वाला नहीं बता सकता कि वह एड्रेस किसका है। इससे न तो भेजने वाला एड्रेस छिपता है,
+      न रकम।
+  - en: >-
+      Shielded pools hide which deposit belongs to which withdrawal. You deposit alongside other
+      people, then later withdraw to a new address with a zero-knowledge proof that you own one of
+      the deposits, without saying which one. A one-time code called a nullifier stops anyone
+      withdrawing twice. The more people in the pool, the better you are hidden.
+    hi: >-
+      शील्डेड पूल यह छिपाते हैं कि कौन-सी निकासी किस डिपॉज़िट की है। आप बाकी लोगों के साथ पूल में
+      पैसा जमा करते हैं और बाद में उसे किसी नए एड्रेस पर निकालते हैं। निकालते समय ज़ीरो-नॉलेज प्रूफ़
+      से साबित होता है कि पूल का कोई एक डिपॉज़िट आपका है, यह बताए बिना कि कौन-सा। नलिफ़ायर नाम का एक
+      बार इस्तेमाल होने वाला कोड किसी को भी दो बार पैसा निकालने से रोकता है। पूल में जितने ज़्यादा
+      लोग हों, आप उतनी ही अच्छी तरह छिपे रहते हैं।
+  - en: >-
+      Privacy pools add a condition: when you withdraw, you also prove that your money came from an
+      approved set of deposits. The aim is to keep the crowd's protection while leaving out funds
+      linked to crime.
+    hi: >-
+      प्राइवेसी पूल इसमें एक शर्त जोड़ते हैं: पैसा निकालते समय यह भी साबित करना होता है कि वह
+      डिपॉज़िट के एक मंज़ूरशुदा समूह से आया है। मकसद यह है कि भीड़ में छिपने की सुरक्षा बनी रहे, पर
+      अपराध से जुड़ा पैसा बाहर रहे।
+  - en: >-
+      The proof is not the whole story. Reusing a wallet, paying fees from a known address, or
+      sending requests through one provider that sees your internet address can give you away.
+      Privacy also has to last, because what is published today can still be read when today's
+      cryptography is broken.
+    hi: >-
+      बात सिर्फ़ प्रूफ़ पर खत्म नहीं होती। वही वॉलेट दोबारा इस्तेमाल करना, जाने-पहचाने एड्रेस से
+      फ़ीस देना, या ऐसे एक ही प्रोवाइडर से रिक्वेस्ट भेजना जिसे आपका इंटरनेट एड्रेस दिखता है: इनमें
+      से कोई भी बात आपकी पहचान खोल सकती है। प्राइवेसी का टिके रहना भी ज़रूरी है, क्योंकि आज जो
+      प्रकाशित होता है, वह तब भी पढ़ा जा सकेगा जब आज की क्रिप्टोग्राफ़ी टूट जाएगी।
+  - en: Stealth addresses, explained by a co-author
+    hi: स्टेल्थ एड्रेस, एक सह-लेखक की ज़ुबानी
+  - en: >-
+      Starts with a simple payment from Alice to Bob that everybody can watch, then builds up to
+      stealth addresses. Clear about what they do not hide and where they are awkward to use.
+    hi: >-
+      टॉक Alice से Bob को हुए एक सीधे-सादे भुगतान से शुरू होती है, जिसे हर कोई देख सकता है, और वहाँ
+      से स्टेल्थ एड्रेस तक पहुँचती है। वे क्या नहीं छिपाते और उन्हें इस्तेमाल करना कहाँ अटपटा है, यह
+      भी साफ़ बताती है।
+  - en: 'The problem: everyone is watching'
+    hi: 'समस्या: हर कोई देख रहा है'
+  - en: How stealth addresses work
+    hi: स्टेल्थ एड्रेस कैसे काम करते हैं
+  - en: How this differs from mixing
+    hi: यह मिक्सिंग से कैसे अलग है
+  - en: The problem of paying fees
+    hi: फ़ीस चुकाने की समस्या
+  - en: Why a shared standard helps
+    hi: साझा स्टैंडर्ड क्यों काम आता है
+  - en: The speaker is a co-author of the standard in this talk, ERC-5564, which is now final.
+    hi: वक्ता इस टॉक के स्टैंडर्ड ERC-5564 के सह-लेखक हैं। यह स्टैंडर्ड अब फ़ाइनल है।
+  - en: Tornado Cash, Privacy Pools and RAILGUN compared
+    hi: Tornado Cash, Privacy Pools और RAILGUN की तुलना
+  - en: >-
+      Walks through how three privacy protocols work inside and asks the same question of each: what
+      could someone with a quantum computer learn later about payments made today?
+    hi: >-
+      तीन प्राइवेसी प्रोटोकॉल भीतर से कैसे काम करते हैं, और तीनों से एक ही सवाल: आज किए गए भुगतान के
+      बारे में क्वांटम कंप्यूटर वाला कोई व्यक्ति बाद में क्या जान सकता है?
+  - en: Stored now, decrypted later
+    hi: आज सहेजा, बाद में डिक्रिप्ट किया
+  - en: How Tornado Cash works
+    hi: Tornado Cash कैसे काम करता है
+  - en: How Privacy Pools differ
+    hi: Privacy Pools में क्या अलग है
+  - en: How RAILGUN works
+    hi: RAILGUN कैसे काम करता है
+  - en: Summary of the three
+    hi: तीनों का सार
+  - en: >-
+      Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
+      of these systems use. Read the notice on this page before using any of them.
+    hi: >-
+      इनमें से कई सिस्टम जिस कर्व का इस्तेमाल करते हैं, उस पर Ethereum Foundation की चेतावनी दिसंबर
+      2026 में आई। यह रिकॉर्डिंग उससे एक महीना पहले की है। इनमें से कोई भी सिस्टम इस्तेमाल करने से
+      पहले इस पेज पर दी गई सूचना पढ़ें।
+  - en: What your wallet gives away before you pay
+    hi: भुगतान से पहले ही आपका वॉलेट क्या बता देता है
+  - en: >-
+      Opens with an imagined letter from the company that runs your wallet's connection, listing
+      what it knows about you. Then maps the layers that all need privacy, not only the payment
+      itself.
+    hi: >-
+      शुरुआत एक काल्पनिक चिट्ठी से होती है, जिसमें आपके वॉलेट का कनेक्शन चलाने वाली कंपनी गिनाती है
+      कि वह आपके बारे में क्या-क्या जानती है। फिर टॉक उन सभी लेयर का नक्शा खींचती है जिन्हें
+      प्राइवेसी चाहिए, सिर्फ़ भुगतान को ही नहीं।
+  - en: A letter from your provider
+    hi: आपके प्रोवाइडर की चिट्ठी
+  - en: Why reading also leaks
+    hi: पढ़ने से भी जानकारी क्यों लीक होती है
+  - en: The layers that need privacy
+    hi: किन लेयर को प्राइवेसी चाहिए
+  - en: Asking without revealing the question
+    hi: सवाल ज़ाहिर किए बिना पूछना
+  - en: Hiding the traffic itself
+    hi: ट्रैफ़िक को ही छिपाना
+  - en: >-
+      The speaker works on privacy at the Ethereum Foundation. A map of research and tools, not a
+      guide to what your wallet does today.
+    hi: >-
+      वक्ता Ethereum Foundation में प्राइवेसी पर काम करते हैं। यह रिसर्च और टूल का नक्शा है, इस बात
+      की गाइड नहीं कि आपका वॉलेट आज क्या करता है।
+  - en: 'A town of glass houses: why privacy matters'
+    hi: 'काँच के घरों का कस्बा: प्राइवेसी क्यों ज़रूरी है'
+  - en: >-
+      A bedtime story about a town where every wall is glass, followed by the legal questions it
+      raises: when does publishing privacy software make you responsible for what others do with it?
+    hi: >-
+      सोते समय सुनाई जाने वाली एक कहानी, ऐसे कस्बे की जहाँ हर दीवार काँच की है। फिर उससे उठने वाले
+      कानूनी सवाल: प्राइवेसी सॉफ़्टवेयर प्रकाशित करने पर आप कब इस बात के लिए ज़िम्मेदार हो जाते हैं
+      कि दूसरे उससे क्या करते हैं?
+  - en: The town of Clearville
+    hi: Clearville नाम का कस्बा
+  - en: What the story is about
+    hi: कहानी असल में किस बारे में है
+  - en: When is a developer responsible?
+    hi: डेवलपर कब ज़िम्मेदार होता है?
+  - en: Lawful reasons to want privacy
+    hi: प्राइवेसी चाहने की वैध वजहें
+  - en: >-
+      Advocacy: the speaker works at Coin Center, which was suing the US Treasury over its sanctions
+      on Tornado Cash. The talk describes the law as it stood in November 2024.
+    hi: >-
+      यह एक पक्ष की पैरवी है: वक्ता Coin Center में काम करते हैं, जो Tornado Cash पर अमेरिकी
+      ट्रेज़री के लगाए प्रतिबंधों को लेकर उसके खिलाफ़ मुकदमा लड़ रहा था। टॉक में कानून की वही स्थिति
+      बताई गई है जो नवंबर 2024 में थी।
+  - en: The state of privacy on Ethereum in 2026
+    hi: 2026 में Ethereum पर प्राइवेसी का हाल
+  - en: >-
+      Looks at which kinds of cryptography may fail, why lost privacy cannot be repaired the way
+      lost security can, and how ordinary behaviour identifies people even when the cryptography
+      holds.
+    hi: >-
+      किस तरह की क्रिप्टोग्राफ़ी नाकाम हो सकती है, खोई हुई प्राइवेसी को खोई हुई सुरक्षा की तरह ठीक
+      क्यों नहीं किया जा सकता, और क्रिप्टोग्राफ़ी टिकी रहे तब भी रोज़मर्रा का बर्ताव लोगों की पहचान
+      कैसे खोल देता है।
+  - en: Which cryptography may break
+    hi: कौन-सी क्रिप्टोग्राफ़ी टूट सकती है
+  - en: Why privacy cannot be taken back
+    hi: गई हुई प्राइवेसी वापस क्यों नहीं आती
+  - en: Telling the recipient about a payment
+    hi: पाने वाले को भुगतान की खबर देना
+  - en: How your actions identify you
+    hi: आपका बर्ताव आपकी पहचान कैसे खोलता है
+  - en: Proofs, not backdoors
+    hi: प्रूफ़ चाहिए, बैकडोर नहीं
+  - en: One researcher's view of the field and where it should go. The timing estimates are opinions.
+    hi: >-
+      यह क्षेत्र कहाँ है और इसे किधर जाना चाहिए, इस पर एक रिसर्चर का नज़रिया। समय के अनुमान राय हैं।
+  - en: ERC-5564, the stealth address standard, is created
+    hi: स्टेल्थ एड्रेस का स्टैंडर्ड ERC-5564 बनाया गया
+  - en: ERC-6538, a public registry for stealth addresses, is created
+    hi: स्टेल्थ एड्रेस की सार्वजनिक रजिस्ट्री ERC-6538 बनाई गई
+  - en: EIP-8182 proposes private transfers built into Ethereum
+    hi: EIP-8182 में खुद Ethereum के भीतर प्राइवेट ट्रांसफ़र का प्रस्ताव आया
+  - en: The curve behind many privacy apps, Tornado Cash included
+    hi: Tornado Cash समेत कई प्राइवेसी ऐप के पीछे का कर्व
+  - en: Warning
+    hi: चेतावनी
+  - en: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
+      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
+      action.
+    hi: >-
+      Ethereum Foundation का कहना है कि BN254 को अब असुरक्षित माना जाना चाहिए। Tornado Cash के यूज़र
+      को सलाह दी गई है कि वे आने वाले हफ़्तों में, बिना घबराए, अपना पैसा निकाल लें। आम वॉलेट में रखे
+      ETH और टोकन के लिए कुछ करने की ज़रूरत नहीं है।
+  - en: One shared pool for ETH and tokens
+    hi: ETH और टोकन के लिए एक साझा पूल
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: >-
+      Declined for the Hegotá upgrade and still an open proposal. Today, private transfers come from
+      apps, wallets and layer 2 networks, not from Ethereum itself.
+    hi: >-
+      Hegotá अपग्रेड के लिए अस्वीकार हुआ, पर प्रस्ताव अब भी खुला है। आज प्राइवेट ट्रांसफ़र की सुविधा
+      ऐप, वॉलेट और Layer 2 नेटवर्क से मिलती है, खुद Ethereum से नहीं।
+  - en: Shared standards for wallets
+    hi: वॉलेट के लिए साझा स्टैंडर्ड
+  - en: Final
+    hi: फ़ाइनल
+  - en: The standards are finished. A wallet still has to support them before you can use them.
+    hi: >-
+      ये स्टैंडर्ड पूरे हो चुके हैं। फिर भी आप इन्हें तभी इस्तेमाल कर सकते हैं जब आपका वॉलेट इन्हें
+      सपोर्ट करे।
+  - en: Lets privacy apps cover fees
+    hi: प्राइवेसी ऐप को फ़ीस भरने देता है
+  - en: Draft · Hegotá
+    hi: ड्राफ़्ट · Hegotá
+  - en: >-
+      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      without exposing an address, but does not hide the sender or amount by itself.
+    hi: >-
+      Hegotá अपग्रेड के लिए शेड्यूल में है, जिसकी अभी कोई तारीख नहीं है। यह एड्रेस ज़ाहिर किए बिना
+      फ़ीस चुकाने में प्राइवेसी टूल की मदद कर सकता है, लेकिन अपने-आप में भेजने वाले या रकम को नहीं
+      छिपाता।
+  - en: BN254 security warning
+    hi: BN254 पर सुरक्षा चेतावनी
+  - en: Private transfers in the protocol (EIP-8182)
+    hi: प्रोटोकॉल के भीतर प्राइवेट ट्रांसफ़र (EIP-8182)
+  - en: Stealth addresses (ERC-5564 and ERC-6538)
+    hi: स्टेल्थ एड्रेस (ERC-5564 और ERC-6538)
+  - en: Frame transactions (EIP-8141)
+    hi: फ़्रेम ट्रांज़ैक्शन (EIP-8141)
