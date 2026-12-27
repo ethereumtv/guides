@@ -1,0 +1,126 @@
+# Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: exchanges
+language: fr
+reviewed: '2026-12-27'
+strings:
+  - en: Exchanges & AMMs
+    fr: Exchanges et AMM
+  - en: How decentralized exchanges work
+    fr: Comment fonctionnent les plateformes d’échange décentralisées
+  - en: 'How Uniswap Works: Liquidity Pools, AMMs and MEV'
+    fr: "Comment fonctionne Uniswap\_: pools de liquidité, AMM et MEV"
+  - en: >-
+      How Uniswap prices trades with liquidity pools, what liquidity providers earn and risk, and
+      how its design changed, with dated DEX talks to watch.
+    fr: >-
+      Comment Uniswap fixe ses prix avec des pools de liquidité, ce que les fournisseurs de
+      liquidité gagnent et risquent, son évolution, et des conférences à voir.
+  - en: >-
+      Decentralized exchanges (DEXs) let people trade tokens on Ethereum whenever they want without
+      giving up control of their assets, and their markets never close. Uniswap, one such exchange,
+      is an automated market maker (AMM): in place of an order book matching buyers and sellers, a
+      trader swaps directly against a pool that holds two tokens, and the price moves as one is
+      traded for the other.
+    fr: "Les plateformes d’échange décentralisées (DEX) permettent d’échanger des jetons sur Ethereum à tout moment sans céder le contrôle de ses actifs, et leurs marchés ne ferment jamais. L’une d’elles, Uniswap, est un teneur de marché automatisé (AMM)\_: au lieu de passer par un carnet d’ordres qui met en relation acheteurs et vendeurs, on échange directement avec un pool contenant deux jetons, et le prix évolue à mesure que l’un est échangé contre l’autre."
+  - en: >-
+      Uniswap's basic pricing rule is the constant product formula, x × y = k, where x and y are the
+      two reserves. Small trades get close to the current price, while large trades compared with
+      the size of the pool move the price more. In v3 and v4 the formula applies within each
+      liquidity provider's chosen price range.
+    fr: >-
+      La règle de prix de base d’Uniswap est la formule du produit constant, x × y = k, où x et y
+      sont les deux réserves. Les petits échanges se font à un prix proche du cours actuel, tandis
+      que ceux qui sont importants par rapport à la taille du pool font davantage bouger le prix.
+      Dans les versions v3 et v4, la formule s’applique à l’intérieur de la fourchette de prix
+      choisie par chaque fournisseur de liquidité.
+  - en: >-
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
+    fr: "Sur Uniswap, n’importe qui peut apporter les jetons d’un pool, et les frais d’échange reviennent aux fournisseurs de liquidité. Mais il y a un revers\_: quand les prix bougent, un fournisseur de liquidité peut se retrouver avec moins que s’il avait simplement gardé ses jetons. C’est ce qu’on appelle la perte impermanente."
+  - en: >-
+      Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
+      in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate
+      contracts that can change how a pool behaves when it is created, when liquidity changes and
+      when trades happen.
+    fr: >-
+      La conception d’Uniswap n’a cessé d’évoluer. Uniswap v3 a permis aux fournisseurs de liquidité
+      de concentrer leurs fonds dans une fourchette de prix de leur choix. Uniswap v4 a conservé ce
+      modèle en y ajoutant les hooks, des contrats distincts qui peuvent modifier le comportement
+      d’un pool à sa création, quand la liquidité change et lors des échanges.
+  - en: >-
+      Trading on DEXs also creates opportunities for MEV (maximal extractable value). Searchers,
+      often using bots, buy a token where it is cheaper and sell it where it costs more in one
+      transaction, or sandwich a large trade by buying just before it and selling just after it.
+    fr: >-
+      Les échanges sur les DEX créent aussi des occasions de MEV (valeur maximale extractible). Des
+      chercheurs de MEV (searchers), souvent à l’aide de robots, achètent un jeton là où il est
+      moins cher et le revendent là où il est plus cher en une seule transaction, ou prennent un
+      gros échange en sandwich en achetant juste avant et en vendant juste après.
+  - en: An overview of AMM mechanisms
+    fr: Panorama des mécanismes d’AMM
+  - en: >-
+      A clear tour of the main pricing curves, from constant product to the stablecoin curves Curve
+      introduced, and how virtual reserves lead to concentrated liquidity.
+    fr: >-
+      Un tour d’horizon clair des principales courbes de prix, du produit constant aux courbes pour
+      stablecoins introduites par Curve, et du chemin qui mène des réserves virtuelles à la
+      liquidité concentrée.
+  - en: Reading a trading function
+    fr: Lire une fonction d’échange
+  - en: StableSwap, between constant sum and constant product
+    fr: StableSwap, entre somme constante et produit constant
+  - en: Letting liquidity providers choose their risk
+    fr: Laisser les fournisseurs de liquidité choisir leur risque
+  - en: Recorded in 2022, before Uniswap v4 and its hooks.
+    fr: Enregistré en 2022, avant Uniswap v4 et ses hooks.
+  - en: Uniswap v3 and concentrated liquidity
+    fr: Uniswap v3 et la liquidité concentrée
+  - en: >-
+      One of the people who worked on Uniswap v3 explains the thinking behind concentrated liquidity
+      and defends just-in-time liquidity against its critics. It assumes you already know how v3
+      works.
+    fr: >-
+      L’une des personnes qui ont travaillé sur Uniswap v3 explique le raisonnement derrière la
+      liquidité concentrée et défend la liquidité juste-à-temps face à ses critiques. Il faut déjà
+      savoir comment fonctionne la v3.
+  - en: From x × y = k to price ranges
+    fr: De x × y = k aux fourchettes de prix
+  - en: Just-in-time liquidity
+    fr: La liquidité juste-à-temps
+  - en: Protecting passive liquidity providers
+    fr: Protéger les fournisseurs de liquidité passifs
+  - en: >-
+      The speaker worked on Uniswap v3 and says up front that the talk is not neutral: their firm,
+      Paradigm, is invested in Uniswap.
+    fr: "Dan Robinson a travaillé sur Uniswap v3 et prévient d’emblée que la conférence n’est pas neutre\_: sa société, Paradigm, a investi dans Uniswap."
+  - en: Introducing Uniswap v4
+    fr: Présentation d’Uniswap v4
+  - en: Two Uniswap engineers present v4's hooks and its single contract for all pools.
+    fr: >-
+      Deux membres de l’équipe technique d’Uniswap présentent les hooks de la v4 et son contrat
+      unique pour tous les pools.
+  - en: What v3 changed
+    fr: Ce que la v3 a changé
+  - en: How hooks work
+    fr: Le principe des hooks
+  - en: One contract for every pool
+    fr: Un seul contrat pour tous les pools
+  - en: Recorded before v4 launched, while it was still in development. Details may have changed.
+    fr: >-
+      Enregistré avant le lancement de la v4, alors encore en développement. Des détails ont pu
+      changer.
+  - en: Measuring what liquidity providers lose to arbitrage
+    fr: Mesurer ce que l’arbitrage coûte aux fournisseurs de liquidité
+  - en: >-
+      A measured look at loss versus rebalancing (LVR), what arbitrage costs liquidity providers on
+      Ethereum and on layer 2 chains, and what reduces it.
+    fr: "Une étude chiffrée de la perte par rapport au rééquilibrage (loss versus rebalancing, LVR)\_: ce que l’arbitrage coûte aux fournisseurs de liquidité sur Ethereum et sur les L2, et ce qui réduit ce coût."
+  - en: What loss versus rebalancing is
+    fr: La perte par rapport au rééquilibrage
+  - en: Measuring it on Ethereum and layer 2s
+    fr: La mesurer sur Ethereum et les L2
+  - en: Ways to reduce it
+    fr: Comment la réduire
+  - en: Based on a small set of pools. The speaker calls some of the results inconclusive.
+    fr: Repose sur un petit nombre de pools. Elaine Hu juge certains des résultats non concluants.

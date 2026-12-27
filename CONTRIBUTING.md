@@ -12,6 +12,12 @@ Thank you for helping keep these guides accurate.
 
 Run `npm ci && npm run validate` before opening the pull request.
 
+If you change reader-facing text, the translations of that text stop being shown. Run `npm run translations` and fill in the empty entries under `guides/translations/` in the same pull request if you can, have someone else check them, and set `reviewed` to that day. If you cannot, open the pull request anyway: a correction never waits for its translations.
+
+## Fix a translation
+
+Edit the entry in `guides/translations/<language>/<topic>.yaml`. Leave the `en:` line as it is; it must match the guide word for word. Keep numbers, dates and names such as EIP-7702. Translate the meaning, in the words people use in that language, and add no fact the English does not have.
+
 ## Write well for readers
 
 - Say when. "Scheduled for 26 January 2027" ages better than "coming soon".

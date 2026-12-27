@@ -1,0 +1,145 @@
+# Translation of guides/l1-scaling.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: l1-scaling
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: L1 scaling
+    hi: L1 स्केलिंग
+  - en: How Ethereum’s base layer grows
+    hi: Ethereum की बेस लेयर की क्षमता कैसे बढ़ती है
+  - en: 'Scaling Ethereum Layer 1: Gas Limits and Statelessness'
+    hi: 'Ethereum Layer 1 स्केलिंग: gas लिमिट और स्टेटलेसनेस'
+  - en: >-
+      Why Ethereum's base layer grows gradually: the block gas limit, Fusaka's December 2025
+      changes, and how stateless nodes could work, with dated talks.
+    hi: >-
+      Ethereum की बेस लेयर धीरे-धीरे क्यों बढ़ती है: ब्लॉक की gas लिमिट, दिसंबर 2025 में Fusaka के
+      बदलाव, स्टेटलेस नोड कैसे काम कर सकते हैं, और तारीख वाली टॉक।
+  - en: >-
+      L1 scaling means raising how much Ethereum’s base layer can process by itself, instead of
+      moving activity to rollups. Being able to run a node on modest hardware is critical for
+      decentralization, and today the base layer can only process more by raising what that hardware
+      must do.
+    hi: >-
+      L1 स्केलिंग का मतलब है Ethereum की बेस लेयर की अपनी क्षमता बढ़ाना, न कि काम को rollup पर
+      भेजना। विकेंद्रीकरण के लिए बेहद ज़रूरी है कि मामूली हार्डवेयर पर भी नोड चलाया जा सके। और आज
+      बेस लेयर ज़्यादा काम तभी कर सकती है जब उस हार्डवेयर पर बोझ बढ़ाया जाए।
+  - en: >-
+      No single party sets the gas limit. Each block’s limit must differ from the previous one by
+      less than 1/1024, so block producers move it step by step. Statelessness is the longer-term
+      idea: nodes would check blocks without storing all of Ethereum’s state, either every node
+      except block producers (“weak”) or every node (“strong”).
+    hi: >-
+      Gas लिमिट कोई एक पक्ष तय नहीं करता। हर ब्लॉक और उससे पिछले ब्लॉक की लिमिट में फ़र्क 1/1024 से
+      कम होना चाहिए, इसलिए ब्लॉक प्रोड्यूसर इसे कदम-दर-कदम बदलते हैं। स्टेटलेसनेस लंबी अवधि का विचार
+      है: नोड Ethereum की पूरी स्टेट, यानी सभी अकाउंट और कॉन्ट्रैक्ट का मौजूदा डेटा, रखे बिना ही
+      ब्लॉक जाँच लें। ऐसा या तो ब्लॉक प्रोड्यूसर को छोड़कर बाकी सभी नोड करें (“वीक”, यानी कमज़ोर
+      रूप), या हर नोड (“स्ट्रॉन्ग”, यानी मज़बूत रूप)।
+  - en: Gas limit and block execution
+    hi: Gas लिमिट और ब्लॉक एक्ज़ीक्यूशन
+  - en: >-
+      A Nethermind client developer explains who really controls the gas limit, and why raising it
+      is a trade-off rather than a dial.
+    hi: >-
+      Gas लिमिट असल में किसके हाथ में है, और इसे बढ़ाना बस एक नॉब घुमाना नहीं, बल्कि कुछ पाने के लिए
+      कुछ छोड़ना क्यों है: Nethermind क्लाइंट के एक डेवलपर से जानें।
+  - en: Validators vote, 1/1024 per block
+    hi: वैलिडेटर का वोट, हर ब्लॉक पर 1/1024
+  - en: Builders have the final say
+    hi: आखिरी फ़ैसला बिल्डर का
+  - en: Recorded when the limit was 30 million.
+    hi: रिकॉर्डिंग के समय लिमिट 30 मिलियन (3 करोड़) थी।
+  - en: 'From 30M to 300M: the engineering behind the gas limit leap'
+    hi: '30M से 300M तक: gas लिमिट की छलाँग के पीछे की इंजीनियरिंग'
+  - en: How the limit went from 30 to 36 to 60 million, and why some increases stalled.
+    hi: लिमिट 30 से 36 और फिर 60 मिलियन तक कैसे पहुँची, और कुछ बढ़ोतरियाँ बीच में क्यों अटक गईं।
+  - en: Past 39M, problems appear
+    hi: 39M के बाद आई दिक्कतें
+  - en: A 60M client default
+    hi: क्लाइंट की डिफ़ॉल्ट लिमिट 60M
+  - en: Headline changes for the next upgrade
+    hi: अगले अपग्रेड के बड़े बदलाव
+  - en: >-
+      “Where we are today” means April 2026. Glamsterdam had still not reached mainnet on 21
+      December 2026.
+    hi: >-
+      “आज हम कहाँ हैं” का मतलब अप्रैल 2026 है। 21 दिसंबर 2026 तक भी Glamsterdam मेननेट पर नहीं
+      पहुँचा था।
+  - en: Gigagas L1
+    hi: गीगागैस L1
+  - en: >-
+      The most ambitious version of the plan: a base layer verified with zero-knowledge proofs that
+      processes a gigagas per second.
+    hi: >-
+      योजना का सबसे महत्वाकांक्षी रूप: ज़ीरो-नॉलेज प्रूफ़ से जाँची जाने वाली बेस लेयर, जो हर सेकंड
+      एक गीगागैस प्रोसेस करे।
+  - en: The gigagas goal
+    hi: गीगागैस का लक्ष्य
+  - en: Tripling capacity each year
+    hi: हर साल क्षमता तीन गुना करना
+  - en: Real-time proving
+    hi: रियल-टाइम प्रूविंग
+  - en: A vision, not a schedule. The automatic growth proposal he cites at 2:00 has since stalled.
+    hi: >-
+      यह एक विज़न है, शेड्यूल नहीं। 2:00 पर वक्ता ने अपने-आप बढ़ोतरी वाले जिस प्रस्ताव का ज़िक्र
+      किया है, वह तब से ठप पड़ा है।
+  - en: 'Completing the circle: from Verkle to binary trees'
+    hi: 'घूमकर वापस वहीं: Verkle से बाइनरी ट्री तक'
+  - en: >-
+      A Geth developer explains why the state-tree plan changed after years of Verkle work, the
+      background to statelessness.
+    hi: >-
+      Verkle पर बरसों के काम के बाद स्टेट ट्री की योजना क्यों बदली, यह Geth के एक डेवलपर ने समझाया
+      है। स्टेटलेसनेस को समझने की पृष्ठभूमि यही है।
+  - en: Leaving Verkle
+    hi: Verkle को छोड़ना
+  - en: Why binary trees suit proofs
+    hi: प्रूफ़ के लिए बाइनरी ट्री क्यों ठीक हैं
+  - en: Records a change of direction in mid-2025. The binary-tree proposals are still drafts.
+    hi: यह 2025 के मध्य में दिशा बदलने का रिकॉर्ड है। बाइनरी ट्री के प्रस्ताव अब भी ड्राफ़्ट हैं।
+  - en: >-
+      Fusaka caps a single transaction at 16,777,216 gas; clients are asked to default to a 60M
+      block limit
+    hi: >-
+      Fusaka ने एक ट्रांज़ैक्शन की सीमा 1,67,77,216 gas तय की; क्लाइंट से ब्लॉक की डिफ़ॉल्ट लिमिट
+      60M रखने को कहा गया
+  - en: Glamsterdam forks the Sepolia test network
+    hi: Sepolia टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ
+  - en: Glamsterdam forks the Hoodi test network
+    hi: Hoodi टेस्ट नेटवर्क पर Glamsterdam फ़ोर्क हुआ
+  - en: Date set for Glamsterdam on mainnet
+    hi: मेननेट पर Glamsterdam के लिए तय तारीख
+  - en: Next network upgrade
+    hi: अगला नेटवर्क अपग्रेड
+  - en: Scheduled
+    hi: शेड्यूल में
+  - en: >-
+      Brings enshrined proposer-builder separation (EIP-7732) and block-level access lists
+      (EIP-7928), which let clients check a block’s transactions in parallel.
+    hi: >-
+      इसमें प्रोटोकॉल में शामिल प्रपोज़र-बिल्डर सेपरेशन (EIP-7732) और ब्लॉक-लेवल एक्सेस लिस्ट
+      (EIP-7928) आएँगी। एक्सेस लिस्ट से क्लाइंट एक ब्लॉक के ट्रांज़ैक्शन समानांतर जाँच सकते हैं।
+  - en: Published gas-limit schedule
+    hi: Gas लिमिट का प्रकाशित शेड्यूल
+  - en: Last call
+    hi: अंतिम रिव्यू
+  - en: >-
+      Lets consensus clients take their default gas limit from an optional schedule. Changes no
+      consensus rule.
+    hi: >-
+      इससे कंसेंसस क्लाइंट अपनी डिफ़ॉल्ट gas लिमिट एक ऐसे शेड्यूल से ले सकते हैं जिसे अपनाना ज़रूरी
+      नहीं है। कंसेंसस का कोई नियम नहीं बदलता।
+  - en: Partitioned binary state tree
+    hi: हिस्सों में बँटा बाइनरी स्टेट ट्री
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: The current state-tree proposal named by ethereum.org. Verkle trees (EIP-6800) have stalled.
+    hi: >-
+      ethereum.org के मुताबिक स्टेट ट्री का मौजूदा प्रस्ताव यही है। Verkle ट्री (EIP-6800) ठप पड़े
+      हैं।
+  - en: Automatic exponential gas-limit growth
+    hi: Gas लिमिट की अपने-आप एक्सपोनेंशियल बढ़ोतरी
+  - en: Stagnant
+    hi: ठप
+  - en: No longer moving.
+    hi: अब आगे नहीं बढ़ रहा।

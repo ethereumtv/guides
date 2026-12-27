@@ -24,7 +24,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: node scripts/validate.mjs
-      - run: node --test scripts/review.test.mjs
+      - run: node --test scripts/*.test.mjs
 
   # Changes outside guides/ (scripts, rules, source list) are never merged automatically.
   # This job reports a "content-only" status: success when only guide files changed, and

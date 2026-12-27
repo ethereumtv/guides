@@ -1,0 +1,151 @@
+# Translation of guides/l1-scaling.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: l1-scaling
+language: pt-BR
+reviewed: '2026-12-27'
+strings:
+  - en: L1 scaling
+    pt-BR: Escalabilidade da L1
+  - en: How Ethereum’s base layer grows
+    pt-BR: Como cresce a camada base do Ethereum
+  - en: 'Scaling Ethereum Layer 1: Gas Limits and Statelessness'
+    pt-BR: 'Escalar a L1 do Ethereum: limite de gas e nós sem estado'
+  - en: >-
+      Why Ethereum's base layer grows gradually: the block gas limit, Fusaka's December 2025
+      changes, and how stateless nodes could work, with dated talks.
+    pt-BR: >-
+      Por que a camada base do Ethereum cresce aos poucos: limite de gas, mudanças da Fusaka em
+      dezembro de 2025, como seriam os nós sem estado e palestras com data.
+  - en: >-
+      L1 scaling means raising how much Ethereum’s base layer can process by itself, instead of
+      moving activity to rollups. Being able to run a node on modest hardware is critical for
+      decentralization, and today the base layer can only process more by raising what that hardware
+      must do.
+    pt-BR: >-
+      Escalar a L1 significa aumentar o que a camada base do Ethereum consegue processar sozinha, em
+      vez de levar a atividade para rollups. Poder rodar um nó em hardware modesto é essencial para
+      a descentralização e, hoje, a camada base só consegue processar mais se for exigido mais desse
+      hardware.
+  - en: >-
+      No single party sets the gas limit. Each block’s limit must differ from the previous one by
+      less than 1/1024, so block producers move it step by step. Statelessness is the longer-term
+      idea: nodes would check blocks without storing all of Ethereum’s state, either every node
+      except block producers (“weak”) or every node (“strong”).
+    pt-BR: >-
+      Ninguém define o limite de gas sozinho. O limite de cada bloco precisa diferir do anterior em
+      menos de 1/1024, então os produtores de blocos o movem passo a passo. A ideia de prazo mais
+      longo são os nós sem estado (statelessness): eles verificariam blocos sem armazenar todo o
+      estado do Ethereum. Isso valeria para todos os nós, menos os produtores de blocos (a forma
+      “fraca”), ou para todos, sem exceção (a forma “forte”).
+  - en: Gas limit and block execution
+    pt-BR: Limite de gas e execução de blocos
+  - en: >-
+      A Nethermind client developer explains who really controls the gas limit, and why raising it
+      is a trade-off rather than a dial.
+    pt-BR: >-
+      Uma pessoa que desenvolve o cliente Nethermind explica quem realmente controla o limite de gas
+      e por que aumentá-lo envolve perdas e ganhos, em vez de ser só girar um botão.
+  - en: Validators vote, 1/1024 per block
+    pt-BR: Validadores votam, 1/1024 por bloco
+  - en: Builders have the final say
+    pt-BR: Os construtores têm a palavra final
+  - en: Recorded when the limit was 30 million.
+    pt-BR: Gravada quando o limite era de 30 milhões.
+  - en: 'From 30M to 300M: the engineering behind the gas limit leap'
+    pt-BR: 'De 30M a 300M: a engenharia por trás do salto no limite de gas'
+  - en: How the limit went from 30 to 36 to 60 million, and why some increases stalled.
+    pt-BR: >-
+      Como o limite passou de 30 para 36 e depois para 60 milhões, e por que alguns aumentos
+      emperraram.
+  - en: Past 39M, problems appear
+    pt-BR: Depois de 39M, surgem problemas
+  - en: A 60M client default
+    pt-BR: Um padrão de 60M nos clientes
+  - en: Headline changes for the next upgrade
+    pt-BR: Principais mudanças da próxima atualização
+  - en: >-
+      “Where we are today” means April 2026. Glamsterdam had still not reached mainnet on 21
+      December 2026.
+    pt-BR: >-
+      “Onde estamos hoje” se refere a abril de 2026. A Glamsterdam ainda não havia chegado à rede
+      principal em 21 de dezembro de 2026.
+  - en: Gigagas L1
+    pt-BR: L1 de gigagas
+  - en: >-
+      The most ambitious version of the plan: a base layer verified with zero-knowledge proofs that
+      processes a gigagas per second.
+    pt-BR: >-
+      A versão mais ambiciosa do plano: uma camada base verificada com provas de conhecimento zero
+      que processa um gigagas por segundo.
+  - en: The gigagas goal
+    pt-BR: A meta do gigagas
+  - en: Tripling capacity each year
+    pt-BR: Triplicar a capacidade a cada ano
+  - en: Real-time proving
+    pt-BR: Provas em tempo real
+  - en: A vision, not a schedule. The automatic growth proposal he cites at 2:00 has since stalled.
+    pt-BR: >-
+      Uma visão, não um cronograma. A proposta de crescimento automático que ele cita aos 2:00 parou
+      de avançar desde então.
+  - en: 'Completing the circle: from Verkle to binary trees'
+    pt-BR: 'Fechando o círculo: de Verkle às árvores binárias'
+  - en: >-
+      A Geth developer explains why the state-tree plan changed after years of Verkle work, the
+      background to statelessness.
+    pt-BR: >-
+      Quem desenvolve o Geth explica por que o plano para a árvore de estado mudou após anos de
+      trabalho com Verkle, o pano de fundo dos nós sem estado.
+  - en: Leaving Verkle
+    pt-BR: A saída da Verkle
+  - en: Why binary trees suit proofs
+    pt-BR: Por que árvores binárias favorecem provas
+  - en: Records a change of direction in mid-2025. The binary-tree proposals are still drafts.
+    pt-BR: >-
+      Registra uma mudança de rumo em meados de 2025. As propostas de árvore binária ainda são
+      rascunhos.
+  - en: >-
+      Fusaka caps a single transaction at 16,777,216 gas; clients are asked to default to a 60M
+      block limit
+    pt-BR: >-
+      A Fusaka limita cada transação a 16.777.216 unidades de gas; pede-se aos clientes que adotem
+      60M como limite padrão de bloco
+  - en: Glamsterdam forks the Sepolia test network
+    pt-BR: A Glamsterdam é ativada na rede de testes Sepolia
+  - en: Glamsterdam forks the Hoodi test network
+    pt-BR: A Glamsterdam é ativada na rede de testes Hoodi
+  - en: Date set for Glamsterdam on mainnet
+    pt-BR: Data marcada para a Glamsterdam na rede principal
+  - en: Next network upgrade
+    pt-BR: Próxima atualização da rede
+  - en: Scheduled
+    pt-BR: Programada
+  - en: >-
+      Brings enshrined proposer-builder separation (EIP-7732) and block-level access lists
+      (EIP-7928), which let clients check a block’s transactions in parallel.
+    pt-BR: >-
+      Traz a separação entre proponente e construtor incorporada ao protocolo (EIP-7732) e as listas
+      de acesso em nível de bloco (EIP-7928), que permitem aos clientes verificar as transações de
+      um bloco em paralelo.
+  - en: Published gas-limit schedule
+    pt-BR: Cronograma publicado para o limite de gas
+  - en: Last call
+    pt-BR: Última chamada
+  - en: >-
+      Lets consensus clients take their default gas limit from an optional schedule. Changes no
+      consensus rule.
+    pt-BR: >-
+      Permite que os clientes de consenso obtenham seu limite de gas padrão de um cronograma
+      opcional. Não muda nenhuma regra de consenso.
+  - en: Partitioned binary state tree
+    pt-BR: Árvore de estado binária particionada
+  - en: Draft
+    pt-BR: Rascunho
+  - en: The current state-tree proposal named by ethereum.org. Verkle trees (EIP-6800) have stalled.
+    pt-BR: >-
+      A proposta atual de árvore de estado indicada pelo ethereum.org. As árvores Verkle (EIP-6800)
+      pararam de avançar.
+  - en: Automatic exponential gas-limit growth
+    pt-BR: Crescimento exponencial automático do limite de gas
+  - en: Stagnant
+    pt-BR: Estagnada
+  - en: No longer moving.
+    pt-BR: Não avança mais.

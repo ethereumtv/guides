@@ -1,0 +1,201 @@
+# Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: post-quantum
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Post-quantum
+    hi: पोस्ट-क्वांटम
+  - en: How Ethereum is preparing for quantum computers
+    hi: Ethereum क्वांटम कंप्यूटर के लिए कैसे तैयार हो रहा है
+  - en: Is Ethereum Quantum Resistant? Ethereum's Post-Quantum Plan
+    hi: क्या Ethereum क्वांटम-प्रतिरोधी है? पोस्ट-क्वांटम योजना
+  - en: >-
+      What quantum computers could break in Ethereum, how accounts, validators and layer 2s will
+      move to hash-based cryptography, and dated talks on the plan.
+    hi: >-
+      क्वांटम कंप्यूटर Ethereum में क्या तोड़ सकते हैं, अकाउंट, वैलिडेटर और Layer 2 हैश पर आधारित
+      क्रिप्टोग्राफ़ी पर कैसे जाएँगे, और इस योजना पर तारीख वाली टॉक।
+  - en: >-
+      Ethereum uses cryptography to prove who owns what: your wallet signs each transaction with a
+      secret key, and validators sign their votes on new blocks the same way. A powerful enough
+      quantum computer could work out a secret key from public information and forge these
+      signatures. Today's quantum computers are far too small and make too many errors to do this,
+      and no one knows when a capable machine will exist.
+    hi: >-
+      कौन-सी चीज़ किसकी है, यह साबित करने के लिए Ethereum क्रिप्टोग्राफ़ी का इस्तेमाल करता है। आपका
+      वॉलेट हर ट्रांज़ैक्शन को एक सीक्रेट-की से साइन करता है, और वैलिडेटर नए ब्लॉक पर अपने वोट इसी
+      तरह साइन करते हैं। काफ़ी ताकतवर क्वांटम कंप्यूटर सार्वजनिक जानकारी से सीक्रेट-की निकालकर ऐसे
+      सिग्नेचर की जालसाज़ी कर सकता है। आज के क्वांटम कंप्यूटर इसके लिए बहुत छोटे हैं और बहुत ज़्यादा
+      गलतियाँ करते हैं, और कोई नहीं जानता कि इतनी काबिल मशीन कब बनेगी।
+  - en: >-
+      Only some of Ethereum's cryptography is at risk. The plan is to replace those parts with
+      methods based on hash functions, a kind of cryptography Ethereum already uses and that is
+      expected to stay secure against quantum computers with large enough parameters.
+    hi: >-
+      Ethereum की क्रिप्टोग्राफ़ी का सिर्फ़ कुछ हिस्सा खतरे में है। योजना यह है कि उन हिस्सों की जगह
+      हैश फ़ंक्शन पर आधारित तरीके लाए जाएँ। Ethereum इस तरह की क्रिप्टोग्राफ़ी पहले से इस्तेमाल करता
+      है, और उम्मीद है कि पैरामीटर पर्याप्त बड़े हों तो यह क्वांटम कंप्यूटर के सामने भी सुरक्षित
+      रहेगी।
+  - en: >-
+      The work covers three areas. Accounts: wallets will be able to add quantum-resistant signature
+      types and retire the original key, so you keep your account instead of moving every token. The
+      network: validators will move to quantum-resistant signatures, which are much larger, so
+      researchers are building a way to combine many of them into one small proof. Layer 2s: the KZG
+      commitments used to check their data will be replaced, and each network must also upgrade its
+      own bridges and admin keys.
+    hi: >-
+      काम तीन हिस्सों में बँटा है। अकाउंट: वॉलेट क्वांटम-प्रतिरोधी सिग्नेचर के नए प्रकार जोड़ सकेंगे
+      और पुरानी सीक्रेट-की को हटा सकेंगे, इसलिए हर टोकन को कहीं और भेजने के बजाय आपका अकाउंट वही
+      रहेगा। नेटवर्क: वैलिडेटर क्वांटम-प्रतिरोधी सिग्नेचर अपनाएँगे। ये कहीं ज़्यादा बड़े होते हैं,
+      इसलिए रिसर्चर ऐसा तरीका बना रहे हैं जिससे कई सिग्नेचर मिलकर एक छोटा प्रूफ़ बन जाएँ। Layer 2:
+      उनका डेटा जाँचने वाले KZG कमिटमेंट बदले जाएँगे, और हर नेटवर्क को अपने ब्रिज और एडमिन-की भी
+      अपग्रेड करनी होंगी।
+  - en: >-
+      Most holders don't need to do anything today. Never share your recovery phrase with anyone who
+      says they can make your wallet quantum-safe: that is a scam.
+    hi: >-
+      ज़्यादातर होल्डर को आज कुछ करने की ज़रूरत नहीं है। जो कोई कहे कि वह आपके वॉलेट को
+      क्वांटम-सुरक्षित बना सकता है, उसे अपना रिकवरी फ़्रेज़ कभी न दें: यह धोखाधड़ी है।
+  - en: Why the post-quantum move is speeding up
+    hi: पोस्ट-क्वांटम बदलाव की रफ़्तार क्यों बढ़ रही है
+  - en: >-
+      Two Ethereum Foundation researchers make the case for moving faster: the threat from quantum
+      computers and AI, the updated plan for all three layers, why hash functions are the
+      conservative choice, and what validators, developers and users should watch for.
+    hi: >-
+      Ethereum Foundation के दो रिसर्चर की दलील कि कदम तेज़ करने चाहिए: क्वांटम कंप्यूटर और AI का
+      खतरा, तीनों लेयर की अपडेट की गई योजना, हैश फ़ंक्शन सतर्क विकल्प क्यों हैं, और वैलिडेटर, डेवलपर
+      और यूज़र किन बातों पर नज़र रखें।
+  - en: How Q-day timelines are shifting
+    hi: Q-day के अनुमान कैसे बदल रहे हैं
+  - en: The faster plan for all three layers
+    hi: तीनों लेयर के लिए ज़्यादा तेज़ योजना
+  - en: Why hash-based cryptography
+    hi: हैश पर आधारित क्रिप्टोग्राफ़ी क्यों
+  - en: What it means for you
+    hi: आपके लिए इसका क्या मतलब है
+  - en: >-
+      Q-day dates in this talk are the speakers' own estimates, not consensus figures. Plans
+      described may have changed since this recording.
+    hi: >-
+      इस टॉक में Q-day की तारीखें वक्ताओं के अपने अनुमान हैं, आम सहमति वाले आँकड़े नहीं। हो सकता है
+      कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ बदल गई हों।
+  - en: What a quantum attacker could do at each layer
+    hi: क्वांटम हमलावर हर लेयर पर क्या कर सकता है
+  - en: >-
+      Goes layer by layer, from accounts to rollups, data availability and consensus, and shows
+      which cryptography a quantum computer could break and what an attacker could do with it.
+    hi: >-
+      अकाउंट से लेकर rollup, डेटा अवेलेबिलिटी और कंसेंसस तक, यह टॉक लेयर-दर-लेयर दिखाती है कि
+      क्वांटम कंप्यूटर कौन-सी क्रिप्टोग्राफ़ी तोड़ सकता है और हमलावर उससे क्या कर सकता है।
+  - en: Which cryptography is vulnerable
+    hi: कौन-सी क्रिप्टोग्राफ़ी टूट सकती है
+  - en: Accounts and the exposed public key
+    hi: अकाउंट और सामने आ चुकी पब्लिक-की
+  - en: Blob commitments and data availability
+    hi: ब्लॉब कमिटमेंट और डेटा अवेलेबिलिटी
+  - en: Attacks on consensus
+    hi: कंसेंसस पर हमले
+  - en: >-
+      The speaker introduces himself as chief research officer at Veridise. The attacks are
+      hypothetical scenarios, not events that have happened.
+    hi: >-
+      वक्ता ने अपना परिचय Veridise के चीफ़ रिसर्च ऑफ़िसर के रूप में दिया है। ये हमले काल्पनिक
+      स्थितियाँ हैं, हो चुकी घटनाएँ नहीं।
+  - en: The hash-based signatures planned for accounts
+    hi: अकाउंट के लिए हैश पर आधारित सिग्नेचर की योजना
+  - en: >-
+      A short explainer on leanSPHINCS: why Ethereum picked hash-based signatures from the two
+      families NIST standardized, how it was adapted for Ethereum, and how today's accounts could
+      switch to it.
+    hi: >-
+      leanSPHINCS पर एक छोटी टॉक: NIST ने जिन दो परिवारों को स्टैंडर्ड बनाया, उनमें से Ethereum ने
+      हैश पर आधारित सिग्नेचर क्यों चुने, उन्हें Ethereum के लिए कैसे ढाला गया, और आज के अकाउंट उन पर
+      कैसे जा सकते हैं।
+  - en: Two families of post-quantum signatures
+    hi: पोस्ट-क्वांटम सिग्नेचर के दो परिवार
+  - en: Adapting the standard for Ethereum
+    hi: स्टैंडर्ड को Ethereum के लिए ढालना
+  - en: Upgrading today's accounts
+    hi: आज के अकाउंट अपग्रेड करना
+  - en: >-
+      The speaker says he works at the Ethereum Foundation on the post-quantum transition for the
+      execution layer. Some parameters were still being chosen at the time.
+    hi: >-
+      वक्ता ने बताया है कि वे Ethereum Foundation में एक्ज़ीक्यूशन लेयर के पोस्ट-क्वांटम बदलाव पर
+      काम करते हैं। उस समय कुछ पैरामीटर चुने जाने बाकी थे।
+  - en: Moving validators to post-quantum signatures
+    hi: वैलिडेटर को पोस्ट-क्वांटम सिग्नेचर पर ले जाना
+  - en: >-
+      A researcher explains the options for the consensus layer, why much larger signatures force
+      changes to how validators vote, and the trade-offs for solo stakers and finality.
+    hi: >-
+      कंसेंसस लेयर के विकल्प, कहीं बड़े सिग्नेचर की वजह से वैलिडेटर के वोट देने का तरीका क्यों बदलना
+      पड़ता है, और सोलो स्टेकर और फ़ाइनैलिटी के लिए क्या समझौते हैं: एक रिसर्चर की ज़ुबानी।
+  - en: The candidate designs
+    hi: दौड़ में शामिल डिज़ाइन
+  - en: How PQ Orbit came about
+    hi: PQ Orbit कैसे बना
+  - en: Handling signatures 25 times larger
+    hi: 25 गुना बड़े सिग्नेचर संभालना
+  - en: Consolidating validators
+    hi: वैलिडेटर को मिलाकर संख्या घटाना
+  - en: >-
+      Barnabe Monnot introduces himself as an Ethereum researcher. The designs were still under
+      discussion, and he says no choice had been made.
+    hi: >-
+      Barnabe Monnot ने अपना परिचय Ethereum रिसर्चर के रूप में दिया है। डिज़ाइन पर तब चर्चा चल रही
+      थी, और उनके मुताबिक कोई विकल्प चुना नहीं गया था।
+  - en: What the move means for wallets and apps
+    hi: वॉलेट और ऐप के लिए इस बदलाव का मतलब
+  - en: >-
+      Core developers and wallet builders walk through how an existing account can be upgraded in
+      place, how large post-quantum signatures affect throughput, and which app patterns could
+      break.
+    hi: >-
+      कोर डेवलपर और वॉलेट बनाने वालों की चर्चा कि मौजूदा अकाउंट को उसी जगह कैसे अपग्रेड किया जा सकता
+      है, बड़े पोस्ट-क्वांटम सिग्नेचर से थ्रूपुट पर क्या असर पड़ता है, और ऐप के कौन-से पैटर्न टूट
+      सकते हैं।
+  - en: Upgrading an account in place
+    hi: अकाउंट बदले बिना उसे अपग्रेड करना
+  - en: The cost of large signatures
+    hi: बड़े सिग्नेचर की लागत
+  - en: Migrating smart accounts
+    hi: स्मार्ट अकाउंट को माइग्रेट करना
+  - en: Testing on the first Hegotá devnet
+    hi: Hegotá के पहले डेवनेट पर टेस्टिंग
+  - en: >-
+      A working call for developers, recorded while proposals were still being decided. Plans
+      described may have changed since this recording.
+    hi: >-
+      यह डेवलपर की कामकाजी कॉल है, जो तब रिकॉर्ड हुई जब प्रस्तावों पर फ़ैसले हो ही रहे थे। हो सकता
+      है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई योजनाएँ बदल गई हों।
+  - en: EIP-8141, frame transactions, is created
+    hi: EIP-8141, यानी फ़्रेम ट्रांज़ैक्शन, बनाया गया
+  - en: EIP-8483, post-quantum key registration for validators, is created
+    hi: EIP-8483, यानी वैलिडेटर के लिए पोस्ट-क्वांटम-की रजिस्ट्रेशन, बनाया गया
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    hi: क्वांटम-सुरक्षित अकाउंट का रास्ता खोलने वाला नेटवर्क अपग्रेड
+  - en: In development
+    hi: काम जारी
+  - en: >-
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
+    hi: >-
+      इसमें फ़्रेम ट्रांज़ैक्शन और पोस्ट-क्वांटम-की रजिस्ट्रेशन का आना शेड्यूल में है। मेननेट की कोई
+      तारीख पक्की नहीं हुई है।
+  - en: The network-wide target
+    hi: पूरे नेटवर्क का लक्ष्य
+  - en: Target
+    hi: लक्ष्य
+  - en: >-
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
+    hi: >-
+      दिसंबर 2026 की स्थिति के मुताबिक, Ethereum की पोस्ट-क्वांटम योजना में बेस लेयर को
+      पोस्ट-क्वांटम बनाने का लक्ष्य 2027 की पहली छमाही है। यह नेटवर्क का लक्ष्य है, वॉलेट यूज़र के
+      लिए आखिरी तारीख नहीं।
+  - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
+    hi: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter और अन्य
+  - en: Post-quantum base layer
+    hi: पोस्ट-क्वांटम बेस लेयर

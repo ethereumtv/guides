@@ -1,0 +1,207 @@
+# Translation of guides/mev.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: mev
+language: es
+reviewed: '2026-12-27'
+strings:
+  - en: MEV
+    es: MEV
+  - en: How MEV works on Ethereum
+    es: Cómo funciona el MEV en Ethereum
+  - en: What Is MEV? Searchers, Builders and PBS on Ethereum
+    es: 'Qué es el MEV: buscadores, constructores y PBS en Ethereum'
+  - en: >-
+      How maximal extractable value works on Ethereum: arbitrage, liquidations, sandwiches,
+      builders, relays and proposer-builder separation, with dated talks.
+    es: >-
+      Cómo funciona el valor máximo extraíble en Ethereum: arbitraje, liquidaciones, sándwiches,
+      constructores, retransmisores y PBS. Con charlas fechadas.
+  - en: >-
+      Maximal extractable value (MEV) is the value that can be taken from producing a block, on top
+      of the normal block reward and gas fees, by choosing which transactions go in, which stay out
+      and in what order. It was first called "miner extractable value", from the proof-of-work days;
+      since The Merge, validators hold that role.
+    es: >-
+      El valor máximo extraíble (MEV) es el valor que se puede obtener al producir un bloque, además
+      de la recompensa de bloque y las comisiones de gas habituales, eligiendo qué transacciones
+      entran, cuáles quedan fuera y en qué orden van. Al principio se llamó «valor extraíble por los
+      mineros», por la época de la prueba de trabajo; desde The Merge, ese papel corresponde a los
+      validadores.
+  - en: >-
+      In practice much of it is captured by independent "searchers" who run bots to spot
+      opportunities. Validators still get a share, because searchers pay high gas fees to get their
+      transactions included.
+    es: >-
+      En la práctica, buena parte la capturan «buscadores» (searchers) independientes, que usan bots
+      para detectar oportunidades. Los validadores también reciben una parte, porque los buscadores
+      pagan comisiones de gas altas para que se incluyan sus transacciones.
+  - en: >-
+      The best-known kinds are arbitrage between decentralized exchanges, liquidations on lending
+      protocols and sandwich trades, where a searcher buys just before a large trade and sells just
+      after it. Some MEV helps: arbitrage keeps prices correct and quick liquidations keep lenders
+      whole. Some hurts: people who get sandwiched get a worse price, and if a block holds far more
+      MEV than the block reward, validators may be tempted to reorganize the chain to take it.
+    es: >-
+      Las formas más conocidas son el arbitraje entre exchanges descentralizados, las liquidaciones
+      en protocolos de préstamos y las operaciones sándwich, en las que un buscador compra justo
+      antes de una operación grande y vende justo después. Parte del MEV ayuda: el arbitraje
+      mantiene correctos los precios y las liquidaciones rápidas permiten que los prestamistas
+      recuperen su dinero. Otra parte perjudica: quien queda atrapado en un sándwich obtiene un
+      precio peor y, si un bloque contiene mucho más MEV que la recompensa de bloque, los
+      validadores pueden verse tentados a reorganizar la cadena para quedárselo.
+  - en: >-
+      Proposer-builder separation splits the job: specialized builders put blocks together and bid
+      for them to be included, and the proposer picks the highest bid. Today this runs outside the
+      protocol through MEV-Boost, with relays in the middle that check builders' blocks and show the
+      proposer only the header until it has signed.
+    es: >-
+      La separación entre proponente y constructor (PBS) divide el trabajo: constructores
+      especializados ensamblan los bloques y pujan para que se incluyan, y el proponente elige la
+      puja más alta. Hoy esto funciona fuera del protocolo mediante MEV-Boost, con retransmisores
+      (relays) intermedios que comprueban los bloques de los constructores y solo muestran al
+      proponente la cabecera hasta que este la ha firmado.
+  - en: >-
+      EIP-7732, enshrined proposer-builder separation (ePBS), moves this into the protocol. Builders
+      become staked participants with their own registry, the block carries a builder's signed
+      commitment to reveal its payload later, and the trusted middleman is no longer needed.
+    es: >-
+      EIP-7732, la separación entre proponente y constructor integrada en el protocolo (ePBS),
+      traslada todo esto al propio protocolo. Los constructores pasan a ser participantes con ETH en
+      staking y un registro propio, el bloque lleva el compromiso firmado de un constructor de
+      revelar más tarde su contenido (payload), y el intermediario de confianza deja de ser
+      necesario.
+  - en: Where MEV comes from and how it might be fixed
+    es: De dónde viene el MEV y cómo se podría arreglar
+  - en: >-
+      Traces MEV back to the proposer's monopoly on including and ordering transactions, then sorts
+      the proposed fixes into two camps: sell that monopoly, or break it up with several proposers.
+    es: >-
+      Sitúa el origen del MEV en el monopolio del proponente sobre la inclusión y el orden de las
+      transacciones, y después divide las soluciones propuestas en dos grupos: vender ese monopolio
+      o romperlo con varios proponentes.
+  - en: Where the value ends up
+    es: Adónde va a parar el valor
+  - en: MEV comes from a monopoly on ordering
+    es: El MEV nace de un monopolio sobre el orden
+  - en: Selling the monopoly to builders
+    es: Vender el monopolio a los constructores
+  - en: Breaking it up with more proposers
+    es: Romperlo con más proponentes
+  - en: >-
+      The speaker introduces himself as a researcher and investor at Blockchain Capital. A research
+      overview: several of the designs were open proposals at the time.
+    es: >-
+      El ponente se presenta como investigador e inversor en Blockchain Capital. Es un panorama de
+      la investigación: varios de los diseños eran entonces propuestas abiertas.
+  - en: Who wins the block building auctions, and why
+    es: Quién gana las subastas de construcción de bloques y por qué
+  - en: >-
+      Data on the builder market: how a few builders came to build most blocks, why exclusive order
+      flow decides who wins, and how transactions drifted away from the public mempool.
+    es: >-
+      Datos sobre el mercado de constructores: cómo unos pocos llegaron a construir la mayoría de
+      los bloques, por qué el flujo de órdenes exclusivo decide quién gana y cómo las transacciones
+      se fueron alejando de la mempool pública.
+  - en: How builders win market share
+    es: Cómo ganan cuota los constructores
+  - en: Exclusive order flow
+    es: Flujo de órdenes exclusivo
+  - en: Latency and bid cancellations
+    es: Latencia y cancelación de pujas
+  - en: The move to private order flow
+    es: El paso al flujo de órdenes privado
+  - en: >-
+      The speakers say they work at Flashbots, which runs a relay and builds block building
+      software. Market figures are as of recording.
+    es: >-
+      Quienes dan la charla dicen que trabajan en Flashbots, que opera un retransmisor y desarrolla
+      software para construir bloques. Las cifras de mercado son del momento de la grabación.
+  - en: What if a MEV-Boost relay turned malicious
+    es: ¿Y si un retransmisor de MEV-Boost se volviera malicioso?
+  - en: >-
+      A relay operator explains how much validators trust relays, reviews past relay incidents, and
+      walks through what a compromised relay could do and what limits the damage.
+    es: >-
+      El operador de un retransmisor explica cuánto confían los validadores en estos intermediarios,
+      repasa incidentes pasados y recorre lo que podría hacer un retransmisor comprometido y lo que
+      limita el daño.
+  - en: How many blocks go through relays
+    es: Cuántos bloques pasan por retransmisores
+  - en: Past relay incidents
+    es: Incidentes previos en retransmisores
+  - en: Fake bids and withheld blocks
+    es: Pujas falsas y bloques retenidos
+  - en: Ways to limit the damage
+    es: Formas de limitar el daño
+  - en: >-
+      The speaker works on the Aestus relay. He presents the attack timeline as a hypothetical
+      thought experiment, not a prediction.
+    es: >-
+      El ponente trabaja en el retransmisor Aestus. Presenta la cronología del ataque como un
+      experimento mental hipotético, no como una predicción.
+  - en: From MEV-Boost to ePBS
+    es: De MEV-Boost a ePBS
+  - en: >-
+      A Prysm core developer explains what EIP-7732 changes: the block and its payload travel
+      separately, builders can bid peer to peer or through a staked relay, and payment to the
+      proposer no longer depends on trust.
+    es: >-
+      Un desarrollador principal de Prysm explica qué cambia con EIP-7732: el bloque y su contenido
+      viajan por separado, los constructores pueden pujar entre pares o mediante un retransmisor con
+      ETH en staking, y el pago al proponente ya no depende de la confianza.
+  - en: What ePBS changes
+    es: Qué cambia con ePBS
+  - en: How the MEV-Boost auction works today
+    es: Cómo funciona hoy la subasta de MEV-Boost
+  - en: Two markets for bids
+    es: Dos mercados para las pujas
+  - en: Trustless payment
+    es: Pago sin necesidad de confianza
+  - en: The scaling benefit
+    es: La ventaja para escalar
+  - en: >-
+      The speaker introduces himself as a core developer at Offchain Labs working on the Prysm
+      client. Recorded while Glamsterdam was still in development.
+    es: >-
+      El ponente se presenta como desarrollador principal en Offchain Labs, donde trabaja en el
+      cliente Prysm. Grabada cuando Glamsterdam aún estaba en desarrollo.
+  - en: The case for FOCIL, forced inclusion lists
+    es: A favor de FOCIL, las listas de inclusión forzosa
+  - en: >-
+      Starts from personal experience of internet censorship, shows how concentrated block building
+      affected censorship on Ethereum in 2022, and explains how FOCIL lets a committee of validators
+      force transactions in.
+    es: >-
+      Parte de una experiencia personal de censura en internet, muestra cómo la concentración en la
+      construcción de bloques influyó en la censura en Ethereum en 2022 y explica cómo FOCIL permite
+      que un comité de validadores obligue a incluir transacciones.
+  - en: Censored blocks after the 2022 sanctions
+    es: Bloques censurados tras las sanciones de 2022
+  - en: How the builder ecosystem is shaped
+    es: Cómo es el ecosistema de constructores
+  - en: How FOCIL works
+    es: Cómo funciona FOCIL
+  - en: Where the proposal stands
+    es: En qué punto está la propuesta
+  - en: >-
+      An advocate's case for one proposal (EIP-7805). At the time, the speaker said it was planned
+      for the upgrade after Glamsterdam. Plans described may have changed since this recording.
+    es: >-
+      Es la defensa de una propuesta concreta (EIP-7805). En ese momento se dijo en la charla que
+      estaba prevista para la actualización posterior a Glamsterdam. Los planes descritos pueden
+      haber cambiado desde esta grabación.
+  - en: EIP-7732, enshrined proposer-builder separation, is created
+    es: Se crea EIP-7732, la separación proponente-constructor integrada en el protocolo
+  - en: Glamsterdam, which includes ePBS, forks the Sepolia test network
+    es: Glamsterdam, que incluye ePBS, se activa en la red de pruebas Sepolia
+  - en: Glamsterdam forks the Hoodi test network
+    es: Glamsterdam se activa en la red de pruebas Hoodi
+  - en: Proposer-builder separation in the protocol
+    es: Separación entre proponente y constructor en el protocolo
+  - en: Scheduled
+    es: Programada
+  - en: >-
+      Part of the Glamsterdam upgrade, which the consensus specifications set for 26 January 2027 on
+      mainnet.
+    es: >-
+      Parte de la actualización Glamsterdam, fijada por las especificaciones de consenso para el 26
+      de enero de 2027 en la red principal.

@@ -1,0 +1,133 @@
+# Translation of guides/lending.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: lending
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Lending & Borrowing
+    ar: الإقراض والاقتراض
+  - en: How lending and borrowing work in DeFi
+    ar: كيف يعمل الإقراض والاقتراض في التمويل اللامركزي
+  - en: 'DeFi Lending: Collateral, Liquidations and Flash Loans'
+    ar: 'الإقراض في DeFi: الضمانات والتصفية والقروض الخاطفة'
+  - en: >-
+      How lending and borrowing work on Ethereum: pools, collateral, liquidations, flash loans and
+      how lenders earn interest, with dated talks on lending design.
+    ar: >-
+      كيف يعمل الإقراض والاقتراض على إيثيريوم: المجمعات والضمانات والتصفية والقروض الخاطفة، وكيف
+      يكسب المقرضون الفائدة، مع محاضرات مؤرّخة عن تصميم الإقراض.
+  - en: >-
+      Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
+      specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
+    ar: >-
+      يأتي الإقراض اللامركزي في شكلين رئيسيين: من نظير إلى نظير، حيث يقترض المقترض من مقرض بعينه،
+      وعبر المجمعات، حيث يضع المقرضون أموالهم في مجمع يسحب منه المقترضون. ولا يحتاج أي من الطرفين
+      إلى الكشف عن هويته. بل يقدّم المقترض ضمانًا (collateral) يحصل عليه المقرض تلقائيًا إذا لم
+      يُسدَّد القرض، فلا حاجة إلى فحص الجدارة الائتمانية.
+  - en: >-
+      Lenders can earn interest. In ethereum.org's example, lending Dai to Aave gets you aDai, a
+      token that represents what you lent, and its balance grows with the interest rate.
+    ar: >-
+      يمكن للمقرضين كسب الفائدة. ففي مثال موقع ethereum.org، يمنحك إقراض Dai عبر Aave رمز aDai الذي
+      يمثل ما أقرضته، وينمو رصيده وفق سعر الفائدة.
+  - en: >-
+      Borrowers can take out up to a share of the value of the collateral they deposited, and the
+      protocol sets that share. If prices move and the debt grows too large compared with the
+      collateral, the protocol usually lets anyone liquidate the collateral to repay the lenders.
+      The borrower usually pays a liquidation fee, part of which goes to the liquidator, so
+      searchers race to be first.
+    ar: >-
+      يمكن للمقترضين الحصول على ما يصل إلى نسبة من قيمة الضمان الذي أودعوه، والبروتوكول هو من يحدد
+      هذه النسبة. وإذا تحركت الأسعار وكبر الدين أكثر من اللازم مقارنة بالضمان، يسمح البروتوكول عادةً
+      لأي شخص بتصفية الضمان لسداد أموال المقرضين. ويدفع المقترض عادةً رسوم تصفية يذهب جزء منها إلى
+      من نفّذ التصفية، ولذلك يتسابق الباحثون عن الفرص (searchers) ليكونوا أول الواصلين.
+  - en: >-
+      Flash loans are a more experimental kind of loan that needs no collateral: the money is
+      borrowed and repaid within the same transaction, and if it cannot be repaid, the whole
+      transaction is reversed as if nothing happened.
+    ar: >-
+      القروض الخاطفة (flash loans) نوع من القروض أقرب إلى التجريب، ولا يحتاج إلى ضمان: يُقترض المال
+      ويُسدَّد داخل المعاملة نفسها، وإذا تعذر سداده أُلغيت المعاملة كلها وكأن شيئًا لم يكن.
+  - en: A deep dive into DeFi liquidations
+    ar: نظرة معمّقة إلى التصفية في التمويل اللامركزي
+  - en: >-
+      A security researcher compares how lending protocols handle liquidations, from partial
+      liquidations to soft liquidations and tick-based designs, and why bad debt builds up in a
+      crash.
+    ar: >-
+      باحث أمني يقارن بين طرق بروتوكولات الإقراض في التعامل مع التصفية، من التصفية الجزئية إلى
+      التصفية اللينة والتصاميم القائمة على درجات السعر (ticks)، ولماذا تتراكم الديون المعدومة عند
+      الانهيار.
+  - en: How bad debt builds up in a crash
+    ar: كيف تتراكم الديون المعدومة عند الانهيار
+  - en: 'Aave: partial liquidations and choosing what to repay'
+    ar: 'بروتوكول Aave: التصفية الجزئية واختيار ما يُسدَّد'
+  - en: Soft liquidations in bands
+    ar: التصفية اللينة ضمن نطاقات
+  - en: >-
+      A short overview by a senior auditor at MixBytes, a smart contract audit firm. Protocol
+      details are as of recording.
+    ar: >-
+      عرض قصير يقدّمه مدقق عقود أول في MixBytes، وهي شركة لتدقيق العقود الذكية. وتفاصيل البروتوكولات
+      كما كانت وقت التسجيل.
+  - en: How soft liquidation works in Curve lending
+    ar: كيف تعمل التصفية اللينة في الإقراض على Curve
+  - en: >-
+      Walks through a lending design that sells collateral gradually as the price falls and buys it
+      back as it recovers, instead of liquidating all at once. It also shows what this can cost the
+      borrower.
+    ar: >-
+      تشرح تصميمًا للإقراض يبيع الضمان تدريجيًا مع هبوط السعر ثم يعيد شراءه مع تعافيه، بدلًا من
+      تصفيته دفعة واحدة. وتبيّن أيضًا ما قد يكلّفه ذلك للمقترض.
+  - en: Where the idea came from
+    ar: من أين جاءت الفكرة
+  - en: Selling and buying back as the price moves
+    ar: البيع وإعادة الشراء مع حركة السعر
+  - en: When a hard liquidation still happens
+    ar: متى تقع التصفية الصلبة رغم ذلك
+  - en: >-
+      The speaker is a Curve contributor who says they have also provided liquidity to Curve and
+      received its airdrop, so this is one protocol's design explained from the inside.
+    ar: >-
+      المحاضرة من تقديم عضو مساهم في Curve، مع الإفصاح عن توفير السيولة لها وتلقي إنزالها الجوي،
+      فهذا شرح من الداخل لتصميم بروتوكول واحد.
+  - en: Pooled, isolated and aggregated lending
+    ar: الإقراض المجمّع والمعزول والموحَّد
+  - en: >-
+      Compares big shared lending pools with separate pools and with minimal single-pair markets,
+      and explains vaults that build on those markets for lenders.
+    ar: >-
+      تقارن بين مجمعات الإقراض المشتركة الكبيرة والمجمعات المنفصلة والأسواق المبسّطة ذات الزوج
+      الواحد، وتشرح الخزائن التي تُبنى للمقرضين فوق هذه الأسواق.
+  - en: What shared pools do well
+    ar: ما الذي تجيده المجمعات المشتركة
+  - en: Single-pair markets as building blocks
+    ar: أسواق الزوج الواحد لبنات للبناء
+  - en: Vaults for lenders
+    ar: خزائن للمقرضين
+  - en: The speaker is CEO of Morpho Labs, which builds Morpho, so this is the case for its design.
+    ar: >-
+      يقدّم المحاضرة من يشغل منصب الرئيس التنفيذي في Morpho Labs التي تطوّر Morpho، فهي دفاع عن
+      تصميمه.
+  - en: Aave V4 and its hub-and-spoke design
+    ar: الإصدار Aave V4 وتصميم المحور والأذرع
+  - en: >-
+      Aave Labs' senior VP of engineering explains V4's design, with one liquidity hub serving
+      several spokes and Dutch auction liquidations, and sets out a possible spoke for assets held
+      with custodians.
+    ar: >-
+      نائب الرئيس الأول للهندسة في Aave Labs يشرح تصميم V4، بمحور سيولة واحد يخدم عدة أذرع وتصفية
+      بالمزاد الهولندي، ويعرض ذراعًا محتملة للأصول المودعة لدى جهات الحفظ.
+  - en: One hub, many spokes
+    ar: محور واحد وأذرع كثيرة
+  - en: Liquidations by Dutch auction
+    ar: التصفية بالمزاد الهولندي
+  - en: A proposed spoke for custodied assets
+    ar: ذراع مقترحة للأصول المودعة لدى جهات الحفظ
+  - en: >-
+      The speaker works at Aave Labs, which builds it. V4 had just been released; the custodian and
+      fixed-rate spokes were still plans. Plans described may have changed since this recording.
+    ar: >-
+      المحاضرة من تقديم عضو في فريق Aave Labs التي تطوّره. وكان V4 قد صدر لتوّه، بينما كانت ذراعا
+      جهات الحفظ والفائدة الثابتة لا تزالان خططًا. ربما تغيّرت الخطط المذكورة منذ هذا التسجيل.

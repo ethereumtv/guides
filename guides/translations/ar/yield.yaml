@@ -1,0 +1,92 @@
+# Translation of guides/yield.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: yield
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Yield & Vaults
+    ar: العائد والخزائن
+  - en: Where onchain yield comes from
+    ar: من أين يأتي العائد على السلسلة
+  - en: 'Where DeFi Yield Comes From: Staking, Lending and Fees'
+    ar: 'مصادر العائد في DeFi: التخزين (staking) والإقراض والرسوم'
+  - en: >-
+      Where onchain yield comes from on Ethereum: staking rewards, lending interest, trading fees,
+      vaults and tokenized assets, with dated talks to watch.
+    ar: >-
+      من أين يأتي العائد على السلسلة في إيثيريوم: مكافآت التخزين (staking) وفوائد الإقراض ورسوم
+      التداول والخزائن والأصول المرمّزة، مع محاضرات مؤرّخة للمشاهدة.
+  - en: >-
+      Yield on Ethereum comes from a few different places. Home stakers receive rewards directly
+      from the protocol for keeping their validator working and online. Staking pools distribute
+      rewards to contributors minus a fee, and many give depositors a liquid staking token that
+      represents a claim on staked ETH and the rewards it earns.
+    ar: >-
+      يأتي العائد على إيثيريوم من عدة مصادر مختلفة. فمن يمارسون التخزين (staking) من المنزل يتلقون
+      مكافآت مباشرة من البروتوكول مقابل إبقاء المدقق الخاص بهم عاملًا ومتصلًا بالشبكة. وتوزّع مجمعات
+      التخزين المكافآت على المساهمين بعد خصم رسوم، ويمنح كثير منها المودعين رمز تخزين سائل (liquid
+      staking token) يمثل حقًا في ETH المخزّن وما يدرّه من مكافآت.
+  - en: >-
+      Lenders can earn interest on the crypto they lend. On the Uniswap exchange, swap fees accrue
+      to liquidity providers, and a protocol fee may also apply when governance enables it. ERC-4626
+      is a standard interface for tokenized vaults, whose shares represent a single underlying
+      token.
+    ar: >-
+      يمكن للمقرضين كسب فائدة على العملات المشفرة التي يقرضونها. وعلى منصة Uniswap تذهب رسوم
+      المبادلة إلى مزوّدي السيولة، وقد تُطبَّق أيضًا رسوم للبروتوكول حين تفعّلها الحوكمة. أما
+      ERC-4626 فهو واجهة موحدة للخزائن المرمّزة التي تمثل حصصها رمزًا أساسيًا واحدًا.
+  - en: >-
+      Some projects also bring traditional financial instruments, such as stocks and bonds, onto the
+      blockchain.
+    ar: تنقل بعض المشاريع أيضًا أدوات مالية تقليدية، مثل الأسهم والسندات، إلى سلسلة الكتل.
+  - en: The rise of yield-bearing stablecoins
+    ar: صعود العملات المستقرة المدرّة للعائد
+  - en: >-
+      Argues that yield has become a baseline expectation for stablecoins, links this to US Treasury
+      rates, and says a higher yield usually reflects more risk.
+    ar: >-
+      ترى المحاضرة أن العائد أصبح توقعًا أساسيًا من العملات المستقرة، وتربط ذلك بعوائد سندات الخزانة
+      الأمريكية، وتقول إن العائد الأعلى يعكس عادةً مخاطر أكبر.
+  - en: Stablecoins that pay yield
+    ar: عملات مستقرة تدفع عائدًا
+  - en: When Treasury rates were near zero
+    ar: حين كانت عوائد سندات الخزانة قريبة من الصفر
+  - en: Yield as a measure of risk
+    ar: العائد مقياسًا للمخاطر
+  - en: The speaker represents Curve, which sponsored the event. Rates mentioned are as of recording.
+    ar: تُقدَّم المحاضرة باسم Curve، التي رعت الفعالية. والمعدلات المذكورة كما كانت وقت التسجيل.
+  - en: New sources of stablecoin yield, and their risks
+    ar: مصادر جديدة لعائد العملات المستقرة ومخاطرها
+  - en: >-
+      A risk analyst looks at yield that comes from outside the chain, how to check the assets
+      behind it, and who loses if it goes wrong.
+    ar: >-
+      محلل مخاطر يتناول العائد الذي يأتي من خارج السلسلة، وكيف يمكن التحقق من الأصول التي يستند
+      إليها، ومن يخسر إذا ساءت الأمور.
+  - en: Newer yield sources and added risk
+    ar: مصادر عائد أحدث ومخاطر إضافية
+  - en: Ways to check offchain assets
+    ar: طرق للتحقق من الأصول خارج السلسلة
+  - en: Who takes the loss
+    ar: من يتحمل الخسارة
+  - en: >-
+      The speaker works at Block Analytica, which says it is the risk team for Sky Protocol, an
+      issuer of a yield-bearing stablecoin. Examples are as of recording.
+    ar: >-
+      المحاضرة من تقديم عضو في فريق Block Analytica، التي تقول إنها فريق المخاطر لدى Sky Protocol،
+      وهي جهة تصدر عملة مستقرة مدرّة للعائد. والأمثلة كما كانت وقت التسجيل.
+  - en: Staking yield in DeFi, from stETH to vaults
+    ar: عائد التخزين في التمويل اللامركزي، من stETH إلى الخزائن
+  - en: >-
+      How Lido grew, how much stETH is used across DeFi, and why Lido added vaults for tailored
+      staking.
+    ar: >-
+      كيف نمت Lido، وما حجم استخدام stETH في التمويل اللامركزي، ولماذا أضافت Lido خزائن للتخزين
+      (staking) المخصّص.
+  - en: How Lido started
+    ar: كيف بدأت Lido
+  - en: stETH across DeFi
+    ar: انتشار stETH في DeFi
+  - en: Why staking vaults
+    ar: لماذا خزائن التخزين
+  - en: Presented by Lido, so this is the case for its products. Figures are as of recording.
+    ar: المحاضرة من تقديم Lido، فهي دفاع عن منتجاتها. والأرقام كما كانت وقت التسجيل.

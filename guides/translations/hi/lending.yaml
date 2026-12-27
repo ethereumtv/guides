@@ -1,0 +1,140 @@
+# Translation of guides/lending.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: lending
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Lending & Borrowing
+    hi: लेंडिंग और बॉरोइंग
+  - en: How lending and borrowing work in DeFi
+    hi: DeFi में कर्ज़ देना और लेना कैसे काम करता है
+  - en: 'DeFi Lending: Collateral, Liquidations and Flash Loans'
+    hi: 'DeFi लेंडिंग: कोलैटरल, लिक्विडेशन और फ़्लैश लोन'
+  - en: >-
+      How lending and borrowing work on Ethereum: pools, collateral, liquidations, flash loans and
+      how lenders earn interest, with dated talks on lending design.
+    hi: >-
+      Ethereum पर कर्ज़ लेना-देना कैसे काम करता है: पूल, कोलैटरल, लिक्विडेशन, फ़्लैश लोन, कर्ज़ देने
+      वालों का ब्याज, और लेंडिंग डिज़ाइन पर तारीख वाली टॉक।
+  - en: >-
+      Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
+      specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
+    hi: >-
+      विकेंद्रीकृत लेंडिंग मुख्य रूप से दो तरह की होती है। पीयर-टू-पीयर में कर्ज़ लेने वाला किसी एक
+      तय कर्ज़ देने वाले से कर्ज़ लेता है। पूल वाली लेंडिंग में कर्ज़ देने वाले अपना पैसा एक पूल में
+      डालते हैं और कर्ज़ लेने वाले उसी पूल से लेते हैं। किसी भी पक्ष को अपनी पहचान नहीं बतानी पड़ती।
+      इसके बदले कर्ज़ लेने वाला कोलैटरल, यानी गिरवी, रखता है। कर्ज़ न चुकाने पर वह अपने-आप कर्ज़
+      देने वाले को मिल जाता है, इसलिए क्रेडिट जाँच की ज़रूरत नहीं पड़ती।
+  - en: >-
+      Lenders can earn interest. In ethereum.org's example, lending Dai to Aave gets you aDai, a
+      token that represents what you lent, and its balance grows with the interest rate.
+    hi: >-
+      कर्ज़ देने वाले ब्याज कमा सकते हैं। ethereum.org के उदाहरण में, Aave को Dai उधार देने पर आपको
+      aDai मिलता है। यह टोकन आपके दिए हुए कर्ज़ को दर्शाता है, और इसका बैलेंस ब्याज दर के हिसाब से
+      बढ़ता जाता है।
+  - en: >-
+      Borrowers can take out up to a share of the value of the collateral they deposited, and the
+      protocol sets that share. If prices move and the debt grows too large compared with the
+      collateral, the protocol usually lets anyone liquidate the collateral to repay the lenders.
+      The borrower usually pays a liquidation fee, part of which goes to the liquidator, so
+      searchers race to be first.
+    hi: >-
+      कर्ज़ लेने वाले अपने जमा किए कोलैटरल की कीमत के एक तय हिस्से तक ही कर्ज़ ले सकते हैं, और यह
+      हिस्सा प्रोटोकॉल तय करता है। अगर कीमतें बदलने से कर्ज़ कोलैटरल के मुकाबले बहुत बड़ा हो जाए, तो
+      प्रोटोकॉल आम तौर पर किसी को भी कोलैटरल का लिक्विडेशन करने देता है, यानी उससे कर्ज़ देने वालों
+      का पैसा चुकाने देता है। कर्ज़ लेने वाले को आम तौर पर लिक्विडेशन फ़ीस देनी पड़ती है। इसका एक
+      हिस्सा लिक्विडेशन करने वाले को मिलता है, इसलिए सर्चर में सबसे पहले पहुँचने की होड़ रहती है।
+  - en: >-
+      Flash loans are a more experimental kind of loan that needs no collateral: the money is
+      borrowed and repaid within the same transaction, and if it cannot be repaid, the whole
+      transaction is reversed as if nothing happened.
+    hi: >-
+      फ़्लैश लोन कर्ज़ का ज़्यादा प्रयोगात्मक रूप है, जिसमें कोलैटरल नहीं चाहिए। पैसा एक ही
+      ट्रांज़ैक्शन में उधार लिया और लौटाया जाता है। अगर वह लौटाया न जा सके, तो पूरा ट्रांज़ैक्शन पलट
+      जाता है, मानो कुछ हुआ ही न हो।
+  - en: A deep dive into DeFi liquidations
+    hi: DeFi लिक्विडेशन की गहराई से पड़ताल
+  - en: >-
+      A security researcher compares how lending protocols handle liquidations, from partial
+      liquidations to soft liquidations and tick-based designs, and why bad debt builds up in a
+      crash.
+    hi: >-
+      लेंडिंग प्रोटोकॉल लिक्विडेशन कैसे संभालते हैं, इस पर एक सिक्योरिटी रिसर्चर की तुलना: आंशिक और
+      सॉफ़्ट लिक्विडेशन से लेकर टिक पर आधारित डिज़ाइन तक, और यह भी कि बाज़ार ढहने पर डूबा कर्ज़
+      क्यों बढ़ता है।
+  - en: How bad debt builds up in a crash
+    hi: बाज़ार ढहने पर डूबा कर्ज़ कैसे बढ़ता है
+  - en: 'Aave: partial liquidations and choosing what to repay'
+    hi: 'Aave: आंशिक लिक्विडेशन और क्या चुकाना है, यह चुनना'
+  - en: Soft liquidations in bands
+    hi: बैंड में बँटा सॉफ़्ट लिक्विडेशन
+  - en: >-
+      A short overview by a senior auditor at MixBytes, a smart contract audit firm. Protocol
+      details are as of recording.
+    hi: >-
+      MixBytes नाम की smart contract ऑडिट फ़र्म के एक सीनियर ऑडिटर का छोटा परिचय। प्रोटोकॉल की
+      जानकारी रिकॉर्डिंग के समय की है।
+  - en: How soft liquidation works in Curve lending
+    hi: Curve लेंडिंग में सॉफ़्ट लिक्विडेशन कैसे काम करता है
+  - en: >-
+      Walks through a lending design that sells collateral gradually as the price falls and buys it
+      back as it recovers, instead of liquidating all at once. It also shows what this can cost the
+      borrower.
+    hi: >-
+      लेंडिंग का ऐसा डिज़ाइन जो सारा कोलैटरल एक साथ नहीं बेचता, बल्कि कीमत गिरने पर धीरे-धीरे बेचता
+      है और संभलने पर वापस खरीदता है। टॉक यह भी दिखाती है कि इसमें कर्ज़ लेने वाले को क्या नुकसान हो
+      सकता है।
+  - en: Where the idea came from
+    hi: यह विचार कहाँ से आया
+  - en: Selling and buying back as the price moves
+    hi: कीमत के साथ बेचना और वापस खरीदना
+  - en: When a hard liquidation still happens
+    hi: हार्ड लिक्विडेशन फिर भी कब होता है
+  - en: >-
+      The speaker is a Curve contributor who says they have also provided liquidity to Curve and
+      received its airdrop, so this is one protocol's design explained from the inside.
+    hi: >-
+      वक्ता Curve में योगदान देते हैं और उनके मुताबिक उन्होंने Curve को लिक्विडिटी भी दी है और उसका
+      एयरड्रॉप भी पाया है। यानी यह एक प्रोटोकॉल का डिज़ाइन है, भीतर के नज़रिए से।
+  - en: Pooled, isolated and aggregated lending
+    hi: साझा, अलग-थलग और एग्रीगेटेड लेंडिंग
+  - en: >-
+      Compares big shared lending pools with separate pools and with minimal single-pair markets,
+      and explains vaults that build on those markets for lenders.
+    hi: >-
+      बड़े साझा लेंडिंग पूल की तुलना अलग-अलग पूल और सिर्फ़ एक जोड़ी वाले सादे बाज़ारों से। साथ में,
+      इन बाज़ारों पर कर्ज़ देने वालों के लिए बने वॉल्ट की जानकारी।
+  - en: What shared pools do well
+    hi: साझा पूल किस काम में अच्छे हैं
+  - en: Single-pair markets as building blocks
+    hi: एक जोड़ी वाले बाज़ार, बुनियादी ईंटों की तरह
+  - en: Vaults for lenders
+    hi: कर्ज़ देने वालों के वॉल्ट
+  - en: The speaker is CEO of Morpho Labs, which builds Morpho, so this is the case for its design.
+    hi: >-
+      वक्ता Morpho बनाने वाली कंपनी Morpho Labs के CEO हैं, इसलिए यह उसी के डिज़ाइन के पक्ष में दलील
+      है।
+  - en: Aave V4 and its hub-and-spoke design
+    hi: Aave V4 और उसका हब-एंड-स्पोक डिज़ाइन
+  - en: >-
+      Aave Labs' senior VP of engineering explains V4's design, with one liquidity hub serving
+      several spokes and Dutch auction liquidations, and sets out a possible spoke for assets held
+      with custodians.
+    hi: >-
+      Aave Labs के इंजीनियरिंग के सीनियर वाइस प्रेसिडेंट ने V4 का डिज़ाइन समझाया है: कई स्पोक को
+      सेवा देता एक लिक्विडिटी हब और डच नीलामी से लिक्विडेशन। साथ ही, कस्टोडियन के पास रखे एसेट के
+      लिए एक संभावित स्पोक का खाका।
+  - en: One hub, many spokes
+    hi: एक हब, कई स्पोक
+  - en: Liquidations by Dutch auction
+    hi: डच नीलामी से लिक्विडेशन
+  - en: A proposed spoke for custodied assets
+    hi: कस्टडी में रखे एसेट के लिए प्रस्तावित स्पोक
+  - en: >-
+      The speaker works at Aave Labs, which builds it. V4 had just been released; the custodian and
+      fixed-rate spokes were still plans. Plans described may have changed since this recording.
+    hi: >-
+      वक्ता V4 बनाने वाली Aave Labs में काम करते हैं। V4 तब हाल ही में रिलीज़ हुआ था; कस्टोडियन और
+      फ़िक्स्ड-रेट वाले स्पोक तब तक योजना ही थे। हो सकता है कि इस रिकॉर्डिंग के बाद यहाँ बताई गई
+      योजनाएँ बदल गई हों।

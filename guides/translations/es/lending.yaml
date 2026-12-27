@@ -1,0 +1,141 @@
+# Translation of guides/lending.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: lending
+language: es
+reviewed: '2026-12-27'
+strings:
+  - en: Lending & Borrowing
+    es: Préstamos
+  - en: How lending and borrowing work in DeFi
+    es: Cómo funcionan los préstamos en DeFi
+  - en: 'DeFi Lending: Collateral, Liquidations and Flash Loans'
+    es: 'Préstamos DeFi: colateral, liquidación y préstamos relámpago'
+  - en: >-
+      How lending and borrowing work on Ethereum: pools, collateral, liquidations, flash loans and
+      how lenders earn interest, with dated talks on lending design.
+    es: >-
+      Cómo funciona prestar y pedir prestado en Ethereum: pools, colateral, liquidaciones, préstamos
+      relámpago e intereses, con charlas fechadas sobre su diseño.
+  - en: >-
+      Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
+      specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
+    es: >-
+      Los préstamos descentralizados adoptan dos formas principales: entre pares, donde el
+      prestatario recibe fondos de un prestamista concreto, y mediante un pool, un fondo común en el
+      que los prestamistas depositan y del que toman los prestatarios. Ninguna de las partes tiene
+      que identificarse. En su lugar, el prestatario aporta un colateral (una garantía) que el
+      prestamista recibe automáticamente si el préstamo no se devuelve, así que no hace falta
+      evaluar su historial de crédito.
+  - en: >-
+      Lenders can earn interest. In ethereum.org's example, lending Dai to Aave gets you aDai, a
+      token that represents what you lent, and its balance grows with the interest rate.
+    es: >-
+      Los prestamistas pueden ganar intereses. En el ejemplo de ethereum.org, al prestar Dai a Aave
+      recibes aDai, un token que representa lo que prestaste y cuyo saldo crece según la tasa de
+      interés.
+  - en: >-
+      Borrowers can take out up to a share of the value of the collateral they deposited, and the
+      protocol sets that share. If prices move and the debt grows too large compared with the
+      collateral, the protocol usually lets anyone liquidate the collateral to repay the lenders.
+      The borrower usually pays a liquidation fee, part of which goes to the liquidator, so
+      searchers race to be first.
+    es: >-
+      Los prestatarios pueden pedir hasta una parte del valor del colateral que depositaron, y esa
+      proporción la fija el protocolo. Si los precios se mueven y la deuda crece demasiado en
+      relación con el colateral, el protocolo suele permitir que cualquiera liquide ese colateral
+      para pagar a los prestamistas. El prestatario suele pagar una comisión de liquidación, parte
+      de la cual va a quien liquida, y por eso los buscadores (searchers) compiten por llegar
+      primero.
+  - en: >-
+      Flash loans are a more experimental kind of loan that needs no collateral: the money is
+      borrowed and repaid within the same transaction, and if it cannot be repaid, the whole
+      transaction is reversed as if nothing happened.
+    es: >-
+      Los préstamos relámpago (flash loans) son un tipo de préstamo más experimental que no necesita
+      colateral: el dinero se pide y se devuelve dentro de la misma transacción y, si no se puede
+      devolver, la transacción entera se revierte como si nada hubiera pasado.
+  - en: A deep dive into DeFi liquidations
+    es: Las liquidaciones en DeFi, a fondo
+  - en: >-
+      A security researcher compares how lending protocols handle liquidations, from partial
+      liquidations to soft liquidations and tick-based designs, and why bad debt builds up in a
+      crash.
+    es: >-
+      Una persona dedicada a la investigación en seguridad compara cómo gestionan las liquidaciones
+      los protocolos de préstamos, desde las parciales hasta las liquidaciones suaves (soft
+      liquidations) y los diseños basados en ticks, y explica por qué se acumula deuda incobrable en
+      un desplome.
+  - en: How bad debt builds up in a crash
+    es: Cómo crece la deuda incobrable en un desplome
+  - en: 'Aave: partial liquidations and choosing what to repay'
+    es: 'Aave: liquidaciones parciales y elegir qué deuda pagar'
+  - en: Soft liquidations in bands
+    es: Liquidaciones suaves por bandas
+  - en: >-
+      A short overview by a senior auditor at MixBytes, a smart contract audit firm. Protocol
+      details are as of recording.
+    es: >-
+      Un panorama breve. Quien lo presenta ocupa un puesto sénior de auditoría en MixBytes, firma
+      que audita smart contracts. Los detalles de los protocolos son del momento de la grabación.
+  - en: How soft liquidation works in Curve lending
+    es: Cómo funciona la liquidación suave en los préstamos de Curve
+  - en: >-
+      Walks through a lending design that sells collateral gradually as the price falls and buys it
+      back as it recovers, instead of liquidating all at once. It also shows what this can cost the
+      borrower.
+    es: >-
+      Recorre un diseño de préstamos que vende el colateral poco a poco cuando baja el precio y lo
+      recompra cuando se recupera, en lugar de liquidarlo todo de una vez. También muestra lo que
+      esto puede costarle al prestatario.
+  - en: Where the idea came from
+    es: De dónde surgió la idea
+  - en: Selling and buying back as the price moves
+    es: Vender y recomprar según se mueve el precio
+  - en: When a hard liquidation still happens
+    es: Cuándo llega, aun así, la liquidación dura
+  - en: >-
+      The speaker is a Curve contributor who says they have also provided liquidity to Curve and
+      received its airdrop, so this is one protocol's design explained from the inside.
+    es: >-
+      Quien da la charla contribuye a Curve y dice que también ha aportado liquidez a Curve y ha
+      recibido su airdrop, así que es el diseño de un protocolo explicado desde dentro.
+  - en: Pooled, isolated and aggregated lending
+    es: Préstamos en pool, aislados y agregados
+  - en: >-
+      Compares big shared lending pools with separate pools and with minimal single-pair markets,
+      and explains vaults that build on those markets for lenders.
+    es: >-
+      Compara los grandes pools compartidos con los pools separados y con los mercados mínimos de un
+      solo par, y explica las bóvedas (vaults) para prestamistas que se apoyan en esos mercados.
+  - en: What shared pools do well
+    es: Qué hacen bien los pools compartidos
+  - en: Single-pair markets as building blocks
+    es: Mercados de un solo par como piezas básicas
+  - en: Vaults for lenders
+    es: Bóvedas para prestamistas
+  - en: The speaker is CEO of Morpho Labs, which builds Morpho, so this is the case for its design.
+    es: Quien da la charla es CEO de Morpho Labs, que desarrolla Morpho, así que defiende su diseño.
+  - en: Aave V4 and its hub-and-spoke design
+    es: Aave V4 y su diseño de centro y radios
+  - en: >-
+      Aave Labs' senior VP of engineering explains V4's design, with one liquidity hub serving
+      several spokes and Dutch auction liquidations, and sets out a possible spoke for assets held
+      with custodians.
+    es: >-
+      Quien ocupa la vicepresidencia sénior de ingeniería de Aave Labs explica el diseño de V4, con
+      un centro de liquidez (hub) que abastece a varios radios (spokes) y liquidaciones por subasta
+      holandesa, y plantea un posible radio para activos en manos de custodios.
+  - en: One hub, many spokes
+    es: Un centro, muchos radios
+  - en: Liquidations by Dutch auction
+    es: Liquidaciones por subasta holandesa
+  - en: A proposed spoke for custodied assets
+    es: Un radio propuesto para activos en custodia
+  - en: >-
+      The speaker works at Aave Labs, which builds it. V4 had just been released; the custodian and
+      fixed-rate spokes were still plans. Plans described may have changed since this recording.
+    es: >-
+      La charla viene de Aave Labs, que desarrolla el protocolo. V4 acababa de lanzarse; los radios
+      para custodios y de tasa fija aún eran planes. Los planes descritos pueden haber cambiado
+      desde esta grabación.

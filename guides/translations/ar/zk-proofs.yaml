@@ -1,0 +1,131 @@
+# Translation of guides/zk-proofs.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-proofs
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Zero-knowledge proofs
+    ar: إثباتات المعرفة الصفرية
+  - en: How zero-knowledge proofs work on Ethereum
+    ar: كيف تعمل إثباتات المعرفة الصفرية على إيثيريوم
+  - en: Zero-Knowledge Proofs on Ethereum, Explained
+    ar: شرح إثباتات المعرفة الصفرية (ZK) على إيثيريوم
+  - en: >-
+      What zero-knowledge proofs are, how ZK-rollups use validity proofs, and the precompiles
+      Ethereum added in 2017 to verify zkSNARKs, with dated talks.
+    ar: >-
+      ما هي إثباتات المعرفة الصفرية، وكيف تستخدم شبكات ZK-rollup إثباتات الصحة، وما أضافه إيثيريوم
+      في 2017 من عقود مسبقة التصريف للتحقق من zkSNARK، مع محاضرات مؤرّخة.
+  - en: >-
+      A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a
+      statement is true without revealing anything beyond the fact that it is true.
+    ar: >-
+      يتيح إثبات المعرفة الصفرية (zero-knowledge proof) لطرف هو المُثبِت أن يقنع طرفًا آخر هو
+      المتحقِّق بأن عبارة ما صحيحة، دون كشف أي شيء سوى أنها صحيحة.
+  - en: >-
+      On Ethereum the idea matters twice over. It can keep details private, and because checking a
+      proof is cheaper than redoing the work, it helps Ethereum scale. ZK-rollups use it for scale:
+      they run batches of transactions off the main chain and post a validity proof that Ethereum
+      checks. That alone does not make a rollup's transactions private.
+    ar: >-
+      للفكرة على إيثيريوم أهمية مزدوجة. فهي قادرة على إبقاء التفاصيل خاصة، ولأن التحقق من الإثبات
+      أرخص من إعادة تنفيذ العمل فهي تساعد إيثيريوم على التوسع. وتستخدمها شبكات ZK-rollup للتوسع: إذ
+      تنفّذ دفعات من المعاملات خارج السلسلة الرئيسية وتنشر إثبات صحة يتحقق منه إيثيريوم. وهذا وحده
+      لا يجعل معاملات شبكة rollup خاصة.
+  - en: Introduction to SNARKs
+    ar: مقدمة إلى إثباتات SNARK
+  - en: >-
+      The clearest starting point in the archive: zero knowledge explained with a Sudoku puzzle,
+      then the steps from that idea to a zkSNARK.
+    ar: >-
+      أوضح نقطة بداية في الأرشيف: المعرفة الصفرية مشروحةً بلغز سودوكو، ثم الخطوات من هذه الفكرة إلى
+      zkSNARK.
+  - en: Proving a Sudoku without showing it
+    ar: إثبات حل سودوكو دون إظهاره
+  - en: Why a trusted setup is needed
+    ar: لماذا يلزم إعداد موثوق
+  - en: >-
+      Recorded weeks after Byzantium (16 October 2017) added the precompiles that let contracts
+      verify zkSNARKs. Reitwiessner wrote EIP-196 and co-wrote EIP-197, the two proposals behind
+      them.
+    ar: >-
+      سُجّلت بعد أسابيع من إضافة ترقية Byzantium (16 أكتوبر 2017) العقود المسبقة التصريف
+      (precompiles) التي تتيح للعقود التحقق من zkSNARK. والمقترحان اللذان تقوم عليهما هما EIP-196 من
+      تأليف Reitwiessner، ثم EIP-197 الذي شارك في تأليفه.
+  - en: Scaling Ethereum with zero-knowledge rollups
+    ar: توسيع إيثيريوم بشبكات rollup ذات المعرفة الصفرية
+  - en: >-
+      An early case for ZK-rollups: why a proof checked by an Ethereum contract removes the need to
+      trust the operator, and what it costs.
+    ar: >-
+      حجة مبكرة لصالح شبكات ZK-rollup: لماذا يُغني إثبات يتحقق منه عقد على إيثيريوم عن الثقة
+      بالمشغّل، وكم يكلّف ذلك.
+  - en: A proof verified by a smart contract
+    ar: إثبات يتحقق منه عقد ذكي
+  - en: SNARKs and STARKs compared
+    ar: مقارنة SNARK مع STARK
+  - en: >-
+      In this 2019 design the rollup's data goes on chain as ordinary transaction data (7:30). Since
+      13 March 2024 rollups can also post their data in blobs, which are usually cheaper.
+    ar: >-
+      في هذا التصميم من 2019 تُنشر بيانات rollup على السلسلة كبيانات معاملات عادية (7:30). ومنذ 13
+      مارس 2024 يمكن لشبكات rollup أيضًا نشر بياناتها في مساحة blob، وهي أرخص عادةً.
+  - en: How can we use zero-knowledge proofs in Ethereum?
+    ar: كيف يمكننا استخدام إثباتات المعرفة الصفرية في إيثيريوم؟
+  - en: >-
+      A cryptographer's workshop on the gap between a research paper and safe code, and where proof
+      systems are used on Ethereum or being considered for it.
+    ar: >-
+      ورشة عمل يقدّمها اختصاصي في علم التشفير عن الفجوة بين الورقة البحثية والكود الآمن، وأين
+      تُستخدم أنظمة الإثبات على إيثيريوم أو يُنظر في استخدامها.
+  - en: Reducing the risk of implementing ZK
+    ar: تقليل مخاطر تنفيذ ZK برمجيًا
+  - en: Polynomial commitments in EIP-4844
+    ar: التزامات كثيرات الحدود في EIP-4844
+  - en: >-
+      Maller calls EIP-4844 a proposal (32:22). It went live on mainnet with Dencun on 13 March
+      2024.
+    ar: >-
+      يرد EIP-4844 في كلام Maller بوصفه مقترحًا (32:22). وقد فُعّل على الشبكة الرئيسية مع Dencun في
+      13 مارس 2024.
+  - en: 'Keynote and demo: zkEVM attesting'
+    ar: 'كلمة رئيسية وعرض حي: التصديق بتقنية zkEVM'
+  - en: >-
+      A live demo of Drake's own validator checking proofs of mainnet blocks instead of re-executing
+      them, with several proving teams taking part.
+    ar: >-
+      عرض حي لمدقق يملكه Drake وهو يتحقق من إثباتات كتل الشبكة الرئيسية بدلًا من إعادة تنفيذها،
+      بمشاركة عدة فرق إثبات.
+  - en: Proving mainnet blocks as they arrive
+    ar: إثبات كتل الشبكة الرئيسية فور وصولها
+  - en: A beacon node waiting for three proofs
+    ar: عقدة beacon تنتظر ثلاثة إثباتات
+  - en: >-
+      An optional, experimental setup. The 2027 date for making proofs mandatory (23:02) is a hope
+      Drake states, not a decision.
+    ar: إعداد اختياري وتجريبي. وموعد 2027 لجعل الإثباتات إلزامية (23:02) أمل يعبّر عنه Drake، لا قرار.
+  - en: Byzantium adds precompiles for verifying zkSNARKs (EIP-196 and EIP-197)
+    ar: ترقية Byzantium تضيف عقودًا مسبقة التصريف للتحقق من zkSNARK (EIP-196 مع EIP-197)
+  - en: Istanbul makes those precompiles cheaper to use (EIP-1108)
+    ar: ترقية Istanbul تجعل استخدام هذه العقود أرخص (EIP-1108)
+  - en: Dencun adds blobs, with KZG commitments and a precompile to check them (EIP-4844)
+    ar: ترقية Dencun تضيف مساحة blob مع التزامات KZG وعقدًا مسبق التصريف للتحقق منها (EIP-4844)
+  - en: Pectra adds precompiles for the BLS12-381 curve (EIP-2537)
+    ar: ترقية Pectra تضيف عقودًا مسبقة التصريف للمنحنى BLS12-381 (EIP-2537)
+  - en: alt_bn128 curve precompiles for zkSNARK verification
+    ar: عقود مسبقة التصريف على المنحنى alt_bn128 للتحقق من zkSNARK
+  - en: Final
+    ar: نهائي
+  - en: >-
+      EIP-196's precompile uses the BN254 curve, which the Ethereum Foundation said in December 2026
+      should now be treated as insecure.
+    ar: >-
+      يستخدم العقد المسبق التصريف في EIP-196 المنحنى BN254، الذي قالت Ethereum Foundation في ديسمبر
+      2026 إنه ينبغي اعتباره الآن غير آمن.
+  - en: BLS12-381 curve precompiles
+    ar: عقود مسبقة التصريف للمنحنى BLS12-381
+  - en: Offers more security than the older BN254 precompiles.
+    ar: توفّر أمانًا أعلى من عقود BN254 الأقدم.
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    ar: يوم Ethproofs ضمن Devconnect Argentina 2025
+  - en: EIP-196 and EIP-197
+    ar: EIP-196 مع EIP-197

@@ -1,0 +1,138 @@
+# Translation of guides/zk-proofs.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-proofs
+language: pt-BR
+reviewed: '2026-12-27'
+strings:
+  - en: Zero-knowledge proofs
+    pt-BR: Provas de conhecimento zero
+  - en: How zero-knowledge proofs work on Ethereum
+    pt-BR: Como funcionam as provas de conhecimento zero no Ethereum
+  - en: Zero-Knowledge Proofs on Ethereum, Explained
+    pt-BR: 'Provas de conhecimento zero (ZK) no Ethereum: um guia'
+  - en: >-
+      What zero-knowledge proofs are, how ZK-rollups use validity proofs, and the precompiles
+      Ethereum added in 2017 to verify zkSNARKs, with dated talks.
+    pt-BR: >-
+      O que são provas de conhecimento zero, como os rollups ZK usam provas de validade e os
+      pré-compilados de 2017 que verificam zkSNARKs, e palestras com data.
+  - en: >-
+      A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a
+      statement is true without revealing anything beyond the fact that it is true.
+    pt-BR: >-
+      Uma prova de conhecimento zero permite que uma parte, o provador, convença outra, o
+      verificador, de que uma afirmação é verdadeira sem revelar nada além do fato de que ela é
+      verdadeira.
+  - en: >-
+      On Ethereum the idea matters twice over. It can keep details private, and because checking a
+      proof is cheaper than redoing the work, it helps Ethereum scale. ZK-rollups use it for scale:
+      they run batches of transactions off the main chain and post a validity proof that Ethereum
+      checks. That alone does not make a rollup's transactions private.
+    pt-BR: >-
+      No Ethereum, a ideia importa por dois motivos. Ela pode manter detalhes em sigilo e, como
+      verificar uma prova custa menos do que refazer o trabalho, ajuda o Ethereum a escalar. Os
+      rollups ZK a usam para ganhar escala: executam lotes de transações fora da blockchain
+      principal e publicam uma prova de validade que o Ethereum verifica. Isso, por si só, não torna
+      privadas as transações de um rollup.
+  - en: Introduction to SNARKs
+    pt-BR: Introdução aos SNARKs
+  - en: >-
+      The clearest starting point in the archive: zero knowledge explained with a Sudoku puzzle,
+      then the steps from that idea to a zkSNARK.
+    pt-BR: >-
+      O ponto de partida mais claro do arquivo: o conhecimento zero explicado com um Sudoku e,
+      depois, os passos dessa ideia até um zkSNARK.
+  - en: Proving a Sudoku without showing it
+    pt-BR: Provar um Sudoku sem mostrá-lo
+  - en: Why a trusted setup is needed
+    pt-BR: Por que a configuração confiável é necessária
+  - en: >-
+      Recorded weeks after Byzantium (16 October 2017) added the precompiles that let contracts
+      verify zkSNARKs. Reitwiessner wrote EIP-196 and co-wrote EIP-197, the two proposals behind
+      them.
+    pt-BR: >-
+      Gravada semanas depois de a Byzantium (16 de outubro de 2017) adicionar os pré-compilados que
+      permitem aos contratos verificar zkSNARKs. Reitwiessner escreveu a EIP-196 e coescreveu a
+      EIP-197, as duas propostas por trás deles.
+  - en: Scaling Ethereum with zero-knowledge rollups
+    pt-BR: Como escalar o Ethereum com rollups de conhecimento zero
+  - en: >-
+      An early case for ZK-rollups: why a proof checked by an Ethereum contract removes the need to
+      trust the operator, and what it costs.
+    pt-BR: >-
+      Uma das primeiras defesas dos rollups ZK: por que uma prova verificada por um contrato do
+      Ethereum elimina a necessidade de confiar no operador, e quanto isso custa.
+  - en: A proof verified by a smart contract
+    pt-BR: Uma prova verificada por um smart contract
+  - en: SNARKs and STARKs compared
+    pt-BR: Comparação entre SNARKs e STARKs
+  - en: >-
+      In this 2019 design the rollup's data goes on chain as ordinary transaction data (7:30). Since
+      13 March 2024 rollups can also post their data in blobs, which are usually cheaper.
+    pt-BR: >-
+      Neste modelo de 2019, os dados do rollup ficam onchain como dados comuns de transação (7:30).
+      Desde 13 de março de 2024, os rollups também podem publicar seus dados em blobs, que costumam
+      ser mais baratos.
+  - en: How can we use zero-knowledge proofs in Ethereum?
+    pt-BR: Como podemos usar provas de conhecimento zero no Ethereum?
+  - en: >-
+      A cryptographer's workshop on the gap between a research paper and safe code, and where proof
+      systems are used on Ethereum or being considered for it.
+    pt-BR: >-
+      Um workshop de especialista em criptografia sobre a distância entre um artigo acadêmico e um
+      código seguro, e sobre onde os sistemas de prova são usados ou cogitados no Ethereum.
+  - en: Reducing the risk of implementing ZK
+    pt-BR: Como reduzir o risco ao implementar ZK
+  - en: Polynomial commitments in EIP-4844
+    pt-BR: Compromissos polinomiais na EIP-4844
+  - en: >-
+      Maller calls EIP-4844 a proposal (32:22). It went live on mainnet with Dencun on 13 March
+      2024.
+    pt-BR: >-
+      Maller chama a EIP-4844 de proposta (32:22). Ela entrou em vigor na rede principal com a
+      Dencun, em 13 de março de 2024.
+  - en: 'Keynote and demo: zkEVM attesting'
+    pt-BR: 'Palestra principal e demo: atestar com zkEVM'
+  - en: >-
+      A live demo of Drake's own validator checking proofs of mainnet blocks instead of re-executing
+      them, with several proving teams taking part.
+    pt-BR: >-
+      Uma demonstração ao vivo do validador do próprio Drake verificando provas de blocos da rede
+      principal em vez de reexecutá-los, com a participação de várias equipes que geram provas.
+  - en: Proving mainnet blocks as they arrive
+    pt-BR: Provar blocos da rede principal conforme chegam
+  - en: A beacon node waiting for three proofs
+    pt-BR: Um nó beacon à espera de três provas
+  - en: >-
+      An optional, experimental setup. The 2027 date for making proofs mandatory (23:02) is a hope
+      Drake states, not a decision.
+    pt-BR: >-
+      Uma configuração opcional e experimental. A data de 2027 para tornar as provas obrigatórias
+      (23:02) é uma esperança que Drake expressa, não uma decisão.
+  - en: Byzantium adds precompiles for verifying zkSNARKs (EIP-196 and EIP-197)
+    pt-BR: A Byzantium adiciona pré-compilados para verificar zkSNARKs (EIP-196 e EIP-197)
+  - en: Istanbul makes those precompiles cheaper to use (EIP-1108)
+    pt-BR: A Istanbul barateia o uso desses pré-compilados (EIP-1108)
+  - en: Dencun adds blobs, with KZG commitments and a precompile to check them (EIP-4844)
+    pt-BR: >-
+      A Dencun adiciona os blobs, com compromissos KZG e um pré-compilado para verificá-los
+      (EIP-4844)
+  - en: Pectra adds precompiles for the BLS12-381 curve (EIP-2537)
+    pt-BR: A Pectra adiciona pré-compilados para a curva BLS12-381 (EIP-2537)
+  - en: alt_bn128 curve precompiles for zkSNARK verification
+    pt-BR: Pré-compilados da curva alt_bn128 para verificar zkSNARKs
+  - en: Final
+    pt-BR: Final
+  - en: >-
+      EIP-196's precompile uses the BN254 curve, which the Ethereum Foundation said in December 2026
+      should now be treated as insecure.
+    pt-BR: >-
+      O pré-compilado da EIP-196 usa a curva BN254, que, segundo declarou a Ethereum Foundation em
+      dezembro de 2026, agora deve ser tratada como insegura.
+  - en: BLS12-381 curve precompiles
+    pt-BR: Pré-compilados da curva BLS12-381
+  - en: Offers more security than the older BN254 precompiles.
+    pt-BR: Oferecem mais segurança do que os pré-compilados mais antigos, da BN254.
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    pt-BR: Ethproofs Day na Devconnect Argentina 2025
+  - en: EIP-196 and EIP-197
+    pt-BR: EIP-196 e EIP-197

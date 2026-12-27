@@ -1,0 +1,134 @@
+# Translation of guides/zk-proofs.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-proofs
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Zero-knowledge proofs
+    hi: ज़ीरो-नॉलेज प्रूफ़
+  - en: How zero-knowledge proofs work on Ethereum
+    hi: Ethereum पर ज़ीरो-नॉलेज प्रूफ़ कैसे काम करते हैं
+  - en: Zero-Knowledge Proofs on Ethereum, Explained
+    hi: ज़ीरो-नॉलेज प्रूफ़ क्या है? Ethereum पर ZK प्रूफ़ को समझें
+  - en: >-
+      What zero-knowledge proofs are, how ZK-rollups use validity proofs, and the precompiles
+      Ethereum added in 2017 to verify zkSNARKs, with dated talks.
+    hi: >-
+      ज़ीरो-नॉलेज प्रूफ़ क्या हैं, ZK rollup वैलिडिटी प्रूफ़ कैसे इस्तेमाल करते हैं, zkSNARK जाँचने
+      के लिए 2017 में Ethereum में जुड़े प्रीकंपाइल, और तारीख वाली टॉक।
+  - en: >-
+      A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a
+      statement is true without revealing anything beyond the fact that it is true.
+    hi: >-
+      ज़ीरो-नॉलेज प्रूफ़ से एक पक्ष (प्रूवर) दूसरे पक्ष (वेरिफ़ायर) को यकीन दिला सकता है कि कोई बात
+      सच है, और इसके सच होने के अलावा कुछ भी ज़ाहिर नहीं करना पड़ता।
+  - en: >-
+      On Ethereum the idea matters twice over. It can keep details private, and because checking a
+      proof is cheaper than redoing the work, it helps Ethereum scale. ZK-rollups use it for scale:
+      they run batches of transactions off the main chain and post a validity proof that Ethereum
+      checks. That alone does not make a rollup's transactions private.
+    hi: >-
+      Ethereum के लिए यह विचार दो वजहों से अहम है। इससे जानकारी प्राइवेट रखी जा सकती है। और प्रूफ़
+      जाँचना पूरा काम दोबारा करने से सस्ता है, इसलिए इससे Ethereum को स्केल करने में मदद मिलती है।
+      ZK rollup इसे स्केलिंग के लिए इस्तेमाल करते हैं: वे ट्रांज़ैक्शन के बैच मुख्य चेन के बाहर
+      चलाते हैं और एक वैलिडिटी प्रूफ़ पोस्ट करते हैं, जिसे Ethereum जाँचता है। सिर्फ़ इतने से rollup
+      के ट्रांज़ैक्शन प्राइवेट नहीं हो जाते।
+  - en: Introduction to SNARKs
+    hi: SNARKs का परिचय
+  - en: >-
+      The clearest starting point in the archive: zero knowledge explained with a Sudoku puzzle,
+      then the steps from that idea to a zkSNARK.
+    hi: >-
+      शुरुआत के लिए आर्काइव की सबसे साफ़ टॉक: पहले सुडोकू पहेली से ज़ीरो-नॉलेज को समझाया गया है, फिर
+      उस विचार से zkSNARK तक के कदम।
+  - en: Proving a Sudoku without showing it
+    hi: सुडोकू का हल दिखाए बिना उसे साबित करना
+  - en: Why a trusted setup is needed
+    hi: ट्रस्टेड सेटअप क्यों ज़रूरी है
+  - en: >-
+      Recorded weeks after Byzantium (16 October 2017) added the precompiles that let contracts
+      verify zkSNARKs. Reitwiessner wrote EIP-196 and co-wrote EIP-197, the two proposals behind
+      them.
+    hi: >-
+      यह रिकॉर्डिंग Byzantium (16 अक्टूबर 2017) के कुछ हफ़्ते बाद की है, जिससे वे प्रीकंपाइल जुड़े
+      जिनसे कॉन्ट्रैक्ट zkSNARK जाँच सकते हैं। इनके पीछे के दो प्रस्तावों में से EIP-196
+      Reitwiessner ने लिखा और EIP-197 के वे सह-लेखक हैं।
+  - en: Scaling Ethereum with zero-knowledge rollups
+    hi: ज़ीरो-नॉलेज rollup से Ethereum को स्केल करना
+  - en: >-
+      An early case for ZK-rollups: why a proof checked by an Ethereum contract removes the need to
+      trust the operator, and what it costs.
+    hi: >-
+      ZK rollup के पक्ष में एक शुरुआती दलील: Ethereum कॉन्ट्रैक्ट से जाँचा गया प्रूफ़ ऑपरेटर पर
+      भरोसे की ज़रूरत क्यों खत्म कर देता है, और इसकी लागत क्या है।
+  - en: A proof verified by a smart contract
+    hi: Smart contract से जाँचा गया प्रूफ़
+  - en: SNARKs and STARKs compared
+    hi: SNARK और STARK की तुलना
+  - en: >-
+      In this 2019 design the rollup's data goes on chain as ordinary transaction data (7:30). Since
+      13 March 2024 rollups can also post their data in blobs, which are usually cheaper.
+    hi: >-
+      2019 के इस डिज़ाइन में rollup का डेटा आम ट्रांज़ैक्शन डेटा के रूप में चेन पर जाता है (7:30)।
+      13 मार्च 2024 से rollup अपना डेटा ब्लॉब में भी पोस्ट कर सकते हैं, जो आम तौर पर सस्ते होते हैं।
+  - en: How can we use zero-knowledge proofs in Ethereum?
+    hi: Ethereum में ज़ीरो-नॉलेज प्रूफ़ का इस्तेमाल कैसे कर सकते हैं?
+  - en: >-
+      A cryptographer's workshop on the gap between a research paper and safe code, and where proof
+      systems are used on Ethereum or being considered for it.
+    hi: >-
+      एक क्रिप्टोग्राफ़र की वर्कशॉप: रिसर्च पेपर और सुरक्षित कोड के बीच की खाई, और Ethereum पर
+      प्रूफ़ सिस्टम कहाँ इस्तेमाल हो रहे हैं या कहाँ उन पर विचार चल रहा है।
+  - en: Reducing the risk of implementing ZK
+    hi: ZK लागू करने का जोखिम घटाना
+  - en: Polynomial commitments in EIP-4844
+    hi: EIP-4844 में पॉलीनॉमियल कमिटमेंट
+  - en: >-
+      Maller calls EIP-4844 a proposal (32:22). It went live on mainnet with Dencun on 13 March
+      2024.
+    hi: >-
+      Maller ने EIP-4844 को प्रस्ताव कहा है (32:22)। यह 13 मार्च 2024 को Dencun के साथ मेननेट पर
+      लाइव हुआ।
+  - en: 'Keynote and demo: zkEVM attesting'
+    hi: 'कीनोट और डेमो: zkEVM से अटेस्टेशन'
+  - en: >-
+      A live demo of Drake's own validator checking proofs of mainnet blocks instead of re-executing
+      them, with several proving teams taking part.
+    hi: >-
+      लाइव डेमो, जिसमें Drake का अपना वैलिडेटर मेननेट के ब्लॉक दोबारा चलाने के बजाय उनके प्रूफ़
+      जाँचता है। इसमें प्रूफ़ बनाने वाली कई टीमें भी शामिल हैं।
+  - en: Proving mainnet blocks as they arrive
+    hi: मेननेट के ब्लॉक आते ही उन्हें साबित करना
+  - en: A beacon node waiting for three proofs
+    hi: तीन प्रूफ़ का इंतज़ार करता बीकन नोड
+  - en: >-
+      An optional, experimental setup. The 2027 date for making proofs mandatory (23:02) is a hope
+      Drake states, not a decision.
+    hi: >-
+      यह वैकल्पिक, प्रयोगात्मक सेटअप है। प्रूफ़ को अनिवार्य करने के लिए 2027 की तारीख (23:02) Drake
+      की जताई हुई उम्मीद है, कोई फ़ैसला नहीं।
+  - en: Byzantium adds precompiles for verifying zkSNARKs (EIP-196 and EIP-197)
+    hi: Byzantium से zkSNARK जाँचने वाले प्रीकंपाइल जुड़े (EIP-196 और EIP-197)
+  - en: Istanbul makes those precompiles cheaper to use (EIP-1108)
+    hi: Istanbul से उन प्रीकंपाइल का इस्तेमाल सस्ता हुआ (EIP-1108)
+  - en: Dencun adds blobs, with KZG commitments and a precompile to check them (EIP-4844)
+    hi: Dencun से ब्लॉब जुड़े, साथ में KZG कमिटमेंट और उन्हें जाँचने वाला प्रीकंपाइल (EIP-4844)
+  - en: Pectra adds precompiles for the BLS12-381 curve (EIP-2537)
+    hi: Pectra से BLS12-381 कर्व के प्रीकंपाइल जुड़े (EIP-2537)
+  - en: alt_bn128 curve precompiles for zkSNARK verification
+    hi: zkSNARK जाँचने के लिए alt_bn128 कर्व के प्रीकंपाइल
+  - en: Final
+    hi: फ़ाइनल
+  - en: >-
+      EIP-196's precompile uses the BN254 curve, which the Ethereum Foundation said in December 2026
+      should now be treated as insecure.
+    hi: >-
+      EIP-196 का प्रीकंपाइल BN254 कर्व इस्तेमाल करता है। Ethereum Foundation ने दिसंबर 2026 में कहा
+      कि इस कर्व को अब असुरक्षित माना जाना चाहिए।
+  - en: BLS12-381 curve precompiles
+    hi: BLS12-381 कर्व के प्रीकंपाइल
+  - en: Offers more security than the older BN254 precompiles.
+    hi: पुराने BN254 प्रीकंपाइल से ज़्यादा सुरक्षा देते हैं।
+  - en: Ethproofs Day at Devconnect Argentina 2025
+    hi: Ethproofs Day, Devconnect Argentina 2025
+  - en: EIP-196 and EIP-197
+    hi: EIP-196 और EIP-197

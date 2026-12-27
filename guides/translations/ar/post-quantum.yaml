@@ -1,0 +1,196 @@
+# Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: post-quantum
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Post-quantum
+    ar: ما بعد الكم
+  - en: How Ethereum is preparing for quantum computers
+    ar: كيف يستعد إيثيريوم للحواسيب الكمومية
+  - en: Is Ethereum Quantum Resistant? Ethereum's Post-Quantum Plan
+    ar: هل إيثيريوم مقاوم للحوسبة الكمومية؟ خطة ما بعد الكم
+  - en: >-
+      What quantum computers could break in Ethereum, how accounts, validators and layer 2s will
+      move to hash-based cryptography, and dated talks on the plan.
+    ar: >-
+      ما الذي قد تكسره الحواسيب الكمومية في إيثيريوم، وكيف ستنتقل الحسابات والمدققون وشبكات الطبقة 2
+      إلى تشفير قائم على دوال التجزئة، مع محاضرات مؤرّخة.
+  - en: >-
+      Ethereum uses cryptography to prove who owns what: your wallet signs each transaction with a
+      secret key, and validators sign their votes on new blocks the same way. A powerful enough
+      quantum computer could work out a secret key from public information and forge these
+      signatures. Today's quantum computers are far too small and make too many errors to do this,
+      and no one knows when a capable machine will exist.
+    ar: >-
+      يستخدم إيثيريوم علم التشفير لإثبات من يملك ماذا: توقّع محفظتك كل معاملة بمفتاح سري، ويوقّع
+      المدققون أصواتهم على الكتل الجديدة بالطريقة نفسها. ويمكن لحاسوب كمومي قوي بما يكفي أن يستنتج
+      المفتاح السري من معلومات علنية ويزوّر هذه التوقيعات. لكن الحواسيب الكمومية الحالية أصغر بكثير
+      من أن تفعل ذلك وأخطاؤها كثيرة جدًا، ولا أحد يعرف متى سيوجد جهاز قادر عليه.
+  - en: >-
+      Only some of Ethereum's cryptography is at risk. The plan is to replace those parts with
+      methods based on hash functions, a kind of cryptography Ethereum already uses and that is
+      expected to stay secure against quantum computers with large enough parameters.
+    ar: >-
+      جزء فقط من تشفير إيثيريوم معرّض للخطر. وتقضي الخطة باستبدال هذه الأجزاء بأساليب قائمة على دوال
+      التجزئة (hash functions)، وهي نوع من التشفير يستخدمه إيثيريوم بالفعل، ويُتوقع أن يبقى آمنًا
+      أمام الحواسيب الكمومية إذا كانت معلماته (parameters) كبيرة بما يكفي.
+  - en: >-
+      The work covers three areas. Accounts: wallets will be able to add quantum-resistant signature
+      types and retire the original key, so you keep your account instead of moving every token. The
+      network: validators will move to quantum-resistant signatures, which are much larger, so
+      researchers are building a way to combine many of them into one small proof. Layer 2s: the KZG
+      commitments used to check their data will be replaced, and each network must also upgrade its
+      own bridges and admin keys.
+    ar: >-
+      يشمل العمل ثلاثة مجالات. الحسابات: ستتمكن المحافظ من إضافة أنواع توقيع مقاومة للحوسبة الكمومية
+      وإبطال المفتاح الأصلي، فتحتفظ بحسابك بدلًا من نقل كل رمز. والشبكة: سينتقل المدققون إلى توقيعات
+      مقاومة للحوسبة الكمومية، وهي أكبر حجمًا بكثير، ولذلك يعمل الباحثون على طريقة لجمع عدد كبير
+      منها في إثبات واحد صغير. وشبكات الطبقة 2: ستُستبدل التزامات KZG المستخدمة للتحقق من بياناتها،
+      وسيكون على كل شبكة أيضًا أن ترقّي جسورها ومفاتيح إدارتها.
+  - en: >-
+      Most holders don't need to do anything today. Never share your recovery phrase with anyone who
+      says they can make your wallet quantum-safe: that is a scam.
+    ar: >-
+      لا يحتاج معظم الحاملين إلى فعل أي شيء اليوم. لا تشارك عبارة الاسترداد أبدًا مع أي شخص يقول إنه
+      يستطيع جعل محفظتك آمنة من الحوسبة الكمومية: فهذا احتيال.
+  - en: Why the post-quantum move is speeding up
+    ar: لماذا يتسارع الانتقال إلى ما بعد الكم
+  - en: >-
+      Two Ethereum Foundation researchers make the case for moving faster: the threat from quantum
+      computers and AI, the updated plan for all three layers, why hash functions are the
+      conservative choice, and what validators, developers and users should watch for.
+    ar: >-
+      ثنائي من فريق الأبحاث في Ethereum Foundation يعرض حجته للتحرك بسرعة أكبر: خطر الحواسيب
+      الكمومية والذكاء الاصطناعي، والخطة المحدّثة للطبقات الثلاث كلها، ولماذا تُعد دوال التجزئة
+      الخيار المتحفظ، وما ينبغي أن يتابعه المدققون والمطوّرون والمستخدمون.
+  - en: How Q-day timelines are shifting
+    ar: كيف تتغير تقديرات «يوم الكم» (Q-day)
+  - en: The faster plan for all three layers
+    ar: الخطة الأسرع للطبقات الثلاث كلها
+  - en: Why hash-based cryptography
+    ar: لماذا التشفير القائم على دوال التجزئة
+  - en: What it means for you
+    ar: ماذا يعني ذلك لك
+  - en: >-
+      Q-day dates in this talk are the speakers' own estimates, not consensus figures. Plans
+      described may have changed since this recording.
+    ar: >-
+      تواريخ «يوم الكم» (Q-day) في هذه المحاضرة تقديرات خاصة بها، لا أرقام متفق عليها. ربما تغيّرت
+      الخطط المذكورة منذ هذا التسجيل.
+  - en: What a quantum attacker could do at each layer
+    ar: ما الذي قد يفعله مهاجم كمومي في كل طبقة
+  - en: >-
+      Goes layer by layer, from accounts to rollups, data availability and consensus, and shows
+      which cryptography a quantum computer could break and what an attacker could do with it.
+    ar: >-
+      تنتقل من طبقة إلى أخرى، من الحسابات إلى شبكات rollup وتوافر البيانات والإجماع، وتبيّن أي تشفير
+      يمكن لحاسوب كمومي كسره وما الذي قد يفعله المهاجم بذلك.
+  - en: Which cryptography is vulnerable
+    ar: أي تشفير معرّض للخطر
+  - en: Accounts and the exposed public key
+    ar: الحسابات والمفتاح العام المكشوف
+  - en: Blob commitments and data availability
+    ar: التزامات blob وتوافر البيانات
+  - en: Attacks on consensus
+    ar: هجمات على الإجماع
+  - en: >-
+      The speaker introduces himself as chief research officer at Veridise. The attacks are
+      hypothetical scenarios, not events that have happened.
+    ar: >-
+      يعرّف المتحدث نفسه بأنه كبير مسؤولي الأبحاث في Veridise. والهجمات سيناريوهات افتراضية، لا
+      أحداث وقعت.
+  - en: The hash-based signatures planned for accounts
+    ar: التوقيعات القائمة على دوال التجزئة المخطط لها للحسابات
+  - en: >-
+      A short explainer on leanSPHINCS: why Ethereum picked hash-based signatures from the two
+      families NIST standardized, how it was adapted for Ethereum, and how today's accounts could
+      switch to it.
+    ar: >-
+      شرح قصير لمخطط التوقيع leanSPHINCS: لماذا اختار إيثيريوم التوقيعات القائمة على دوال التجزئة من
+      بين العائلتين اللتين اعتمدهما NIST معيارًا، وكيف كُيّف المخطط لإيثيريوم، وكيف يمكن لحسابات
+      اليوم الانتقال إليه.
+  - en: Two families of post-quantum signatures
+    ar: عائلتان من توقيعات ما بعد الكم
+  - en: Adapting the standard for Ethereum
+    ar: تكييف المعيار لإيثيريوم
+  - en: Upgrading today's accounts
+    ar: ترقية حسابات اليوم
+  - en: >-
+      The speaker says he works at the Ethereum Foundation on the post-quantum transition for the
+      execution layer. Some parameters were still being chosen at the time.
+    ar: >-
+      يقول المتحدث إنه يعمل في Ethereum Foundation على انتقال طبقة التنفيذ إلى ما بعد الكم. وكان
+      اختيار بعض المعلمات (parameters) لا يزال جاريًا حينها.
+  - en: Moving validators to post-quantum signatures
+    ar: نقل المدققين إلى توقيعات ما بعد الكم
+  - en: >-
+      A researcher explains the options for the consensus layer, why much larger signatures force
+      changes to how validators vote, and the trade-offs for solo stakers and finality.
+    ar: >-
+      باحث يشرح الخيارات المتاحة لطبقة الإجماع، ولماذا تفرض التوقيعات الأكبر بكثير تغييرات على طريقة
+      تصويت المدققين، وما يعنيه ذلك من مفاضلات لأصحاب التخزين الفردي ولنهائية الكتل.
+  - en: The candidate designs
+    ar: التصاميم المرشّحة
+  - en: How PQ Orbit came about
+    ar: كيف نشأ PQ Orbit
+  - en: Handling signatures 25 times larger
+    ar: التعامل مع توقيعات أكبر 25 مرة
+  - en: Consolidating validators
+    ar: دمج المدققين
+  - en: >-
+      Barnabe Monnot introduces himself as an Ethereum researcher. The designs were still under
+      discussion, and he says no choice had been made.
+    ar: >-
+      يعرّف Barnabe Monnot نفسه بأنه باحث في إيثيريوم. وكانت التصاميم لا تزال قيد النقاش، ويقول إنه
+      لم يُتخذ أي قرار بالاختيار.
+  - en: What the move means for wallets and apps
+    ar: ماذا يعني الانتقال للمحافظ والتطبيقات
+  - en: >-
+      Core developers and wallet builders walk through how an existing account can be upgraded in
+      place, how large post-quantum signatures affect throughput, and which app patterns could
+      break.
+    ar: >-
+      مطوّرون أساسيون ومطوّرو محافظ يستعرضون كيف يمكن ترقية حساب قائم بدل استبداله، وكيف تؤثر
+      توقيعات ما بعد الكم الكبيرة في قدرة المعالجة، وأي أنماط التطبيقات قد تتعطل.
+  - en: Upgrading an account in place
+    ar: ترقية الحساب القائم نفسه
+  - en: The cost of large signatures
+    ar: تكلفة التوقيعات الكبيرة
+  - en: Migrating smart accounts
+    ar: نقل الحسابات الذكية
+  - en: Testing on the first Hegotá devnet
+    ar: الاختبار على أول شبكة تطوير لترقية Hegotá
+  - en: >-
+      A working call for developers, recorded while proposals were still being decided. Plans
+      described may have changed since this recording.
+    ar: >-
+      مكالمة عمل للمطوّرين، سُجّلت بينما كان البت في المقترحات لا يزال جاريًا. ربما تغيّرت الخطط
+      المذكورة منذ هذا التسجيل.
+  - en: EIP-8141, frame transactions, is created
+    ar: إنشاء EIP-8141، معاملات الإطارات
+  - en: EIP-8483, post-quantum key registration for validators, is created
+    ar: إنشاء EIP-8483، تسجيل مفاتيح ما بعد الكم للمدققين
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    ar: ترقية للشبكة تمهّد لحسابات آمنة من الحوسبة الكمومية
+  - en: In development
+    ar: قيد التطوير
+  - en: >-
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
+    ar: >-
+      من المقرر أن تجلب معاملات الإطارات (frame transactions) وتسجيل مفاتيح ما بعد الكم. ولا موعد
+      مؤكدًا لها على الشبكة الرئيسية.
+  - en: The network-wide target
+    ar: الهدف على مستوى الشبكة كلها
+  - en: Target
+    ar: هدف
+  - en: >-
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
+    ar: >-
+      حتى ديسمبر 2026، تستهدف خطة إيثيريوم لما بعد الكم النصف الأول من 2027 للوصول إلى طبقة أساسية
+      لما بعد الكم. وهو هدف للشبكة، لا موعد نهائي لمستخدمي المحافظ.
+  - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
+    ar: Ansgar Dietrichs،‏ Derek Chiang،‏ Toni Wahrstätter وآخرون
+  - en: Post-quantum base layer
+    ar: طبقة أساسية لما بعد الكم

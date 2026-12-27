@@ -1,0 +1,115 @@
+# Translation of guides/lending.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: lending
+language: fr
+reviewed: '2026-12-27'
+strings:
+  - en: Lending & Borrowing
+    fr: Prêt et emprunt
+  - en: How lending and borrowing work in DeFi
+    fr: Comment fonctionnent le prêt et l’emprunt dans la DeFi
+  - en: 'DeFi Lending: Collateral, Liquidations and Flash Loans'
+    fr: "Prêt DeFi\_: collatéral, liquidations et prêts flash"
+  - en: >-
+      How lending and borrowing work on Ethereum: pools, collateral, liquidations, flash loans and
+      how lenders earn interest, with dated talks on lending design.
+    fr: "Comment prêter et emprunter sur Ethereum\_: pools, collatéral, liquidations, prêts flash, intérêts des prêteurs, et des conférences sur la conception du prêt."
+  - en: >-
+      Decentralized lending comes in two main forms: peer-to-peer, where a borrower borrows from a
+      specific lender, and pool-based, where lenders put funds into a pool that borrowers draw from.
+      Neither side has to identify itself. Instead, the borrower puts up collateral that the lender
+      automatically receives if the loan is not repaid, so there is no need for a credit check.
+    fr: "Le prêt décentralisé prend deux formes principales\_: de pair à pair, où l’on emprunte à un prêteur précis, et par pool, où les prêteurs apportent des fonds à une réserve commune dans laquelle puisent les emprunteurs. Personne n’a besoin de révéler son identité. L’emprunteur dépose plutôt un collatéral, une garantie que le prêteur reçoit automatiquement si le prêt n’est pas remboursé\_; il n’y a donc pas besoin de vérifier sa solvabilité."
+  - en: >-
+      Lenders can earn interest. In ethereum.org's example, lending Dai to Aave gets you aDai, a
+      token that represents what you lent, and its balance grows with the interest rate.
+    fr: >-
+      Les prêteurs peuvent percevoir des intérêts. Dans l’exemple d’ethereum.org, prêter des Dai à
+      Aave vous donne des aDai, des jetons qui représentent ce que vous avez prêté et dont le solde
+      augmente selon le taux d’intérêt.
+  - en: >-
+      Borrowers can take out up to a share of the value of the collateral they deposited, and the
+      protocol sets that share. If prices move and the debt grows too large compared with the
+      collateral, the protocol usually lets anyone liquidate the collateral to repay the lenders.
+      The borrower usually pays a liquidation fee, part of which goes to the liquidator, so
+      searchers race to be first.
+    fr: "On peut emprunter jusqu’à une certaine part de la valeur du collatéral déposé, part que fixe le protocole. Si les prix bougent et que la dette devient trop importante par rapport au collatéral, le protocole permet généralement à n’importe qui de liquider ce dernier pour rembourser les prêteurs. L’emprunteur paie en général des frais de liquidation, dont une partie revient au liquidateur\_; les chercheurs de MEV (searchers) font donc la course pour arriver les premiers."
+  - en: >-
+      Flash loans are a more experimental kind of loan that needs no collateral: the money is
+      borrowed and repaid within the same transaction, and if it cannot be repaid, the whole
+      transaction is reversed as if nothing happened.
+    fr: "Les prêts flash (flash loans) sont une forme de prêt plus expérimentale, qui ne demande aucun collatéral\_: l’argent est emprunté et remboursé dans la même transaction et, si le remboursement est impossible, toute la transaction est annulée, comme si rien ne s’était passé."
+  - en: A deep dive into DeFi liquidations
+    fr: Une plongée dans les liquidations de la DeFi
+  - en: >-
+      A security researcher compares how lending protocols handle liquidations, from partial
+      liquidations to soft liquidations and tick-based designs, and why bad debt builds up in a
+      crash.
+    fr: >-
+      Un chercheur en sécurité compare la façon dont les protocoles de prêt gèrent les liquidations,
+      des liquidations partielles aux liquidations douces et aux modèles à paliers de prix (ticks),
+      et explique pourquoi les créances irrécouvrables s’accumulent lors d’un krach.
+  - en: How bad debt builds up in a crash
+    fr: L’accumulation de créances irrécouvrables lors d’un krach
+  - en: 'Aave: partial liquidations and choosing what to repay'
+    fr: "Aave\_: liquidations partielles et choix de la dette à rembourser"
+  - en: Soft liquidations in bands
+    fr: Liquidations douces par bandes de prix
+  - en: >-
+      A short overview by a senior auditor at MixBytes, a smart contract audit firm. Protocol
+      details are as of recording.
+    fr: >-
+      Un bref tour d’horizon par un auditeur senior de MixBytes, un cabinet d’audit de smart
+      contracts. Les détails des protocoles datent de l’enregistrement.
+  - en: How soft liquidation works in Curve lending
+    fr: Comment fonctionne la liquidation douce des prêts Curve
+  - en: >-
+      Walks through a lending design that sells collateral gradually as the price falls and buys it
+      back as it recovers, instead of liquidating all at once. It also shows what this can cost the
+      borrower.
+    fr: >-
+      Présente pas à pas un modèle de prêt qui vend le collatéral peu à peu quand le prix baisse et
+      le rachète quand il remonte, au lieu de tout liquider d’un coup. Montre aussi ce que cela peut
+      coûter à l’emprunteur.
+  - en: Where the idea came from
+    fr: D’où vient l’idée
+  - en: Selling and buying back as the price moves
+    fr: Vendre et racheter au gré du prix
+  - en: When a hard liquidation still happens
+    fr: "Quand une liquidation «\_dure\_» a tout de même lieu"
+  - en: >-
+      The speaker is a Curve contributor who says they have also provided liquidity to Curve and
+      received its airdrop, so this is one protocol's design explained from the inside.
+    fr: "Martin Krung contribue à Curve et dit avoir aussi fourni de la liquidité à Curve et reçu son airdrop\_: c’est donc le modèle d’un protocole, expliqué de l’intérieur."
+  - en: Pooled, isolated and aggregated lending
+    fr: Prêt mutualisé, isolé et agrégé
+  - en: >-
+      Compares big shared lending pools with separate pools and with minimal single-pair markets,
+      and explains vaults that build on those markets for lenders.
+    fr: >-
+      Compare les grands pools de prêt partagés à des pools séparés et à des marchés minimalistes à
+      paire unique, puis explique les coffres (vaults) bâtis sur ces marchés pour les prêteurs.
+  - en: What shared pools do well
+    fr: Les points forts des pools partagés
+  - en: Single-pair markets as building blocks
+    fr: Les marchés à paire unique comme briques de base
+  - en: Vaults for lenders
+    fr: Des coffres pour les prêteurs
+  - en: The speaker is CEO of Morpho Labs, which builds Morpho, so this is the case for its design.
+    fr: "Paul Frambot est à la tête de Morpho Labs, qui développe Morpho\_: c’est donc un plaidoyer pour ce modèle."
+  - en: Aave V4 and its hub-and-spoke design
+    fr: Aave V4 et son architecture en étoile
+  - en: >-
+      Aave Labs' senior VP of engineering explains V4's design, with one liquidity hub serving
+      several spokes and Dutch auction liquidations, and sets out a possible spoke for assets held
+      with custodians.
+    fr: "Emilio Frangella, vice-président senior de l’ingénierie d’Aave Labs, explique la conception de la V4\_: un pôle de liquidité (hub) qui dessert plusieurs branches (spokes) et des liquidations par enchère hollandaise. Il est aussi question d’une possible branche pour les actifs confiés à des dépositaires."
+  - en: One hub, many spokes
+    fr: Un pôle, plusieurs branches
+  - en: Liquidations by Dutch auction
+    fr: Liquidations par enchère hollandaise
+  - en: A proposed spoke for custodied assets
+    fr: Un projet de branche pour les actifs confiés à un dépositaire
+  - en: >-
+      The speaker works at Aave Labs, which builds it. V4 had just been released; the custodian and
+      fixed-rate spokes were still plans. Plans described may have changed since this recording.
+    fr: "Emilio Frangella travaille chez Aave Labs, qui développe la V4. Celle-ci venait de sortir\_; les branches pour dépositaires et à taux fixe n’étaient encore que des projets. Les plans évoqués ont pu changer depuis cet enregistrement."

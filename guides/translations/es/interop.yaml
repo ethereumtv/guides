@@ -1,0 +1,149 @@
+# Translation of guides/interop.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: interop
+language: es
+reviewed: '2026-12-27'
+strings:
+  - en: Bridging and interoperability
+    es: Puentes e interoperabilidad
+  - en: How bridges connect Ethereum’s chains
+    es: Cómo conectan los puentes las cadenas de Ethereum
+  - en: Ethereum Bridges and Interoperability, Explained
+    es: 'Puentes e interoperabilidad en Ethereum: cómo funcionan'
+  - en: >-
+      How bridges link blockchains, including layer 2s, trusted versus trustless designs, and three
+      cross-chain ERCs from 2024 and 2025, with dated talks.
+    es: >-
+      Cómo unen los puentes las blockchains, layer 2 incluidas: diseños con y sin necesidad de
+      confianza y tres ERC entre cadenas de 2024 y 2025. Charlas fechadas.
+  - en: >-
+      A bridge connects two blockchains so that information and assets can move between them. As the
+      number of chains and layer 2 networks has grown, so has the demand to move assets between
+      them.
+    es: >-
+      Un puente conecta dos blockchains para que la información y los activos puedan moverse entre
+      ellas. Al crecer el número de cadenas y de redes layer 2, también ha crecido la demanda de
+      mover activos de unas a otras.
+  - en: >-
+      Bridges differ in whom you must trust. A trusted bridge depends on a central operator. A
+      trustless one runs on smart contracts and adds no trust assumptions beyond those of the chains
+      it connects.
+    es: >-
+      Lo que distingue a unos puentes de otros es en quién hay que confiar. Un puente basado en la
+      confianza (trusted) depende de un operador central. Uno sin necesidad de confianza (trustless)
+      funciona con smart contracts y no añade más supuestos de confianza que los de las cadenas que
+      conecta.
+  - en: A better mental model for rollups, Plasma and validating bridges
+    es: Un mejor modelo mental para rollups, Plasma y puentes validadores
+  - en: >-
+      Treats every rollup as a bridge and asks the question that matters most: if everything goes
+      offline, can you still get your funds out?
+    es: >-
+      Trata cada rollup como un puente y plantea la pregunta que más importa: si todo deja de
+      funcionar, ¿puedes recuperar tus fondos?
+  - en: The 2014 sidechains paper and the two-way peg
+    es: El artículo de 2014 sobre cadenas laterales y el anclaje bidireccional
+  - en: Getting funds out when operators disappear
+    es: Recuperar los fondos si los operadores desaparecen
+  - en: >-
+      Recorded in October 2022, before rollups could post data in blobs (live since 13 March 2024).
+      The exchange and bridge failures McCorry cites date from 2022 and earlier.
+    es: >-
+      Grabada en octubre de 2022, antes de que los rollups pudieran publicar datos en blobs (activos
+      desde el 13 de marzo de 2024). Los fallos de exchanges y puentes que cita McCorry son de 2022
+      y años anteriores.
+  - en: Unifying Ethereum through intents and ERC-7683
+    es: Unificar Ethereum mediante intents y ERC-7683
+  - en: >-
+      Why traditional bridges are slow (they wait for finality before sending a message), and how
+      intents let someone else deliver the funds first and settle later.
+    es: >-
+      Por qué los puentes tradicionales son lentos (esperan a la finalidad antes de enviar un
+      mensaje) y cómo los intents (intenciones) permiten que un tercero entregue antes los fondos y
+      se liquide después.
+  - en: The traditional bridging flow
+    es: Cómo funciona un puente tradicional
+  - en: How intents work
+    es: Cómo funcionan los intents
+  - en: ERC-7683 as an order ticket
+    es: ERC-7683 como formulario de orden
+  - en: >-
+      The talk openly favours Across, the protocol it presents. Figures are from November 2024.
+      ERC-7683 is still a Draft and has since been redesigned around a solver-facing interface, so
+      it differs from the version described here.
+    es: >-
+      La charla favorece abiertamente a Across, el protocolo que presenta. Las cifras son de
+      noviembre de 2024. ERC-7683 sigue en borrador y desde entonces se ha rediseñado en torno a una
+      interfaz orientada a los solvers, así que difiere de la versión descrita aquí.
+  - en: An interop risk framework
+    es: Un marco de riesgos de interoperabilidad
+  - en: >-
+      The founder of L2BEAT on what users actually trust when they bridge today, and a plan to rate
+      interop protocols the way L2BEAT rates rollups.
+    es: >-
+      Quien fundó L2BEAT explica en qué confían realmente los usuarios cuando hoy usan un puente, y
+      presenta un plan para evaluar los protocolos de interoperabilidad como L2BEAT evalúa los
+      rollups.
+  - en: From trusting an operator to trusting nothing
+    es: De confiar en un operador a no confiar en nadie
+  - en: Applying lessons from rollup ratings to interop
+    es: Aplicar a la interoperabilidad lo aprendido con los rollups
+  - en: Usage figures and ratings describe November 2025.
+    es: Las cifras de uso y las evaluaciones son de noviembre de 2025.
+  - en: Updates on Ethereum interoperability
+    es: Novedades en la interoperabilidad de Ethereum
+  - en: >-
+      The Ethereum Foundation's interop work in one talk: a shared market for fast cross-chain
+      liquidity, human-readable chain-specific addresses, and faster confirmations.
+    es: >-
+      El trabajo de la Ethereum Foundation en interoperabilidad, en una sola charla: un mercado
+      compartido de liquidez rápida entre cadenas, direcciones legibles que indican la cadena y
+      confirmaciones más rápidas.
+  - en: The Open Intents Framework
+    es: El Open Intents Framework
+  - en: Interop addresses
+    es: Direcciones interoperables
+  - en: A fast confirmation rule
+    es: Una regla de confirmación rápida
+  - en: >-
+      An update from March 2026, when the fast confirmation rule was not yet production-ready. The
+      interop addresses Monnot describes build on ERC-7930 and ERC-7828, both still in Review.
+    es: >-
+      Un balance de marzo de 2026, cuando la regla de confirmación rápida aún no estaba lista para
+      producción. Las direcciones interoperables que describe Monnot se basan en ERC-7930 y
+      ERC-7828, ambos todavía en revisión.
+  - en: Dencun adds blobs, a cheaper place for rollups to post their data (EIP-4844)
+    es: >-
+      Dencun añade los blobs, un lugar más barato para que los rollups publiquen sus datos
+      (EIP-4844)
+  - en: ERC-7683, a standard for cross-chain intents, is proposed
+    es: Se propone ERC-7683, un estándar para intents entre cadenas
+  - en: ERC-7786, a common interface for cross-chain messages, is proposed
+    es: Se propone ERC-7786, una interfaz común para mensajes entre cadenas
+  - en: ERC-7930, a format for chain-specific addresses, is proposed
+    es: Se propone ERC-7930, un formato para direcciones que indican su cadena
+  - en: Cross-chain intents
+    es: Intents entre cadenas
+  - en: Draft
+    es: Borrador
+  - en: Still open to change.
+    es: Todavía puede cambiar.
+  - en: Interoperable addresses
+    es: Direcciones interoperables
+  - en: Review
+    es: En revisión
+  - en: Not yet final.
+    es: Aún no es definitivo.
+  - en: Interoperable names, in the form address@chain
+    es: Nombres interoperables, con la forma dirección@cadena
+  - en: Cross-chain messaging gateway
+    es: Pasarela de mensajes entre cadenas
+  - en: Final
+    es: Final
+  - en: >-
+      A finished standard. A receiving contract must still trust the messaging protocol behind each
+      gateway.
+    es: >-
+      Un estándar terminado. El contrato receptor aún debe confiar en el protocolo de mensajería que
+      hay detrás de cada pasarela.
+  - en: trustless:// at Devconnect Argentina 2025
+    es: trustless:// en Devconnect Argentina 2025

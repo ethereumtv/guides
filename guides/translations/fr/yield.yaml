@@ -1,0 +1,99 @@
+# Translation of guides/yield.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: yield
+language: fr
+reviewed: '2026-12-27'
+strings:
+  - en: Yield & Vaults
+    fr: Rendement et vaults
+  - en: Where onchain yield comes from
+    fr: D’où vient le rendement onchain
+  - en: 'Where DeFi Yield Comes From: Staking, Lending and Fees'
+    fr: "D’où vient le rendement DeFi\_: staking, prêts et frais"
+  - en: >-
+      Where onchain yield comes from on Ethereum: staking rewards, lending interest, trading fees,
+      vaults and tokenized assets, with dated talks to watch.
+    fr: "L’origine du rendement onchain sur Ethereum\_: récompenses de staking, intérêts des prêts, frais d’échange, coffres, actifs tokenisés, et des conférences à voir."
+  - en: >-
+      Yield on Ethereum comes from a few different places. Home stakers receive rewards directly
+      from the protocol for keeping their validator working and online. Staking pools distribute
+      rewards to contributors minus a fee, and many give depositors a liquid staking token that
+      represents a claim on staked ETH and the rewards it earns.
+    fr: >-
+      Sur Ethereum, le rendement a plusieurs origines. Les stakers à domicile reçoivent leurs
+      récompenses directement du protocole, pour maintenir leur validateur en ligne et en état de
+      marche. Les pools de staking distribuent les récompenses aux participants après déduction de
+      frais, et beaucoup remettent aux déposants un jeton de staking liquide, qui représente un
+      droit sur l’ETH staké et sur les récompenses qu’il génère.
+  - en: >-
+      Lenders can earn interest on the crypto they lend. On the Uniswap exchange, swap fees accrue
+      to liquidity providers, and a protocol fee may also apply when governance enables it. ERC-4626
+      is a standard interface for tokenized vaults, whose shares represent a single underlying
+      token.
+    fr: >-
+      Les prêteurs peuvent percevoir des intérêts sur les cryptomonnaies qu’ils prêtent. Sur la
+      plateforme d’échange Uniswap, les frais d’échange reviennent aux fournisseurs de liquidité, et
+      des frais de protocole peuvent aussi s’appliquer quand la gouvernance les active. L’ERC-4626
+      est une interface standard pour les coffres (vaults) tokenisés, dont les parts représentent un
+      seul jeton sous-jacent.
+  - en: >-
+      Some projects also bring traditional financial instruments, such as stocks and bonds, onto the
+      blockchain.
+    fr: >-
+      Certains projets font aussi entrer sur la blockchain des instruments financiers traditionnels,
+      comme des actions et des obligations.
+  - en: The rise of yield-bearing stablecoins
+    fr: L’essor des stablecoins à rendement
+  - en: >-
+      Argues that yield has become a baseline expectation for stablecoins, links this to US Treasury
+      rates, and says a higher yield usually reflects more risk.
+    fr: >-
+      Soutient que le rendement est devenu une attente de base envers les stablecoins, fait le lien
+      avec les taux du Trésor américain et affirme qu’un rendement plus élevé traduit généralement
+      plus de risque.
+  - en: Stablecoins that pay yield
+    fr: Des stablecoins qui versent un rendement
+  - en: When Treasury rates were near zero
+    fr: Quand les taux du Trésor frôlaient zéro
+  - en: Yield as a measure of risk
+    fr: Le rendement comme mesure du risque
+  - en: The speaker represents Curve, which sponsored the event. Rates mentioned are as of recording.
+    fr: >-
+      Gerrit Hall représente Curve, sponsor de l’événement. Les taux mentionnés datent de
+      l’enregistrement.
+  - en: New sources of stablecoin yield, and their risks
+    fr: Nouvelles sources de rendement des stablecoins, et leurs risques
+  - en: >-
+      A risk analyst looks at yield that comes from outside the chain, how to check the assets
+      behind it, and who loses if it goes wrong.
+    fr: >-
+      Un regard d’analyste des risques sur le rendement qui vient d’ailleurs que de la blockchain,
+      la façon de vérifier les actifs qui le garantissent, et qui perd si les choses tournent mal.
+  - en: Newer yield sources and added risk
+    fr: Nouvelles sources, risques supplémentaires
+  - en: Ways to check offchain assets
+    fr: Comment vérifier des actifs hors chaîne
+  - en: Who takes the loss
+    fr: Qui subit la perte
+  - en: >-
+      The speaker works at Block Analytica, which says it is the risk team for Sky Protocol, an
+      issuer of a yield-bearing stablecoin. Examples are as of recording.
+    fr: >-
+      Nikola Markovic travaille chez Block Analytica, qui se présente comme l’équipe de gestion des
+      risques de Sky Protocol, émetteur d’un stablecoin à rendement. Les exemples datent de
+      l’enregistrement.
+  - en: Staking yield in DeFi, from stETH to vaults
+    fr: Le rendement du staking dans la DeFi, du stETH aux coffres
+  - en: >-
+      How Lido grew, how much stETH is used across DeFi, and why Lido added vaults for tailored
+      staking.
+    fr: >-
+      Comment Lido a grandi, à quel point le stETH est utilisé dans la DeFi, et pourquoi Lido a
+      ajouté des coffres pour un staking sur mesure.
+  - en: How Lido started
+    fr: Les débuts de Lido
+  - en: stETH across DeFi
+    fr: Le stETH dans toute la DeFi
+  - en: Why staking vaults
+    fr: Pourquoi des coffres de staking
+  - en: Presented by Lido, so this is the case for its products. Figures are as of recording.
+    fr: "Présenté par Lido\_: c’est donc un plaidoyer pour ses produits. Les chiffres datent de l’enregistrement."
