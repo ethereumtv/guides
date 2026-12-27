@@ -13,8 +13,8 @@ strings:
       How private transactions work on Ethereum: stealth addresses, mixers, privacy pools and what
       still leaks, with dated talks, sources and known risks.
     ar: >-
-      كيف تعمل المعاملات الخاصة على إيثيريوم: العناوين الخفية وخدمات الخلط ومجمعات الخصوصية وما يظل
-      مكشوفًا، مع محاضرات مؤرّخة ومصادر ومخاطر معروفة.
+      كيف تعمل المعاملات الخاصة على إيثيريوم: العناوين المتخفية وخدمات الخلط ومجمعات الخصوصية وما
+      يظل مكشوفًا، مع محاضرات مؤرّخة ومصادر ومخاطر معروفة.
   - en: >-
       Ethereum is public by design. Anyone can look up an address and see its balance, its payments
       and everyone it has dealt with. An address is not a name, but one link to a real person is
@@ -30,7 +30,7 @@ strings:
       address that only the recipient can spend from, so an observer cannot tell whose it is. It
       does not hide the sending address or the amount.
     ar: >-
-      تحجب العناوين الخفية (stealth addresses) هوية من يتلقى المال. تُنشئ محفظة المرسل عنوانًا
+      تحجب العناوين المتخفية (stealth addresses) هوية من يتلقى المال. تُنشئ محفظة المرسل عنوانًا
       جديدًا يُستخدم مرة واحدة، ولا يستطيع الإنفاق منه إلا المستلم، فلا يمكن لمن يراقب أن يعرف لمن
       هو. لكنها لا تُخفي العنوان المرسِل ولا المبلغ.
   - en: >-
@@ -61,17 +61,17 @@ strings:
       أرسلت طلباتك عبر مزوّد واحد يرى عنوان الإنترنت الخاص بك (IP). ويجب أن تدوم الخصوصية أيضًا، لأن
       ما يُنشر اليوم ستظل قراءته ممكنة حين يُكسر تشفير اليوم.
   - en: Stealth addresses, explained by a co-author
-    ar: العناوين الخفية، يشرحها أحد مؤلفي المعيار
+    ar: العناوين المتخفية، يشرحها أحد مؤلفي المعيار
   - en: >-
       Starts with a simple payment from Alice to Bob that everybody can watch, then builds up to
       stealth addresses. Clear about what they do not hide and where they are awkward to use.
     ar: >-
-      تبدأ بدفعة بسيطة من Alice إلى Bob يستطيع الجميع رؤيتها، ثم تصل خطوة بخطوة إلى العناوين الخفية.
-      وهي واضحة بشأن ما لا تخفيه هذه العناوين ومواضع صعوبة استخدامها.
+      تبدأ بدفعة بسيطة من Alice إلى Bob يستطيع الجميع رؤيتها، ثم تصل خطوة بخطوة إلى العناوين
+      المتخفية. وهي واضحة بشأن ما لا تخفيه هذه العناوين ومواضع صعوبة استخدامها.
   - en: 'The problem: everyone is watching'
     ar: 'المشكلة: الجميع يراقب'
   - en: How stealth addresses work
-    ar: كيف تعمل العناوين الخفية
+    ar: كيف تعمل العناوين المتخفية
   - en: How this differs from mixing
     ar: ما الفرق بينها وبين الخلط
   - en: The problem of paying fees
@@ -173,9 +173,9 @@ strings:
   - en: One researcher's view of the field and where it should go. The timing estimates are opinions.
     ar: رأي باحث واحد في هذا المجال وفي الاتجاه الذي ينبغي أن يسلكه. وتقديرات التوقيت آراء.
   - en: ERC-5564, the stealth address standard, is created
-    ar: إنشاء ERC-5564، معيار العناوين الخفية
+    ar: إنشاء ERC-5564، معيار العناوين المتخفية
   - en: ERC-6538, a public registry for stealth addresses, is created
-    ar: إنشاء ERC-6538، وهو سجل عام للعناوين الخفية
+    ar: إنشاء ERC-6538، وهو سجل عام للعناوين المتخفية
   - en: EIP-8182 proposes private transfers built into Ethereum
     ar: المقترح EIP-8182 يطرح تحويلات خاصة مدمجة في إيثيريوم
   - en: The curve behind many privacy apps, Tornado Cash included
@@ -221,6 +221,6 @@ strings:
   - en: Private transfers in the protocol (EIP-8182)
     ar: تحويلات خاصة داخل البروتوكول (EIP-8182)
   - en: Stealth addresses (ERC-5564 and ERC-6538)
-    ar: العناوين الخفية (ERC-5564 مع ERC-6538)
+    ar: العناوين المتخفية (ERC-5564 مع ERC-6538)
   - en: Frame transactions (EIP-8141)
     ar: معاملات الإطارات (EIP-8141)
