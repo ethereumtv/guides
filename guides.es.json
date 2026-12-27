@@ -2,10 +2,10 @@
   "language": "es",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "971f879cd4b34d8e444168a74d7378feb206a653",
+    "commit": "9c41b820c7276a1dbfdf0b4f8c3e16efd705a58a",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-27T13:03:36Z"
+      "completed_at": "2026-12-27T13:19:30Z"
     }
   },
   "guides": [
@@ -315,6 +315,559 @@
           "aa.def.02",
           "aa.def.03",
           "aa.hist.01"
+        ]
+      }
+    },
+    {
+      "file": "guides/data-availability.yaml",
+      "topic": "data-availability",
+      "path": "/topics/layer-2/data-availability",
+      "name": "Disponibilidad de datos",
+      "title": "Cómo funciona la disponibilidad de datos en Ethereum",
+      "checked": "2026-12-27",
+      "intro": [
+        {
+          "text": "La disponibilidad de datos es la garantía de que los datos de un bloque se han publicado de verdad, de modo que cualquiera pueda comprobarlo. La regla de Ethereum es verificar en vez de confiar, y no se puede verificar lo que no se ve.",
+          "claims": [
+            "da.def.01"
+          ]
+        },
+        {
+          "text": "Importa sobre todo para los rollups, que ejecutan las transacciones en otro lugar y publican los datos en Ethereum. Si un operador se guardara los datos, nadie podría impugnar un resultado falso en un rollup optimista, y los usuarios de un rollup ZK no podrían calcular su propio saldo.",
+          "claims": [
+            "da.def.02"
+          ]
+        },
+        {
+          "text": "Los rollups pueden publicar estos datos en blobs: grandes paquetes que van adjuntos a los bloques y que la máquina virtual de Ethereum (la EVM) no puede leer. La red debe servirlos durante unos 18 días, tiempo suficiente para descargarlos y comprobarlos. No son un almacenamiento permanente, así que quien necesite los datos más adelante tiene que conservarlos.",
+          "claims": [
+            "da.def.03",
+            "da.def.04"
+          ]
+        },
+        {
+          "text": "Los nodos ya no necesitan descargar cada blob completo. Cada blob se amplía con datos adicionales, de modo que cualquier mitad basta para reconstruirlo entero, y después se corta en columnas. Un nodo normal guarda una cantidad equivalente a una octava parte de los datos originales y comprueba pequeñas muestras. Si llegan suficientes muestras, es casi seguro que está todo. La versión de Ethereum de este método se llama PeerDAS.",
+          "claims": [
+            "da.def.05",
+            "da.def.06"
+          ]
+        },
+        {
+          "text": "Algunas redes guardan sus datos fuera de Ethereum, con un comité que responde por ellos. Es más barato, pero obliga a confiar más: si quienes tienen los datos los retienen, los usuarios pueden verse impedidos de retirar sus fondos.",
+          "claims": [
+            "da.def.07",
+            "da.def.08"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "data-availability-problem-vitalik-buterin-silicon-valley",
+          "title": "El problema de la disponibilidad de datos, explicado en 2017",
+          "speaker": "Vitalik Buterin",
+          "event": "Silicon Valley Ethereum Meetup Talks",
+          "recorded": "2017-09-19",
+          "why": "Una explicación temprana y todavía muy clara del problema: por qué es peor que falten datos a que sean erróneos, por qué nadie puede demostrar quién los ocultó y cómo lo sortea el muestreo aleatorio con códigos de borrado (erasure codes).",
+          "moments": [
+            {
+              "at": 1348,
+              "label": "El ataque: un bloque al que le falta una pieza"
+            },
+            {
+              "at": 1520,
+              "label": "Por qué hacen daño los datos ocultos"
+            },
+            {
+              "at": 1693,
+              "label": "Por qué no se puede demostrar quién los ocultó"
+            },
+            {
+              "at": 2039,
+              "label": "Comprobar con muestras aleatorias"
+            },
+            {
+              "at": 2123,
+              "label": "Códigos de borrado"
+            }
+          ],
+          "note": "Grabada en la época de la prueba de trabajo, cuando el plan era el sharding (fragmentar la cadena). Los principios siguen siendo válidos; los planes de la charla se reemplazaron."
+        },
+        {
+          "talk": "state-l2s-after-recategorization-kiepuszewski",
+          "title": "Cuando una red guarda sus datos en otro lugar",
+          "speaker": "Bartek Kiepuszewski",
+          "event": "EthCC[8]",
+          "recorded": "2025-06-30",
+          "why": "Muestra qué falla cuando los datos no se publican, cómo funcionan los comités de datos y cómo algunos proyectos redujeron la idea hasta que bastó con un solo miembro.",
+          "moments": [
+            {
+              "at": 257,
+              "label": "Qué prometían los primeros rollups"
+            },
+            {
+              "at": 388,
+              "label": "Si los datos nunca se publican"
+            },
+            {
+              "at": 475,
+              "label": "Comités de disponibilidad de datos"
+            },
+            {
+              "at": 775,
+              "label": "Comités de un solo miembro"
+            },
+            {
+              "at": 1031,
+              "label": "Cuántos proyectos perdieron el nombre de rollup"
+            }
+          ],
+          "note": "Quien da la charla fundó L2BEAT, que decide estas categorías. Los recuentos son de junio de 2025."
+        },
+        {
+          "talk": "kzg-ceremony-how-i-learnt-stop-worrying-love-beekhuizen",
+          "title": "Por qué los blobs necesitaron una ceremonia pública",
+          "speaker": "Carl Beekhuizen",
+          "event": "Devcon 6",
+          "recorded": "2022-10-13",
+          "why": "Explica los blobs y el paso poco habitual que exigieron antes: miles de desconocidos que mezclan secretos, donde basta una persona honesta para que el resultado sea seguro.",
+          "moments": [
+            {
+              "at": 88,
+              "label": "Para qué sirven los blobs"
+            },
+            {
+              "at": 217,
+              "label": "Quién guarda los datos después"
+            },
+            {
+              "at": 300,
+              "label": "Por qué hace falta una configuración de confianza"
+            },
+            {
+              "at": 344,
+              "label": "Basta con una persona honesta"
+            },
+            {
+              "at": 561,
+              "label": "Cómo se mezclan los secretos"
+            }
+          ],
+          "note": "Grabada antes de que se celebrara la ceremonia, que acabó reuniendo más de 140.000 contribuciones. Los blobs se activaron en marzo de 2024.",
+          "note_depends_on": [
+            "da.hist.01",
+            "da.hist.02"
+          ]
+        },
+        {
+          "talk": "scaling-ethereum-das-iterative-approach",
+          "title": "Cómo se diseñó PeerDAS, paso a paso",
+          "speaker": "Francesco D'Amato",
+          "event": "Devcon 7",
+          "recorded": "2024-11-12",
+          "why": "De la idea general del muestreo a la versión exacta que eligió Ethereum, contado por alguien que participó en el diseño: filas, columnas y quién descarga qué. Es la charla más técnica de esta página, y merece el esfuerzo.",
+          "moments": [
+            {
+              "at": 216,
+              "label": "Qué es el muestreo"
+            },
+            {
+              "at": 302,
+              "label": "Ampliar los blobs y muestrear columnas"
+            },
+            {
+              "at": 554,
+              "label": "Quién descarga cada columna"
+            },
+            {
+              "at": 680,
+              "label": "De dónde sale la mejora de ocho veces"
+            },
+            {
+              "at": 723,
+              "label": "Qué podría venir después"
+            }
+          ],
+          "note": "Quien da la charla es coautor de PeerDAS (EIP-7594). Grabada un año antes de su activación; las cifras de blobs de la charla cambiaron después.",
+          "note_depends_on": [
+            "da.hist.03"
+          ]
+        },
+        {
+          "talk": "ethereum-protocol-update-scale-blobs-dietrichs-monnot",
+          "title": "De calldata a los blobs y a PeerDAS en cinco minutos",
+          "speaker": "Ansgar Dietrichs, Barnabé Monnot",
+          "event": "Ethereum Day en Devconnect Argentina 2025",
+          "recorded": "2025-11-17",
+          "why": "El primer momento de la lista abre un breve recorrido por cómo han ido cambiando de sitio los datos de los rollups: primero dentro de transacciones corrientes, luego en blobs y después en muestras. Es la forma más corta de ver cómo encajan las piezas.",
+          "moments": [
+            {
+              "at": 824,
+              "label": "Qué necesita de Ethereum una layer 2"
+            },
+            {
+              "at": 864,
+              "label": "La primera forma: calldata"
+            },
+            {
+              "at": 905,
+              "label": "La segunda forma: blobs"
+            },
+            {
+              "at": 948,
+              "label": "La tercera forma: muestreo"
+            },
+            {
+              "at": 990,
+              "label": "Por qué ayuda duplicar los datos"
+            },
+            {
+              "at": 1075,
+              "label": "Muestreo antes del bloque"
+            }
+          ],
+          "note": "Quienes dan la charla trabajan en la Ethereum Foundation. Grabada dos semanas antes de Fusaka, que presentan como futura; se activó el 3 de diciembre de 2025.",
+          "note_depends_on": [
+            "da.hist.03"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03-13",
+          "text": "Dencun introduce los blobs, con un objetivo de 3 por bloque",
+          "claims": [
+            "da.hist.02"
+          ]
+        },
+        {
+          "date": "2025-05-07",
+          "text": "Pectra sube el objetivo a 6 blobs por bloque",
+          "claims": [
+            "da.hist.04"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "PeerDAS se activa con la actualización Fusaka",
+          "claims": [
+            "da.hist.03"
+          ]
+        },
+        {
+          "date": "2025-12-09",
+          "text": "El objetivo sube a 10 blobs por bloque",
+          "claims": [
+            "da.hist.05"
+          ]
+        },
+        {
+          "date": "2026-01-07",
+          "text": "El objetivo sube a 14 blobs por bloque",
+          "claims": [
+            "da.hist.05"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "text": "Está prevista Glamsterdam, con muestreo de los blobs en espera",
+          "claims": [
+            "da.cur.02",
+            "da.cur.03"
+          ],
+          "upcoming": true
+        }
+      ],
+      "status": [
+        {
+          "name": "Blobs por bloque",
+          "what": "Espacio para datos de rollups en la red principal",
+          "status": "En vigor",
+          "text": "El objetivo es 14 y el máximo, 21. No hay más aumentos de este tipo programados; un borrador para un tercero deja abiertas las cifras y la fecha.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8135",
+          "claims": [
+            "da.cur.01",
+            "da.cur.04"
+          ],
+          "status_en": "Live"
+        },
+        {
+          "name": "Blobpool dispersa (EIP-8070)",
+          "what": "Muestreo antes de que un blob esté en un bloque",
+          "status": "Programada",
+          "text": "Figura en la lista de la actualización Glamsterdam, fijada para el 26 de enero de 2027. Los nodos descargarían completos los blobs en espera solo algunas veces y muestrearían el resto, con cerca de una cuarta parte del ancho de banda.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8070",
+          "claims": [
+            "da.cur.02",
+            "da.cur.03"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "Danksharding completo",
+          "what": "Muestreo del conjunto de todos los blobs",
+          "status": "Investigación",
+          "text": "Es el diseño a más largo plazo. Ampliaría los datos en dos direcciones y aún requiere bastante trabajo.",
+          "link": "https://ethereum.org/roadmap/danksharding/",
+          "claims": [
+            "da.cur.05"
+          ],
+          "status_en": "Research"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/data-availability/",
+        "https://ethereum.org/roadmap/danksharding/",
+        "https://ethereum.org/roadmap/fusaka/peerdas/",
+        "https://eips.ethereum.org/EIPS/eip-4844",
+        "https://eips.ethereum.org/EIPS/eip-7594",
+        "https://eips.ethereum.org/EIPS/eip-7892",
+        "https://eips.ethereum.org/EIPS/eip-8070"
+      ],
+      "claims": {
+        "da.def.01": {
+          "type": "definition",
+          "text": "Data availability refers to the confidence a user can have that the data required to verify a block is really available to all network participants. Independent verification is not possible if data is missing.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md",
+            "passage": "\"**Data availability** refers to the confidence a user can have that the data required to verify a block is really available to all network participants.\" / \"This is not possible if data is missing.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.02": {
+          "type": "definition",
+          "text": "Challenging a false result in an optimistic rollup is only possible if data is available. In a ZK rollup, users cannot know their balances if an operator withholds details about the rollup's state.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md",
+            "passage": "\"If anyone identifies a problem, they can generate a fraud-proof and use it to challenge the rollup. This would cause the chain to roll back and omit the invalid block. This is only possible if data is available.\" / \"users cannot know their balances if an operator withholds details about the rollup’s state\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.03": {
+          "type": "definition",
+          "text": "Blobs are attached to blocks and let rollups send their data more cheaply. The data in them is not accessible to the EVM.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/danksharding/index.md",
+            "passage": "\"Proto-Danksharding introduces data blobs that can be sent and attached to blocks. The data in these blobs is not accessible to the EVM\" / \"This means rollups can send their data much more cheaply\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.04": {
+          "type": "definition",
+          "text": "The protocol defines a minimum window of roughly 18 days over which the network must serve blob data. Blob data is not permanent archival storage, and longer-term access depends on archival services.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"the protocol defines only a minimum window of roughly 18 days over which the network must serve blob data\" / \"blob data is not permanent archival storage the way execution-layer history is, and longer-term access depends on archival services\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.05": {
+          "type": "definition",
+          "text": "Data availability sampling lets each node download only a small, randomly selected subset of the data. The data is extended with redundant information so that the original can be recovered, and successfully downloading the samples confirms with high confidence that all of it is available.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md",
+            "passage": "\"Each node (including non-staking nodes) downloads some small, randomly selected subset of the total data. Successfully downloading the samples confirms with high confidence that all of the data is available. This relies upon data erasure coding, which expands a given dataset with redundant information\" / \"This allows the original data to be recovered from the redundant data when necessary.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.06": {
+          "type": "definition",
+          "text": "PeerDAS implements data availability sampling in Ethereum. Extended blob data is divided into 128 columns, and the original can be reconstructed as long as at least half of the extended data is available. A default node receives an amount equal to one-eighth of the original data.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+            "passage": "\"is a specific proposal that implements the DAS mechanism in Ethereum\" / \"With PeerDAS, extended blob data is divided into 128 pieces called columns.\" / \"the original blob can be reconstructed as long as at least half of the total data, including extended pieces are available\" / \"this default node receives only 1/16 of all data, but because the data was extended this is 1/8th of the original data\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.07": {
+          "type": "definition",
+          "text": "Data availability committees are trusted parties that provide, or attest to, data availability. Some validiums, which keep transaction data off Ethereum, use them.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/data-availability/index.md",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/validium/index.md"
+            ],
+            "passage": "\"Data Availability Committees (DACs) are trusted parties that provide, or attest to, data availability.\" / \"DACs are also used by some validiums. The DAC is a trusted set of nodes that stores copies of data offline.\" / \"validiums utilize an offchain data availability model, where operators store all transaction data off Ethereum Mainnet\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.def.08": {
+          "type": "definition",
+          "text": "Keeping data offchain reduces user fees, but validium users can have their funds frozen and withdrawals restricted if the data availability managers withhold the data.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/validium/index.md",
+            "passage": "\"reduces user fees (the cost of publishing data onchain is lower)\" / \"validium users can have their funds frozen and withdrawals restricted. This can happen if data availability managers on the validium chain withhold offchain state data from users.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.hist.01": {
+          "type": "history",
+          "text": "The KZG ceremony for EIP-4844 received over 140,000 contributions. As long as one person in it acted honestly, the final value will be unknowable to an attacker.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/danksharding/index.md",
+            "passage": "\"In total there were over 140,000 contributions\" / \"As long as one person in the ceremony did this honestly, the final value will be unknowable to an attacker.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.hist.02": {
+          "type": "history",
+          "text": "The Dencun upgrade activated on Ethereum mainnet on 13 March 2024 and introduced blobs (EIP-4844). The blob target was 3 per block and the maximum 6.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7691.md"
+            ],
+            "passage": "\"dencun: { dateTimeAsString: \"2024-03-13T13:55:35.000Z\"\" / \"The first major step towards scaling L2 was the Dencun upgrade, which introduced [Proto-Danksharding](/roadmap/danksharding/) (EIP-4844). This upgrade created a new, specialized data type for rollups called blobs.\" / \"Since the Dencun fork, the blob gas target and maximum was set to 3/6 respectively.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.hist.03": {
+          "type": "history",
+          "text": "PeerDAS (EIP-7594) went live when the Fusaka upgrade activated on 3 December 2025. The number of blobs did not change that day.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+            "passage": "\"When Fusaka activated on December 3, 2025 and PeerDAS went live, the number of blobs stayed unchanged.\" / \"[PeerDAS (EIP-7594)](https://eips.ethereum.org/EIPS/eip-7594)\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.hist.04": {
+          "type": "history",
+          "text": "The Pectra upgrade, activated on mainnet on 7 May 2025, included EIP-7691, which raised the blob target to 6 per block and the maximum to 9.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7600.md",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7691.md"
+            ],
+            "passage": "\"* [EIP-7691](./eip-7691.md): Blob throughput increase\" / \"pectra: { dateTimeAsString: \"2025-05-07T10:05:11.000Z\"\" / \"Increase the number of blobs to reach a new target and max of 6 and 9 blobs per block respectively\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.hist.05": {
+          "type": "history",
+          "text": "Two forks that changed only blob settings raised the limits after Fusaka: BPO1 on 9 December 2025 to a target of 10 and a maximum of 15, and BPO2 on 7 January 2026 to a target of 14 and a maximum of 21.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+            "passage": "\"Two BPO forks then raised it: BPO1 on December 9, 2025 (target 10, max 15) and BPO2 on January 7, 2026 (target 14, max 21).\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "da.cur.01": {
+          "type": "current",
+          "text": "As of 27 December 2026, the blob target on mainnet is 14 per block and the maximum is 21, and no further mainnet forks of this kind are scheduled.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+            "passage": "\"BPO2 on January 7, 2026 (target 14, max 21)\" / \"No further mainnet BPO forks are scheduled.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "da.cur.02": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8070, the sparse blobpool, is listed among the networking EIPs of the Glamsterdam upgrade. A node would fetch the full blobs of a new transaction only with probability 0.15 and otherwise sample them, cutting average bandwidth use for this step about fourfold.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8070.md"
+            ],
+            "passage": "\"#### Networking EIPs\" / \"* [EIP-8070](./eip-8070.md): eth/72 - Sparse Blobpool\" / \"an EL node fetches full blob payloads only with probability p = 0.15, and otherwise it merely samples the blobs\" / \"a ~4x reduction\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "da.cur.03": {
+          "type": "current",
+          "text": "As of 27 December 2026, the consensus specifications set the Gloas fork on mainnet for 26 January 2027. Gloas is the consensus-layer part of the Glamsterdam upgrade, which Forkcast lists as upcoming on that date.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/72feccf47556/src/data/upgrades.ts"
+            ],
+            "passage": "\"GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC\" / \"and \"Gloas\" (consensus layer upgrade, named after a star)\" / \"status: 'Upcoming', activationDate: 'Jan 26, 2027'\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "da.cur.04": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8138, which documents a third blob change called BPO3, is a Draft. Its table of blob target, blob maximum and activation time has not been filled in.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8138.md",
+            "passage": "\"status: Draft\" / \"title: Hardfork Meta - BPO3\" / \"| Activation Time (UTC) | <!-- TODO --> | | Blob Target | <!-- TODO --> | | Blob Max | <!-- TODO --> |\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "da.cur.05": {
+          "type": "current",
+          "text": "As of December 2026, full Danksharding is future work: it would use a two-dimensional extension across all blob data, and realizing it will require substantial network and protocol optimizations, along with additional research.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+            "passage": "\"full Danksharding will use a more complete 2D erasure coding scheme across the entire matrix of blob data\" / \"Realizing FullDAS will require substantial network and protocol optimizations, along with additional research.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Disponibilidad de datos en Ethereum: blobs y PeerDAS",
+        "description": "Qué es la disponibilidad de datos y por qué los rollups dependen de ella: blobs, compromisos KZG, muestreo y PeerDAS. Con charlas fechadas y fuentes.",
+        "claims": [
+          "da.def.01",
+          "da.def.02",
+          "da.def.04",
+          "da.def.05",
+          "da.def.06",
+          "da.hist.03"
         ]
       }
     },
@@ -2775,6 +3328,1207 @@
       }
     },
     {
+      "file": "guides/private-transactions.yaml",
+      "topic": "private-transactions",
+      "path": "/topics/privacy/private-transactions",
+      "name": "Transacciones privadas",
+      "title": "Cómo funcionan las transacciones privadas en Ethereum",
+      "checked": "2026-12-27",
+      "intro": [
+        {
+          "text": "Ethereum es público por diseño. Cualquiera puede consultar una dirección y ver su saldo, sus pagos y con quién ha tratado. Una dirección no es un nombre, pero a menudo basta un solo vínculo con una persona real para conectar todo lo demás. Las transacciones privadas son formas de romper esos vínculos sin que la red deje de poder comprobar que cada pago es válido.",
+          "claims": [
+            "pt.def.01",
+            "pt.def.02"
+          ]
+        },
+        {
+          "text": "Las direcciones sigilosas (stealth addresses) ocultan quién recibe el pago. La billetera de quien envía crea una dirección nueva, de un solo uso, cuyos fondos solo puede gastar el destinatario, de modo que un observador no puede saber de quién es. No ocultan la dirección de envío ni el importe.",
+          "claims": [
+            "pt.def.03",
+            "pt.def.04"
+          ]
+        },
+        {
+          "text": "Los pools blindados (shielded pools) ocultan qué depósito corresponde a cada retiro. Depositas junto a otras personas y más tarde retiras a una dirección nueva con una prueba de conocimiento cero de que uno de los depósitos es tuyo, sin decir cuál. Un código de un solo uso, llamado anulador (nullifier), impide que alguien retire dos veces. Cuanta más gente hay en el pool, mejor protegida queda tu identidad.",
+          "claims": [
+            "pt.def.05",
+            "pt.def.06"
+          ]
+        },
+        {
+          "text": "Los pools de privacidad (privacy pools) añaden una condición: al retirar, también demuestras que tu dinero procede de un conjunto aprobado de depósitos. La idea es conservar la protección que da el grupo y dejar fuera los fondos vinculados a delitos.",
+          "claims": [
+            "pt.def.07"
+          ]
+        },
+        {
+          "text": "La prueba no lo es todo. Reutilizar una billetera, pagar comisiones desde una dirección conocida o enviar solicitudes a través de un único proveedor que ve tu dirección de internet puede delatarte. Además, la privacidad tiene que durar, porque lo que se publica hoy se podrá seguir leyendo cuando la criptografía actual se rompa.",
+          "claims": [
+            "pt.def.08",
+            "pt.def.09",
+            "pt.def.10"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "erc-5564-how-we-get-stealth-addresses-adopted-wahrstatter",
+          "title": "Las direcciones sigilosas, explicadas por un coautor",
+          "speaker": "Toni Wahrstätter",
+          "event": "DappCon 2023",
+          "recorded": "2023-09",
+          "recorded_precision": "month",
+          "why": "Empieza con un simple pago de Alice a Bob que todo el mundo puede ver y avanza hasta llegar a las direcciones sigilosas. Deja claro qué no ocultan y en qué resultan incómodas.",
+          "moments": [
+            {
+              "at": 42,
+              "label": "El problema: todo el mundo mira"
+            },
+            {
+              "at": 129,
+              "label": "Cómo funcionan las direcciones sigilosas"
+            },
+            {
+              "at": 259,
+              "label": "En qué se diferencia de mezclar fondos"
+            },
+            {
+              "at": 648,
+              "label": "El problema de pagar las comisiones"
+            },
+            {
+              "at": 950,
+              "label": "Por qué ayuda un estándar común"
+            }
+          ],
+          "note": "Quien da la charla es coautor del estándar que presenta, ERC-5564, que ya es definitivo.",
+          "note_depends_on": [
+            "pt.cur.04"
+          ]
+        },
+        {
+          "talk": "you-cant-withdraw-your-privacy-pq-analysis-kohaku-masson",
+          "title": "Tornado Cash, Privacy Pools y RAILGUN, comparados",
+          "speaker": "Simon Masson",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "why": "Recorre por dentro tres protocolos de privacidad y plantea a cada uno la misma pregunta: ¿qué podría averiguar más adelante alguien con una computadora cuántica sobre los pagos de hoy?",
+          "moments": [
+            {
+              "at": 215,
+              "label": "Guardado hoy, descifrado después"
+            },
+            {
+              "at": 259,
+              "label": "Cómo funciona Tornado Cash"
+            },
+            {
+              "at": 452,
+              "label": "En qué se diferencia Privacy Pools"
+            },
+            {
+              "at": 823,
+              "label": "Cómo funciona RAILGUN"
+            },
+            {
+              "at": 993,
+              "label": "Resumen de los tres"
+            }
+          ],
+          "note": "Grabada un mes antes de la advertencia de la Ethereum Foundation, en diciembre de 2026, sobre la curva que usan muchos de estos sistemas. Lee el aviso de esta página antes de usar cualquiera de ellos.",
+          "note_depends_on": [
+            "pt.cur.01"
+          ]
+        },
+        {
+          "talk": "ethereum-privacy-stack-private-reads-networking-hidden-guzma",
+          "title": "Lo que revela tu billetera antes de que pagues",
+          "speaker": "Andy Guzman",
+          "event": "ETHBoulder 2026",
+          "recorded": "2026-02",
+          "recorded_precision": "month",
+          "why": "Abre con una carta imaginaria de la empresa que gestiona la conexión de tu billetera, con la lista de lo que sabe de ti. Después traza el mapa de todas las capas que necesitan privacidad, no solo el pago en sí.",
+          "moments": [
+            {
+              "at": 12,
+              "label": "Una carta de tu proveedor"
+            },
+            {
+              "at": 142,
+              "label": "Por qué leer también filtra datos"
+            },
+            {
+              "at": 315,
+              "label": "Las capas que necesitan privacidad"
+            },
+            {
+              "at": 704,
+              "label": "Preguntar sin revelar la pregunta"
+            },
+            {
+              "at": 916,
+              "label": "Ocultar el propio tráfico"
+            }
+          ],
+          "note": "Quien da la charla trabaja en privacidad en la Ethereum Foundation. Es un mapa de investigación y herramientas, no una guía de lo que hace hoy tu billetera."
+        },
+        {
+          "talk": "keynote-glass-houses-tornados-van-valkenburgh-2024",
+          "title": "Un pueblo de casas de cristal: por qué importa la privacidad",
+          "speaker": "Peter Van Valkenburgh",
+          "event": "Devcon 7",
+          "recorded": "2024-11-15",
+          "why": "Un cuento para dormir sobre un pueblo donde todas las paredes son de cristal, seguido de las preguntas legales que plantea: ¿cuándo te hace responsable publicar software de privacidad de lo que otros hagan con él?",
+          "moments": [
+            {
+              "at": 7,
+              "label": "El pueblo de Clearville"
+            },
+            {
+              "at": 363,
+              "label": "De qué trata el cuento"
+            },
+            {
+              "at": 495,
+              "label": "¿Cuándo es responsable quien programa?"
+            },
+            {
+              "at": 710,
+              "label": "Razones lícitas para querer privacidad"
+            }
+          ],
+          "note": "La charla defiende una postura: quien la da trabaja en Coin Center, que mantenía una demanda contra el Departamento del Tesoro de EE. UU. por sus sanciones a Tornado Cash. Describe la ley tal como estaba en noviembre de 2024."
+        },
+        {
+          "talk": "state-ethereum-privacy-buterin",
+          "title": "El estado de la privacidad en Ethereum en 2026",
+          "speaker": "Vitalik Buterin",
+          "event": "Ethereum Cypherpunk Congress 2026",
+          "recorded": "2026-11-02",
+          "why": "Examina qué tipos de criptografía pueden fallar, por qué la privacidad perdida no se puede reparar como la seguridad perdida y cómo el comportamiento cotidiano identifica a las personas aunque la criptografía resista.",
+          "moments": [
+            {
+              "at": 88,
+              "label": "Qué criptografía puede romperse"
+            },
+            {
+              "at": 746,
+              "label": "Por qué la privacidad no se recupera"
+            },
+            {
+              "at": 790,
+              "label": "Avisar de un pago a quien lo recibe"
+            },
+            {
+              "at": 1300,
+              "label": "Cómo te identifican tus acciones"
+            },
+            {
+              "at": 1657,
+              "label": "Pruebas, no puertas traseras"
+            }
+          ],
+          "note": "Es la visión de una sola persona dedicada a la investigación sobre este campo y hacia dónde debería ir. Los plazos estimados son opiniones."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-08-13",
+          "text": "Se crea ERC-5564, el estándar de direcciones sigilosas",
+          "claims": [
+            "pt.hist.01"
+          ]
+        },
+        {
+          "date": "2023-01-24",
+          "text": "Se crea ERC-6538, un registro público para direcciones sigilosas",
+          "claims": [
+            "pt.hist.02"
+          ]
+        },
+        {
+          "date": "2026-03-03",
+          "text": "EIP-8182 propone transferencias privadas integradas en Ethereum",
+          "claims": [
+            "pt.hist.03"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "Advertencia de seguridad sobre BN254",
+          "what": "La curva de muchas aplicaciones de privacidad, incluida Tornado Cash",
+          "status": "Advertencia",
+          "text": "La Ethereum Foundation dice que BN254 ya debería considerarse insegura. Se aconseja a los usuarios de Tornado Cash que retiren sus fondos con calma en las próximas semanas. El ETH y los tokens que están en billeteras corrientes no requieren ninguna acción.",
+          "link": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+          "claims": [
+            "pt.cur.01",
+            "pt.cur.02"
+          ],
+          "status_en": "Warning"
+        },
+        {
+          "name": "Transferencias privadas en el protocolo (EIP-8182)",
+          "what": "Un solo pool compartido para ETH y tokens",
+          "status": "Borrador",
+          "text": "Descartada para la actualización Hegotá, sigue siendo una propuesta abierta. Hoy las transferencias privadas las ofrecen aplicaciones, billeteras y redes layer 2, no el propio Ethereum.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8182",
+          "claims": [
+            "pt.cur.03"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "Direcciones sigilosas (ERC-5564 y ERC-6538)",
+          "what": "Estándares comunes para billeteras",
+          "status": "Final",
+          "text": "Los estándares están terminados. Aun así, una billetera tiene que ser compatible con ellos para que puedas usarlos.",
+          "link": "https://eips.ethereum.org/EIPS/eip-5564",
+          "claims": [
+            "pt.cur.04"
+          ],
+          "status_en": "Final"
+        },
+        {
+          "name": "Transacciones por marcos (EIP-8141)",
+          "what": "Permite a las apps de privacidad cubrir comisiones",
+          "status": "Borrador · Hegotá",
+          "text": "Programada para la actualización Hegotá, que aún no tiene fecha. Puede ayudar a las herramientas de privacidad a pagar comisiones sin exponer una dirección, pero por sí sola no oculta a quien envía ni el importe.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8141",
+          "claims": [
+            "pt.cur.05"
+          ],
+          "status_en": "Draft · Hegotá"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/privacy/ethereum/",
+        "https://ethereum.org/roadmap/privacy/",
+        "https://ethereum.org/latest/privacy-apps-on-ethereum/",
+        "https://eips.ethereum.org/EIPS/eip-5564",
+        "https://eips.ethereum.org/EIPS/eip-6538",
+        "https://eips.ethereum.org/EIPS/eip-8182",
+        "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+      ],
+      "claims": {
+        "pt.def.01": {
+          "type": "definition",
+          "text": "Every address, balance and transaction on Ethereum is visible to anyone with a block explorer.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md",
+            "passage": "\"Every address, balance, transaction, contract call, and event is visible to anyone with a block explorer.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.02": {
+          "type": "definition",
+          "text": "An address carries no name, but funding two addresses from the same source can let an analyst treat them as one entity, and that cluster can then be tied to a real person, for example through an exchange withdrawal.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/next-great-wallet-private/index.md",
+            "passage": "\"An address carries no name\" / \"Fund two addresses from the same source, or let them pay each other once, and to anyone running cluster analysis they collapse into a single entity.\" / \"Sooner or later, the cluster gets tied to a real person.\" / \"withdraw once from an exchange that holds your passport scan\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.03": {
+          "type": "definition",
+          "text": "With stealth addresses, the sender's wallet uses the recipient's stealth meta-address to generate a unique, one-time destination address. To an outside observer it looks as though the money went to a random, never-before-used account.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/intl/en/page-privacy-ethereum.json",
+            "passage": "\"her wallet software uses Bob's stealth meta-address to generate a unique, one-time destination address that Alice sends funds to. To an outside observer it appears as though Alice has sent funds to a random, never-before-used account.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.04": {
+          "type": "definition",
+          "text": "Stealth addresses preserve the recipient's privacy: only the recipient can access the funds, because only the recipient has the private key. When a payment is announced under the standard, the event includes the address that made the announcement, and its recommended metadata includes the amount.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md",
+            "passage": "\"The recipients alone can access the funds stored at their stealth addresses, as they are the sole possessors of the necessary private key.\" / \"thereby preserving the recipient's privacy and leaving the sender as the only party privy to this information\" / \"emit Announcement(schemeId, stealthAddress, msg.sender, ephemeralPubKey, metadata);\" / \"Bytes 26-57 are the amount of ETH being sent.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.05": {
+          "type": "definition",
+          "text": "In the common design for private withdrawals, a user registers a commitment in a Merkle tree and later gives a zero-knowledge proof that does not reveal which commitment was used. Mixers let users deposit into a shared pool and withdraw to a fresh address. A published nullifier hash stops the same note being used twice.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/intl/en/page-privacy-ethereum.json"
+            ],
+            "passage": "\"It does not reveal the secret, the nullifier, or which commitment was used.\" / \"If the same private note is used again for the same poll, it produces the same nullifier hash, and the contract rejects the second vote.\" / \"Put it in front of a withdrawal function and you get the core of a mixer-style withdrawal flow. Same commitment tree, same nullifier idea, same proof pattern.\" / \"Mixers allow users to deposit funds into a communal pool and subsequently withdraw those funds to a fresh address, severing the link between the origin and the destination.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.06": {
+          "type": "definition",
+          "text": "The set of commitments is the anonymity set. With ten users an observer can narrow an action down to one of ten; with ten thousand it is much harder to link to one person. A tiny anonymity set is usually not very private, even if the cryptography is correct.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md",
+            "passage": "\"If ten users are in the tree, an observer can narrow a later action down to one of those ten. If ten thousand users are in the tree, the action is much harder to link to one person. A private app with a tiny anonymity set is usually not very private, even if the cryptography is correct.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.07": {
+          "type": "definition",
+          "text": "Privacy pools accept all deposits, but when users withdraw they must cryptographically prove that their funds came from a clean subset of deposits. They were developed in response to challenges with compliance.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/intl/en/page-privacy-ethereum.json",
+            "passage": "\"Challenges with compliance led to the development of <strong>privacy pools</strong>.\" / \"The pool accepts all deposits to maximize the privacy set, but when users withdraw, they must cryptographically prove that their funds came from a ‘clean’ subset of deposits.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.08": {
+          "type": "definition",
+          "text": "Even a perfect proof fails if the wallet flow leaks the link, for example by acting from the wallet that registered, or by funding the new wallet from a known one. Sending both transactions from the same IP address or RPC provider can also weaken privacy.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md",
+            "passage": "\"Even a perfect proof fails if the wallet flow leaks the link. Register from wallet A and later act from wallet A, and anyone watching can connect the transactions. Fund wallet B from wallet A right before acting, and that funding transaction creates the same problem.\" / \"Submitting registration and action transactions from the same IP address, RPC provider, or session can weaken the privacy the circuit provides.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.09": {
+          "type": "definition",
+          "text": "Before a transaction is sent, the node provider that a wallet uses can see the user's IP address, the addresses queried and the timing of activity.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md",
+            "passage": "\"The node provider can see the user's IP address, device fingerprint, specific queried addresses, and the timing and frequency of their activity.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.def.10": {
+          "type": "definition",
+          "text": "What is written to the chain stays written and is available to whatever new analysis technique comes next. Cryptographic assumptions can also weaken suddenly.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/next-great-wallet-private/index.md",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md"
+            ],
+            "passage": "\"everything ever written to the chain stays written, available to whatever new analysis technique comes next\" / \"Cryptographic assumptions can also weaken suddenly.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.hist.01": {
+          "type": "history",
+          "text": "ERC-5564, which standardizes stealth addresses, was created on 13 August 2022.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md",
+            "passage": "\"title: Stealth Addresses\" / \"created: 2022-08-13\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.hist.02": {
+          "type": "history",
+          "text": "ERC-6538, a registry where users can publish their stealth meta-addresses, was created on 24 January 2023.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-6538.md",
+            "passage": "\"title: Stealth Meta-Address Registry\" / \"created: 2023-01-24\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.hist.03": {
+          "type": "history",
+          "text": "EIP-8182, created on 3 March 2026, proposes a shielded pool for private ETH and ERC-20 transfers, installed as a system contract and changed only by hard fork.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8182.md",
+            "passage": "\"This EIP defines one canonical shielded pool for private ETH and [ERC-20](./eip-20.md) transfers, installed as a system contract and changed only by hard fork.\" / \"created: 2026-03-03\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "pt.cur.01": {
+          "type": "current",
+          "text": "As of December 2026, ethereum.org reports that Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum Foundation says should now be treated as insecure. Its users are advised to withdraw their funds calmly in the coming weeks. The same curve underlies many other zero-knowledge systems.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/zero-knowledge-proofs/index.md",
+            "passage": "\"**December 2026:** Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum Foundation says [should now be treated as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Its users are advised to withdraw their funds calmly in the coming weeks. The same curve underlies many other zero-knowledge systems\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "pt.cur.02": {
+          "type": "current",
+          "text": "As of December 2026, the BN254 warning does not affect the security of Ethereum's consensus or of ordinary accounts, and ETH and tokens in ordinary wallets need no action. People who use apps that rely on BN254 should follow those apps' guidance.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md",
+            "passage": "\"The warning does not affect the security of Ethereum's consensus or of ordinary accounts, and ETH and tokens in ordinary wallets need no action. People who use apps that rely on BN254 should follow those apps' guidance.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "pt.cur.03": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8182 is a Draft and is listed as declined for inclusion in the Hegotá upgrade. ethereum.org calls it an open proposal and says privacy pools are only available through privacy apps, wallets and layer 2 networks today.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8182.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md",
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md"
+            ],
+            "passage": "\"status: Draft\" / \"### Declined for Inclusion\" / \"* [EIP-8182](./eip-8182.md): Private ETH and [ERC-20](./eip-20.md) Transfers\" / \"It was proposed for the Hegotá upgrade but not included, and remains an open proposal.\" / \"but are only available via privacy apps, wallets, and layer 2 networks today\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "pt.cur.04": {
+          "type": "current",
+          "text": "As of 27 December 2026, ERC-5564 (stealth addresses) and ERC-6538 (stealth meta-address registry) are both marked Final in the ERC repository. Toni Wahrstätter is an author of both.",
+          "source": {
+            "url": "https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md",
+            "also": [
+              "https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-6538.md"
+            ],
+            "passage": "\"title: Stealth Addresses\" / \"Toni Wahrstätter (@nerolation)\" / \"status: Final\" / \"title: Stealth Meta-Address Registry\" / \"status: Final\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "pt.cur.05": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8141 (frame transactions) is a Draft scheduled for inclusion in the Hegotá upgrade, whose mainnet activation date is blank. It could let privacy tools cover transaction costs without exposing user addresses onchain, but changing how a payment is authorized does not by itself hide the sender or the amount.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8141.md",
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md"
+            ],
+            "passage": "\"### EIPs Scheduled for Inclusion\" / \"* [EIP-8141](./eip-8141.md): Frame Transaction\" / \"status: Draft\" / \"Frame transactions also allow gas fee abstraction, allowing privacy tools to cover transaction costs without exposing user addresses onchain.\" / \"Changing how a payment is authorized does not by itself hide the sender or the amount.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Transacciones privadas en Ethereum: cómo funcionan",
+        "description": "Cómo funcionan las transacciones privadas en Ethereum: direcciones sigilosas, mezcladores, pools de privacidad y qué se filtra aún. Charlas, fuentes y riesgos.",
+        "claims": [
+          "pt.def.01",
+          "pt.def.03",
+          "pt.def.05",
+          "pt.def.06",
+          "pt.def.08"
+        ]
+      }
+    },
+    {
+      "file": "guides/staking.yaml",
+      "topic": "staking",
+      "path": "/topics/protocol/staking",
+      "name": "Staking y validadores",
+      "title": "Cómo funciona el staking en Ethereum",
+      "checked": "2026-12-27",
+      "intro": [
+        {
+          "text": "Los validadores dan seguridad a Ethereum. Cada uno ha aportado ETH como garantía (stake), que puede destruirse si actúa de forma deshonesta. Para poner en marcha un validador se depositan 32 ETH y se ejecutan tres programas: un cliente de ejecución, un cliente de consenso y un cliente de validador.",
+          "claims": [
+            "st.def.01",
+            "st.def.02"
+          ]
+        },
+        {
+          "text": "El tiempo se divide en slots de 12 segundos y épocas de 32 slots. En cada slot se elige al azar un validador para que proponga un bloque, y un comité formado por otros lo vota. Cada validador activo vota una vez por época. Cuando coinciden votos que representan al menos dos tercios de todo el ETH en staking, el bloque pasa a ser definitivo: revertirlo le costaría a un atacante al menos un tercio del ETH en staking.",
+          "claims": [
+            "st.def.03",
+            "st.def.04"
+          ]
+        },
+        {
+          "text": "Los validadores cobran en ETH por votar a tiempo y proponer bloques. Cuanto más ETH hay en staking en total, más ETH nuevo se crea, pero menos gana cada validador. Un validador que se desconecta deja de ganar recompensas y paga pequeñas penalizaciones. El slashing es otra cosa: castiga la firma de mensajes contradictorios, expulsa al validador y sale más caro cuando afecta a muchos validadores casi al mismo tiempo.",
+          "claims": [
+            "st.def.05",
+            "st.def.06",
+            "st.def.07",
+            "st.def.08"
+          ]
+        },
+        {
+          "text": "Hay varias formas de hacer staking. En casa, tú te encargas de la máquina y conservas todas las claves. Un servicio de staking opera el validador por ti. Un pool reúne cantidades más pequeñas y a menudo te entrega un token de staking líquido, que representa un derecho sobre el pool y no una participación en el propio protocolo. Cada paso que te aleja de operar tu propio validador añade alguien o algo en quien confiar.",
+          "claims": [
+            "st.def.09",
+            "st.def.10",
+            "st.def.11"
+          ]
+        },
+        {
+          "text": "El ETH en staking se puede retirar. Un validador con credenciales de retiro normales recibe automáticamente el pago de todo lo que supere los 32 ETH. Uno con credenciales acumulativas (compounding) puede tener hasta 2.048 ETH y obtener recompensas por todo ese saldo. Salir del todo puede implicar una espera en cola, porque el protocolo limita cuánto ETH en staking puede salir a la vez.",
+          "claims": [
+            "st.def.12",
+            "st.def.13",
+            "st.def.14"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "beacon-chain-design-mistakes-drake",
+          "title": "En qué se equivocó el staking, según alguien que participó en su diseño",
+          "speaker": "Justin Drake",
+          "event": "EthStaker en Devconnect Istanbul 2023",
+          "recorded": "2023-11",
+          "recorded_precision": "month",
+          "why": "Alguien del equipo de investigación de la Ethereum Foundation repasa las decisiones de diseño del staking y dice cuáles fueron errores, del tope de 32 ETH a la curva de recompensas. Una buena forma de entender por qué las reglas son como son.",
+          "moments": [
+            {
+              "at": 44,
+              "label": "El tope de 32 ETH"
+            },
+            {
+              "at": 386,
+              "label": "Recompensas desiguales para los proponentes"
+            },
+            {
+              "at": 431,
+              "label": "Cuánto ETH nuevo emitir"
+            },
+            {
+              "at": 863,
+              "label": "Limitar las penalizaciones"
+            },
+            {
+              "at": 994,
+              "label": "Las firmas y las computadoras cuánticas"
+            }
+          ],
+          "note": "Son las opiniones de una sola persona dedicada a la investigación. El tope de 32 ETH que se critica aquí subió a 2.048 ETH para los validadores que lo elijan, con la actualización Pectra de mayo de 2025.",
+          "note_depends_on": [
+            "st.hist.05"
+          ]
+        },
+        {
+          "talk": "ethereums-decentralisation-five-years-into-proof-stake-kyne",
+          "title": "Cinco años de prueba de participación: quién opera Ethereum",
+          "speaker": "Oisín Kyne",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "why": "Examina hasta qué punto están repartidos de verdad los validadores: qué clientes usan, cómo ha bajado la proporción de quienes hacen staking en solitario y cómo pueden los operadores lograr que un validador sea más difícil de tumbar.",
+          "moments": [
+            {
+              "at": 37,
+              "label": "Por qué es arriesgado usar un solo cliente"
+            },
+            {
+              "at": 79,
+              "label": "Qué fue del staking en solitario"
+            },
+            {
+              "at": 321,
+              "label": "Validadores más seguros, paso a paso"
+            },
+            {
+              "at": 467,
+              "label": "Penalizaciones por fallar a la vez"
+            }
+          ],
+          "note": "Quien da la charla cofundó Obol, que desarrolla tecnología de validadores distribuidos, el enfoque que aquí se recomienda. Las cifras son sus estimaciones de aquel momento. La propuesta de aumentar las penalizaciones cuando muchos validadores fallan a la vez (EIP-7716) se descartó después para la actualización Hegotá.",
+          "note_depends_on": [
+            "st.cur.06"
+          ]
+        },
+        {
+          "talk": "0x02-not-home-stakers-right-gusakov",
+          "title": "Los validadores acumulativos y el staking en casa",
+          "speaker": "Dima Gusakov",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "why": "Compara a dos personas que hacen staking en casa, una con credenciales normales y otra con credenciales acumulativas, y sigue lo que ocurre con sus recompensas. Explica por qué la mayoría de los validadores no había cambiado.",
+          "moments": [
+            {
+              "at": 50,
+              "label": "Dos personas, dos tipos de validador"
+            },
+            {
+              "at": 91,
+              "label": "Qué pasa con las recompensas"
+            },
+            {
+              "at": 240,
+              "label": "Cuántos habían cambiado en marzo de 2026"
+            },
+            {
+              "at": 439,
+              "label": "Una propuesta para elegir tu propio umbral"
+            }
+          ],
+          "note": "Quien da la charla trabaja en el Community Staking Module de Lido, el tema de la última parte, y es coautor de la propuesta que aquí se defiende (EIP-8148).",
+          "note_depends_on": [
+            "st.cur.05"
+          ]
+        },
+        {
+          "talk": "practical-endgame-issuance-policy-elowsson",
+          "title": "¿Cuánto debería pagar Ethereum por el staking?",
+          "speaker": "Anders Elowsson",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "Una introducción cuidadosa al debate sobre las recompensas del staking: qué rendimiento anima a participar, por qué pagar menos podría ser mejor para todos los que tienen ETH y qué supondría eso para quienes hacen staking en solitario.",
+          "moments": [
+            {
+              "at": 43,
+              "label": "Qué rendimiento pide la gente"
+            },
+            {
+              "at": 176,
+              "label": "Los argumentos para emitir menos"
+            },
+            {
+              "at": 609,
+              "label": "Qué supone para el staking en solitario"
+            },
+            {
+              "at": 783,
+              "label": "Una propuesta de curva de recompensas"
+            }
+          ],
+          "note": "Es una propuesta de investigación, no un plan que Ethereum haya adoptado."
+        },
+        {
+          "talk": "ethereum-validator-every-home-road-1-billion-adams",
+          "title": "Un validador en cada hogar",
+          "speaker": "Ben Adams",
+          "event": "Devcon 8",
+          "recorded": "2026-11-04",
+          "why": "Imagina mil veces más validadores, en dispositivos corrientes que entran en reposo. Una mirada clara a lo que limita hoy el número de validadores y a lo que tendría que cambiar.",
+          "moments": [
+            {
+              "at": 103,
+              "label": "Por qué el diseño actual no puede crecer tanto"
+            },
+            {
+              "at": 224,
+              "label": "Separar el ETH en staking del trabajo"
+            },
+            {
+              "at": 507,
+              "label": "El riesgo cuando los validadores honestos duermen"
+            },
+            {
+              "at": 888,
+              "label": "Pruebas poscuánticas en un teléfono"
+            },
+            {
+              "at": 1143,
+              "label": "Lo que sigue sin resolverse"
+            }
+          ],
+          "note": "Es una visión de investigación, no un cambio programado."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10-14",
+          "text": "Se despliega el contrato de depósito del staking",
+          "claims": [
+            "st.hist.01"
+          ]
+        },
+        {
+          "date": "2020-12-01",
+          "text": "Arranca la Beacon Chain, con validadores pero sin transacciones de usuarios",
+          "claims": [
+            "st.hist.02"
+          ]
+        },
+        {
+          "date": "2022-09-15",
+          "text": "The Merge: los validadores reemplazan a los mineros",
+          "claims": [
+            "st.hist.03"
+          ]
+        },
+        {
+          "date": "2023-04-12",
+          "text": "Shanghai/Capella: ya se puede retirar el ETH en staking",
+          "claims": [
+            "st.hist.04"
+          ]
+        },
+        {
+          "date": "2025-05-07",
+          "text": "Pectra: un validador puede tener hasta 2.048 ETH",
+          "claims": [
+            "st.hist.05"
+          ]
+        },
+        {
+          "date": "2027-01-07",
+          "text": "Está previsto que se rechacen, por ahora, los bloques con slashing de atestadores",
+          "claims": [
+            "st.cur.01"
+          ],
+          "upcoming": true
+        },
+        {
+          "date": "2027-01-26",
+          "text": "Está prevista Glamsterdam, con colas de salida más cortas",
+          "claims": [
+            "st.cur.03",
+            "st.cur.04"
+          ],
+          "upcoming": true
+        }
+      ],
+      "status": [
+        {
+          "name": "Pausa del slashing de atestadores (EIP-8560)",
+          "what": "Una regla de seguridad temporal en los clientes",
+          "status": "Programada",
+          "text": "Está previsto que, desde el 7 de enero de 2027, se rechacen los bloques que apliquen slashing a validadores por votos contradictorios, hasta una actualización posterior llamada Izar. El motivo es que una debilidad de las firmas actuales podría permitir que un atacante provocara el slashing de muchos validadores honestos a la vez. El slashing por proponer dos bloques sigue activo.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8560",
+          "claims": [
+            "st.cur.01",
+            "st.cur.02"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "Salidas más rápidas (EIP-8061)",
+          "what": "Un límite más alto a cuánto ETH en staking puede salir",
+          "status": "Programada",
+          "text": "Parte de la actualización Glamsterdam, fijada para el 26 de enero de 2027. Multiplica aproximadamente por cuatro la velocidad a la que pueden salir los validadores y por dos la velocidad a la que pueden fusionarse en otros más grandes.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8061",
+          "claims": [
+            "st.cur.03",
+            "st.cur.04"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "Umbral de pago personalizado (EIP-8148)",
+          "what": "Elegir cuándo paga un validador acumulativo",
+          "status": "Borrador",
+          "text": "Permitiría que un validador acumulativo fijara el saldo a partir del cual las recompensas se pagan automáticamente. Se está considerando para la actualización Hegotá, que aún no tiene fecha.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8148",
+          "claims": [
+            "st.cur.05"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "Claves poscuánticas para validadores (EIP-8483)",
+          "what": "Registrar claves nuevas antes de que cambien las firmas",
+          "status": "Borrador · Hegotá",
+          "text": "Programada para Hegotá. Permite que la dirección de retiro de un validador registre material de claves resistente a ataques cuánticos antes de un futuro cambio de firmas.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8483",
+          "claims": [
+            "st.cur.07"
+          ],
+          "status_en": "Draft · Hegotá"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/consensus-mechanisms/pos/",
+        "https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/",
+        "https://ethereum.org/staking/solo/",
+        "https://ethereum.org/staking/pools/",
+        "https://ethereum.org/staking/withdrawals/",
+        "https://eips.ethereum.org/EIPS/eip-7251",
+        "https://eips.ethereum.org/EIPS/eip-8560",
+        "https://eips.ethereum.org/EIPS/eip-8061",
+        "https://eips.ethereum.org/EIPS/eip-8081"
+      ],
+      "claims": {
+        "st.def.01": {
+          "type": "definition",
+          "text": "In Ethereum's proof-of-stake, validators stake ETH, and some or all of that stake can be destroyed if they try to defraud the network.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "\"In [Ethereum's](/) proof-of-stake, validators explicitly stake capital in the form of ETH into a smart contract on Ethereum.\" / \"some or all of their staked ETH can be destroyed\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.02": {
+          "type": "definition",
+          "text": "To participate as a validator, a user must deposit 32 ETH into the deposit contract and run an execution client, a consensus client and a validator client.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "\"a user must deposit 32 ETH into the deposit contract and run three separate pieces of software: an execution client, a consensus client, and a validator client.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.03": {
+          "type": "definition",
+          "text": "Time in proof-of-stake Ethereum is divided into slots of 12 seconds and epochs of 32 slots. In every slot one validator is randomly selected to propose a block and a randomly chosen committee votes on it. Every active validator attests in every epoch, but not in every slot.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "\"Time in proof-of-stake Ethereum is divided into slots (12 seconds) and epochs (32 slots). One validator is randomly selected to be a block proposer in every slot.\" / \"Also in every slot, a committee of validators is randomly chosen, whose votes are used to determine the validity of the block being proposed.\" / \"every active validator attests in every epoch, but not in every slot\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.04": {
+          "type": "definition",
+          "text": "Finality relies on votes representing at least two-thirds of the total staked ETH. To revert a finalized block, an attacker would commit to losing at least one-third of the total supply of staked ETH.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "\"If a pair of checkpoints attracts votes representing at least two-thirds of the total staked ETH, the checkpoints are upgraded.\" / \"To revert a finalized block, an attacker would commit to losing at least one-third of the total supply of staked ETH.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.05": {
+          "type": "definition",
+          "text": "Validators receive rewards when they make votes that are consistent with the majority of other validators and when they propose blocks. They are paid in ether.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md",
+            "passage": "\"Validators receive rewards when they make votes that are consistent with the majority of other validators, when they propose blocks, and when they participate in sync committees.\" / \"They are then paid in ether\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.06": {
+          "type": "definition",
+          "text": "The more validators there are, the greater the overall issuance of ETH, but the smaller the base reward per validator.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md",
+            "passage": "\"The more validators, the greater the overall issuance (as `sqrt(N)` but the smaller the `base_reward` per validator (as `1/sqrt(N)`).\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.07": {
+          "type": "definition",
+          "text": "A validator's rewards are proportional to the time it is online and properly attesting. Downtime incurs penalties but does not result in slashing.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/solo/index.md",
+            "passage": "\"Your rewards are proportional to the time your validator is online and properly attesting. Downtime incurs penalties proportional to how many other validators are offline at the same time, but [does not result in slashing](#faq).\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.08": {
+          "type": "definition",
+          "text": "Proposing multiple blocks in a single slot and submitting contradictory attestations are dishonest behaviors that can be slashed. The amount slashed depends on how many validators are also being slashed at around the same time, and the validator is ejected from the network at the end.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "\"Two primary behaviors can be considered dishonest: proposing multiple blocks in a single slot (equivocating) and submitting contradictory attestations.\" / \"The amount of ETH slashed depends on how many validators are also being slashed at around the same time.\" / \"ejection from the network on Day 36\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.09": {
+          "type": "definition",
+          "text": "With home staking you run the hardware and hold your own keys, with no smart contracts, operators or custodians between you and the protocol. Other staking methods add layers of technology, middleware or services on top.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/solo/index.md",
+            "passage": "\"No smart contracts, operators, or custodians stand between you and the protocol. You hold your own keys\" / \"Home stakers are responsible for operating the hardware needed to run these clients.\" / \"Every other staking method adds layers of technology, middleware, or services on top of this core network activity.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.10": {
+          "type": "definition",
+          "text": "With delegated staking, also called staking as a service, you deposit your own 32 ETH but a third-party operator runs the validator. Services range from non-custodial, where you keep your withdrawal keys, to fully custodial. Each step toward convenience adds a trust assumption.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/saas/index.md",
+            "passage": "\"you deposit your own 32 ETH for a validator, but delegate node operations to a third-party operator\" / \"**Non-custodial staking as a service**: you keep your own withdrawal keys and delegate only validator operation.\" / \"**Fully custodial staking**: the provider, usually an exchange, holds both the keys and the funds.\" / \"Each step toward convenience adds a trust assumption\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.11": {
+          "type": "definition",
+          "text": "Staking pools let people with less ETH combine it to reach the 32 ETH minimum. Most transparent pools issue a liquid staking token, which is a claim on staked ETH and its rewards. Someone who holds one is not a staker from the protocol's point of view.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/pools/index.md",
+            "passage": "\"Staking pools are a collaborative approach to allow many people with smaller amounts of ETH to obtain the 32 ETH minimum required to activate a validator\" / \"Most transparent staking pools issue a **liquid staking token (LST)**, an ERC-20 token that represents a claim on staked ETH and the rewards it earns.\" / \"When you hold an LST, you are not a staker from the protocol's point of view.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.12": {
+          "type": "definition",
+          "text": "For validators with Type 1 credentials, the excess balance over 32 ETH is automatically and regularly sent to the withdrawal address.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/withdrawals/index.md",
+            "passage": "\"**Legacy validators (Type 1)**: Excess balance over 32 ETH is automatically and regularly sent to the withdrawal address linked to the validator.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.13": {
+          "type": "definition",
+          "text": "For compounding (Type 2) validators, rewards compound into the effective balance up to 2,048 ETH, and only the balance above that is paid out automatically. Converting from Type 1 to Type 2 cannot be undone.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/withdrawals/index.md",
+            "passage": "\"**Compounding validators (Type 2)**: Rewards compound into the validator's effective balance up to 2048 ETH, increasing the validator's weight and earning more rewards. Only balance exceeding 2048 ETH is automatically swept.\" / \"**Converting from Type 1 to Type 2 withdrawal credentials is irreversible.**\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.def.14": {
+          "type": "definition",
+          "text": "Stakers may choose to exit and withdraw their entire validator balance, but the amount of stake that can leave at the same time is capped to keep Ethereum stable.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/withdrawals/index.md"
+            ],
+            "passage": "\"Stakers may also choose to exit and withdraw their entire validator balance. To ensure Ethereum is stable, the amount of stake leaving at the same time is capped.\" / \"The process of a validator exiting from staking takes variable amounts of time, depending on how many others are exiting at the same time.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.hist.01": {
+          "type": "history",
+          "text": "The staking deposit contract was deployed on 14 October 2020.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+            "passage": "\"stakingDepositContractDeployed: { dateTimeAsString: \"2020-10-14T09:22:52.000Z\"\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.hist.02": {
+          "type": "history",
+          "text": "The Beacon Chain started on 1 December 2020. Until The Merge, its validators were not processing transactions.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md"
+            ],
+            "passage": "\"beaconChainGenesis: { dateTimeAsString: \"2020-12-01T12:00:23.000Z\"\" / \"Until The Merge happened, the Beacon Chain's validators were not processing transactions\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.hist.03": {
+          "type": "history",
+          "text": "The Merge was executed on 15 September 2022, completing Ethereum's transition from proof-of-work to proof-of-stake.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/index.md",
+            "passage": "\"The Merge was executed on September 15, 2022. This completed Ethereum's transition to proof-of-stake consensus, officially deprecating proof-of-work\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.hist.04": {
+          "type": "history",
+          "text": "The Shanghai/Capella upgrade, which enabled withdrawals for stakers, took place on 12 April 2023.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md"
+            ],
+            "passage": "\"shapella: { dateTimeAsString: \"2023-04-12T22:27:35.000Z\"\" / \"Since the Shanghai/Capella upgrade that took place in April 2023, these withdraws have been enabled for stakers.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.hist.05": {
+          "type": "history",
+          "text": "The Pectra upgrade activated on Ethereum mainnet on 7 May 2025. Since then, validators with compounding credentials can have an effective balance of up to 2,048 ETH.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md"
+            ],
+            "passage": "\"pectra: { dateTimeAsString: \"2025-05-07T10:05:11.000Z\"\" / \"Since the [Pectra upgrade](/roadmap/pectra/maxeb/), validators with `0x02` compounding credentials can have an effective balance of up to 2048 ETH\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "st.cur.01": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8560 (Last Call) has nodes treat blocks that contain an attester slashing as invalid from epoch 501248 on mainnet, which starts on 7 January 2027, until the Izar upgrade. Proposer slashings are not affected.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8560.md",
+            "also": [
+              "https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml"
+            ],
+            "passage": "\"status: Last Call\" / \"From an activation epoch that each network sets, epoch 501248 on Ethereum mainnet, until the Izar upgrade, a node treats a beacon block as invalid if it contains an attester slashing\" / \"Proposer slashings are not affected.\" / \"| Ethereum mainnet | 501248 | 2027-01-07 06:27:35 |\" / \"ATTESTER_SLASHINGS_DISABLED_EPOCH: 501248\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.02": {
+          "type": "current",
+          "text": "EIP-8560 gives this reason: a weakening of BLS signatures could let an attacker able to recover a single key slash up to 131,072 honest validators with it. The rule is temporary and ends at Izar, where validators stop signing with BLS signatures.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8560.md",
+            "passage": "\"An adversary able to afford a single key recovery could slash up to 131,072 honest validators with it\" / \"The rule is temporary and ends at Izar, where validators stop signing with Boneh-Lynn-Shacham (BLS) signatures\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.03": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8061 is scheduled for the Glamsterdam upgrade. It roughly doubles the limit on consolidations and quadruples the limit on exits, to relieve congestion in the exit queue.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8061.md"
+            ],
+            "passage": "\"### EIPs Scheduled for Inclusion\" / \"* [EIP-8061](./eip-8061.md): Increase Exit and Consolidation Churn\" / \"This EIP roughly doubles the consolidation churn, as well as quadrupling the exit churn\" / \"relieving exit queue congestion\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.04": {
+          "type": "current",
+          "text": "As of 27 December 2026, the consensus specifications set the Gloas fork on mainnet for 26 January 2027. Gloas is the consensus-layer part of the Glamsterdam upgrade, which Forkcast lists as upcoming on that date.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/72feccf47556/src/data/upgrades.ts"
+            ],
+            "passage": "\"GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC\" / \"and \"Gloas\" (consensus layer upgrade, named after a star)\" / \"status: 'Upcoming', activationDate: 'Jan 26, 2027'\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.05": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8148 is a Draft and is listed as considered for inclusion in the Hegotá upgrade, whose mainnet activation date is blank. It would let validators with compounding credentials set the balance above which rewards are swept to their withdrawal address. Dmitry Gusakov is one of its authors.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8148.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md"
+            ],
+            "passage": "\"author: Dmitry Gusakov (@dgusakov)\" / \"status: Draft\" / \"This mechanism allows validators to specify above which balance they want their rewards to be swept to their withdrawal address\" / \"### Considered for Inclusion\" / \"* [EIP-8148](./eip-8148.md): Custom sweep threshold for validators.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.06": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-7716, anti-correlation attestation penalties, is listed as declined for inclusion in the Hegotá upgrade.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md",
+            "passage": "\"### Declined for Inclusion\" / \"* [EIP-7716](./eip-7716.md): Anti-correlation attestation penalties\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.07": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8483 is a Draft scheduled for inclusion in the Hegotá upgrade. It lets the execution address in a validator's withdrawal credentials commit post-quantum key material for that validator.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8483.md"
+            ],
+            "passage": "\"### EIPs Scheduled for Inclusion\" / \"* [EIP-8483](./eip-8483.md): Post-Quantum Material Registration\" / \"status: Draft\" / \"with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "Staking en Ethereum: validadores, recompensas y riesgos",
+        "description": "Cómo funciona el staking en Ethereum: qué hacen los validadores, recompensas, slashing, formas de participar y retiros. Con charlas fechadas y fuentes.",
+        "claims": [
+          "st.def.01",
+          "st.def.02",
+          "st.def.04",
+          "st.def.06",
+          "st.def.09",
+          "st.def.12"
+        ]
+      }
+    },
+    {
       "file": "guides/yield.yaml",
       "topic": "yield",
       "path": "/topics/defi/yield",
@@ -3296,6 +5050,481 @@
           "zk.def.01",
           "zk.def.02",
           "zk.hist.01"
+        ]
+      }
+    },
+    {
+      "file": "guides/zk-rollups.yaml",
+      "topic": "zk-rollups",
+      "path": "/topics/layer-2/zk-rollups",
+      "name": "Rollups ZK",
+      "title": "Cómo funcionan los rollups ZK en Ethereum",
+      "checked": "2026-12-27",
+      "intro": [
+        {
+          "text": "Un rollup ZK es una cadena aparte que hace su trabajo fuera de Ethereum y le rinde cuentas. Reúne miles de transacciones en un lote, las ejecuta y envía a Ethereum un breve resumen con una prueba de que el resultado es correcto.",
+          "claims": [
+            "zr.def.01"
+          ]
+        },
+        {
+          "text": "Un contrato en Ethereum comprueba esa prueba antes de aceptar el nuevo estado del rollup. Mientras el sistema de prueba sea sólido, no se puede probar un resultado erróneo, así que el operador no puede inventarse saldos sin más. Como la prueba zanja la cuestión, no hay un plazo de espera para impugnaciones, a diferencia de los rollups optimistas, donde los retiros se retrasan para que otros puedan objetar.",
+          "claims": [
+            "zr.def.02",
+            "zr.def.03"
+          ]
+        },
+        {
+          "text": "El rollup también publica en Ethereum datos suficientes para que cualquiera reconstruya su estado. Sin esos datos, aunque la prueba fuera correcta, la gente no podría demostrar lo que tiene. Un diseño parecido que guarda los datos en otro lugar se llama validium: es más barato, pero los retiros pueden quedar bloqueados si alguien retiene los datos.",
+          "claims": [
+            "zr.def.04",
+            "zr.def.05"
+          ]
+        },
+        {
+          "text": "Se usan dos familias de pruebas. Los SNARK son pequeños y baratos de comprobar, pero muchos necesitan una configuración de confianza (trusted setup), y una computadora cuántica podría romper los que se basan en curvas elípticas. Los STARK no necesitan configuración de confianza y resisten a las computadoras cuánticas, pero son más grandes y cuesta más comprobarlos.",
+          "claims": [
+            "zr.def.06"
+          ]
+        },
+        {
+          "text": "Dos malentendidos frecuentes. Aquí ZK tiene que ver con que el resultado sea correcto, no con el secreto: los datos de un rollup son públicos salvo que este añada privacidad a propósito. Y una prueba no impide que un operador te ignore. Muchos rollups tienen un único operador que ordena las transacciones, y por eso te permiten forzar la salida a través de Ethereum.",
+          "claims": [
+            "zr.def.07",
+            "zr.def.08"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "speedrun-rollups-beginners-guide-l2s-zk-wtf-people-lin",
+          "title": "Guía para principiantes sobre layer 2 y ZK",
+          "speaker": "Emily Lin",
+          "event": "Devcon 7",
+          "recorded": "2024-11-12",
+          "why": "Empieza por aquí si estos términos te resultan nuevos. Explica qué es una layer 2, en qué se diferencian los dos tipos de rollup, las clases de zkEVM y los SNARK y STARK, sin necesidad de matemáticas.",
+          "moments": [
+            {
+              "at": 129,
+              "label": "Qué es una layer 2"
+            },
+            {
+              "at": 347,
+              "label": "Rollups optimistas y rollups ZK"
+            },
+            {
+              "at": 519,
+              "label": "Qué es una zkEVM"
+            },
+            {
+              "at": 1423,
+              "label": "SNARK y STARK"
+            },
+            {
+              "at": 1595,
+              "label": "Usar ambos a la vez"
+            }
+          ],
+          "note": "Quien da la charla trabajó en relaciones con desarrolladores en Scroll, un rollup ZK. La situación de cada proyecto es la de noviembre de 2024."
+        },
+        {
+          "talk": "how-rollups-actually-work-fichter",
+          "title": "Qué es en realidad un rollup, por debajo de las pruebas",
+          "speaker": "Kelvin Fichter",
+          "event": "Scaling Ethereum 2023",
+          "recorded": "2023-03-10",
+          "why": "Desmonta el rollup pieza a pieza: entran datos ordenados, sale un estado, y el puente es un mero observador. Cambia la forma de pensar en lo que hace y no hace la parte ZK.",
+          "moments": [
+            {
+              "at": 214,
+              "label": "Olvida lo que has aprendido"
+            },
+            {
+              "at": 256,
+              "label": "Orden y datos disponibles"
+            },
+            {
+              "at": 386,
+              "label": "Qué hace el secuenciador"
+            },
+            {
+              "at": 903,
+              "label": "Depósitos y retiros"
+            },
+            {
+              "at": 1077,
+              "label": "Un puente roto no es un rollup roto"
+            },
+            {
+              "at": 1208,
+              "label": "Por qué ZK no es lo fundamental"
+            }
+          ],
+          "note": "Quien da la charla trabajó en Optimism, un rollup optimista, y argumenta desde esa posición. Grabada antes de que los rollups pudieran usar blobs, que llegaron en marzo de 2024.",
+          "note_depends_on": [
+            "zr.hist.01"
+          ]
+        },
+        {
+          "talk": "zk-rollups-full-validity-proving-op-stack-roy",
+          "title": "Convertir un rollup optimista en un rollup ZK",
+          "speaker": "Uma Roy",
+          "event": "Devcon 7",
+          "recorded": "2024-11-14",
+          "why": "Muestra qué cambia al sustituir las pruebas de fallo por pruebas de validez en un rollup existente, y cómo los programas de prueba de propósito general redujeron muchísimo ese trabajo.",
+          "moments": [
+            {
+              "at": 43,
+              "label": "Qué mejoraría con ZK"
+            },
+            {
+              "at": 129,
+              "label": "Probar programas corrientes"
+            },
+            {
+              "at": 430,
+              "label": "Qué necesita un rollup además de la prueba"
+            },
+            {
+              "at": 515,
+              "label": "Cambiar el sistema de prueba"
+            },
+            {
+              "at": 602,
+              "label": "Finalidad en cerca de una hora"
+            }
+          ],
+          "note": "Es una charla de producto: quien la da cofundó Succinct, que vende el software de prueba (SP1) que se muestra aquí. Su verificador en Ethereum usa la curva BN254, señalada en la advertencia de seguridad de diciembre de 2026.",
+          "note_depends_on": [
+            "zr.cur.01"
+          ]
+        },
+        {
+          "talk": "lightning-talk-l2beat-zk-catalog-ethproofs-by-shemyakov",
+          "title": "¿Puedes comprobar qué comprueba realmente un verificador?",
+          "speaker": "Sergey Shemyakov",
+          "event": "Ethproofs Day en Devconnect Argentina 2025",
+          "recorded": "2025-11-22",
+          "why": "Ocho minutos sobre la parte de la que los usuarios rara vez oyen hablar: incluso con una prueba perfecta, alguien tiene que confirmar que el contrato en Ethereum comprueba lo que debe, y eso es difícil.",
+          "moments": [
+            {
+              "at": 176,
+              "label": "Las configuraciones de confianza en la práctica"
+            },
+            {
+              "at": 262,
+              "label": "Por qué cuesta verificar los verificadores"
+            },
+            {
+              "at": 338,
+              "label": "Qué deberían publicar los proyectos"
+            }
+          ],
+          "note": "Quien da la charla trabaja en L2BEAT, que evalúa redes layer 2 y elaboró el catálogo que se describe aquí. Los resultados son de noviembre de 2025."
+        },
+        {
+          "talk": "lightning-talk-native-rollups-donno",
+          "title": "Rollups nativos: que Ethereum compruebe el trabajo",
+          "speaker": "Luca Donno",
+          "event": "Ethproofs Day en Devconnect Argentina 2025",
+          "recorded": "2025-11-22",
+          "why": "Explica la idea de un rollup que reutiliza las propias reglas de Ethereum en lugar de un sistema de prueba que tenga que construir y mantener por su cuenta.",
+          "moments": [
+            {
+              "at": 85,
+              "label": "Cómo funciona hoy un rollup ZK"
+            },
+            {
+              "at": 259,
+              "label": "El precompilado «execute»"
+            },
+            {
+              "at": 344,
+              "label": "Qué tienen que mantener los rollups"
+            },
+            {
+              "at": 512,
+              "label": "Cuánto más sencillo podría ser"
+            },
+            {
+              "at": 544,
+              "label": "Preguntas sobre la seguridad"
+            }
+          ],
+          "note": "Quien da la charla es coautor de la propuesta que presenta (EIP-8079) y trabaja en L2BEAT. Es un borrador y no forma parte de ninguna actualización programada.",
+          "note_depends_on": [
+            "zr.cur.03"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03-13",
+          "text": "Dencun da a los rollups los blobs, un lugar más barato para sus datos",
+          "claims": [
+            "zr.hist.01"
+          ]
+        },
+        {
+          "date": "2025-11-13",
+          "text": "Se crea EIP-8079, rollups nativos",
+          "claims": [
+            "zr.hist.02"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "Fusaka trae PeerDAS y hace sitio para más datos de los rollups",
+          "claims": [
+            "zr.hist.03"
+          ]
+        }
+      ],
+      "status": [
+        {
+          "name": "Advertencia de seguridad sobre BN254",
+          "what": "Una curva que usan muchos verificadores de pruebas",
+          "status": "Advertencia",
+          "text": "La Ethereum Foundation dice que BN254 ya debería considerarse insegura. ethereum.org indica a los rollups y puentes que dependen de ella que reexaminen ya sus defensas. Si usas un rollup, sigue sus propios anuncios.",
+          "link": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+          "claims": [
+            "zr.cur.01",
+            "zr.cur.02"
+          ],
+          "status_en": "Warning"
+        },
+        {
+          "name": "Rollups nativos (EIP-8079)",
+          "what": "Rollups comprobados por el propio Ethereum",
+          "status": "Borrador",
+          "text": "Permitiría que los rollups reutilizaran la verificación del propio Ethereum en lugar de mantener un sistema de prueba. No figura en las listas de las actualizaciones Glamsterdam ni Hegotá.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8079",
+          "claims": [
+            "zr.cur.03"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "Espacio para los datos de los rollups",
+          "what": "Blobs por bloque en la red principal",
+          "status": "En vigor",
+          "text": "El objetivo es de 14 blobs por bloque y el máximo, de 21. No hay más aumentos de este tipo programados.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8135",
+          "claims": [
+            "zr.cur.04"
+          ],
+          "status_en": "Live"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/scaling/zk-rollups/",
+        "https://ethereum.org/developers/docs/scaling/validium/",
+        "https://ethereum.org/roadmap/scaling/",
+        "https://eips.ethereum.org/EIPS/eip-8079",
+        "https://eips.ethereum.org/EIPS/eip-8135",
+        "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+      ],
+      "claims": {
+        "zr.def.01": {
+          "type": "definition",
+          "text": "ZK rollups bundle transactions into batches that are executed offchain. They can process thousands of transactions in a batch and post only summary data to Ethereum, with a cryptographic proof that the changes are correct.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"ZK-rollups can process thousands of transactions in a batch and then only post some minimal summary data to Mainnet. This summary data defines the changes that should be made to the Ethereum state and some cryptographic proof that those changes are correct.\" / \"bundle (or 'roll up') transactions into batches that are executed offchain\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.02": {
+          "type": "definition",
+          "text": "A verifier contract on Ethereum checks the validity proof, and the new state root becomes the rollup's official state only if the proof is accepted. This prevents operators from executing invalid state transitions.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"If the validity proof associated with the batch is authenticated by the verifier contract, the new Merkle root becomes the ZK-rollup’s canonical state root.\" / \"Validity proofs ensure correctness of offchain transactions and prevent operators from executing invalid state transitions.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.03": {
+          "type": "definition",
+          "text": "There is no challenge period when moving funds from a ZK rollup to Ethereum: exits are executed once the contract verifies the proof that covers them, though some ZK rollups add a short delay of their own. Withdrawals from optimistic rollups are delayed so that anyone can challenge them with a fraud proof.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"There is no challenge period when moving funds from a ZK-rollup to Ethereum: exit transactions are executed once the ZK-rollup contract verifies the validity proof that covers them\" / \"(some ZK-rollups add a short delay of their own)\" / \"withdrawing funds from optimistic rollups is subject to a delay to allow anyone to challenge the exit transaction with a [fraud proof]\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.04": {
+          "type": "definition",
+          "text": "ZK rollups publish state data on Ethereum, as calldata or in blobs, so that anyone can reconstruct the rollup's state. Without access to state data, users cannot query their balance or initiate transactions such as withdrawals that rely on it.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"ZK-rollups write transactions to Ethereum as `calldata` or in [blobs](/roadmap/danksharding/).\" / \"allowing anyone to reconstruct the rollup’s state independently\" / \"Without access to state data users cannot query their account balance or initiate transactions (e.g., withdrawals) that rely on state information.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.05": {
+          "type": "definition",
+          "text": "A validium uses validity proofs like a ZK rollup but does not store transaction data on Ethereum. That lowers fees, but users can have their funds frozen and withdrawals restricted if the data is withheld.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/validium/index.md",
+            "passage": "\"enforces integrity of transactions using validity proofs like [ZK-rollups](/developers/docs/scaling/zk-rollups/), but doesn’t store transaction data on the [Ethereum](/) Mainnet\" / \"reduces user fees (the cost of publishing data onchain is lower)\" / \"validium users can have their funds frozen and withdrawals restricted. This can happen if data availability managers on the validium chain withhold offchain state data from users.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.06": {
+          "type": "definition",
+          "text": "SNARKs are popular for small proof sizes and constant-time verification, but some proving systems need a trusted setup, and the elliptic curve cryptography used in them is widely believed to be susceptible to quantum attacks. STARKs work without a trusted setup and are secure against quantum computers, but their proofs are larger and cost more to verify on Ethereum.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"ZK-SNARKs are popular for their small proof sizes and constant-time verification\" / \"Some proving systems (e.g., ZK-SNARK) require a trusted setup\" / \"ZK-STARKs are 'transparent', as they can work without the trusted setup of a Common Reference String (CRS).\" / \"ZK-STARKs are also secure against quantum computers, while the Elliptic Curve Cryptography (ECC) used in ZK-SNARKs is widely believed to be susceptible to quantum computing attacks.\" / \"The tradeoff is that STARK proofs are larger and cost more to verify on L1\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.07": {
+          "type": "definition",
+          "text": "Using validity proofs for scaling does not, by itself, make a rollup's transactions confidential. The published data is public.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"using validity proofs for scaling does not, by itself, make a rollup’s transactions confidential\" / \"Whichever mechanism a rollup uses, the published data is public.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.def.08": {
+          "type": "definition",
+          "text": "Most ZK rollups use an operator to execute transactions and submit blocks, and a malicious operator can censor users by leaving out their transactions. As a safeguard, ZK rollups allow users to submit transactions directly to the rollup contract on Ethereum and force an exit without the operator's permission.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md",
+            "passage": "\"Most ZK-rollups use a \"supernode\" (the operator) to execute transactions, produce batches, and submit blocks to L1.\" / \"malicious ZK-rollup operators can censor users by refusing to include their transactions in batches\" / \"ZK-rollups allow users to submit transactions directly to the rollup contract on Mainnet if they think they are being censored by the operator. This allows users to force an exit from the ZK-rollup to Ethereum without having to rely on the operator’s permission.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.hist.01": {
+          "type": "history",
+          "text": "The Dencun upgrade activated on Ethereum mainnet on 13 March 2024. It introduced blob-carrying transactions (EIP-4844), so rollups can publish their data in blobs, which are usually cheaper than calldata.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md"
+            ],
+            "passage": "\"dencun: { dateTimeAsString: \"2024-03-13T13:55:35.000Z\"\" / \"Since the [Dencun upgrade](/roadmap/dencun/) introduced blob-carrying transactions ([EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)), rollups can also publish their data in [blobs](/roadmap/danksharding/), which are priced in a separate fee market and are usually cheaper than `calldata`.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.hist.02": {
+          "type": "history",
+          "text": "EIP-8079, native rollups, was created on 13 November 2025. Luca Donno and Justin Drake are its authors.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8079.md",
+            "passage": "\"title: Native rollups\" / \"author: Luca Donno (@lucadonnoh) <donnoh@l2beat.com>, Justin Drake (@JustinDrake) <justin@ethereum.org>\" / \"created: 2025-11-13\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.hist.03": {
+          "type": "history",
+          "text": "PeerDAS went live with the Fusaka upgrade on 3 December 2025. Two follow-up forks then raised blob capacity.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/scaling/index.md",
+            "passage": "\"went live with the Fusaka upgrade on December 3, 2025. Two blob-parameter-only (BPO) forks then raised blob capacity\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "zr.cur.01": {
+          "type": "current",
+          "text": "As of December 2026, ethereum.org reports that Ethereum Foundation researchers warned that BN254, an elliptic curve used by some zero-knowledge proof systems, should now be treated as insecure, including against classical, non-quantum attackers. It says the Ethereum verifiers for RISC Zero and SP1 check proofs over BN254.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md"
+            ],
+            "passage": "\"In December 2026, Ethereum Foundation researchers warned that BN254, an elliptic curve used by some privacy apps and zero-knowledge proof systems, \"should now be treated as insecure, including against classical, non-quantum attackers.\"\" / \"the EVM verifiers for RISC Zero and SP1, all check proofs over BN254\" / \"https://blog.ethereum.org/2026/12/06/bn254-security-warning\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "zr.cur.02": {
+          "type": "current",
+          "text": "As of December 2026, ethereum.org advises that if an app, rollup or bridge relies on BN254 proofs, its developers should re-examine its defenses now, and that people who use apps that rely on BN254 should follow those apps' guidance.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md",
+            "passage": "\"If your app, rollup or bridge relies on BN254 proofs, re-examine its defenses now.\" / \"People who use apps that rely on BN254 should follow those apps' guidance.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "zr.cur.03": {
+          "type": "current",
+          "text": "As of 27 December 2026, EIP-8079 is a Draft. It would let rollups reuse Ethereum's state transition verification infrastructure through a new precompile. It is not in the lists of the Glamsterdam (EIP-7773) or Hegotá (EIP-8081) meta EIPs.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8079.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md",
+              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md"
+            ],
+            "passage": "\"status: Draft\" / \"This EIP provides a way for rollups to reuse Ethereum's state transition verification infrastructure\" / \"title: Hardfork Meta - Glamsterdam\" / \"title: Hardfork Meta - Hegotá\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "zr.cur.04": {
+          "type": "current",
+          "text": "As of 27 December 2026, the blob target on mainnet is 14 per block and the maximum is 21, set by the BPO2 fork on 7 January 2026. No further mainnet forks of this kind are scheduled.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md",
+            "passage": "\"BPO2 on January 7, 2026 (target 14, max 21)\" / \"No further mainnet BPO forks are scheduled.\""
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        }
+      },
+      "seo": {
+        "title": "¿Qué es un rollup ZK? Cómo funciona en Ethereum",
+        "description": "Cómo escalan Ethereum los rollups ZK: lotes, pruebas de validez, retiros, SNARK y STARK, secuenciadores y qué puede fallar. Con charlas fechadas y fuentes.",
+        "claims": [
+          "zr.def.01",
+          "zr.def.02",
+          "zr.def.03",
+          "zr.def.06",
+          "zr.def.07"
         ]
       }
     }
