@@ -2,10 +2,10 @@
   "language": "fr",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "775ea499bdb492f3d67a5900242339ccdf89128c",
+    "commit": "b5f8cc6acec2d4cd6bb30468e755ad81277fdda6",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-27T18:19:55Z"
+      "completed_at": "2026-12-27T18:36:14Z"
     }
   },
   "guides": [
@@ -24,7 +24,7 @@
           ]
         },
         {
-          "text": "Deux voies comptent aujourd’hui. L’ERC-4337 y parvient sans modifier le protocole de base d’Ethereum : les portefeuilles envoient des « UserOperations » à des regroupeurs (bundlers), qui les soumettent par l’intermédiaire d’un contrat commun, l’EntryPoint. L’EIP-7702 permet à un compte ordinaire, contrôlé par une clé, de pointer vers le code d’un smart contract ; le faire pointer vers l’adresse zéro annule cette délégation.",
+          "text": "Deux voies comptent aujourd’hui. L’ERC-4337 y parvient sans modifier le protocole de base d’Ethereum : les portefeuilles envoient des « UserOperations » à des assembleurs (bundlers), qui les soumettent par l’intermédiaire d’un contrat commun, l’EntryPoint. L’EIP-7702 permet à un compte ordinaire, contrôlé par une clé, de pointer vers le code d’un smart contract ; le faire pointer vers l’adresse zéro annule cette délégation.",
           "claims": [
             "aa.def.02",
             "aa.def.03"
@@ -3350,7 +3350,7 @@
           ]
         },
         {
-          "text": "Les pools blindés (shielded pools) cachent quel dépôt correspond à quel retrait. Vous déposez des fonds aux côtés d’autres personnes, puis vous les retirez plus tard vers une nouvelle adresse avec une preuve à divulgation nulle de connaissance (ZK) : elle montre que l’un des dépôts est à vous, sans dire lequel. Un code à usage unique, appelé nullificateur (nullifier), empêche quiconque de retirer deux fois. Plus il y a de monde dans le pool, mieux vous êtes caché.",
+          "text": "Les pools masqués (shielded pools) cachent quel dépôt correspond à quel retrait. Vous déposez des fonds aux côtés d’autres personnes, puis vous les retirez plus tard vers une nouvelle adresse avec une preuve à divulgation nulle de connaissance (ZK) : elle montre que l’un des dépôts est à vous, sans dire lequel. Un code à usage unique, appelé nullificateur (nullifier), empêche quiconque de retirer deux fois. Plus il y a de monde dans le pool, mieux vous êtes caché.",
           "claims": [
             "pt.def.05",
             "pt.def.06"
