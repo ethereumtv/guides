@@ -5,8 +5,8 @@
 // Beside it goes one file per language (guides.fr.json for guides.json) with the translated guides.
 // Where a translation is behind the English, the text published before stays (translations.mjs).
 //
-// A guide with parts (full.mjs) is in guides.json in its short form, as the topic page shows it. Its
-// own page reads guides.full.<topic>.json. guides.full.json holds every guide in full: it is what
+// A guide with parts (full.mjs) is in guides.json in its short form. Its
+// whole text is in guides.full.<topic>.json. guides.full.json holds every guide in full: it is what
 // the next run starts from, so a claim that only a chapter cites keeps its review record too.
 //
 // Usage:
@@ -32,7 +32,7 @@ if (!/^[0-9a-f]{40}$/.test(COMMIT ?? '') || !COMPLETED_AT) {
 const FULL = 'full'
 /** What the last run published, in full; before the first full guide, that is guides.json itself. */
 const readPrevious = file => read(file && inLanguage(file, FULL)) ?? read(file)
-/** Writes the English files and returns the one the topic pages read. */
+/** Writes the English files and returns guides.json. */
 function writeEnglish(out, data) {
   const short = { ...data, guides: data.guides.map(shortGuide) }
   write(out, short)

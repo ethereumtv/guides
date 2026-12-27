@@ -28,11 +28,11 @@ const withBlock = block => { const g = guide(); g.parts[0].chapters[0].blocks = 
 
 test('a well-formed full guide passes', () => assert.deepEqual(problems(guide()), []))
 
-test('the topic page gets one box per part, no chapters, and only the claims it shows', () => {
+test('the short form has one line per part, no chapters, and only the claims it shows', () => {
   const short = shortGuide(guide())
   assert.equal(short.parts, undefined)
   assert.equal(short.limits, undefined)
-  assert.equal(short.seo, undefined, 'the search text belongs to the page of its own')
+  assert.equal(short.seo, undefined, 'the search text stays with the whole text')
   assert.deepEqual(short.levels.map(l => [l.id, l.chapters, l.minutes]), [['basics', 1, 1], ['deeper', 1, 1], ['hood', 2, 1]])
   assert.deepEqual(Object.keys(short.claims), ['x.def.01'])
   assert.deepEqual([...citedClaims(guide())], ['x.def.01', 'x.def.02'])

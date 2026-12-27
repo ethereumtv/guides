@@ -1,5 +1,5 @@
-// Full guides. A guide with "parts" has a page of its own: chapters that get harder as they go,
-// each built from a few kinds of block. The topic page keeps the introduction, one box per part and
+// Full guides. A guide with "parts" is written in full: chapters that get harder as they go,
+// each built from a few kinds of block. Its short form keeps the introduction, one line per part and
 // the recommended talks. A guide without "parts" is a short guide and nothing here applies to it.
 
 export const BLOCKS = ['p', 'formula', 'code', 'table', 'steps', 'qa', 'quote', 'widget']
@@ -17,7 +17,7 @@ export const blockClaims = b => [
   ...[...(Array.isArray(b.steps) ? b.steps : []), ...(Array.isArray(b.qa) ? b.qa : [])].flatMap(x => x.claims ?? []),
 ]
 
-/** The claims the topic page needs: the introduction, the talks and the two lists. */
+/** The claims the short form needs: the introduction, the talks and the two lists. */
 const shortClaims = g => new Set([
   ...(g.intro ?? []).flatMap(x => x.claims ?? []),
   ...(g.start_here ?? []).flatMap(x => x.note_depends_on ?? []),
@@ -40,12 +40,12 @@ export function minutesOf(part) {
 }
 
 /**
- * What the topic page reads: the guide without its chapters, with one line per part ("levels") and
- * only the claims that page shows. A short guide comes back as it is.
+ * The short form: the guide without its chapters, with one line per part ("levels") and
+ * only the claims it shows. A short guide comes back as it is.
  */
 export function shortGuide(g) {
   if (!isFull(g)) return g
-  // The search title and description belong to the guide's own page; the topic page keeps its own.
+  // The search title and description are about the whole text, so they stay with it.
   const { parts, limits, seo, claims, ...rest } = g
   const keep = shortClaims(g)
   return {
