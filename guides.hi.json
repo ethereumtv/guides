@@ -2,10 +2,10 @@
   "language": "hi",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "b5f8cc6acec2d4cd6bb30468e755ad81277fdda6",
+    "commit": "e699396343c5f8f25bf26063b6f4558cba516518",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-27T18:36:14Z"
+      "completed_at": "2026-12-27T22:08:22Z"
     }
   },
   "guides": [
