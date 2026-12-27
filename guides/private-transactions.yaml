@@ -92,7 +92,8 @@ start_here:
         label: Summary of the three
     note: >-
       Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
-      of these systems use. Read the notice on this page before using any of them.
+      of these systems use. Read the BN254 security warning on this page before
+      using any of them.
     note_depends_on:
       - pt.cur.01
   - talk: ethereum-privacy-stack-private-reads-networking-hidden-guzma
@@ -180,9 +181,9 @@ status:
     what: The curve behind many privacy apps, Tornado Cash included
     status: Warning
     text: >-
-      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
-      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
-      action.
+      The Ethereum Foundation says BN254 should now be treated as insecure. In December
+      2026, ethereum.org advised Tornado Cash users to withdraw calmly in the coming weeks. ETH and
+      tokens in ordinary wallets need no action.
     link: https://blog.ethereum.org/2026/12/06/bn254-security-warning
     claims:
       - pt.cur.01
