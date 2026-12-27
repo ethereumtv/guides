@@ -1,0 +1,476 @@
+# ZK Rollups: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: zk-rollups
+path: /topics/layer-2/zk-rollups
+name: ZK Rollups
+title: How ZK rollups work on Ethereum
+checked: '2026-12-27'
+seo:
+  title: "What Is a ZK Rollup? How ZK Rollups Work on Ethereum"
+  description: "How ZK rollups scale Ethereum: batches, validity proofs, withdrawals, SNARKs and STARKs, sequencers and what can go wrong, with dated talks and sources."
+  claims: [zr.def.01, zr.def.02, zr.def.03, zr.def.06, zr.def.07]
+intro:
+  - text: >-
+      A ZK rollup is a separate chain that does its work away from Ethereum and reports back. It
+      gathers thousands of transactions into a batch, runs them, and sends Ethereum a short summary
+      with a proof that the result is correct.
+    claims:
+      - zr.def.01
+  - text: >-
+      A contract on Ethereum checks that proof before it accepts the rollup's new state. As long as
+      the proof system is sound, a wrong result cannot be proved, so the operator cannot simply
+      invent balances. Because the proof settles the question, there is no waiting period for
+      challenges, unlike in an optimistic rollup, where withdrawals are delayed so that others can
+      object.
+    claims:
+      - zr.def.02
+      - zr.def.03
+  - text: >-
+      The rollup also publishes enough data on Ethereum for anyone to rebuild its state. Without
+      that data, a correct proof would still leave people unable to show what they own. A similar
+      design that keeps the data elsewhere is called a validium: it is cheaper, but withdrawals can
+      be frozen if the data is withheld.
+    claims:
+      - zr.def.04
+      - zr.def.05
+  - text: >-
+      Two families of proof are used. SNARKs are small and cheap to check, but many need a trusted
+      setup, and the ones built on elliptic curves could be broken by a quantum computer. STARKs
+      need no trusted setup and resist quantum computers, but are larger and cost more to check.
+    claims:
+      - zr.def.06
+  - text: >-
+      Two common misunderstandings. ZK here is about correctness, not secrecy: a rollup's data is
+      public unless it adds privacy on purpose. And a proof does not stop an operator from ignoring
+      you. Many rollups have one operator that orders transactions, which is why they let you force
+      an exit through Ethereum.
+    claims:
+      - zr.def.07
+      - zr.def.08
+start_here:
+  - talk: speedrun-rollups-beginners-guide-l2s-zk-wtf-people-lin
+    title: A beginner's guide to layer 2 and ZK
+    speaker: Emily Lin
+    event: Devcon 7
+    recorded: '2024-11-12'
+    why: >-
+      Start here if the words are new. Covers what a layer 2 is, how the two kinds of rollup differ,
+      the types of zkEVM, and SNARKs and STARKs, with no maths needed.
+    moments:
+      - at: 129
+        label: What a layer 2 is
+      - at: 347
+        label: Optimistic and ZK rollups
+      - at: 519
+        label: What a zkEVM is
+      - at: 1423
+        label: SNARKs and STARKs
+      - at: 1595
+        label: Using both together
+    note: >-
+      The speaker worked in developer relations at Scroll, a ZK rollup. The state of individual
+      projects is as of November 2024.
+  - talk: how-rollups-actually-work-fichter
+    title: What a rollup really is, underneath the proofs
+    speaker: Kelvin Fichter
+    event: Scaling Ethereum 2023
+    recorded: '2023-03-10'
+    why: >-
+      Takes the rollup apart: ordered data goes in, a state comes out, and the bridge is only an
+      observer. It changes how you think about what the ZK part does and does not do.
+    moments:
+      - at: 214
+        label: Forget what you have learned
+      - at: 256
+        label: Ordering and available data
+      - at: 386
+        label: What the sequencer does
+      - at: 903
+        label: Deposits and withdrawals
+      - at: 1077
+        label: A broken bridge is not a broken rollup
+      - at: 1208
+        label: Why ZK is not the fundamental part
+    note: >-
+      The speaker worked on Optimism, an optimistic rollup, and argues from that side. Recorded
+      before rollups could use blobs, which arrived in March 2024.
+    note_depends_on:
+      - zr.hist.01
+  - talk: zk-rollups-full-validity-proving-op-stack-roy
+    title: Turning an optimistic rollup into a ZK rollup
+    speaker: Uma Roy
+    event: Devcon 7
+    recorded: '2024-11-14'
+    why: >-
+      Shows what changes when fault proofs are swapped for validity proofs in an existing rollup,
+      and how general-purpose proving programs made that far less work.
+    moments:
+      - at: 43
+        label: What ZK would improve
+      - at: 129
+        label: Proving ordinary programs
+      - at: 430
+        label: What a rollup needs besides the proof
+      - at: 515
+        label: Swapping the proof system
+      - at: 602
+        label: Finality in about an hour
+    note: >-
+      A product talk: the speaker co-founded Succinct, which sells the proving software (SP1) shown
+      here. Its Ethereum verifier uses the BN254 curve named in the December 2026 security warning.
+    note_depends_on:
+      - zr.cur.01
+  - talk: lightning-talk-l2beat-zk-catalog-ethproofs-by-shemyakov
+    title: Can you check what a verifier really checks?
+    speaker: Sergey Shemyakov
+    event: Ethproofs Day at Devconnect Argentina 2025
+    recorded: '2025-11-22'
+    why: >-
+      Eight minutes on the part users rarely hear about: even with a perfect proof, someone has to
+      confirm that the contract on Ethereum is checking the right thing, and that is hard.
+    moments:
+      - at: 176
+        label: Trusted setups in practice
+      - at: 262
+        label: Why verifiers are hard to verify
+      - at: 338
+        label: What projects should publish
+    note: >-
+      The speaker works at L2BEAT, which reviews layer 2 networks and wrote the catalog described
+      here. Findings are as of November 2025.
+  - talk: lightning-talk-native-rollups-donno
+    title: >-
+      Native rollups: letting Ethereum check the work
+    speaker: Luca Donno
+    event: Ethproofs Day at Devconnect Argentina 2025
+    recorded: '2025-11-22'
+    why: >-
+      Explains the idea of a rollup that reuses Ethereum's own rules in place of a proof system it
+      has to build and maintain itself.
+    moments:
+      - at: 85
+        label: How a ZK rollup works today
+      - at: 259
+        label: The execute precompile
+      - at: 344
+        label: What rollups have to maintain
+      - at: 512
+        label: How much simpler it could be
+      - at: 544
+        label: Questions about security
+    note: >-
+      The speaker is a co-author of the proposal presented here (EIP-8079) and works at L2BEAT. It
+      is a draft, not part of any scheduled upgrade.
+    note_depends_on:
+      - zr.cur.03
+timeline:
+  - date: '2024-03-13'
+    text: Dencun gives rollups blobs, a cheaper place for their data
+    claims:
+      - zr.hist.01
+  - date: '2025-11-13'
+    text: EIP-8079, native rollups, is created
+    claims:
+      - zr.hist.02
+  - date: '2025-12-03'
+    text: Fusaka brings PeerDAS, making room for more rollup data
+    claims:
+      - zr.hist.03
+status:
+  - name: BN254 security warning
+    what: A curve used by many proof verifiers
+    status: Warning
+    text: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. ethereum.org tells
+      rollups and bridges that rely on it to re-examine their defenses now. If you use a rollup,
+      follow its own announcements.
+    link: https://blog.ethereum.org/2026/12/06/bn254-security-warning
+    claims:
+      - zr.cur.01
+      - zr.cur.02
+  - name: Native rollups (EIP-8079)
+    what: Rollups checked by Ethereum itself
+    status: Draft
+    text: >-
+      Would let rollups reuse Ethereum's own verification in place of maintaining a proof system.
+      Not listed for the Glamsterdam or Hegotá upgrades.
+    link: https://eips.ethereum.org/EIPS/eip-8079
+    claims:
+      - zr.cur.03
+  - name: Space for rollup data
+    what: Blobs per block on mainnet
+    status: Live
+    text: >-
+      The target is 14 blobs per block and the maximum is 21. No further increases of this kind are
+      scheduled.
+    link: https://eips.ethereum.org/EIPS/eip-8135
+    claims:
+      - zr.cur.04
+sources:
+  - https://ethereum.org/developers/docs/scaling/zk-rollups/
+  - https://ethereum.org/developers/docs/scaling/validium/
+  - https://ethereum.org/roadmap/scaling/
+  - https://eips.ethereum.org/EIPS/eip-8079
+  - https://eips.ethereum.org/EIPS/eip-8135
+  - https://blog.ethereum.org/2026/12/06/bn254-security-warning
+claims:
+  zr.def.01:
+    type: definition
+    text: >-
+      ZK rollups bundle transactions into batches that are executed offchain. They can process
+      thousands of transactions in a batch and post only summary data to Ethereum, with a
+      cryptographic proof that the changes are correct.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "ZK-rollups can process thousands of transactions in a batch and then only post some minimal
+        summary data to Mainnet. This summary data defines the changes that should be made to the
+        Ethereum state and some cryptographic proof that those changes are correct." / "bundle (or
+        'roll up') transactions into batches that are executed offchain"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.02:
+    type: definition
+    text: >-
+      A verifier contract on Ethereum checks the validity proof, and the new state root becomes the
+      rollup's official state only if the proof is accepted. This prevents operators from executing
+      invalid state transitions.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "If the validity proof associated with the batch is authenticated by the verifier contract,
+        the new Merkle root becomes the ZK-rollup’s canonical state root." / "Validity proofs ensure
+        correctness of offchain transactions and prevent operators from executing invalid state
+        transitions."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.03:
+    type: definition
+    text: >-
+      There is no challenge period when moving funds from a ZK rollup to Ethereum: exits are
+      executed once the contract verifies the proof that covers them, though some ZK rollups add a
+      short delay of their own. Withdrawals from optimistic rollups are delayed so that anyone can
+      challenge them with a fraud proof.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "There is no challenge period when moving funds from a ZK-rollup to Ethereum: exit
+        transactions are executed once the ZK-rollup contract verifies the validity proof that
+        covers them" / "(some ZK-rollups add a short delay of their own)" / "withdrawing funds from
+        optimistic rollups is subject to a delay to allow anyone to challenge the exit transaction
+        with a [fraud proof]"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.04:
+    type: definition
+    text: >-
+      ZK rollups publish state data on Ethereum, as calldata or in blobs, so that anyone can
+      reconstruct the rollup's state. Without access to state data, users cannot query their balance
+      or initiate transactions such as withdrawals that rely on it.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "ZK-rollups write transactions to Ethereum as `calldata` or in
+        [blobs](/roadmap/danksharding/)." / "allowing anyone to reconstruct the rollup’s state
+        independently" / "Without access to state data users cannot query their account balance or
+        initiate transactions (e.g., withdrawals) that rely on state information."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.05:
+    type: definition
+    text: >-
+      A validium uses validity proofs like a ZK rollup but does not store transaction data on
+      Ethereum. That lowers fees, but users can have their funds frozen and withdrawals restricted
+      if the data is withheld.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/validium/index.md
+      passage: >-
+        "enforces integrity of transactions using validity proofs like
+        [ZK-rollups](/developers/docs/scaling/zk-rollups/), but doesn’t store transaction data on
+        the [Ethereum](/) Mainnet" / "reduces user fees (the cost of publishing data onchain is
+        lower)" / "validium users can have their funds frozen and withdrawals restricted. This can
+        happen if data availability managers on the validium chain withhold offchain state data from
+        users."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.06:
+    type: definition
+    text: >-
+      SNARKs are popular for small proof sizes and constant-time verification, but some proving
+      systems need a trusted setup, and the elliptic curve cryptography used in them is widely
+      believed to be susceptible to quantum attacks. STARKs work without a trusted setup and are
+      secure against quantum computers, but their proofs are larger and cost more to verify on
+      Ethereum.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "ZK-SNARKs are popular for their small proof sizes and constant-time verification" / "Some
+        proving systems (e.g., ZK-SNARK) require a trusted setup" / "ZK-STARKs are 'transparent', as
+        they can work without the trusted setup of a Common Reference String (CRS)." / "ZK-STARKs
+        are also secure against quantum computers, while the Elliptic Curve Cryptography (ECC) used
+        in ZK-SNARKs is widely believed to be susceptible to quantum computing attacks." / "The
+        tradeoff is that STARK proofs are larger and cost more to verify on L1"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.07:
+    type: definition
+    text: >-
+      Using validity proofs for scaling does not, by itself, make a rollup's transactions
+      confidential. The published data is public.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "using validity proofs for scaling does not, by itself, make a rollup’s transactions
+        confidential" / "Whichever mechanism a rollup uses, the published data is public."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.def.08:
+    type: definition
+    text: >-
+      Most ZK rollups use an operator to execute transactions and submit blocks, and a malicious
+      operator can censor users by leaving out their transactions. As a safeguard, ZK rollups allow
+      users to submit transactions directly to the rollup contract on Ethereum and force an exit
+      without the operator's permission.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "Most ZK-rollups use a "supernode" (the operator) to execute transactions, produce batches,
+        and submit blocks to L1." / "malicious ZK-rollup operators can censor users by refusing to
+        include their transactions in batches" / "ZK-rollups allow users to submit transactions
+        directly to the rollup contract on Mainnet if they think they are being censored by the
+        operator. This allows users to force an exit from the ZK-rollup to Ethereum without having
+        to rely on the operator’s permission."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.hist.01:
+    type: history
+    text: >-
+      The Dencun upgrade activated on Ethereum mainnet on 13 March 2024. It introduced blob-carrying
+      transactions (EIP-4844), so rollups can publish their data in blobs, which are usually cheaper
+      than calldata.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: >-
+        "dencun: { dateTimeAsString: "2024-03-13T13:55:35.000Z"" / "Since the [Dencun
+        upgrade](/roadmap/dencun/) introduced blob-carrying transactions
+        ([EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)), rollups can also publish their data
+        in [blobs](/roadmap/danksharding/), which are priced in a separate fee market and are
+        usually cheaper than `calldata`."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.hist.02:
+    type: history
+    text: >-
+      EIP-8079, native rollups, was created on 13 November 2025. Luca Donno and Justin Drake are its
+      authors.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8079.md
+      passage: >-
+        "title: Native rollups" / "author: Luca Donno (@lucadonnoh) <donnoh@l2beat.com>, Justin
+        Drake (@JustinDrake) <justin@ethereum.org>" / "created: 2025-11-13"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.hist.03:
+    type: history
+    text: >-
+      PeerDAS went live with the Fusaka upgrade on 3 December 2025. Two follow-up forks then raised
+      blob capacity.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/scaling/index.md
+      passage: >-
+        "went live with the Fusaka upgrade on December 3, 2025. Two blob-parameter-only (BPO) forks
+        then raised blob capacity"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  zr.cur.01:
+    type: current
+    text: >-
+      As of December 2026, ethereum.org reports that Ethereum Foundation researchers warned that
+      BN254, an elliptic curve used by some zero-knowledge proof systems, should now be treated as
+      insecure, including against classical, non-quantum attackers. It says the Ethereum verifiers
+      for RISC Zero and SP1 check proofs over BN254.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md
+      passage: >-
+        "In December 2026, Ethereum Foundation researchers warned that BN254, an elliptic curve used
+        by some privacy apps and zero-knowledge proof systems, "should now be treated as insecure,
+        including against classical, non-quantum attackers."" / "the EVM verifiers for RISC Zero and
+        SP1, all check proofs over BN254" /
+        "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  zr.cur.02:
+    type: current
+    text: >-
+      As of December 2026, ethereum.org advises that if an app, rollup or bridge relies on BN254
+      proofs, its developers should re-examine its defenses now, and that people who use apps that
+      rely on BN254 should follow those apps' guidance.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md
+      passage: >-
+        "If your app, rollup or bridge relies on BN254 proofs, re-examine its defenses now." /
+        "People who use apps that rely on BN254 should follow those apps' guidance."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  zr.cur.03:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8079 is a Draft. It would let rollups reuse Ethereum's state
+      transition verification infrastructure through a new precompile. It is not in the lists of the
+      Glamsterdam (EIP-7773) or Hegotá (EIP-8081) meta EIPs.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8079.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      passage: >-
+        "status: Draft" / "This EIP provides a way for rollups to reuse Ethereum's state transition
+        verification infrastructure" / "title: Hardfork Meta - Glamsterdam" / "title: Hardfork Meta
+        - Hegotá"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  zr.cur.04:
+    type: current
+    text: >-
+      As of 27 December 2026, the blob target on mainnet is 14 per block and the maximum is 21, set
+      by the BPO2 fork on 7 January 2026. No further mainnet forks of this kind are scheduled.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/fusaka/peerdas/index.md
+      passage: >-
+        "BPO2 on January 7, 2026 (target 14, max 21)" / "No further mainnet BPO forks are
+        scheduled."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified

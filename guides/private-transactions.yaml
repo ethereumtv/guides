@@ -1,0 +1,523 @@
+# Private Transactions: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: private-transactions
+path: /topics/privacy/private-transactions
+name: Private Transactions
+title: How private transactions work on Ethereum
+checked: '2026-12-27'
+seo:
+  title: "Private Transactions on Ethereum: How They Work"
+  description: "How private transactions work on Ethereum: stealth addresses, mixers, privacy pools and what still leaks, with dated talks, sources and known risks."
+  claims: [pt.def.01, pt.def.03, pt.def.05, pt.def.06, pt.def.08]
+intro:
+  - text: >-
+      Ethereum is public by design. Anyone can look up an address and see its balance, its payments
+      and everyone it has dealt with. An address is not a name, but one link to a real person is
+      often enough to connect the rest. Private transactions are ways to break those links while the
+      network can still check that every payment is valid.
+    claims:
+      - pt.def.01
+      - pt.def.02
+  - text: >-
+      Stealth addresses hide who is being paid. The sender's wallet creates a fresh, one-time
+      address that only the recipient can spend from, so an observer cannot tell whose it is. It
+      does not hide the sending address or the amount.
+    claims:
+      - pt.def.03
+      - pt.def.04
+  - text: >-
+      Shielded pools hide which deposit belongs to which withdrawal. You deposit alongside other
+      people, then later withdraw to a new address with a zero-knowledge proof that you own one of
+      the deposits, without saying which one. A one-time code called a nullifier stops anyone
+      withdrawing twice. The more people in the pool, the better you are hidden.
+    claims:
+      - pt.def.05
+      - pt.def.06
+  - text: >-
+      Privacy pools add a condition: when you withdraw, you also prove that your money came from an
+      approved set of deposits. The aim is to keep the crowd's protection while leaving out funds
+      linked to crime.
+    claims:
+      - pt.def.07
+  - text: >-
+      The proof is not the whole story. Reusing a wallet, paying fees from a known address, or
+      sending requests through one provider that sees your internet address can give you away.
+      Privacy also has to last, because what is published today can still be read when today's
+      cryptography is broken.
+    claims:
+      - pt.def.08
+      - pt.def.09
+      - pt.def.10
+start_here:
+  - talk: erc-5564-how-we-get-stealth-addresses-adopted-wahrstatter
+    title: Stealth addresses, explained by a co-author
+    speaker: Toni Wahrstätter
+    event: DappCon 2023
+    recorded: '2023-09'
+    recorded_precision: month
+    why: >-
+      Starts with a simple payment from Alice to Bob that everybody can watch, then builds up to
+      stealth addresses. Clear about what they do not hide and where they are awkward to use.
+    moments:
+      - at: 42
+        label: "The problem: everyone is watching"
+      - at: 129
+        label: How stealth addresses work
+      - at: 259
+        label: How this differs from mixing
+      - at: 648
+        label: The problem of paying fees
+      - at: 950
+        label: Why a shared standard helps
+    note: The speaker is a co-author of the standard in this talk, ERC-5564, which is now final.
+    note_depends_on:
+      - pt.cur.04
+  - talk: you-cant-withdraw-your-privacy-pq-analysis-kohaku-masson
+    title: Tornado Cash, Privacy Pools and RAILGUN compared
+    speaker: Simon Masson
+    event: Devcon 8
+    recorded: '2026-11-05'
+    why: >-
+      Walks through how three privacy protocols work inside and asks the same question of each: what
+      could someone with a quantum computer learn later about payments made today?
+    moments:
+      - at: 215
+        label: Stored now, decrypted later
+      - at: 259
+        label: How Tornado Cash works
+      - at: 452
+        label: How Privacy Pools differ
+      - at: 823
+        label: How RAILGUN works
+      - at: 993
+        label: Summary of the three
+    note: >-
+      Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
+      of these systems use. Read the notice on this page before using any of them.
+    note_depends_on:
+      - pt.cur.01
+  - talk: ethereum-privacy-stack-private-reads-networking-hidden-guzma
+    title: What your wallet gives away before you pay
+    speaker: Andy Guzman
+    event: ETHBoulder 2026
+    recorded: '2026-02'
+    recorded_precision: month
+    why: >-
+      Opens with an imagined letter from the company that runs your wallet's connection, listing
+      what it knows about you. Then maps the layers that all need privacy, not only the payment
+      itself.
+    moments:
+      - at: 12
+        label: A letter from your provider
+      - at: 142
+        label: Why reading also leaks
+      - at: 315
+        label: The layers that need privacy
+      - at: 704
+        label: Asking without revealing the question
+      - at: 916
+        label: Hiding the traffic itself
+    note: >-
+      The speaker works on privacy at the Ethereum Foundation. A map of research and tools, not a
+      guide to what your wallet does today.
+  - talk: keynote-glass-houses-tornados-van-valkenburgh-2024
+    title: >-
+      A town of glass houses: why privacy matters
+    speaker: Peter Van Valkenburgh
+    event: Devcon 7
+    recorded: '2024-11-15'
+    why: >-
+      A bedtime story about a town where every wall is glass, followed by the legal questions it
+      raises: when does publishing privacy software make you responsible for what others do with it?
+    moments:
+      - at: 7
+        label: The town of Clearville
+      - at: 363
+        label: What the story is about
+      - at: 495
+        label: When is a developer responsible?
+      - at: 710
+        label: Lawful reasons to want privacy
+    note: >-
+      Advocacy: the speaker works at Coin Center, which was suing the US Treasury over its sanctions
+      on Tornado Cash. The talk describes the law as it stood in November 2024.
+  - talk: state-ethereum-privacy-buterin
+    title: The state of privacy on Ethereum in 2026
+    speaker: Vitalik Buterin
+    event: Ethereum Cypherpunk Congress 2026
+    recorded: '2026-11-02'
+    why: >-
+      Looks at which kinds of cryptography may fail, why lost privacy cannot be repaired the way
+      lost security can, and how ordinary behaviour identifies people even when the cryptography
+      holds.
+    moments:
+      - at: 88
+        label: Which cryptography may break
+      - at: 746
+        label: Why privacy cannot be taken back
+      - at: 790
+        label: Telling the recipient about a payment
+      - at: 1300
+        label: How your actions identify you
+      - at: 1657
+        label: Proofs, not backdoors
+    note: >-
+      One researcher's view of the field and where it should go. The timing estimates are opinions.
+timeline:
+  - date: '2022-08-13'
+    text: ERC-5564, the stealth address standard, is created
+    claims:
+      - pt.hist.01
+  - date: '2023-01-24'
+    text: ERC-6538, a public registry for stealth addresses, is created
+    claims:
+      - pt.hist.02
+  - date: '2026-03-03'
+    text: EIP-8182 proposes private transfers built into Ethereum
+    claims:
+      - pt.hist.03
+status:
+  - name: BN254 security warning
+    what: The curve behind many privacy apps, Tornado Cash included
+    status: Warning
+    text: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
+      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
+      action.
+    link: https://blog.ethereum.org/2026/12/06/bn254-security-warning
+    claims:
+      - pt.cur.01
+      - pt.cur.02
+  - name: Private transfers in the protocol (EIP-8182)
+    what: One shared pool for ETH and tokens
+    status: Draft
+    text: >-
+      Declined for the Hegotá upgrade and still an open proposal. Today, private transfers come from
+      apps, wallets and layer 2 networks, not from Ethereum itself.
+    link: https://eips.ethereum.org/EIPS/eip-8182
+    claims:
+      - pt.cur.03
+  - name: Stealth addresses (ERC-5564 and ERC-6538)
+    what: Shared standards for wallets
+    status: Final
+    text: The standards are finished. A wallet still has to support them before you can use them.
+    link: https://eips.ethereum.org/EIPS/eip-5564
+    claims:
+      - pt.cur.04
+  - name: Frame transactions (EIP-8141)
+    what: Lets privacy apps cover fees
+    status: Draft · Hegotá
+    text: >-
+      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      without exposing an address, but does not hide the sender or amount by itself.
+    link: https://eips.ethereum.org/EIPS/eip-8141
+    claims:
+      - pt.cur.05
+sources:
+  - https://ethereum.org/privacy/ethereum/
+  - https://ethereum.org/roadmap/privacy/
+  - https://ethereum.org/latest/privacy-apps-on-ethereum/
+  - https://eips.ethereum.org/EIPS/eip-5564
+  - https://eips.ethereum.org/EIPS/eip-6538
+  - https://eips.ethereum.org/EIPS/eip-8182
+  - https://blog.ethereum.org/2026/12/06/bn254-security-warning
+claims:
+  pt.def.01:
+    type: definition
+    text: >-
+      Every address, balance and transaction on Ethereum is visible to anyone with a block explorer.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md
+      passage: >-
+        "Every address, balance, transaction, contract call, and event is visible to anyone with a
+        block explorer."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.02:
+    type: definition
+    text: >-
+      An address carries no name, but funding two addresses from the same source can let an analyst
+      treat them as one entity, and that cluster can then be tied to a real person, for example
+      through an exchange withdrawal.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/next-great-wallet-private/index.md
+      passage: >-
+        "An address carries no name" / "Fund two addresses from the same source, or let them pay
+        each other once, and to anyone running cluster analysis they collapse into a single entity."
+        / "Sooner or later, the cluster gets tied to a real person." / "withdraw once from an
+        exchange that holds your passport scan"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.03:
+    type: definition
+    text: >-
+      With stealth addresses, the sender's wallet uses the recipient's stealth meta-address to
+      generate a unique, one-time destination address. To an outside observer it looks as though the
+      money went to a random, never-before-used account.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/intl/en/page-privacy-ethereum.json
+      passage: >-
+        "her wallet software uses Bob's stealth meta-address to generate a unique, one-time
+        destination address that Alice sends funds to. To an outside observer it appears as though
+        Alice has sent funds to a random, never-before-used account."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.04:
+    type: definition
+    text: >-
+      Stealth addresses preserve the recipient's privacy: only the recipient can access the funds,
+      because only the recipient has the private key. When a payment is announced under the
+      standard, the event includes the address that made the announcement, and its recommended
+      metadata includes the amount.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md
+      passage: >-
+        "The recipients alone can access the funds stored at their stealth addresses, as they are
+        the sole possessors of the necessary private key." / "thereby preserving the recipient's
+        privacy and leaving the sender as the only party privy to this information" / "emit
+        Announcement(schemeId, stealthAddress, msg.sender, ephemeralPubKey, metadata);" / "Bytes
+        26-57 are the amount of ETH being sent."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.05:
+    type: definition
+    text: >-
+      In the common design for private withdrawals, a user registers a commitment in a Merkle tree
+      and later gives a zero-knowledge proof that does not reveal which commitment was used. Mixers
+      let users deposit into a shared pool and withdraw to a fresh address. A published nullifier
+      hash stops the same note being used twice.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/intl/en/page-privacy-ethereum.json
+      passage: >-
+        "It does not reveal the secret, the nullifier, or which commitment was used." / "If the same
+        private note is used again for the same poll, it produces the same nullifier hash, and the
+        contract rejects the second vote." / "Put it in front of a withdrawal function and you get
+        the core of a mixer-style withdrawal flow. Same commitment tree, same nullifier idea, same
+        proof pattern." / "Mixers allow users to deposit funds into a communal pool and subsequently
+        withdraw those funds to a fresh address, severing the link between the origin and the
+        destination."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.06:
+    type: definition
+    text: >-
+      The set of commitments is the anonymity set. With ten users an observer can narrow an action
+      down to one of ten; with ten thousand it is much harder to link to one person. A tiny
+      anonymity set is usually not very private, even if the cryptography is correct.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md
+      passage: >-
+        "If ten users are in the tree, an observer can narrow a later action down to one of those
+        ten. If ten thousand users are in the tree, the action is much harder to link to one person.
+        A private app with a tiny anonymity set is usually not very private, even if the
+        cryptography is correct."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.07:
+    type: definition
+    text: >-
+      Privacy pools accept all deposits, but when users withdraw they must cryptographically prove
+      that their funds came from a clean subset of deposits. They were developed in response to
+      challenges with compliance.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/intl/en/page-privacy-ethereum.json
+      passage: >-
+        "Challenges with compliance led to the development of <strong>privacy pools</strong>." /
+        "The pool accepts all deposits to maximize the privacy set, but when users withdraw, they
+        must cryptographically prove that their funds came from a ‘clean’ subset of deposits."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.08:
+    type: definition
+    text: >-
+      Even a perfect proof fails if the wallet flow leaks the link, for example by acting from the
+      wallet that registered, or by funding the new wallet from a known one. Sending both
+      transactions from the same IP address or RPC provider can also weaken privacy.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md
+      passage: >-
+        "Even a perfect proof fails if the wallet flow leaks the link. Register from wallet A and
+        later act from wallet A, and anyone watching can connect the transactions. Fund wallet B
+        from wallet A right before acting, and that funding transaction creates the same problem." /
+        "Submitting registration and action transactions from the same IP address, RPC provider, or
+        session can weaken the privacy the circuit provides."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.09:
+    type: definition
+    text: >-
+      Before a transaction is sent, the node provider that a wallet uses can see the user's IP
+      address, the addresses queried and the timing of activity.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md
+      passage: >-
+        "The node provider can see the user's IP address, device fingerprint, specific queried
+        addresses, and the timing and frequency of their activity."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.def.10:
+    type: definition
+    text: >-
+      What is written to the chain stays written and is available to whatever new analysis technique
+      comes next. Cryptographic assumptions can also weaken suddenly.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/next-great-wallet-private/index.md
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md
+      passage: >-
+        "everything ever written to the chain stays written, available to whatever new analysis
+        technique comes next" / "Cryptographic assumptions can also weaken suddenly."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.hist.01:
+    type: history
+    text: ERC-5564, which standardizes stealth addresses, was created on 13 August 2022.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md
+      passage: >-
+        "title: Stealth Addresses" / "created: 2022-08-13"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.hist.02:
+    type: history
+    text: >-
+      ERC-6538, a registry where users can publish their stealth meta-addresses, was created on 24
+      January 2023.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-6538.md
+      passage: >-
+        "title: Stealth Meta-Address Registry" / "created: 2023-01-24"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.hist.03:
+    type: history
+    text: >-
+      EIP-8182, created on 3 March 2026, proposes a shielded pool for private ETH and ERC-20
+      transfers, installed as a system contract and changed only by hard fork.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8182.md
+      passage: >-
+        "This EIP defines one canonical shielded pool for private ETH and [ERC-20](./eip-20.md)
+        transfers, installed as a system contract and changed only by hard fork." / "created:
+        2026-03-03"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  pt.cur.01:
+    type: current
+    text: >-
+      As of December 2026, ethereum.org reports that Tornado Cash's proofs rely on BN254, an
+      elliptic curve that the Ethereum Foundation says should now be treated as insecure. Its users
+      are advised to withdraw their funds calmly in the coming weeks. The same curve underlies many
+      other zero-knowledge systems.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/zero-knowledge-proofs/index.md
+      passage: >-
+        "**December 2026:** Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum
+        Foundation says [should now be treated as
+        insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Its users are
+        advised to withdraw their funds calmly in the coming weeks. The same curve underlies many
+        other zero-knowledge systems"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  pt.cur.02:
+    type: current
+    text: >-
+      As of December 2026, the BN254 warning does not affect the security of Ethereum's consensus or
+      of ordinary accounts, and ETH and tokens in ordinary wallets need no action. People who use
+      apps that rely on BN254 should follow those apps' guidance.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/security/ai-resilience/index.md
+      passage: >-
+        "The warning does not affect the security of Ethereum's consensus or of ordinary accounts,
+        and ETH and tokens in ordinary wallets need no action. People who use apps that rely on
+        BN254 should follow those apps' guidance."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  pt.cur.03:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8182 is a Draft and is listed as declined for inclusion in the
+      Hegotá upgrade. ethereum.org calls it an open proposal and says privacy pools are only
+      available through privacy apps, wallets and layer 2 networks today.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8182.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md
+      passage: >-
+        "status: Draft" / "### Declined for Inclusion" / "* [EIP-8182](./eip-8182.md): Private ETH
+        and [ERC-20](./eip-20.md) Transfers" / "It was proposed for the Hegotá upgrade but not
+        included, and remains an open proposal." / "but are only available via privacy apps,
+        wallets, and layer 2 networks today"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  pt.cur.04:
+    type: current
+    text: >-
+      As of 27 December 2026, ERC-5564 (stealth addresses) and ERC-6538 (stealth meta-address
+      registry) are both marked Final in the ERC repository. Toni Wahrstätter is an author of both.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md
+      also:
+        - https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-6538.md
+      passage: >-
+        "title: Stealth Addresses" / "Toni Wahrstätter (@nerolation)" / "status: Final" / "title:
+        Stealth Meta-Address Registry" / "status: Final"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  pt.cur.05:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8141 (frame transactions) is a Draft scheduled for inclusion in
+      the Hegotá upgrade, whose mainnet activation date is blank. It could let privacy tools cover
+      transaction costs without exposing user addresses onchain, but changing how a payment is
+      authorized does not by itself hide the sender or the amount.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8141.md
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md
+      passage: >-
+        "### EIPs Scheduled for Inclusion" / "* [EIP-8141](./eip-8141.md): Frame Transaction" /
+        "status: Draft" / "Frame transactions also allow gas fee abstraction, allowing privacy tools
+        to cover transaction costs without exposing user addresses onchain." / "Changing how a
+        payment is authorized does not by itself hide the sender or the amount."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified

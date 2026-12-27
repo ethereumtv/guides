@@ -1,0 +1,678 @@
+# Staking & Validators: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: staking
+path: /topics/protocol/staking
+name: Staking & Validators
+title: How staking works on Ethereum
+checked: '2026-12-27'
+seo:
+  title: "Ethereum Staking Explained: Validators, Rewards, Risks"
+  description: "How Ethereum staking works: what validators do, how rewards and slashing work, the ways to stake and how withdrawals work, with dated talks and sources."
+  claims: [st.def.01, st.def.02, st.def.04, st.def.06, st.def.09, st.def.12]
+intro:
+  - text: >-
+      Ethereum is secured by validators. Each one has put up ETH as a stake, which can be destroyed
+      if it acts dishonestly. To run one you deposit 32 ETH and run three pieces of software: an
+      execution client, a consensus client and a validator client.
+    claims:
+      - st.def.01
+      - st.def.02
+  - text: >-
+      Time is divided into slots of 12 seconds and epochs of 32 slots. In every slot one validator
+      is picked at random to propose a block, and a committee of others votes on it. Every active
+      validator votes once per epoch. When votes worth at least two-thirds of all staked ETH line
+      up, a block becomes final: undoing it would cost an attacker at least one-third of the stake.
+    claims:
+      - st.def.03
+      - st.def.04
+  - text: >-
+      Validators are paid in ETH for voting on time and proposing blocks. The more ETH is staked in
+      total, the more new ETH is created, but the less each validator earns. A validator that goes
+      offline misses rewards and pays small penalties. Slashing is different: it punishes signing
+      contradictory messages, removes the validator, and costs more when many are slashed around the
+      same time.
+    claims:
+      - st.def.05
+      - st.def.06
+      - st.def.07
+      - st.def.08
+  - text: >-
+      There are several ways to stake. At home you run the machine and hold every key. A staking
+      service runs the validator for you. A pool combines smaller amounts and often gives you a
+      liquid staking token, which is a claim on the pool and not a stake in the protocol itself.
+      Each step away from running your own adds someone or something to trust.
+    claims:
+      - st.def.09
+      - st.def.10
+      - st.def.11
+  - text: >-
+      Staked ETH can be withdrawn. A validator with regular withdrawal credentials has everything
+      above 32 ETH paid out automatically. One with compounding credentials can hold up to 2,048 ETH
+      and earn on all of it. Leaving completely can mean waiting in a queue, because the protocol
+      limits how much stake can leave at once.
+    claims:
+      - st.def.12
+      - st.def.13
+      - st.def.14
+start_here:
+  - talk: beacon-chain-design-mistakes-drake
+    title: What staking got wrong, by one of its designers
+    speaker: Justin Drake
+    event: EthStaker at Devconnect Istanbul 2023
+    recorded: '2023-11'
+    recorded_precision: month
+    why: >-
+      An Ethereum Foundation researcher goes through the design choices behind staking and says
+      which ones were mistakes, from the 32 ETH cap to the reward curve. A good way to learn why the
+      rules are what they are.
+    moments:
+      - at: 44
+        label: The 32 ETH cap
+      - at: 386
+        label: Uneven rewards for proposers
+      - at: 431
+        label: How much new ETH to issue
+      - at: 863
+        label: Limiting penalties
+      - at: 994
+        label: Signatures and quantum computers
+    note: >-
+      One researcher's opinions. The 32 ETH cap criticised here was raised to 2,048 ETH for
+      validators that opt in, with the Pectra upgrade in May 2025.
+    note_depends_on:
+      - st.hist.05
+  - talk: ethereums-decentralisation-five-years-into-proof-stake-kyne
+    title: >-
+      Five years of proof of stake: who runs Ethereum
+    speaker: Oisín Kyne
+    event: EthCC[9]
+    recorded: '2026-04-01'
+    why: >-
+      Looks at how spread out validators really are: which client software they run, how the share
+      of solo stakers has fallen, and how operators can make a validator harder to break.
+    moments:
+      - at: 37
+        label: Why running one client is risky
+      - at: 79
+        label: Where the solo stakers went
+      - at: 321
+        label: Making validators safer, step by step
+      - at: 467
+        label: Penalties for failing together
+    note: >-
+      The speaker co-founded Obol, which builds distributed validator technology, the approach
+      recommended here. The figures are the speaker's estimates at the time. The proposal for larger
+      penalties when many validators fail together (EIP-7716) was later declined for the Hegotá
+      upgrade.
+    note_depends_on:
+      - st.cur.06
+  - talk: 0x02-not-home-stakers-right-gusakov
+    title: Compounding validators and home stakers
+    speaker: Dima Gusakov
+    event: EthCC[9]
+    recorded: '2026-04-01'
+    why: >-
+      Compares two home stakers, one with regular credentials and one with compounding credentials,
+      and follows what happens to their rewards. Explains why most validators had not switched.
+    moments:
+      - at: 50
+        label: Two stakers, two kinds of validator
+      - at: 91
+        label: What happens to the rewards
+      - at: 240
+        label: How many had switched by March 2026
+      - at: 439
+        label: A proposal to choose your own threshold
+    note: >-
+      The speaker works on Lido's Community Staking Module, the subject of the last part, and is a
+      co-author of the proposal argued for here (EIP-8148).
+    note_depends_on:
+      - st.cur.05
+  - talk: practical-endgame-issuance-policy-elowsson
+    title: How much should Ethereum pay stakers?
+    speaker: Anders Elowsson
+    event: Devcon 7
+    recorded: '2024-11-14'
+    why: >-
+      A careful introduction to the debate about staking rewards: what return makes people stake,
+      why paying less might be better for everyone who holds ETH, and what that would mean for solo
+      stakers.
+    moments:
+      - at: 43
+        label: What return people ask for
+      - at: 176
+        label: The case for issuing less
+      - at: 609
+        label: What it means for solo stakers
+      - at: 783
+        label: A proposed reward curve
+    note: A research proposal, not a plan Ethereum has adopted.
+  - talk: ethereum-validator-every-home-road-1-billion-adams
+    title: A validator in every home
+    speaker: Ben Adams
+    event: Devcon 8
+    recorded: '2026-11-04'
+    why: >-
+      Imagines a thousand times more validators, running on ordinary devices that go to sleep. A
+      clear look at what limits the number of validators now and what would have to change.
+    moments:
+      - at: 103
+        label: Why the current design cannot grow that far
+      - at: 224
+        label: Separating the stake from the work
+      - at: 507
+        label: The risk when honest validators sleep
+      - at: 888
+        label: Quantum-safe proofs on a phone
+      - at: 1143
+        label: What is still unsolved
+    note: A research vision, not a scheduled change.
+timeline:
+  - date: '2020-10-14'
+    text: The staking deposit contract is deployed
+    claims:
+      - st.hist.01
+  - date: '2020-12-01'
+    text: The Beacon Chain starts, with validators but no user transactions
+    claims:
+      - st.hist.02
+  - date: '2022-09-15'
+    text: >-
+      The Merge: validators replace miners
+    claims:
+      - st.hist.03
+  - date: '2023-04-12'
+    text: >-
+      Shanghai/Capella: staked ETH can be withdrawn
+    claims:
+      - st.hist.04
+  - date: '2025-05-07'
+    text: >-
+      Pectra: a validator can hold up to 2,048 ETH
+    claims:
+      - st.hist.05
+  - date: '2027-01-07'
+    text: Blocks with attester slashings are due to be rejected, for now
+    claims:
+      - st.cur.01
+    upcoming: true
+  - date: '2027-01-26'
+    text: Glamsterdam is due, with shorter exit queues
+    claims:
+      - st.cur.03
+      - st.cur.04
+    upcoming: true
+status:
+  - name: Pause on attester slashings (EIP-8560)
+    what: A temporary safety rule in client software
+    status: Scheduled
+    text: >-
+      From 7 January 2027, blocks that slash validators for contradictory votes are due to be
+      rejected, until a later upgrade called Izar. The reason is that a weakness in today's
+      signatures could let an attacker slash many honest validators at once. Slashing for proposing
+      two blocks stays on.
+    link: https://eips.ethereum.org/EIPS/eip-8560
+    claims:
+      - st.cur.01
+      - st.cur.02
+  - name: Faster exits (EIP-8061)
+    what: A higher limit on how much stake can leave
+    status: Scheduled
+    text: >-
+      Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
+      validators can exit and doubles how fast they can merge into larger ones.
+    link: https://eips.ethereum.org/EIPS/eip-8061
+    claims:
+      - st.cur.03
+      - st.cur.04
+  - name: Custom sweep threshold (EIP-8148)
+    what: Choose when a compounding validator pays out
+    status: Draft
+    text: >-
+      Would let a compounding validator set the balance above which rewards are paid out
+      automatically. Considered for the Hegotá upgrade, which has no date yet.
+    link: https://eips.ethereum.org/EIPS/eip-8148
+    claims:
+      - st.cur.05
+  - name: Post-quantum validator keys (EIP-8483)
+    what: Registering new keys before the signatures change
+    status: Draft · Hegotá
+    text: >-
+      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
+      ahead of a future change of signatures.
+    link: https://eips.ethereum.org/EIPS/eip-8483
+    claims:
+      - st.cur.07
+sources:
+  - https://ethereum.org/developers/docs/consensus-mechanisms/pos/
+  - https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/
+  - https://ethereum.org/staking/solo/
+  - https://ethereum.org/staking/pools/
+  - https://ethereum.org/staking/withdrawals/
+  - https://eips.ethereum.org/EIPS/eip-7251
+  - https://eips.ethereum.org/EIPS/eip-8560
+  - https://eips.ethereum.org/EIPS/eip-8061
+  - https://eips.ethereum.org/EIPS/eip-8081
+claims:
+  st.def.01:
+    type: definition
+    text: >-
+      In Ethereum's proof-of-stake, validators stake ETH, and some or all of that stake can be
+      destroyed if they try to defraud the network.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md
+      passage: >-
+        "In [Ethereum's](/) proof-of-stake, validators explicitly stake capital in the form of ETH
+        into a smart contract on Ethereum." / "some or all of their staked ETH can be destroyed"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.02:
+    type: definition
+    text: >-
+      To participate as a validator, a user must deposit 32 ETH into the deposit contract and run an
+      execution client, a consensus client and a validator client.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md
+      passage: >-
+        "a user must deposit 32 ETH into the deposit contract and run three separate pieces of
+        software: an execution client, a consensus client, and a validator client."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.03:
+    type: definition
+    text: >-
+      Time in proof-of-stake Ethereum is divided into slots of 12 seconds and epochs of 32 slots. In
+      every slot one validator is randomly selected to propose a block and a randomly chosen
+      committee votes on it. Every active validator attests in every epoch, but not in every slot.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md
+      passage: >-
+        "Time in proof-of-stake Ethereum is divided into slots (12 seconds) and epochs (32 slots).
+        One validator is randomly selected to be a block proposer in every slot." / "Also in every
+        slot, a committee of validators is randomly chosen, whose votes are used to determine the
+        validity of the block being proposed." / "every active validator attests in every epoch, but
+        not in every slot"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.04:
+    type: definition
+    text: >-
+      Finality relies on votes representing at least two-thirds of the total staked ETH. To revert a
+      finalized block, an attacker would commit to losing at least one-third of the total supply of
+      staked ETH.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md
+      passage: >-
+        "If a pair of checkpoints attracts votes representing at least two-thirds of the total
+        staked ETH, the checkpoints are upgraded." / "To revert a finalized block, an attacker would
+        commit to losing at least one-third of the total supply of staked ETH."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.05:
+    type: definition
+    text: >-
+      Validators receive rewards when they make votes that are consistent with the majority of other
+      validators and when they propose blocks. They are paid in ether.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md
+      passage: >-
+        "Validators receive rewards when they make votes that are consistent with the majority of
+        other validators, when they propose blocks, and when they participate in sync committees." /
+        "They are then paid in ether"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.06:
+    type: definition
+    text: >-
+      The more validators there are, the greater the overall issuance of ETH, but the smaller the
+      base reward per validator.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md
+      passage: >-
+        "The more validators, the greater the overall issuance (as `sqrt(N)` but the smaller the
+        `base_reward` per validator (as `1/sqrt(N)`)."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.07:
+    type: definition
+    text: >-
+      A validator's rewards are proportional to the time it is online and properly attesting.
+      Downtime incurs penalties but does not result in slashing.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/solo/index.md
+      passage: >-
+        "Your rewards are proportional to the time your validator is online and properly attesting.
+        Downtime incurs penalties proportional to how many other validators are offline at the same
+        time, but [does not result in slashing](#faq)."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.08:
+    type: definition
+    text: >-
+      Proposing multiple blocks in a single slot and submitting contradictory attestations are
+      dishonest behaviors that can be slashed. The amount slashed depends on how many validators are
+      also being slashed at around the same time, and the validator is ejected from the network at
+      the end.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/developers/docs/consensus-mechanisms/pos/index.md
+      passage: >-
+        "Two primary behaviors can be considered dishonest: proposing multiple blocks in a single
+        slot (equivocating) and submitting contradictory attestations." / "The amount of ETH slashed
+        depends on how many validators are also being slashed at around the same time." / "ejection
+        from the network on Day 36"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.09:
+    type: definition
+    text: >-
+      With home staking you run the hardware and hold your own keys, with no smart contracts,
+      operators or custodians between you and the protocol. Other staking methods add layers of
+      technology, middleware or services on top.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/solo/index.md
+      passage: >-
+        "No smart contracts, operators, or custodians stand between you and the protocol. You hold
+        your own keys" / "Home stakers are responsible for operating the hardware needed to run
+        these clients." / "Every other staking method adds layers of technology, middleware, or
+        services on top of this core network activity."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.10:
+    type: definition
+    text: >-
+      With delegated staking, also called staking as a service, you deposit your own 32 ETH but a
+      third-party operator runs the validator. Services range from non-custodial, where you keep
+      your withdrawal keys, to fully custodial. Each step toward convenience adds a trust
+      assumption.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/saas/index.md
+      passage: >-
+        "you deposit your own 32 ETH for a validator, but delegate node operations to a third-party
+        operator" / "**Non-custodial staking as a service**: you keep your own withdrawal keys and
+        delegate only validator operation." / "**Fully custodial staking**: the provider, usually an
+        exchange, holds both the keys and the funds." / "Each step toward convenience adds a trust
+        assumption"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.11:
+    type: definition
+    text: >-
+      Staking pools let people with less ETH combine it to reach the 32 ETH minimum. Most
+      transparent pools issue a liquid staking token, which is a claim on staked ETH and its
+      rewards. Someone who holds one is not a staker from the protocol's point of view.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/pools/index.md
+      passage: >-
+        "Staking pools are a collaborative approach to allow many people with smaller amounts of ETH
+        to obtain the 32 ETH minimum required to activate a validator" / "Most transparent staking
+        pools issue a **liquid staking token (LST)**, an ERC-20 token that represents a claim on
+        staked ETH and the rewards it earns." / "When you hold an LST, you are not a staker from the
+        protocol's point of view."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.12:
+    type: definition
+    text: >-
+      For validators with Type 1 credentials, the excess balance over 32 ETH is automatically and
+      regularly sent to the withdrawal address.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/withdrawals/index.md
+      passage: >-
+        "**Legacy validators (Type 1)**: Excess balance over 32 ETH is automatically and regularly
+        sent to the withdrawal address linked to the validator."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.13:
+    type: definition
+    text: >-
+      For compounding (Type 2) validators, rewards compound into the effective balance up to 2,048
+      ETH, and only the balance above that is paid out automatically. Converting from Type 1 to Type
+      2 cannot be undone.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/withdrawals/index.md
+      passage: >-
+        "**Compounding validators (Type 2)**: Rewards compound into the validator's effective
+        balance up to 2048 ETH, increasing the validator's weight and earning more rewards. Only
+        balance exceeding 2048 ETH is automatically swept." / "**Converting from Type 1 to Type 2
+        withdrawal credentials is irreversible.**"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.def.14:
+    type: definition
+    text: >-
+      Stakers may choose to exit and withdraw their entire validator balance, but the amount of
+      stake that can leave at the same time is capped to keep Ethereum stable.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/staking/withdrawals/index.md
+      passage: >-
+        "Stakers may also choose to exit and withdraw their entire validator balance. To ensure
+        Ethereum is stable, the amount of stake leaving at the same time is capped." / "The process
+        of a validator exiting from staking takes variable amounts of time, depending on how many
+        others are exiting at the same time."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.hist.01:
+    type: history
+    text: The staking deposit contract was deployed on 14 October 2020.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+      passage: >-
+        "stakingDepositContractDeployed: { dateTimeAsString: "2020-10-14T09:22:52.000Z""
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.hist.02:
+    type: history
+    text: >-
+      The Beacon Chain started on 1 December 2020. Until The Merge, its validators were not
+      processing transactions.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md
+      passage: >-
+        "beaconChainGenesis: { dateTimeAsString: "2020-12-01T12:00:23.000Z"" / "Until The Merge
+        happened, the Beacon Chain's validators were not processing transactions"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.hist.03:
+    type: history
+    text: >-
+      The Merge was executed on 15 September 2022, completing Ethereum's transition from
+      proof-of-work to proof-of-stake.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/index.md
+      passage: >-
+        "The Merge was executed on September 15, 2022. This completed Ethereum's transition to
+        proof-of-stake consensus, officially deprecating proof-of-work"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.hist.04:
+    type: history
+    text: >-
+      The Shanghai/Capella upgrade, which enabled withdrawals for stakers, took place on 12 April
+      2023.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md
+      passage: >-
+        "shapella: { dateTimeAsString: "2023-04-12T22:27:35.000Z"" / "Since the Shanghai/Capella
+        upgrade that took place in April 2023, these withdraws have been enabled for stakers."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.hist.05:
+    type: history
+    text: >-
+      The Pectra upgrade activated on Ethereum mainnet on 7 May 2025. Since then, validators with
+      compounding credentials can have an effective balance of up to 2,048 ETH.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/merge/issuance/index.md
+      passage: >-
+        "pectra: { dateTimeAsString: "2025-05-07T10:05:11.000Z"" / "Since the [Pectra
+        upgrade](/roadmap/pectra/maxeb/), validators with `0x02` compounding credentials can have an
+        effective balance of up to 2048 ETH"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  st.cur.01:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8560 (Last Call) has nodes treat blocks that contain an attester
+      slashing as invalid from epoch 501248 on mainnet, which starts on 7 January 2027, until the
+      Izar upgrade. Proposer slashings are not affected.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8560.md
+      also:
+        - https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml
+      passage: >-
+        "status: Last Call" / "From an activation epoch that each network sets, epoch 501248 on
+        Ethereum mainnet, until the Izar upgrade, a node treats a beacon block as invalid if it
+        contains an attester slashing" / "Proposer slashings are not affected." / "| Ethereum
+        mainnet | 501248 | 2027-01-07 06:27:35 |" / "ATTESTER_SLASHINGS_DISABLED_EPOCH: 501248"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.02:
+    type: current
+    text: >-
+      EIP-8560 gives this reason: a weakening of BLS signatures could let an attacker able to
+      recover a single key slash up to 131,072 honest validators with it. The rule is temporary and
+      ends at Izar, where validators stop signing with BLS signatures.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8560.md
+      passage: >-
+        "An adversary able to afford a single key recovery could slash up to 131,072 honest
+        validators with it" / "The rule is temporary and ends at Izar, where validators stop signing
+        with Boneh-Lynn-Shacham (BLS) signatures"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.03:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8061 is scheduled for the Glamsterdam upgrade. It roughly doubles
+      the limit on consolidations and quadruples the limit on exits, to relieve congestion in the
+      exit queue.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8061.md
+      passage: >-
+        "### EIPs Scheduled for Inclusion" / "* [EIP-8061](./eip-8061.md): Increase Exit and
+        Consolidation Churn" / "This EIP roughly doubles the consolidation churn, as well as
+        quadrupling the exit churn" / "relieving exit queue congestion"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.04:
+    type: current
+    text: >-
+      As of 27 December 2026, the consensus specifications set the Gloas fork on mainnet for 26
+      January 2027. Gloas is the consensus-layer part of the Glamsterdam upgrade, which Forkcast
+      lists as upcoming on that date.
+    source:
+      url: https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml
+      also:
+        - https://github.com/ethereum/forkcast/blob/72feccf47556/src/data/upgrades.ts
+      passage: >-
+        "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC" / "and "Gloas" (consensus
+        layer upgrade, named after a star)" / "status: 'Upcoming', activationDate: 'Jan 26, 2027'"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.05:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8148 is a Draft and is listed as considered for inclusion in the
+      Hegotá upgrade, whose mainnet activation date is blank. It would let validators with
+      compounding credentials set the balance above which rewards are swept to their withdrawal
+      address. Dmitry Gusakov is one of its authors.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8148.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      passage: >-
+        "author: Dmitry Gusakov (@dgusakov)" / "status: Draft" / "This mechanism allows validators
+        to specify above which balance they want their rewards to be swept to their withdrawal
+        address" / "### Considered for Inclusion" / "* [EIP-8148](./eip-8148.md): Custom sweep
+        threshold for validators."
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.06:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-7716, anti-correlation attestation penalties, is listed as
+      declined for inclusion in the Hegotá upgrade.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      passage: >-
+        "### Declined for Inclusion" / "* [EIP-7716](./eip-7716.md): Anti-correlation attestation
+        penalties"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.07:
+    type: current
+    text: >-
+      As of 27 December 2026, EIP-8483 is a Draft scheduled for inclusion in the Hegotá upgrade. It
+      lets the execution address in a validator's withdrawal credentials commit post-quantum key
+      material for that validator.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8483.md
+      passage: >-
+        "### EIPs Scheduled for Inclusion" / "* [EIP-8483](./eip-8483.md): Post-Quantum Material
+        Registration" / "status: Draft" / "with which the execution address in a validator's
+        withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator"
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
