@@ -1,0 +1,225 @@
+# Translation of guides/private-transactions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: private-transactions
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Private Transactions
+    ar: المعاملات الخاصة
+  - en: How private transactions work on Ethereum
+    ar: كيف تعمل المعاملات الخاصة على إيثيريوم
+  - en: 'Private Transactions on Ethereum: How They Work'
+    ar: 'المعاملات الخاصة على إيثيريوم: كيف تعمل'
+  - en: >-
+      How private transactions work on Ethereum: stealth addresses, mixers, privacy pools and what
+      still leaks, with dated talks, sources and known risks.
+    ar: >-
+      كيف تعمل المعاملات الخاصة على إيثيريوم: العناوين الخفية وخدمات الخلط ومجمعات الخصوصية وما يظل
+      مكشوفًا، مع محاضرات مؤرّخة ومصادر ومخاطر معروفة.
+  - en: >-
+      Ethereum is public by design. Anyone can look up an address and see its balance, its payments
+      and everyone it has dealt with. An address is not a name, but one link to a real person is
+      often enough to connect the rest. Private transactions are ways to break those links while the
+      network can still check that every payment is valid.
+    ar: >-
+      إيثيريوم علني بحكم تصميمه. يمكن لأي شخص أن يبحث عن عنوان فيرى رصيده ومدفوعاته وكل من تعامل
+      معه. والعنوان ليس اسمًا، لكن رابطًا واحدًا بشخص حقيقي يكفي في كثير من الأحيان لكشف بقية
+      الروابط. والمعاملات الخاصة طرق لقطع هذه الروابط، مع بقاء الشبكة قادرة على التحقق من صحة كل
+      عملية دفع.
+  - en: >-
+      Stealth addresses hide who is being paid. The sender's wallet creates a fresh, one-time
+      address that only the recipient can spend from, so an observer cannot tell whose it is. It
+      does not hide the sending address or the amount.
+    ar: >-
+      تحجب العناوين الخفية (stealth addresses) هوية من يتلقى المال. تُنشئ محفظة المرسل عنوانًا
+      جديدًا يُستخدم مرة واحدة، ولا يستطيع الإنفاق منه إلا المستلم، فلا يمكن لمن يراقب أن يعرف لمن
+      هو. لكنها لا تُخفي العنوان المرسِل ولا المبلغ.
+  - en: >-
+      Shielded pools hide which deposit belongs to which withdrawal. You deposit alongside other
+      people, then later withdraw to a new address with a zero-knowledge proof that you own one of
+      the deposits, without saying which one. A one-time code called a nullifier stops anyone
+      withdrawing twice. The more people in the pool, the better you are hidden.
+    ar: >-
+      تُخفي المجمعات المحمية (shielded pools) أي إيداع يقابل أي سحب. تودع أموالك مع آخرين، ثم تسحبها
+      لاحقًا إلى عنوان جديد بإثبات معرفة صفرية على أنك تملك أحد الإيداعات، دون أن تقول أيها. وتمنع
+      شيفرة تُستخدم مرة واحدة، تسمى المُبطِل (nullifier)، أي شخص من السحب مرتين. وكلما زاد عدد الناس
+      في المجمع، كانت هويتك مخفية على نحو أفضل.
+  - en: >-
+      Privacy pools add a condition: when you withdraw, you also prove that your money came from an
+      approved set of deposits. The aim is to keep the crowd's protection while leaving out funds
+      linked to crime.
+    ar: >-
+      تضيف مجمعات الخصوصية (privacy pools) شرطًا: عند السحب، تثبت أيضًا أن أموالك جاءت من مجموعة
+      إيداعات معتمدة. والهدف هو الحفاظ على الحماية التي توفّرها كثرة المشاركين، مع استبعاد الأموال
+      المرتبطة بالجريمة.
+  - en: >-
+      The proof is not the whole story. Reusing a wallet, paying fees from a known address, or
+      sending requests through one provider that sees your internet address can give you away.
+      Privacy also has to last, because what is published today can still be read when today's
+      cryptography is broken.
+    ar: >-
+      الإثبات ليس كل شيء. فقد تنكشف هويتك إذا أعدت استخدام محفظة، أو دفعت الرسوم من عنوان معروف، أو
+      أرسلت طلباتك عبر مزوّد واحد يرى عنوان الإنترنت الخاص بك (IP). ويجب أن تدوم الخصوصية أيضًا، لأن
+      ما يُنشر اليوم ستظل قراءته ممكنة حين يُكسر تشفير اليوم.
+  - en: Stealth addresses, explained by a co-author
+    ar: العناوين الخفية، يشرحها أحد مؤلفي المعيار
+  - en: >-
+      Starts with a simple payment from Alice to Bob that everybody can watch, then builds up to
+      stealth addresses. Clear about what they do not hide and where they are awkward to use.
+    ar: >-
+      تبدأ بدفعة بسيطة من Alice إلى Bob يستطيع الجميع رؤيتها، ثم تصل خطوة بخطوة إلى العناوين الخفية.
+      وهي واضحة بشأن ما لا تخفيه هذه العناوين ومواضع صعوبة استخدامها.
+  - en: 'The problem: everyone is watching'
+    ar: 'المشكلة: الجميع يراقب'
+  - en: How stealth addresses work
+    ar: كيف تعمل العناوين الخفية
+  - en: How this differs from mixing
+    ar: ما الفرق بينها وبين الخلط
+  - en: The problem of paying fees
+    ar: مشكلة دفع الرسوم
+  - en: Why a shared standard helps
+    ar: فائدة وجود معيار مشترك
+  - en: The speaker is a co-author of the standard in this talk, ERC-5564, which is now final.
+    ar: المحاضرة من تقديم أحد مؤلفي المعيار الذي تتناوله، ERC-5564، وقد صار الآن نهائيًا.
+  - en: Tornado Cash, Privacy Pools and RAILGUN compared
+    ar: 'مقارنة ثلاثية: Tornado Cash،‏ Privacy Pools،‏ RAILGUN'
+  - en: >-
+      Walks through how three privacy protocols work inside and asks the same question of each: what
+      could someone with a quantum computer learn later about payments made today?
+    ar: >-
+      تشرح كيف تعمل ثلاثة بروتوكولات للخصوصية من الداخل، وتطرح السؤال نفسه على كل منها: ما الذي قد
+      يعرفه لاحقًا من يملك حاسوبًا كموميًا عن مدفوعات اليوم؟
+  - en: Stored now, decrypted later
+    ar: يُخزَّن الآن ويُفك تشفيره لاحقًا
+  - en: How Tornado Cash works
+    ar: كيف يعمل Tornado Cash
+  - en: How Privacy Pools differ
+    ar: بمَ يختلف Privacy Pools
+  - en: How RAILGUN works
+    ar: كيف يعمل RAILGUN
+  - en: Summary of the three
+    ar: خلاصة عن الثلاثة
+  - en: >-
+      Recorded a month before the Ethereum Foundation's December 2026 warning about the curve many
+      of these systems use. Read the notice on this page before using any of them.
+    ar: >-
+      سُجّلت قبل شهر من تحذير Ethereum Foundation في ديسمبر 2026 بشأن المنحنى الذي يستخدمه كثير من
+      هذه الأنظمة. اقرأ التنبيه في هذه الصفحة قبل استخدام أي منها.
+  - en: What your wallet gives away before you pay
+    ar: ما تكشفه محفظتك قبل أن تدفع
+  - en: >-
+      Opens with an imagined letter from the company that runs your wallet's connection, listing
+      what it knows about you. Then maps the layers that all need privacy, not only the payment
+      itself.
+    ar: >-
+      تبدأ برسالة متخيَّلة من الشركة التي تدير اتصال محفظتك، تسرد فيها ما تعرفه عنك. ثم ترسم خريطة
+      لكل الطبقات التي تحتاج إلى الخصوصية، لا عملية الدفع وحدها.
+  - en: A letter from your provider
+    ar: رسالة من مزوّد الخدمة
+  - en: Why reading also leaks
+    ar: لماذا تكشفك القراءة أيضًا
+  - en: The layers that need privacy
+    ar: الطبقات التي تحتاج إلى الخصوصية
+  - en: Asking without revealing the question
+    ar: كيف تسأل دون كشف السؤال
+  - en: Hiding the traffic itself
+    ar: إخفاء حركة البيانات نفسها
+  - en: >-
+      The speaker works on privacy at the Ethereum Foundation. A map of research and tools, not a
+      guide to what your wallet does today.
+    ar: >-
+      المحاضرة من تقديم عضو في فريق Ethereum Foundation يعمل على الخصوصية. وهي خريطة للأبحاث
+      والأدوات، لا دليل لما تفعله محفظتك اليوم.
+  - en: 'A town of glass houses: why privacy matters'
+    ar: 'بلدة من بيوت زجاجية: لماذا الخصوصية مهمة'
+  - en: >-
+      A bedtime story about a town where every wall is glass, followed by the legal questions it
+      raises: when does publishing privacy software make you responsible for what others do with it?
+    ar: >-
+      قصة ما قبل النوم عن بلدة كل جدرانها من زجاج، تليها الأسئلة القانونية التي تثيرها: متى يجعلك
+      نشر برمجيات للخصوصية مسؤولًا عمّا يفعله الآخرون بها؟
+  - en: The town of Clearville
+    ar: بلدة Clearville
+  - en: What the story is about
+    ar: عمّ تتحدث القصة
+  - en: When is a developer responsible?
+    ar: متى يكون المطوّر مسؤولًا؟
+  - en: Lawful reasons to want privacy
+    ar: أسباب مشروعة للرغبة في الخصوصية
+  - en: >-
+      Advocacy: the speaker works at Coin Center, which was suing the US Treasury over its sanctions
+      on Tornado Cash. The talk describes the law as it stood in November 2024.
+    ar: >-
+      محاضرة تدافع عن موقف، من تقديم عضو في فريق Coin Center، التي كانت تقاضي وزارة الخزانة
+      الأمريكية بسبب عقوبات الوزارة على Tornado Cash. وتصف المحاضرة القانون كما كان في نوفمبر 2024.
+  - en: The state of privacy on Ethereum in 2026
+    ar: حال الخصوصية على إيثيريوم في 2026
+  - en: >-
+      Looks at which kinds of cryptography may fail, why lost privacy cannot be repaired the way
+      lost security can, and how ordinary behaviour identifies people even when the cryptography
+      holds.
+    ar: >-
+      تتناول أنواع التشفير التي قد تنهار، ولماذا لا يمكن إصلاح الخصوصية المفقودة كما يمكن إصلاح
+      الأمان المفقود، وكيف يكشف السلوك العادي هوية الناس حتى حين يصمد التشفير.
+  - en: Which cryptography may break
+    ar: أي تشفير قد يُكسر
+  - en: Why privacy cannot be taken back
+    ar: لماذا لا يمكن استعادة الخصوصية
+  - en: Telling the recipient about a payment
+    ar: إبلاغ المستلم بالدفعة
+  - en: How your actions identify you
+    ar: كيف تكشف أفعالك هويتك
+  - en: Proofs, not backdoors
+    ar: إثباتات لا أبواب خلفية
+  - en: One researcher's view of the field and where it should go. The timing estimates are opinions.
+    ar: رأي باحث واحد في هذا المجال وفي الاتجاه الذي ينبغي أن يسلكه. وتقديرات التوقيت آراء.
+  - en: ERC-5564, the stealth address standard, is created
+    ar: إنشاء ERC-5564، معيار العناوين الخفية
+  - en: ERC-6538, a public registry for stealth addresses, is created
+    ar: إنشاء ERC-6538، وهو سجل عام للعناوين الخفية
+  - en: EIP-8182 proposes private transfers built into Ethereum
+    ar: المقترح EIP-8182 يطرح تحويلات خاصة مدمجة في إيثيريوم
+  - en: The curve behind many privacy apps, Tornado Cash included
+    ar: المنحنى الذي تقوم عليه تطبيقات خصوصية كثيرة، منها Tornado Cash
+  - en: Warning
+    ar: تحذير
+  - en: >-
+      The Ethereum Foundation says BN254 should now be treated as insecure. Tornado Cash users are
+      advised to withdraw calmly in the coming weeks. ETH and tokens in ordinary wallets need no
+      action.
+    ar: >-
+      تقول Ethereum Foundation إنه ينبغي اعتبار BN254 الآن غير آمن. ويُنصح مستخدمو Tornado Cash بسحب
+      أموالهم بهدوء في الأسابيع المقبلة. أما ETH والرموز في المحافظ العادية فلا تتطلب أي إجراء.
+  - en: One shared pool for ETH and tokens
+    ar: مجمع مشترك واحد لعملة ETH والرموز
+  - en: Draft
+    ar: مسودة
+  - en: >-
+      Declined for the Hegotá upgrade and still an open proposal. Today, private transfers come from
+      apps, wallets and layer 2 networks, not from Ethereum itself.
+    ar: >-
+      رُفض إدراجه في ترقية Hegotá، ولا يزال مقترحًا مفتوحًا. واليوم تأتي التحويلات الخاصة من
+      التطبيقات والمحافظ وشبكات الطبقة 2، لا من إيثيريوم نفسه.
+  - en: Shared standards for wallets
+    ar: معايير مشتركة للمحافظ
+  - en: Final
+    ar: نهائي
+  - en: The standards are finished. A wallet still has to support them before you can use them.
+    ar: اكتمل المعياران. لكن لا يمكنك استخدامهما قبل أن تدعمهما محفظتك.
+  - en: Lets privacy apps cover fees
+    ar: تتيح لتطبيقات الخصوصية تغطية الرسوم
+  - en: Draft · Hegotá
+    ar: مسودة · Hegotá
+  - en: >-
+      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      without exposing an address, but does not hide the sender or amount by itself.
+    ar: >-
+      مجدول لترقية Hegotá، التي لا موعد لها بعد. يمكن أن يساعد أدوات الخصوصية على دفع الرسوم دون كشف
+      عنوان، لكنه لا يخفي وحده المرسل أو المبلغ.
+  - en: BN254 security warning
+    ar: تحذير أمني بشأن BN254
+  - en: Private transfers in the protocol (EIP-8182)
+    ar: تحويلات خاصة داخل البروتوكول (EIP-8182)
+  - en: Stealth addresses (ERC-5564 and ERC-6538)
+    ar: العناوين الخفية (ERC-5564 مع ERC-6538)
+  - en: Frame transactions (EIP-8141)
+    ar: معاملات الإطارات (EIP-8141)

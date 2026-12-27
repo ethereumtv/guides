@@ -1,0 +1,230 @@
+# Translation of guides/data-availability.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: data-availability
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Data Availability
+    ar: توافر البيانات
+  - en: How data availability works on Ethereum
+    ar: كيف يعمل توافر البيانات على إيثيريوم
+  - en: 'Data Availability on Ethereum: Blobs and PeerDAS'
+    ar: 'توافر البيانات على إيثيريوم: مساحة blob وتقنية PeerDAS'
+  - en: >-
+      What data availability means and why rollups depend on it: blobs, KZG commitments, data
+      availability sampling and PeerDAS, with dated talks and sources.
+    ar: >-
+      ما معنى توافر البيانات ولماذا تعتمد عليه شبكات rollup: مساحة blob والتزامات KZG وأخذ عينات
+      البيانات وتقنية PeerDAS، مع محاضرات مؤرّخة ومصادر.
+  - en: >-
+      Data availability is the assurance that the data behind a block has really been published, so
+      that anyone can check it. Ethereum's rule is to verify and not trust, and you cannot verify
+      what you cannot see.
+    ar: >-
+      توافر البيانات (data availability) هو ضمان أن البيانات التي تستند إليها الكتلة قد نُشرت فعلًا،
+      بحيث يستطيع أي شخص التحقق منها. فالقاعدة في إيثيريوم هي أن تتحقق لا أن تثق، ولا يمكنك التحقق
+      مما لا تراه.
+  - en: >-
+      It matters most for rollups, which run transactions elsewhere and post the data to Ethereum.
+      If an operator kept the data to itself, nobody could challenge a false result in an optimistic
+      rollup, and users of a ZK rollup could not work out their own balances.
+    ar: >-
+      ويهمّ ذلك شبكات rollup أكثر من غيرها، فهي تنفّذ المعاملات في مكان آخر وتنشر البيانات على
+      إيثيريوم. فلو احتفظ المشغّل بالبيانات لنفسه، لما استطاع أحد الطعن في نتيجة خاطئة في شبكة
+      rollup متفائلة (optimistic)، ولما استطاع مستخدمو شبكة ZK rollup معرفة أرصدتهم.
+  - en: >-
+      Rollups can post this data in blobs: large packets attached to blocks that Ethereum's virtual
+      machine (the EVM) cannot read. The network must serve them for about 18 days, which is long
+      enough to download and check them. They are not permanent storage, so whoever needs the data
+      later has to keep it.
+    ar: >-
+      يمكن لشبكات rollup نشر هذه البيانات في مساحة blob، وهي تتألف من وحدات blob: حزم كبيرة ملحقة
+      بالكتل لا تستطيع آلة إيثيريوم الافتراضية (EVM) قراءتها. وعلى الشبكة أن تتيح هذه الوحدات لنحو
+      18 يومًا، وهي مدة تكفي لتنزيلها والتحقق منها. لكنها ليست أرشيفًا دائمًا، فمن يحتاج إلى
+      البيانات لاحقًا عليه أن يحتفظ بها.
+  - en: >-
+      Nodes no longer need to download every blob in full. Each blob is extended with extra data so
+      that any half is enough to rebuild all of it, then cut into columns. A regular node keeps an
+      amount equal to one-eighth of the original data and checks small samples. If enough samples
+      arrive, the whole is almost certainly there. Ethereum's version of this is called PeerDAS.
+    ar: >-
+      لم تعد العُقد بحاجة إلى تنزيل كل وحدة blob كاملة. إذ تُوسَّع كل وحدة ببيانات إضافية بحيث يكفي
+      أي نصف منها لإعادة بنائها كلها، ثم تُقطَّع إلى أعمدة. وتحتفظ العقدة العادية بمقدار يساوي ثُمن
+      البيانات الأصلية وتفحص عينات صغيرة. فإذا وصل عدد كافٍ من العينات، فمن شبه المؤكد أن البيانات
+      كلها موجودة. وتسمى نسخة إيثيريوم من هذه الطريقة PeerDAS.
+  - en: >-
+      Some networks keep their data off Ethereum, with a committee that vouches for it. That is
+      cheaper but adds trust: if those holding the data withhold it, users can be stopped from
+      withdrawing.
+    ar: >-
+      تحتفظ بعض الشبكات ببياناتها خارج إيثيريوم، مع لجنة تشهد بتوافرها. وهذا أرخص لكنه يتطلب ثقة
+      إضافية: فإذا حجب من يحتفظون بالبيانات ما لديهم، فقد يُمنع المستخدمون من السحب.
+  - en: The data availability problem, explained in 2017
+    ar: مشكلة توافر البيانات، كما شُرحت في 2017
+  - en: >-
+      An early and still very clear explanation of the problem: why missing data is worse than wrong
+      data, why nobody can prove who hid it, and how random sampling with erasure codes gets around
+      that.
+    ar: >-
+      شرح مبكر لا يزال واضحًا جدًا للمشكلة: لماذا غياب البيانات أسوأ من خطئها، ولماذا لا يستطيع أحد
+      إثبات من أخفاها، وكيف يتجاوز أخذ العينات العشوائي مع ترميز المحو (erasure codes) ذلك.
+  - en: 'The attack: a block with a missing piece'
+    ar: 'الهجوم: كتلة تنقصها قطعة'
+  - en: Why hidden data does damage
+    ar: لماذا تضر البيانات المخفية
+  - en: Why you cannot prove who hid it
+    ar: لماذا لا يمكنك إثبات من أخفاها
+  - en: Checking by random samples
+    ar: التحقق بعينات عشوائية
+  - en: Erasure codes
+    ar: ترميز المحو
+  - en: >-
+      Recorded under proof of work, when sharding was the plan. The principles still hold; the plans
+      in the talk were replaced.
+    ar: >-
+      سُجّلت في عهد إثبات العمل، حين كانت الخطة تقسيم السلسلة إلى أجزاء (sharding). ولا تزال المبادئ
+      صحيحة، أما الخطط الواردة في المحاضرة فقد حلّت محلها خطط أخرى.
+  - en: When a network keeps its data somewhere else
+    ar: حين تحفظ الشبكة بياناتها في مكان آخر
+  - en: >-
+      Shows what goes wrong when the data is not published, how data committees work, and how some
+      projects shrank the idea until one member was enough.
+    ar: >-
+      تبيّن الخلل الذي يقع حين لا تُنشر البيانات، وكيف تعمل لجان البيانات، وكيف قلّصت بعض المشاريع
+      الفكرة حتى صار عضو واحد كافيًا.
+  - en: What the first rollups promised
+    ar: ما وعدت به أولى شبكات rollup
+  - en: If the data is never published
+    ar: إذا لم تُنشر البيانات أبدًا
+  - en: Data availability committees
+    ar: لجان توافر البيانات
+  - en: Committees of one
+    ar: لجان من عضو واحد
+  - en: How many projects lost the name rollup
+    ar: كم مشروعًا فقد اسم rollup
+  - en: The speaker founded L2BEAT, which decides these categories. The counts are as of June 2025.
+    ar: >-
+      المحاضرة من تقديم مؤسس L2BEAT، وهي الجهة التي تحدد هذه الفئات. والأعداد كما كانت في يونيو
+      2025.
+  - en: Why blobs needed a public ceremony
+    ar: لماذا احتاجت مساحة blob إلى مراسم علنية
+  - en: >-
+      Explains blobs, then the unusual step they needed first: thousands of strangers mixing secrets
+      together, where one honest person is enough to keep the result safe.
+    ar: >-
+      تشرح مساحة blob، ثم الخطوة غير المألوفة التي احتاجت إليها أولًا: آلاف الغرباء يمزجون أسرارًا
+      معًا، ويكفي أن يكون واحد منهم نزيهًا لتبقى النتيجة آمنة.
+  - en: What blobs are for
+    ar: ما الغرض من مساحة blob
+  - en: Who keeps the data afterwards
+    ar: من يحتفظ بالبيانات بعد ذلك
+  - en: Why a trusted setup is needed
+    ar: لماذا يلزم إعداد موثوق
+  - en: One honest person is enough
+    ar: شخص نزيه واحد يكفي
+  - en: How the secrets are mixed
+    ar: كيف تُمزج الأسرار
+  - en: >-
+      Recorded before the ceremony took place. It went on to collect more than 140,000
+      contributions, and blobs went live in March 2024.
+    ar: >-
+      سُجّلت قبل إقامة المراسم. وقد جمعت المراسم لاحقًا أكثر من 140,000 مساهمة، وفُعّلت مساحة blob
+      في مارس 2024.
+  - en: How PeerDAS was designed, step by step
+    ar: كيف صُممت PeerDAS، خطوة بخطوة
+  - en: >-
+      One of the designers goes from the general idea of sampling to the exact version Ethereum
+      chose: rows, columns, and who downloads what. The most technical talk here, and worth the
+      effort.
+    ar: >-
+      أحد المصممين ينتقل من الفكرة العامة لأخذ العينات إلى الصيغة الدقيقة التي اختارها إيثيريوم:
+      الصفوف والأعمدة ومن ينزّل ماذا. وهي أكثر المحاضرات هنا تقنية، وتستحق الجهد.
+  - en: What sampling is
+    ar: ما هو أخذ العينات
+  - en: Extending blobs and sampling columns
+    ar: توسيع وحدات blob وأخذ عينات من الأعمدة
+  - en: Who downloads which column
+    ar: من ينزّل أي عمود
+  - en: Where the eightfold gain comes from
+    ar: من أين يأتي المكسب بثمانية أضعاف
+  - en: What could come next
+    ar: ما الذي قد يأتي لاحقًا
+  - en: >-
+      The speaker is a co-author of PeerDAS (EIP-7594). Recorded a year before it went live; the
+      blob numbers in the talk were later changed.
+    ar: >-
+      المحاضرة من تقديم أحد مؤلفي PeerDAS (EIP-7594). سُجّلت قبل عام من تفعيلها، وتغيّرت لاحقًا
+      أعداد وحدات blob المذكورة فيها.
+  - en: From calldata to blobs to PeerDAS in five minutes
+    ar: من calldata إلى مساحة blob ثم PeerDAS في خمس دقائق
+  - en: >-
+      The first moment below starts a short tour of how rollup data has moved: first inside ordinary
+      transactions, then into blobs, then into samples. The shortest way to see how the pieces fit.
+    ar: >-
+      عند أول مقطع أدناه تبدأ جولة قصيرة في انتقال بيانات شبكات rollup: داخل المعاملات العادية
+      أولًا، ثم إلى مساحة blob، ثم إلى العينات. وهي أقصر طريق لفهم كيف تترابط الأجزاء.
+  - en: What a layer 2 needs from Ethereum
+    ar: ما تحتاج إليه الطبقة 2 من إيثيريوم
+  - en: 'The first way: calldata'
+    ar: 'الطريقة الأولى: calldata'
+  - en: 'The second way: blobs'
+    ar: 'الطريقة الثانية: مساحة blob'
+  - en: 'The third way: sampling'
+    ar: 'الطريقة الثالثة: أخذ العينات'
+  - en: Why doubling the data helps
+    ar: لماذا تفيد مضاعفة البيانات
+  - en: Sampling before the block
+    ar: أخذ العينات قبل الكتلة
+  - en: >-
+      The speakers work at the Ethereum Foundation. Recorded two weeks before Fusaka, which they
+      describe as upcoming; it went live on 3 December 2025.
+    ar: >-
+      المحاضرة من تقديم عضوين في فريق Ethereum Foundation. سُجّلت قبل أسبوعين من ترقية Fusaka، التي
+      توصف فيها بأنها مقبلة، وقد فُعّلت في 3 ديسمبر 2025.
+  - en: Dencun introduces blobs, with a target of 3 per block
+    ar: ترقية Dencun تقدّم مساحة blob، بهدف 3 وحدات لكل كتلة
+  - en: Pectra raises the target to 6 blobs per block
+    ar: ترقية Pectra ترفع الهدف إلى 6 وحدات blob لكل كتلة
+  - en: PeerDAS goes live with the Fusaka upgrade
+    ar: تفعيل PeerDAS مع ترقية Fusaka
+  - en: The target rises to 10 blobs per block
+    ar: الهدف يرتفع إلى 10 وحدات blob لكل كتلة
+  - en: The target rises to 14 blobs per block
+    ar: الهدف يرتفع إلى 14 وحدة blob لكل كتلة
+  - en: Glamsterdam is due, with sampling for waiting blobs
+    ar: موعد Glamsterdam المقرر، مع أخذ عينات من وحدات blob المنتظرة
+  - en: Room for rollup data on mainnet
+    ar: سعة بيانات شبكات rollup على الشبكة الرئيسية
+  - en: Live
+    ar: مفعّل
+  - en: >-
+      The target is 14 and the maximum is 21. No further increases of this kind are scheduled; a
+      draft for a third one leaves the numbers and the date open.
+    ar: >-
+      الهدف 14 والحد الأقصى 21. ولا توجد زيادات أخرى مجدولة من هذا النوع، وهناك مسودة لزيادة ثالثة
+      تترك الأعداد والموعد مفتوحين.
+  - en: Sampling before a blob is in a block
+    ar: أخذ العينات قبل دخول وحدة blob في كتلة
+  - en: Scheduled
+    ar: مجدول
+  - en: >-
+      Listed for the Glamsterdam upgrade, set for 26 January 2027. Nodes would fetch waiting blobs
+      in full only some of the time and sample the rest, using roughly a quarter of the bandwidth.
+    ar: >-
+      مدرج في ترقية Glamsterdam، المحدد موعدها في 26 يناير 2027. من شأنه أن يجعل العُقد تنزّل وحدات
+      blob المنتظرة كاملةً في بعض المرات فقط، وتأخذ عينات من البقية، مستخدمةً نحو ربع عرض النطاق.
+  - en: Sampling across all blobs together
+    ar: أخذ العينات من كل وحدات blob معًا
+  - en: Research
+    ar: قيد البحث
+  - en: >-
+      The longer-term design. It would extend the data in two directions and still needs substantial
+      work.
+    ar: التصميم الأبعد مدى. من شأنه أن يوسّع البيانات في اتجاهين، ولا يزال يحتاج إلى عمل كبير.
+  - en: Blobs per block
+    ar: وحدات blob لكل كتلة
+  - en: Sparse blobpool (EIP-8070)
+    ar: مجمع blob المتناثر (EIP-8070)
+  - en: Full Danksharding
+    ar: نظام Danksharding الكامل
+  - en: Ethereum Day at Devconnect Argentina 2025
+    ar: فعالية Ethereum Day ضمن Devconnect Argentina 2025

@@ -1,0 +1,257 @@
+# Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: staking
+language: es
+reviewed: '2026-12-27'
+strings:
+  - en: Staking & Validators
+    es: Staking y validadores
+  - en: How staking works on Ethereum
+    es: Cómo funciona el staking en Ethereum
+  - en: 'Ethereum Staking Explained: Validators, Rewards, Risks'
+    es: 'Staking en Ethereum: validadores, recompensas y riesgos'
+  - en: >-
+      How Ethereum staking works: what validators do, how rewards and slashing work, the ways to
+      stake and how withdrawals work, with dated talks and sources.
+    es: >-
+      Cómo funciona el staking en Ethereum: qué hacen los validadores, recompensas, slashing, formas
+      de participar y retiros. Con charlas fechadas y fuentes.
+  - en: >-
+      Ethereum is secured by validators. Each one has put up ETH as a stake, which can be destroyed
+      if it acts dishonestly. To run one you deposit 32 ETH and run three pieces of software: an
+      execution client, a consensus client and a validator client.
+    es: >-
+      Los validadores dan seguridad a Ethereum. Cada uno ha aportado ETH como garantía (stake), que
+      puede destruirse si actúa de forma deshonesta. Para poner en marcha un validador se depositan
+      32 ETH y se ejecutan tres programas: un cliente de ejecución, un cliente de consenso y un
+      cliente de validador.
+  - en: >-
+      Time is divided into slots of 12 seconds and epochs of 32 slots. In every slot one validator
+      is picked at random to propose a block, and a committee of others votes on it. Every active
+      validator votes once per epoch. When votes worth at least two-thirds of all staked ETH line
+      up, a block becomes final: undoing it would cost an attacker at least one-third of the stake.
+    es: >-
+      El tiempo se divide en slots de 12 segundos y épocas de 32 slots. En cada slot se elige al
+      azar un validador para que proponga un bloque, y un comité formado por otros lo vota. Cada
+      validador activo vota una vez por época. Cuando coinciden votos que representan al menos dos
+      tercios de todo el ETH en staking, el bloque pasa a ser definitivo: revertirlo le costaría a
+      un atacante al menos un tercio del ETH en staking.
+  - en: >-
+      Validators are paid in ETH for voting on time and proposing blocks. The more ETH is staked in
+      total, the more new ETH is created, but the less each validator earns. A validator that goes
+      offline misses rewards and pays small penalties. Slashing is different: it punishes signing
+      contradictory messages, removes the validator, and costs more when many are slashed around the
+      same time.
+    es: >-
+      Los validadores cobran en ETH por votar a tiempo y proponer bloques. Cuanto más ETH hay en
+      staking en total, más ETH nuevo se crea, pero menos gana cada validador. Un validador que se
+      desconecta deja de ganar recompensas y paga pequeñas penalizaciones. El slashing es otra cosa:
+      castiga la firma de mensajes contradictorios, expulsa al validador y sale más caro cuando
+      afecta a muchos validadores casi al mismo tiempo.
+  - en: >-
+      There are several ways to stake. At home you run the machine and hold every key. A staking
+      service runs the validator for you. A pool combines smaller amounts and often gives you a
+      liquid staking token, which is a claim on the pool and not a stake in the protocol itself.
+      Each step away from running your own adds someone or something to trust.
+    es: >-
+      Hay varias formas de hacer staking. En casa, tú te encargas de la máquina y conservas todas
+      las claves. Un servicio de staking opera el validador por ti. Un pool reúne cantidades más
+      pequeñas y a menudo te entrega un token de staking líquido, que representa un derecho sobre el
+      pool y no una participación en el propio protocolo. Cada paso que te aleja de operar tu propio
+      validador añade alguien o algo en quien confiar.
+  - en: >-
+      Staked ETH can be withdrawn. A validator with regular withdrawal credentials has everything
+      above 32 ETH paid out automatically. One with compounding credentials can hold up to 2,048 ETH
+      and earn on all of it. Leaving completely can mean waiting in a queue, because the protocol
+      limits how much stake can leave at once.
+    es: >-
+      El ETH en staking se puede retirar. Un validador con credenciales de retiro normales recibe
+      automáticamente el pago de todo lo que supere los 32 ETH. Uno con credenciales acumulativas
+      (compounding) puede tener hasta 2.048 ETH y obtener recompensas por todo ese saldo. Salir del
+      todo puede implicar una espera en cola, porque el protocolo limita cuánto ETH en staking puede
+      salir a la vez.
+  - en: What staking got wrong, by one of its designers
+    es: En qué se equivocó el staking, según alguien que participó en su diseño
+  - en: >-
+      An Ethereum Foundation researcher goes through the design choices behind staking and says
+      which ones were mistakes, from the 32 ETH cap to the reward curve. A good way to learn why the
+      rules are what they are.
+    es: >-
+      Alguien del equipo de investigación de la Ethereum Foundation repasa las decisiones de diseño
+      del staking y dice cuáles fueron errores, del tope de 32 ETH a la curva de recompensas. Una
+      buena forma de entender por qué las reglas son como son.
+  - en: The 32 ETH cap
+    es: El tope de 32 ETH
+  - en: Uneven rewards for proposers
+    es: Recompensas desiguales para los proponentes
+  - en: How much new ETH to issue
+    es: Cuánto ETH nuevo emitir
+  - en: Limiting penalties
+    es: Limitar las penalizaciones
+  - en: Signatures and quantum computers
+    es: Las firmas y las computadoras cuánticas
+  - en: >-
+      One researcher's opinions. The 32 ETH cap criticised here was raised to 2,048 ETH for
+      validators that opt in, with the Pectra upgrade in May 2025.
+    es: >-
+      Son las opiniones de una sola persona dedicada a la investigación. El tope de 32 ETH que se
+      critica aquí subió a 2.048 ETH para los validadores que lo elijan, con la actualización Pectra
+      de mayo de 2025.
+  - en: 'Five years of proof of stake: who runs Ethereum'
+    es: 'Cinco años de prueba de participación: quién opera Ethereum'
+  - en: >-
+      Looks at how spread out validators really are: which client software they run, how the share
+      of solo stakers has fallen, and how operators can make a validator harder to break.
+    es: >-
+      Examina hasta qué punto están repartidos de verdad los validadores: qué clientes usan, cómo ha
+      bajado la proporción de quienes hacen staking en solitario y cómo pueden los operadores
+      lograr que un validador sea más difícil de tumbar.
+  - en: Why running one client is risky
+    es: Por qué es arriesgado usar un solo cliente
+  - en: Where the solo stakers went
+    es: Qué fue del staking en solitario
+  - en: Making validators safer, step by step
+    es: Validadores más seguros, paso a paso
+  - en: Penalties for failing together
+    es: Penalizaciones por fallar a la vez
+  - en: >-
+      The speaker co-founded Obol, which builds distributed validator technology, the approach
+      recommended here. The figures are the speaker's estimates at the time. The proposal for larger
+      penalties when many validators fail together (EIP-7716) was later declined for the Hegotá
+      upgrade.
+    es: >-
+      Quien da la charla cofundó Obol, que desarrolla tecnología de validadores distribuidos, el
+      enfoque que aquí se recomienda. Las cifras son sus estimaciones de aquel momento. La propuesta
+      de aumentar las penalizaciones cuando muchos validadores fallan a la vez (EIP-7716) se
+      descartó después para la actualización Hegotá.
+  - en: Compounding validators and home stakers
+    es: Los validadores acumulativos y el staking en casa
+  - en: >-
+      Compares two home stakers, one with regular credentials and one with compounding credentials,
+      and follows what happens to their rewards. Explains why most validators had not switched.
+    es: >-
+      Compara a dos personas que hacen staking en casa, una con credenciales normales y otra con
+      credenciales acumulativas, y sigue lo que ocurre con sus recompensas. Explica por qué la
+      mayoría de los validadores no había cambiado.
+  - en: Two stakers, two kinds of validator
+    es: Dos personas, dos tipos de validador
+  - en: What happens to the rewards
+    es: Qué pasa con las recompensas
+  - en: How many had switched by March 2026
+    es: Cuántos habían cambiado en marzo de 2026
+  - en: A proposal to choose your own threshold
+    es: Una propuesta para elegir tu propio umbral
+  - en: >-
+      The speaker works on Lido's Community Staking Module, the subject of the last part, and is a
+      co-author of the proposal argued for here (EIP-8148).
+    es: >-
+      Quien da la charla trabaja en el Community Staking Module de Lido, el tema de la última parte,
+      y es coautor de la propuesta que aquí se defiende (EIP-8148).
+  - en: How much should Ethereum pay stakers?
+    es: ¿Cuánto debería pagar Ethereum por el staking?
+  - en: >-
+      A careful introduction to the debate about staking rewards: what return makes people stake,
+      why paying less might be better for everyone who holds ETH, and what that would mean for solo
+      stakers.
+    es: >-
+      Una introducción cuidadosa al debate sobre las recompensas del staking: qué rendimiento anima
+      a participar, por qué pagar menos podría ser mejor para todos los que tienen ETH y qué
+      supondría eso para quienes hacen staking en solitario.
+  - en: What return people ask for
+    es: Qué rendimiento pide la gente
+  - en: The case for issuing less
+    es: Los argumentos para emitir menos
+  - en: What it means for solo stakers
+    es: Qué supone para el staking en solitario
+  - en: A proposed reward curve
+    es: Una propuesta de curva de recompensas
+  - en: A research proposal, not a plan Ethereum has adopted.
+    es: Es una propuesta de investigación, no un plan que Ethereum haya adoptado.
+  - en: A validator in every home
+    es: Un validador en cada hogar
+  - en: >-
+      Imagines a thousand times more validators, running on ordinary devices that go to sleep. A
+      clear look at what limits the number of validators now and what would have to change.
+    es: >-
+      Imagina mil veces más validadores, en dispositivos corrientes que entran en reposo. Una mirada
+      clara a lo que limita hoy el número de validadores y a lo que tendría que cambiar.
+  - en: Why the current design cannot grow that far
+    es: Por qué el diseño actual no puede crecer tanto
+  - en: Separating the stake from the work
+    es: Separar el ETH en staking del trabajo
+  - en: The risk when honest validators sleep
+    es: El riesgo cuando los validadores honestos duermen
+  - en: Quantum-safe proofs on a phone
+    es: Pruebas poscuánticas en un teléfono
+  - en: What is still unsolved
+    es: Lo que sigue sin resolverse
+  - en: A research vision, not a scheduled change.
+    es: Es una visión de investigación, no un cambio programado.
+  - en: The staking deposit contract is deployed
+    es: Se despliega el contrato de depósito del staking
+  - en: The Beacon Chain starts, with validators but no user transactions
+    es: Arranca la Beacon Chain, con validadores pero sin transacciones de usuarios
+  - en: 'The Merge: validators replace miners'
+    es: 'The Merge: los validadores reemplazan a los mineros'
+  - en: 'Shanghai/Capella: staked ETH can be withdrawn'
+    es: 'Shanghai/Capella: ya se puede retirar el ETH en staking'
+  - en: 'Pectra: a validator can hold up to 2,048 ETH'
+    es: 'Pectra: un validador puede tener hasta 2.048 ETH'
+  - en: Blocks with attester slashings are due to be rejected, for now
+    es: Está previsto que se rechacen, por ahora, los bloques con slashing de atestadores
+  - en: Glamsterdam is due, with shorter exit queues
+    es: Está prevista Glamsterdam, con colas de salida más cortas
+  - en: A temporary safety rule in client software
+    es: Una regla de seguridad temporal en los clientes
+  - en: Scheduled
+    es: Programada
+  - en: >-
+      From 7 January 2027, blocks that slash validators for contradictory votes are due to be
+      rejected, until a later upgrade called Izar. The reason is that a weakness in today's
+      signatures could let an attacker slash many honest validators at once. Slashing for proposing
+      two blocks stays on.
+    es: >-
+      Está previsto que, desde el 7 de enero de 2027, se rechacen los bloques que apliquen slashing
+      a validadores por votos contradictorios, hasta una actualización posterior llamada Izar. El
+      motivo es que una debilidad de las firmas actuales podría permitir que un atacante provocara
+      el slashing de muchos validadores honestos a la vez. El slashing por proponer dos bloques
+      sigue activo.
+  - en: A higher limit on how much stake can leave
+    es: Un límite más alto a cuánto ETH en staking puede salir
+  - en: >-
+      Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
+      validators can exit and doubles how fast they can merge into larger ones.
+    es: >-
+      Parte de la actualización Glamsterdam, fijada para el 26 de enero de 2027. Multiplica
+      aproximadamente por cuatro la velocidad a la que pueden salir los validadores y por dos la
+      velocidad a la que pueden fusionarse en otros más grandes.
+  - en: Choose when a compounding validator pays out
+    es: Elegir cuándo paga un validador acumulativo
+  - en: Draft
+    es: Borrador
+  - en: >-
+      Would let a compounding validator set the balance above which rewards are paid out
+      automatically. Considered for the Hegotá upgrade, which has no date yet.
+    es: >-
+      Permitiría que un validador acumulativo fijara el saldo a partir del cual las recompensas se
+      pagan automáticamente. Se está considerando para la actualización Hegotá, que aún no tiene
+      fecha.
+  - en: Registering new keys before the signatures change
+    es: Registrar claves nuevas antes de que cambien las firmas
+  - en: Draft · Hegotá
+    es: Borrador · Hegotá
+  - en: >-
+      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
+      ahead of a future change of signatures.
+    es: >-
+      Programada para Hegotá. Permite que la dirección de retiro de un validador registre material
+      de claves resistente a ataques cuánticos antes de un futuro cambio de firmas.
+  - en: EthStaker at Devconnect Istanbul 2023
+    es: EthStaker en Devconnect Istanbul 2023
+  - en: Pause on attester slashings (EIP-8560)
+    es: Pausa del slashing de atestadores (EIP-8560)
+  - en: Faster exits (EIP-8061)
+    es: Salidas más rápidas (EIP-8061)
+  - en: Custom sweep threshold (EIP-8148)
+    es: Umbral de pago personalizado (EIP-8148)
+  - en: Post-quantum validator keys (EIP-8483)
+    es: Claves poscuánticas para validadores (EIP-8483)

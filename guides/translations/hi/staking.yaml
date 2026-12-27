@@ -1,0 +1,252 @@
+# Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: staking
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Staking & Validators
+    hi: Staking और वैलिडेटर
+  - en: How staking works on Ethereum
+    hi: Ethereum पर staking कैसे काम करती है
+  - en: 'Ethereum Staking Explained: Validators, Rewards, Risks'
+    hi: Ethereum Staking क्या है? वैलिडेटर, रिवॉर्ड और जोखिम
+  - en: >-
+      How Ethereum staking works: what validators do, how rewards and slashing work, the ways to
+      stake and how withdrawals work, with dated talks and sources.
+    hi: >-
+      Ethereum staking कैसे काम करती है: वैलिडेटर का काम, रिवॉर्ड और स्लैशिंग, staking के तरीके, ETH
+      वापस निकालना, और तारीख वाली टॉक व स्रोत।
+  - en: >-
+      Ethereum is secured by validators. Each one has put up ETH as a stake, which can be destroyed
+      if it acts dishonestly. To run one you deposit 32 ETH and run three pieces of software: an
+      execution client, a consensus client and a validator client.
+    hi: >-
+      Ethereum की सुरक्षा वैलिडेटर करते हैं। हर वैलिडेटर के पीछे stake, यानी दाँव पर लगाया गया ETH,
+      होता है, जिसे बेईमानी करने पर नष्ट किया जा सकता है। वैलिडेटर चलाने के लिए 32 ETH जमा करने होते
+      हैं और तीन सॉफ़्टवेयर चलाने होते हैं: एक्ज़ीक्यूशन क्लाइंट, कंसेंसस क्लाइंट और वैलिडेटर
+      क्लाइंट।
+  - en: >-
+      Time is divided into slots of 12 seconds and epochs of 32 slots. In every slot one validator
+      is picked at random to propose a block, and a committee of others votes on it. Every active
+      validator votes once per epoch. When votes worth at least two-thirds of all staked ETH line
+      up, a block becomes final: undoing it would cost an attacker at least one-third of the stake.
+    hi: >-
+      समय 12 सेकंड के स्लॉट और 32 स्लॉट के एपॉक में बँटा होता है। हर स्लॉट में ब्लॉक प्रपोज़ करने के
+      लिए एक वैलिडेटर रैंडम तरीके से चुना जाता है, और दूसरे वैलिडेटर की एक कमेटी उस ब्लॉक पर वोट
+      देती है। हर सक्रिय वैलिडेटर एक एपॉक में एक बार वोट देता है। जब stake किए गए कुल ETH के कम से
+      कम दो-तिहाई के बराबर वोट एक ही नतीजे पर सहमत हो जाते हैं, तो ब्लॉक फ़ाइनल हो जाता है: उसे
+      पलटने में हमलावर को कुल stake का कम से कम एक-तिहाई गँवाना पड़ेगा।
+  - en: >-
+      Validators are paid in ETH for voting on time and proposing blocks. The more ETH is staked in
+      total, the more new ETH is created, but the less each validator earns. A validator that goes
+      offline misses rewards and pays small penalties. Slashing is different: it punishes signing
+      contradictory messages, removes the validator, and costs more when many are slashed around the
+      same time.
+    hi: >-
+      समय पर वोट देने और ब्लॉक प्रपोज़ करने के लिए वैलिडेटर को ETH में रिवॉर्ड मिलता है। कुल stake
+      जितना ज़्यादा होता है, उतना ही ज़्यादा नया ETH बनता है, लेकिन हर वैलिडेटर की कमाई उतनी ही कम
+      होती है। ऑफ़लाइन हो जाने वाला वैलिडेटर रिवॉर्ड से चूकता है और छोटे जुर्माने भरता है। स्लैशिंग
+      अलग चीज़ है: यह परस्पर विरोधी मैसेज साइन करने की सज़ा है। इसमें वैलिडेटर को हटा दिया जाता है,
+      और एक ही समय के आसपास कई वैलिडेटर स्लैश हों, तो नुकसान ज़्यादा होता है।
+  - en: >-
+      There are several ways to stake. At home you run the machine and hold every key. A staking
+      service runs the validator for you. A pool combines smaller amounts and often gives you a
+      liquid staking token, which is a claim on the pool and not a stake in the protocol itself.
+      Each step away from running your own adds someone or something to trust.
+    hi: >-
+      Stake करने के कई तरीके हैं। घर से staking में मशीन आप खुद संभालते हैं और हर प्राइवेट-की आपके
+      पास रहती है। Staking सर्विस आपके लिए वैलिडेटर चलाती है। पूल छोटी-छोटी रकम को मिलाता है और
+      अक्सर आपको एक लिक्विड staking टोकन देता है। यह टोकन पूल पर आपका दावा है, खुद प्रोटोकॉल में लगा
+      stake नहीं। अपना वैलिडेटर खुद चलाने से दूर जाता हर कदम किसी ऐसे व्यक्ति या चीज़ को जोड़ देता
+      है जिस पर भरोसा करना पड़ता है।
+  - en: >-
+      Staked ETH can be withdrawn. A validator with regular withdrawal credentials has everything
+      above 32 ETH paid out automatically. One with compounding credentials can hold up to 2,048 ETH
+      and earn on all of it. Leaving completely can mean waiting in a queue, because the protocol
+      limits how much stake can leave at once.
+    hi: >-
+      Stake किया गया ETH वापस निकाला जा सकता है। वैलिडेटर के विदड्रॉल क्रेडेंशियल, यानी ETH निकालने
+      की सेटिंग, सामान्य हों, तो 32 ETH से ऊपर की पूरी रकम अपने-आप निकालकर दे दी जाती है। कंपाउंडिंग
+      क्रेडेंशियल वाला वैलिडेटर 2,048 ETH तक रख सकता है और उस पूरी रकम पर कमा सकता है। पूरी तरह बाहर
+      निकलने के लिए कतार में इंतज़ार करना पड़ सकता है, क्योंकि प्रोटोकॉल ने सीमा बाँध रखी है कि एक
+      साथ कितना stake बाहर जा सकता है।
+  - en: What staking got wrong, by one of its designers
+    hi: 'Staking में क्या गलत हुआ: उसके एक डिज़ाइनर की नज़र से'
+  - en: >-
+      An Ethereum Foundation researcher goes through the design choices behind staking and says
+      which ones were mistakes, from the 32 ETH cap to the reward curve. A good way to learn why the
+      rules are what they are.
+    hi: >-
+      Staking के पीछे डिज़ाइन के कौन-से फ़ैसले थे और उनमें से कौन-से गलत निकले, 32 ETH की सीमा से
+      लेकर रिवॉर्ड कर्व तक: Ethereum Foundation के एक रिसर्चर की ज़ुबानी। नियम जैसे हैं, वैसे क्यों
+      हैं, यह समझने का अच्छा तरीका।
+  - en: The 32 ETH cap
+    hi: 32 ETH की सीमा
+  - en: Uneven rewards for proposers
+    hi: प्रपोज़र के असमान रिवॉर्ड
+  - en: How much new ETH to issue
+    hi: कितना नया ETH जारी हो
+  - en: Limiting penalties
+    hi: जुर्माने सीमित करना
+  - en: Signatures and quantum computers
+    hi: सिग्नेचर और क्वांटम कंप्यूटर
+  - en: >-
+      One researcher's opinions. The 32 ETH cap criticised here was raised to 2,048 ETH for
+      validators that opt in, with the Pectra upgrade in May 2025.
+    hi: >-
+      यह एक रिसर्चर की राय है। 32 ETH की जिस सीमा की यहाँ आलोचना की गई है, उसे मई 2025 में Pectra
+      अपग्रेड के साथ उन वैलिडेटर के लिए बढ़ाकर 2,048 ETH कर दिया गया जो यह विकल्प चुनते हैं।
+  - en: 'Five years of proof of stake: who runs Ethereum'
+    hi: 'प्रूफ़-ऑफ़-स्टेक के पाँच साल: Ethereum कौन चलाता है'
+  - en: >-
+      Looks at how spread out validators really are: which client software they run, how the share
+      of solo stakers has fallen, and how operators can make a validator harder to break.
+    hi: >-
+      वैलिडेटर असल में कितने फैले हुए हैं: वे कौन-सा क्लाइंट सॉफ़्टवेयर चलाते हैं, सोलो स्टेकर का
+      हिस्सा कैसे घटा है, और ऑपरेटर किसी वैलिडेटर को ज़्यादा मज़बूत कैसे बना सकते हैं।
+  - en: Why running one client is risky
+    hi: एक ही क्लाइंट चलाना जोखिम भरा क्यों है
+  - en: Where the solo stakers went
+    hi: सोलो स्टेकर कहाँ गए
+  - en: Making validators safer, step by step
+    hi: वैलिडेटर को कदम-दर-कदम सुरक्षित बनाना
+  - en: Penalties for failing together
+    hi: एक साथ नाकाम होने पर जुर्माना
+  - en: >-
+      The speaker co-founded Obol, which builds distributed validator technology, the approach
+      recommended here. The figures are the speaker's estimates at the time. The proposal for larger
+      penalties when many validators fail together (EIP-7716) was later declined for the Hegotá
+      upgrade.
+    hi: >-
+      वक्ता Obol के सह-संस्थापक हैं। Obol डिस्ट्रिब्यूटेड वैलिडेटर टेक्नोलॉजी बनाता है, और यहाँ इसी
+      तरीके की सिफ़ारिश की गई है। आँकड़े वक्ता के उस समय के अनुमान हैं। कई वैलिडेटर एक साथ नाकाम हों
+      तो जुर्माना बढ़ाने का प्रस्ताव (EIP-7716) बाद में Hegotá अपग्रेड के लिए अस्वीकार कर दिया गया।
+  - en: Compounding validators and home stakers
+    hi: कंपाउंडिंग वैलिडेटर और घर से staking
+  - en: >-
+      Compares two home stakers, one with regular credentials and one with compounding credentials,
+      and follows what happens to their rewards. Explains why most validators had not switched.
+    hi: >-
+      घर से staking करने वाले दो लोगों की तुलना: एक के पास सामान्य क्रेडेंशियल हैं, दूसरे के पास
+      कंपाउंडिंग। टॉक दिखाती है कि उनके रिवॉर्ड का क्या होता है, और समझाती है कि ज़्यादातर वैलिडेटर
+      ने बदलाव क्यों नहीं किया था।
+  - en: Two stakers, two kinds of validator
+    hi: दो स्टेकर, दो तरह के वैलिडेटर
+  - en: What happens to the rewards
+    hi: रिवॉर्ड का क्या होता है
+  - en: How many had switched by March 2026
+    hi: मार्च 2026 तक कितनों ने बदलाव किया था
+  - en: A proposal to choose your own threshold
+    hi: अपनी सीमा खुद चुनने का प्रस्ताव
+  - en: >-
+      The speaker works on Lido's Community Staking Module, the subject of the last part, and is a
+      co-author of the proposal argued for here (EIP-8148).
+    hi: >-
+      वक्ता Lido के Community Staking Module पर काम करते हैं, जो टॉक के आखिरी हिस्से का विषय है।
+      यहाँ जिस प्रस्ताव (EIP-8148) की पैरवी की गई है, वे उसके सह-लेखक भी हैं।
+  - en: How much should Ethereum pay stakers?
+    hi: Ethereum को स्टेकर को कितना देना चाहिए?
+  - en: >-
+      A careful introduction to the debate about staking rewards: what return makes people stake,
+      why paying less might be better for everyone who holds ETH, and what that would mean for solo
+      stakers.
+    hi: >-
+      Staking रिवॉर्ड पर चल रही बहस का सधा हुआ परिचय: कितना रिटर्न मिलने पर लोग stake करते हैं, कम
+      रिवॉर्ड देना ETH रखने वाले हर व्यक्ति के लिए बेहतर क्यों हो सकता है, और सोलो स्टेकर के लिए
+      इसका क्या मतलब होगा।
+  - en: What return people ask for
+    hi: लोग कितना रिटर्न माँगते हैं
+  - en: The case for issuing less
+    hi: कम ETH जारी करने के पक्ष में दलील
+  - en: What it means for solo stakers
+    hi: सोलो स्टेकर के लिए इसका मतलब
+  - en: A proposed reward curve
+    hi: रिवॉर्ड कर्व का एक प्रस्ताव
+  - en: A research proposal, not a plan Ethereum has adopted.
+    hi: यह रिसर्च का एक प्रस्ताव है, ऐसी योजना नहीं जिसे Ethereum ने अपनाया हो।
+  - en: A validator in every home
+    hi: हर घर में एक वैलिडेटर
+  - en: >-
+      Imagines a thousand times more validators, running on ordinary devices that go to sleep. A
+      clear look at what limits the number of validators now and what would have to change.
+    hi: >-
+      टॉक कल्पना करती है कि वैलिडेटर हज़ार गुना ज़्यादा हों और ऐसे आम डिवाइस पर चलें जो स्लीप मोड
+      में चले जाते हैं। वैलिडेटर की संख्या आज किस वजह से सीमित है और क्या-क्या बदलना होगा, इस पर एक
+      साफ़ नज़र।
+  - en: Why the current design cannot grow that far
+    hi: मौजूदा डिज़ाइन उतना क्यों नहीं बढ़ सकता
+  - en: Separating the stake from the work
+    hi: Stake को काम से अलग करना
+  - en: The risk when honest validators sleep
+    hi: ईमानदार वैलिडेटर के सो जाने का जोखिम
+  - en: Quantum-safe proofs on a phone
+    hi: फ़ोन पर क्वांटम-सुरक्षित प्रूफ़
+  - en: What is still unsolved
+    hi: क्या अब भी अनसुलझा है
+  - en: A research vision, not a scheduled change.
+    hi: यह रिसर्च का एक विज़न है, शेड्यूल में शामिल बदलाव नहीं।
+  - en: The staking deposit contract is deployed
+    hi: Staking का डिपॉज़िट कॉन्ट्रैक्ट डिप्लॉय हुआ
+  - en: The Beacon Chain starts, with validators but no user transactions
+    hi: 'Beacon Chain शुरू हुई: वैलिडेटर थे, पर यूज़र के ट्रांज़ैक्शन नहीं'
+  - en: 'The Merge: validators replace miners'
+    hi: 'The Merge: माइनर की जगह वैलिडेटर आए'
+  - en: 'Shanghai/Capella: staked ETH can be withdrawn'
+    hi: 'Shanghai/Capella: stake किया गया ETH निकालना मुमकिन हुआ'
+  - en: 'Pectra: a validator can hold up to 2,048 ETH'
+    hi: 'Pectra: एक वैलिडेटर 2,048 ETH तक रख सकता है'
+  - en: Blocks with attester slashings are due to be rejected, for now
+    hi: अटेस्टर स्लैशिंग वाले ब्लॉक कुछ समय के लिए अस्वीकार किए जाने हैं
+  - en: Glamsterdam is due, with shorter exit queues
+    hi: Glamsterdam आने वाला है; निकास की कतारें छोटी होंगी
+  - en: A temporary safety rule in client software
+    hi: क्लाइंट सॉफ़्टवेयर में सुरक्षा का एक अस्थायी नियम
+  - en: Scheduled
+    hi: शेड्यूल में
+  - en: >-
+      From 7 January 2027, blocks that slash validators for contradictory votes are due to be
+      rejected, until a later upgrade called Izar. The reason is that a weakness in today's
+      signatures could let an attacker slash many honest validators at once. Slashing for proposing
+      two blocks stays on.
+    hi: >-
+      7 जनवरी 2027 से वे ब्लॉक अस्वीकार किए जाने हैं जो परस्पर विरोधी वोट के लिए वैलिडेटर को स्लैश
+      करते हैं। यह Izar नाम के एक बाद वाले अपग्रेड तक चलेगा। वजह यह है कि आज के सिग्नेचर की एक
+      कमज़ोरी से हमलावर कई ईमानदार वैलिडेटर को एक साथ स्लैश करवा सकता है। दो ब्लॉक प्रपोज़ करने पर
+      स्लैशिंग जारी रहेगी।
+  - en: A higher limit on how much stake can leave
+    hi: कितना stake बाहर जा सकता है, इसकी ऊँची सीमा
+  - en: >-
+      Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
+      validators can exit and doubles how fast they can merge into larger ones.
+    hi: >-
+      यह Glamsterdam अपग्रेड का हिस्सा है, जिसकी तारीख 26 जनवरी 2027 तय है। इससे वैलिडेटर के बाहर
+      निकलने की रफ़्तार करीब चार गुना हो जाती है, और मिलकर बड़े वैलिडेटर बनने की रफ़्तार दोगुनी।
+  - en: Choose when a compounding validator pays out
+    hi: कंपाउंडिंग वैलिडेटर कब भुगतान करे, यह चुनना
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: >-
+      Would let a compounding validator set the balance above which rewards are paid out
+      automatically. Considered for the Hegotá upgrade, which has no date yet.
+    hi: >-
+      लागू होने पर कंपाउंडिंग वैलिडेटर वह बैलेंस तय कर सकेगा जिससे ऊपर के रिवॉर्ड अपने-आप निकालकर दे
+      दिए जाएँ। इस पर Hegotá अपग्रेड के लिए विचार हो रहा है, जिसकी अभी कोई तारीख नहीं है।
+  - en: Registering new keys before the signatures change
+    hi: सिग्नेचर बदलने से पहले नई साइनिंग-की रजिस्टर करना
+  - en: Draft · Hegotá
+    hi: ड्राफ़्ट · Hegotá
+  - en: >-
+      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
+      ahead of a future change of signatures.
+    hi: >-
+      Hegotá के लिए शेड्यूल में है। सिग्नेचर में आगे होने वाले बदलाव से पहले ही, इससे वैलिडेटर का
+      विदड्रॉल एड्रेस क्वांटम-सुरक्षित-की का डेटा रजिस्टर कर सकता है।
+  - en: Pause on attester slashings (EIP-8560)
+    hi: अटेस्टर स्लैशिंग पर रोक (EIP-8560)
+  - en: Faster exits (EIP-8061)
+    hi: ज़्यादा तेज़ निकास (EIP-8061)
+  - en: Custom sweep threshold (EIP-8148)
+    hi: भुगतान की अपनी सीमा (EIP-8148)
+  - en: Post-quantum validator keys (EIP-8483)
+    hi: वैलिडेटर के लिए पोस्ट-क्वांटम-की (EIP-8483)
+  - en: EthStaker at Devconnect Istanbul 2023
+    hi: EthStaker, Devconnect Istanbul 2023

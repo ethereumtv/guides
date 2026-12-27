@@ -1,0 +1,245 @@
+# Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: staking
+language: ar
+reviewed: '2026-12-27'
+strings:
+  - en: Staking & Validators
+    ar: التخزين والمدققون
+  - en: How staking works on Ethereum
+    ar: كيف يعمل التخزين (staking) على إيثيريوم
+  - en: 'Ethereum Staking Explained: Validators, Rewards, Risks'
+    ar: 'التخزين (staking) على إيثيريوم: المدققون والمكافآت والمخاطر'
+  - en: >-
+      How Ethereum staking works: what validators do, how rewards and slashing work, the ways to
+      stake and how withdrawals work, with dated talks and sources.
+    ar: >-
+      كيف يعمل التخزين (staking) على إيثيريوم: دور المدققين، والمكافآت والاقتطاع، وطرق التخزين،
+      وكيفية السحب، مع محاضرات مؤرّخة ومصادر.
+  - en: >-
+      Ethereum is secured by validators. Each one has put up ETH as a stake, which can be destroyed
+      if it acts dishonestly. To run one you deposit 32 ETH and run three pieces of software: an
+      execution client, a consensus client and a validator client.
+    ar: >-
+      المدققون هم من يؤمّنون إيثيريوم. يودع كل منهم حصة تخزين (stake) من ETH يمكن إتلافها إذا تصرف
+      بغير أمانة. ولتشغيل مدقق تودع 32 ETH وتشغّل ثلاثة برامج: برنامج عميل التنفيذ وبرنامج عميل
+      الإجماع وبرنامج عميل المدقق.
+  - en: >-
+      Time is divided into slots of 12 seconds and epochs of 32 slots. In every slot one validator
+      is picked at random to propose a block, and a committee of others votes on it. Every active
+      validator votes once per epoch. When votes worth at least two-thirds of all staked ETH line
+      up, a block becomes final: undoing it would cost an attacker at least one-third of the stake.
+    ar: >-
+      ينقسم الوقت إلى فتحات (slots) مدة كل منها 12 ثانية، وحِقب (epochs) تضم كل منها 32 فتحة. وفي كل
+      فتحة يُختار مدقق واحد عشوائيًا ليقترح كتلة، وتصوّت عليها لجنة من مدققين آخرين. ويصوّت كل مدقق
+      نشط مرة واحدة في كل حقبة. وحين تتوافق أصوات تمثل ثلثي مجموع ETH المخزّن على الأقل، تصبح الكتلة
+      نهائية: فالتراجع عنها سيكلّف المهاجم ثلث ETH المخزّن على الأقل.
+  - en: >-
+      Validators are paid in ETH for voting on time and proposing blocks. The more ETH is staked in
+      total, the more new ETH is created, but the less each validator earns. A validator that goes
+      offline misses rewards and pays small penalties. Slashing is different: it punishes signing
+      contradictory messages, removes the validator, and costs more when many are slashed around the
+      same time.
+    ar: >-
+      يتقاضى المدققون ETH مقابل التصويت في الوقت المحدد واقتراح الكتل. وكلما زاد مجموع ETH المخزّن،
+      زاد ما يُنشأ من ETH جديد، لكن قلّ ما يكسبه كل مدقق. والمدقق الذي ينقطع اتصاله تفوته المكافآت
+      ويدفع غرامات صغيرة. أما الاقتطاع (slashing) فمختلف: فهو عقوبة على توقيع رسائل متناقضة، ويُخرج
+      المدقق من الشبكة، وتزيد تكلفته حين يطال مدققين كثيرين في الفترة نفسها تقريبًا.
+  - en: >-
+      There are several ways to stake. At home you run the machine and hold every key. A staking
+      service runs the validator for you. A pool combines smaller amounts and often gives you a
+      liquid staking token, which is a claim on the pool and not a stake in the protocol itself.
+      Each step away from running your own adds someone or something to trust.
+    ar: >-
+      للتخزين طرق عدة. في المنزل، تشغّل الجهاز بنفسك وتحتفظ بكل المفاتيح. ومع خدمة التخزين، تتولى
+      الخدمة تشغيل المدقق نيابةً عنك. أما مجمع التخزين فيضم مبالغ أصغر بعضها إلى بعض، وكثيرًا ما
+      يمنحك رمز تخزين سائل (liquid staking token)، وهو حق لك لدى المجمع لا حصة تخزين في البروتوكول
+      نفسه. وكل خطوة تبعدك عن تشغيل مدقق خاص بك تضيف جهة أو شيئًا آخر عليك أن تثق به.
+  - en: >-
+      Staked ETH can be withdrawn. A validator with regular withdrawal credentials has everything
+      above 32 ETH paid out automatically. One with compounding credentials can hold up to 2,048 ETH
+      and earn on all of it. Leaving completely can mean waiting in a queue, because the protocol
+      limits how much stake can leave at once.
+    ar: >-
+      يمكن سحب ETH المخزّن. فالمدقق الذي يستخدم بيانات اعتماد السحب العادية (withdrawal credentials)
+      يُصرف له تلقائيًا كل ما يزيد على 32 ETH. أما الذي يستخدم بيانات الاعتماد التراكمية
+      (compounding) فيمكنه الاحتفاظ بما يصل إلى 2,048 ETH وكسب المكافآت عليها كلها. وقد يتطلب الخروج
+      الكامل الانتظار في طابور، لأن البروتوكول يحدّ من مقدار ETH المخزّن الذي يمكن أن يخرج في الوقت
+      نفسه.
+  - en: What staking got wrong, by one of its designers
+    ar: أخطاء تصميم التخزين، بلسان أحد مصمميه
+  - en: >-
+      An Ethereum Foundation researcher goes through the design choices behind staking and says
+      which ones were mistakes, from the 32 ETH cap to the reward curve. A good way to learn why the
+      rules are what they are.
+    ar: >-
+      باحث في Ethereum Foundation يستعرض خيارات التصميم وراء التخزين (staking) ويقول أيها كان خطأ،
+      من سقف 32 ETH إلى منحنى المكافآت. طريقة جيدة لفهم سبب وضع القواعد على هذا النحو.
+  - en: The 32 ETH cap
+    ar: سقف 32 ETH
+  - en: Uneven rewards for proposers
+    ar: تفاوت مكافآت مقترحي الكتل
+  - en: How much new ETH to issue
+    ar: كم ينبغي أن يُصدر من ETH الجديد
+  - en: Limiting penalties
+    ar: الحد من الغرامات
+  - en: Signatures and quantum computers
+    ar: التوقيعات والحواسيب الكمومية
+  - en: >-
+      One researcher's opinions. The 32 ETH cap criticised here was raised to 2,048 ETH for
+      validators that opt in, with the Pectra upgrade in May 2025.
+    ar: >-
+      آراء باحث واحد. وسقف 32 ETH المنتقَد هنا رُفع إلى 2,048 ETH للمدققين الذين يختارون ذلك، مع
+      ترقية Pectra في مايو 2025.
+  - en: 'Five years of proof of stake: who runs Ethereum'
+    ar: 'خمس سنوات من إثبات الحصة: من يشغّل إيثيريوم'
+  - en: >-
+      Looks at how spread out validators really are: which client software they run, how the share
+      of solo stakers has fallen, and how operators can make a validator harder to break.
+    ar: >-
+      تبحث في مدى توزّع المدققين فعلًا: أي برامج عميل يشغّلون، وكيف تراجعت نسبة أصحاب التخزين
+      الفردي، وكيف يمكن للمشغّلين جعل المدقق أقل عرضة للتعطّل.
+  - en: Why running one client is risky
+    ar: لماذا الاعتماد على برنامج عميل واحد خطر
+  - en: Where the solo stakers went
+    ar: أين ذهب أصحاب التخزين الفردي
+  - en: Making validators safer, step by step
+    ar: جعل المدققين أكثر أمانًا، خطوة بخطوة
+  - en: Penalties for failing together
+    ar: غرامات على التعطّل الجماعي
+  - en: >-
+      The speaker co-founded Obol, which builds distributed validator technology, the approach
+      recommended here. The figures are the speaker's estimates at the time. The proposal for larger
+      penalties when many validators fail together (EIP-7716) was later declined for the Hegotá
+      upgrade.
+    ar: >-
+      المحاضرة من تقديم أحد مؤسسي Obol، التي تطوّر تقنية المدقق الموزّع، وهي النهج الموصى به هنا.
+      والأرقام تقديرات واردة في المحاضرة وقتها. أما مقترح زيادة الغرامات حين يتعطّل مدققون كثيرون
+      معًا (EIP-7716) فقد رُفض لاحقًا إدراجه في ترقية Hegotá.
+  - en: Compounding validators and home stakers
+    ar: المدققون التراكميون والتخزين من المنزل
+  - en: >-
+      Compares two home stakers, one with regular credentials and one with compounding credentials,
+      and follows what happens to their rewards. Explains why most validators had not switched.
+    ar: >-
+      تقارن بين شخصين يمارسان التخزين (staking) من المنزل، أحدهما ببيانات اعتماد عادية والآخر
+      ببيانات اعتماد تراكمية، وتتتبّع ما يحدث لمكافآتهما. وتشرح لماذا لم يكن معظم المدققين قد
+      انتقلوا إلى النوع الثاني.
+  - en: Two stakers, two kinds of validator
+    ar: شخصان ونوعان من المدققين
+  - en: What happens to the rewards
+    ar: ماذا يحدث للمكافآت
+  - en: How many had switched by March 2026
+    ar: كم مدققًا انتقل حتى مارس 2026
+  - en: A proposal to choose your own threshold
+    ar: مقترح لتختار العتبة بنفسك
+  - en: >-
+      The speaker works on Lido's Community Staking Module, the subject of the last part, and is a
+      co-author of the proposal argued for here (EIP-8148).
+    ar: >-
+      المحاضرة من تقديم عضو في فريق Community Staking Module لدى Lido، شارك في تأليف المقترح الذي
+      تدافع عنه المحاضرة (EIP-8148). وهذه الوحدة (module) موضوع الجزء الأخير منها.
+  - en: How much should Ethereum pay stakers?
+    ar: كم ينبغي أن يدفع إيثيريوم مقابل التخزين؟
+  - en: >-
+      A careful introduction to the debate about staking rewards: what return makes people stake,
+      why paying less might be better for everyone who holds ETH, and what that would mean for solo
+      stakers.
+    ar: >-
+      مدخل متأنٍّ إلى النقاش حول مكافآت التخزين (staking): أي عائد يدفع الناس إلى التخزين، ولماذا قد
+      يكون خفض المكافآت أفضل لكل من يحمل ETH، وماذا سيعني ذلك لأصحاب التخزين الفردي.
+  - en: What return people ask for
+    ar: العائد الذي يطلبه الناس
+  - en: The case for issuing less
+    ar: حجج لصالح إصدار أقل
+  - en: What it means for solo stakers
+    ar: ما يعنيه ذلك لأصحاب التخزين الفردي
+  - en: A proposed reward curve
+    ar: منحنى مقترح للمكافآت
+  - en: A research proposal, not a plan Ethereum has adopted.
+    ar: مقترح بحثي، لا خطة اعتمدها إيثيريوم.
+  - en: A validator in every home
+    ar: مدقق في كل منزل
+  - en: >-
+      Imagines a thousand times more validators, running on ordinary devices that go to sleep. A
+      clear look at what limits the number of validators now and what would have to change.
+    ar: >-
+      تتخيل عددًا من المدققين أكبر ألف مرة، يعملون على أجهزة عادية تدخل في وضع السكون. نظرة واضحة
+      إلى ما يحدّ من عدد المدققين الآن وما الذي يجب أن يتغير.
+  - en: Why the current design cannot grow that far
+    ar: لماذا لا يستطيع التصميم الحالي بلوغ هذا الحجم
+  - en: Separating the stake from the work
+    ar: فصل حصة التخزين عن العمل
+  - en: The risk when honest validators sleep
+    ar: الخطر حين ينام المدققون النزهاء
+  - en: Quantum-safe proofs on a phone
+    ar: إثباتات آمنة من الحوسبة الكمومية على هاتف
+  - en: What is still unsolved
+    ar: ما الذي لم يُحل بعد
+  - en: A research vision, not a scheduled change.
+    ar: رؤية بحثية، لا تغيير مجدول.
+  - en: The staking deposit contract is deployed
+    ar: نشر عقد إيداع التخزين
+  - en: The Beacon Chain starts, with validators but no user transactions
+    ar: انطلاق Beacon Chain بمدققين ودون معاملات للمستخدمين
+  - en: 'The Merge: validators replace miners'
+    ar: مع The Merge، يحل المدققون محل المعدّنين
+  - en: 'Shanghai/Capella: staked ETH can be withdrawn'
+    ar: 'ترقية Shanghai/Capella: صار سحب ETH المخزّن ممكنًا'
+  - en: 'Pectra: a validator can hold up to 2,048 ETH'
+    ar: 'ترقية Pectra: يمكن للمدقق الاحتفاظ بما يصل إلى 2,048 ETH'
+  - en: Blocks with attester slashings are due to be rejected, for now
+    ar: من المقرر أن يبدأ مؤقتًا رفض الكتل التي تتضمن اقتطاعًا بسبب تصويت متناقض
+  - en: Glamsterdam is due, with shorter exit queues
+    ar: موعد Glamsterdam المقرر، مع طوابير خروج أقصر
+  - en: A temporary safety rule in client software
+    ar: قاعدة أمان مؤقتة في برامج العميل
+  - en: Scheduled
+    ar: مجدول
+  - en: >-
+      From 7 January 2027, blocks that slash validators for contradictory votes are due to be
+      rejected, until a later upgrade called Izar. The reason is that a weakness in today's
+      signatures could let an attacker slash many honest validators at once. Slashing for proposing
+      two blocks stays on.
+    ar: >-
+      اعتبارًا من 7 يناير 2027، من المقرر رفض الكتل التي تنفّذ الاقتطاع من مدققين بسبب أصوات
+      متناقضة، وذلك حتى ترقية لاحقة اسمها Izar. والسبب أن ضعفًا في التوقيعات المستخدمة اليوم قد يتيح
+      لمهاجم أن يتسبب في الاقتطاع من عدد كبير من المدققين النزهاء دفعة واحدة. أما الاقتطاع بسبب
+      اقتراح كتلتين فيبقى ساريًا.
+  - en: A higher limit on how much stake can leave
+    ar: رفع حد ما يمكن أن يخرج من ETH المخزّن
+  - en: >-
+      Part of the Glamsterdam upgrade, set for 26 January 2027. It roughly quadruples how fast
+      validators can exit and doubles how fast they can merge into larger ones.
+    ar: >-
+      جزء من ترقية Glamsterdam، المحدد موعدها في 26 يناير 2027. يرفع السرعة التي يمكن للمدققين
+      الخروج بها إلى نحو أربعة أضعاف، والسرعة التي يمكنهم الاندماج بها في مدققين أكبر إلى نحو الضعف.
+  - en: Choose when a compounding validator pays out
+    ar: اختيار متى يصرف المدقق التراكمي مكافآته
+  - en: Draft
+    ar: مسودة
+  - en: >-
+      Would let a compounding validator set the balance above which rewards are paid out
+      automatically. Considered for the Hegotá upgrade, which has no date yet.
+    ar: >-
+      من شأنه أن يتيح للمدقق التراكمي تحديد الرصيد الذي تُصرف المكافآت تلقائيًا إذا تجاوزه. وهو قيد
+      النظر لترقية Hegotá، التي لا موعد لها بعد.
+  - en: Registering new keys before the signatures change
+    ar: تسجيل مفاتيح جديدة قبل تغيّر التوقيعات
+  - en: Draft · Hegotá
+    ar: مسودة · Hegotá
+  - en: >-
+      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
+      ahead of a future change of signatures.
+    ar: >-
+      مجدول لترقية Hegotá. يتيح لعنوان السحب الخاص بالمدقق تسجيل مفاتيح آمنة من الحوسبة الكمومية قبل
+      تغيير مقبل في التوقيعات.
+  - en: Pause on attester slashings (EIP-8560)
+    ar: تعليق الاقتطاع بسبب التصويت المتناقض (EIP-8560)
+  - en: Faster exits (EIP-8061)
+    ar: خروج أسرع (EIP-8061)
+  - en: Custom sweep threshold (EIP-8148)
+    ar: عتبة صرف مخصّصة (EIP-8148)
+  - en: Post-quantum validator keys (EIP-8483)
+    ar: مفاتيح ما بعد الكم للمدققين (EIP-8483)
+  - en: EthStaker at Devconnect Istanbul 2023
+    ar: فعالية EthStaker ضمن Devconnect Istanbul 2023

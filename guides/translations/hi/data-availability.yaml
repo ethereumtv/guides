@@ -1,0 +1,236 @@
+# Translation of guides/data-availability.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: data-availability
+language: hi
+reviewed: '2026-12-27'
+strings:
+  - en: Data Availability
+    hi: डेटा अवेलेबिलिटी
+  - en: How data availability works on Ethereum
+    hi: Ethereum पर डेटा अवेलेबिलिटी कैसे काम करती है
+  - en: 'Data Availability on Ethereum: Blobs and PeerDAS'
+    hi: 'Ethereum पर डेटा अवेलेबिलिटी: ब्लॉब और PeerDAS'
+  - en: >-
+      What data availability means and why rollups depend on it: blobs, KZG commitments, data
+      availability sampling and PeerDAS, with dated talks and sources.
+    hi: >-
+      डेटा अवेलेबिलिटी क्या है और rollup इस पर क्यों निर्भर हैं: ब्लॉब, KZG कमिटमेंट, डेटा
+      अवेलेबिलिटी सैंपलिंग और PeerDAS, साथ में तारीख वाली टॉक व स्रोत।
+  - en: >-
+      Data availability is the assurance that the data behind a block has really been published, so
+      that anyone can check it. Ethereum's rule is to verify and not trust, and you cannot verify
+      what you cannot see.
+    hi: >-
+      डेटा अवेलेबिलिटी, यानी डेटा की उपलब्धता, इस बात का भरोसा है कि किसी ब्लॉक के पीछे का डेटा सच
+      में प्रकाशित हुआ है, ताकि कोई भी उसे जाँच सके। Ethereum का नियम है: भरोसा नहीं, जाँच। और जो
+      दिखे ही नहीं, उसे जाँचा नहीं जा सकता।
+  - en: >-
+      It matters most for rollups, which run transactions elsewhere and post the data to Ethereum.
+      If an operator kept the data to itself, nobody could challenge a false result in an optimistic
+      rollup, and users of a ZK rollup could not work out their own balances.
+    hi: >-
+      इसकी सबसे ज़्यादा अहमियत rollup के लिए है, जो ट्रांज़ैक्शन कहीं और चलाते हैं और उनका डेटा
+      Ethereum पर पोस्ट करते हैं। अगर ऑपरेटर डेटा अपने पास ही रख ले, तो ऑप्टिमिस्टिक rollup में कोई
+      भी गलत नतीजे को चुनौती नहीं दे पाएगा, और ZK rollup के यूज़र अपना बैलेंस पता नहीं कर पाएँगे।
+  - en: >-
+      Rollups can post this data in blobs: large packets attached to blocks that Ethereum's virtual
+      machine (the EVM) cannot read. The network must serve them for about 18 days, which is long
+      enough to download and check them. They are not permanent storage, so whoever needs the data
+      later has to keep it.
+    hi: >-
+      Rollup यह डेटा ब्लॉब में पोस्ट कर सकते हैं। ब्लॉब डेटा के बड़े पैकेट हैं, जो ब्लॉक के साथ
+      जुड़े होते हैं और जिन्हें Ethereum की वर्चुअल मशीन (EVM) नहीं पढ़ सकती। नेटवर्क को इन्हें करीब
+      18 दिन तक उपलब्ध रखना होता है, जो इन्हें डाउनलोड करके जाँचने के लिए काफ़ी है। यह स्थायी
+      स्टोरेज नहीं है, इसलिए जिसे बाद में डेटा चाहिए, उसे खुद संभालकर रखना होगा।
+  - en: >-
+      Nodes no longer need to download every blob in full. Each blob is extended with extra data so
+      that any half is enough to rebuild all of it, then cut into columns. A regular node keeps an
+      amount equal to one-eighth of the original data and checks small samples. If enough samples
+      arrive, the whole is almost certainly there. Ethereum's version of this is called PeerDAS.
+    hi: >-
+      अब नोड को हर ब्लॉब पूरा डाउनलोड करने की ज़रूरत नहीं है। हर ब्लॉब में अतिरिक्त डेटा जोड़कर उसे
+      इस तरह बढ़ाया जाता है कि उसका कोई भी आधा हिस्सा पूरा ब्लॉब फिर से बनाने के लिए काफ़ी हो। फिर
+      उसे कॉलम में काटा जाता है। सामान्य नोड मूल डेटा के आठवें हिस्से के बराबर डेटा रखता है और
+      छोटे-छोटे सैंपल जाँचता है। पर्याप्त सैंपल मिल जाएँ, तो यह लगभग पक्का है कि पूरा डेटा मौजूद है।
+      Ethereum में इस तरीके का नाम PeerDAS है।
+  - en: >-
+      Some networks keep their data off Ethereum, with a committee that vouches for it. That is
+      cheaper but adds trust: if those holding the data withhold it, users can be stopped from
+      withdrawing.
+    hi: >-
+      कुछ नेटवर्क अपना डेटा Ethereum के बाहर रखते हैं, और उसके उपलब्ध होने का भरोसा एक कमेटी दिलाती
+      है। यह सस्ता है, लेकिन इसमें किसी और पर भरोसा करना पड़ता है: डेटा रखने वाले उसे रोक लें, तो
+      यूज़र का पैसा निकालना रुक सकता है।
+  - en: The data availability problem, explained in 2017
+    hi: डेटा अवेलेबिलिटी की समस्या, 2017 की एक टॉक में
+  - en: >-
+      An early and still very clear explanation of the problem: why missing data is worse than wrong
+      data, why nobody can prove who hid it, and how random sampling with erasure codes gets around
+      that.
+    hi: >-
+      समस्या की शुरुआती और आज भी बेहद साफ़ व्याख्या: डेटा का गायब होना गलत डेटा से बदतर क्यों है,
+      उसे किसने छिपाया यह कोई साबित क्यों नहीं कर सकता, और इरेज़र कोड के साथ रैंडम सैंपलिंग इसका
+      रास्ता कैसे निकालती है।
+  - en: 'The attack: a block with a missing piece'
+    hi: 'हमला: ब्लॉक का एक टुकड़ा गायब'
+  - en: Why hidden data does damage
+    hi: छिपा हुआ डेटा नुकसान क्यों करता है
+  - en: Why you cannot prove who hid it
+    hi: किसने छिपाया, यह साबित क्यों नहीं हो सकता
+  - en: Checking by random samples
+    hi: रैंडम सैंपल से जाँच
+  - en: Erasure codes
+    hi: इरेज़र कोड
+  - en: >-
+      Recorded under proof of work, when sharding was the plan. The principles still hold; the plans
+      in the talk were replaced.
+    hi: >-
+      यह रिकॉर्डिंग प्रूफ़-ऑफ़-वर्क के दौर की है, जब योजना शार्डिंग की थी। सिद्धांत आज भी सही हैं;
+      टॉक में बताई गई योजनाओं की जगह दूसरी योजनाएँ आ चुकी हैं।
+  - en: When a network keeps its data somewhere else
+    hi: जब नेटवर्क अपना डेटा कहीं और रखे
+  - en: >-
+      Shows what goes wrong when the data is not published, how data committees work, and how some
+      projects shrank the idea until one member was enough.
+    hi: >-
+      डेटा प्रकाशित न हो तो क्या बिगड़ता है, डेटा कमेटी कैसे काम करती हैं, और कुछ प्रोजेक्ट ने इस
+      विचार को इतना सिकोड़ कैसे दिया कि एक ही सदस्य काफ़ी रह गया।
+  - en: What the first rollups promised
+    hi: शुरुआती rollup ने क्या वादा किया था
+  - en: If the data is never published
+    hi: अगर डेटा कभी प्रकाशित ही न हो
+  - en: Data availability committees
+    hi: डेटा अवेलेबिलिटी कमेटी
+  - en: Committees of one
+    hi: एक सदस्य वाली कमेटी
+  - en: How many projects lost the name rollup
+    hi: कितने प्रोजेक्ट से rollup का नाम छिना
+  - en: The speaker founded L2BEAT, which decides these categories. The counts are as of June 2025.
+    hi: वक्ता ने L2BEAT की स्थापना की है, जो ये श्रेणियाँ तय करता है। गिनती जून 2025 की है।
+  - en: Why blobs needed a public ceremony
+    hi: ब्लॉब के लिए सार्वजनिक सेरेमनी क्यों ज़रूरी थी
+  - en: >-
+      Explains blobs, then the unusual step they needed first: thousands of strangers mixing secrets
+      together, where one honest person is enough to keep the result safe.
+    hi: >-
+      पहले ब्लॉब की समझ, फिर वह अनोखा कदम जो उनसे पहले ज़रूरी था: हज़ारों अजनबी अपने-अपने सीक्रेट एक
+      साथ मिलाते हैं, और नतीजे को सुरक्षित रखने के लिए उनमें से एक का भी ईमानदार होना काफ़ी है।
+  - en: What blobs are for
+    hi: ब्लॉब किस काम के हैं
+  - en: Who keeps the data afterwards
+    hi: बाद में डेटा कौन रखता है
+  - en: Why a trusted setup is needed
+    hi: ट्रस्टेड सेटअप क्यों ज़रूरी है
+  - en: One honest person is enough
+    hi: एक ईमानदार व्यक्ति काफ़ी है
+  - en: How the secrets are mixed
+    hi: सीक्रेट कैसे मिलाए जाते हैं
+  - en: >-
+      Recorded before the ceremony took place. It went on to collect more than 140,000
+      contributions, and blobs went live in March 2024.
+    hi: >-
+      यह रिकॉर्डिंग सेरेमनी होने से पहले की है। आगे चलकर उसमें 1,40,000 से ज़्यादा योगदान आए, और
+      ब्लॉब मार्च 2024 में लाइव हुए।
+  - en: How PeerDAS was designed, step by step
+    hi: PeerDAS कदम-दर-कदम कैसे डिज़ाइन हुआ
+  - en: >-
+      One of the designers goes from the general idea of sampling to the exact version Ethereum
+      chose: rows, columns, and who downloads what. The most technical talk here, and worth the
+      effort.
+    hi: >-
+      सैंपलिंग के आम विचार से लेकर Ethereum के चुने हुए सटीक रूप तक, इसे डिज़ाइन करने वालों में से
+      एक की ज़ुबानी: पंक्तियाँ, कॉलम, और कौन क्या डाउनलोड करता है। यहाँ की सबसे तकनीकी टॉक, पर मेहनत
+      वसूल है।
+  - en: What sampling is
+    hi: सैंपलिंग क्या है
+  - en: Extending blobs and sampling columns
+    hi: ब्लॉब को बढ़ाना और कॉलम की सैंपलिंग
+  - en: Who downloads which column
+    hi: कौन-सा कॉलम कौन डाउनलोड करता है
+  - en: Where the eightfold gain comes from
+    hi: आठ गुना फ़ायदा कहाँ से आता है
+  - en: What could come next
+    hi: आगे क्या आ सकता है
+  - en: >-
+      The speaker is a co-author of PeerDAS (EIP-7594). Recorded a year before it went live; the
+      blob numbers in the talk were later changed.
+    hi: >-
+      वक्ता PeerDAS (EIP-7594) के सह-लेखक हैं। यह रिकॉर्डिंग इसके लाइव होने से एक साल पहले की है;
+      टॉक में बताई गई ब्लॉब की संख्याएँ बाद में बदल दी गईं।
+  - en: From calldata to blobs to PeerDAS in five minutes
+    hi: पाँच मिनट में कॉलडेटा से ब्लॉब और फिर PeerDAS तक
+  - en: >-
+      The first moment below starts a short tour of how rollup data has moved: first inside ordinary
+      transactions, then into blobs, then into samples. The shortest way to see how the pieces fit.
+    hi: >-
+      नीचे दिए पहले हिस्से से एक छोटा सफ़र शुरू होता है कि rollup के डेटा की जगह कैसे बदलती गई: पहले
+      आम ट्रांज़ैक्शन के भीतर, फिर ब्लॉब में, फिर सैंपल में। सारे टुकड़े आपस में कैसे जुड़ते हैं, यह
+      देखने का सबसे छोटा रास्ता।
+  - en: What a layer 2 needs from Ethereum
+    hi: Layer 2 को Ethereum से क्या चाहिए
+  - en: 'The first way: calldata'
+    hi: 'पहला तरीका: कॉलडेटा'
+  - en: 'The second way: blobs'
+    hi: 'दूसरा तरीका: ब्लॉब'
+  - en: 'The third way: sampling'
+    hi: 'तीसरा तरीका: सैंपलिंग'
+  - en: Why doubling the data helps
+    hi: डेटा दोगुना करना क्यों काम आता है
+  - en: Sampling before the block
+    hi: ब्लॉक से पहले सैंपलिंग
+  - en: >-
+      The speakers work at the Ethereum Foundation. Recorded two weeks before Fusaka, which they
+      describe as upcoming; it went live on 3 December 2025.
+    hi: >-
+      दोनों वक्ता Ethereum Foundation में काम करते हैं। यह रिकॉर्डिंग Fusaka से दो हफ़्ते पहले की
+      है, इसलिए टॉक में उसे आने वाला बताया गया है; वह 3 दिसंबर 2025 को लाइव हुआ।
+  - en: Dencun introduces blobs, with a target of 3 per block
+    hi: Dencun से ब्लॉब आए, लक्ष्य हर ब्लॉक में 3 का
+  - en: Pectra raises the target to 6 blobs per block
+    hi: Pectra से लक्ष्य बढ़कर हर ब्लॉक में 6 ब्लॉब हुआ
+  - en: PeerDAS goes live with the Fusaka upgrade
+    hi: Fusaka अपग्रेड के साथ PeerDAS लाइव हुआ
+  - en: The target rises to 10 blobs per block
+    hi: लक्ष्य बढ़कर हर ब्लॉक में 10 ब्लॉब हुआ
+  - en: The target rises to 14 blobs per block
+    hi: लक्ष्य बढ़कर हर ब्लॉक में 14 ब्लॉब हुआ
+  - en: Glamsterdam is due, with sampling for waiting blobs
+    hi: Glamsterdam आने वाला है; साथ में इंतज़ार कर रहे ब्लॉब की सैंपलिंग
+  - en: Room for rollup data on mainnet
+    hi: मेननेट पर rollup के डेटा के लिए जगह
+  - en: Live
+    hi: लाइव
+  - en: >-
+      The target is 14 and the maximum is 21. No further increases of this kind are scheduled; a
+      draft for a third one leaves the numbers and the date open.
+    hi: >-
+      लक्ष्य 14 है और अधिकतम सीमा 21 है। इस तरह की कोई और बढ़ोतरी शेड्यूल में नहीं है; तीसरी बढ़ोतरी
+      के एक ड्राफ़्ट में संख्याएँ और तारीख अभी तय नहीं हैं।
+  - en: Sampling before a blob is in a block
+    hi: ब्लॉब के ब्लॉक में आने से पहले सैंपलिंग
+  - en: Scheduled
+    hi: शेड्यूल में
+  - en: >-
+      Listed for the Glamsterdam upgrade, set for 26 January 2027. Nodes would fetch waiting blobs
+      in full only some of the time and sample the rest, using roughly a quarter of the bandwidth.
+    hi: >-
+      Glamsterdam अपग्रेड की सूची में है, जिसकी तारीख 26 जनवरी 2027 तय है। लागू होने पर नोड इंतज़ार
+      कर रहे ब्लॉब को कभी-कभी ही पूरा डाउनलोड करेंगे और बाकी की सैंपलिंग करेंगे, जिसमें करीब
+      एक-चौथाई बैंडविड्थ लगेगी।
+  - en: Sampling across all blobs together
+    hi: सभी ब्लॉब की एक साथ सैंपलिंग
+  - en: Research
+    hi: रिसर्च
+  - en: >-
+      The longer-term design. It would extend the data in two directions and still needs substantial
+      work.
+    hi: >-
+      यह लंबी अवधि का डिज़ाइन है। लागू होने पर यह डेटा को दो दिशाओं में बढ़ाएगा, और इस पर अभी काफ़ी
+      काम बाकी है।
+  - en: Blobs per block
+    hi: हर ब्लॉक में ब्लॉब
+  - en: Sparse blobpool (EIP-8070)
+    hi: स्पार्स ब्लॉबपूल (EIP-8070)
+  - en: Full Danksharding
+    hi: पूरी Danksharding
+  - en: Ethereum Day at Devconnect Argentina 2025
+    hi: Ethereum Day, Devconnect Argentina 2025
