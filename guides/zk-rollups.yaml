@@ -175,10 +175,6 @@ timeline:
     text: Fusaka brings PeerDAS, making room for more rollup data
     claims:
       - zr.hist.03
-  - date: '2026-12-06'
-    text: The Ethereum Foundation warns about the BN254 curve
-    claims:
-      - zr.cur.01
 status:
   - name: BN254 security warning
     what: A curve used by many proof verifiers

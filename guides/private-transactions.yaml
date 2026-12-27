@@ -19,8 +19,8 @@ intro:
       - pt.def.02
   - text: >-
       Stealth addresses hide who is being paid. The sender's wallet creates a fresh, one-time
-      address that only the recipient can spend from, so an observer cannot tell whose it is. The
-      amount and the sender stay visible.
+      address that only the recipient can spend from, so an observer cannot tell whose it is. It
+      does not hide the sending address or the amount.
     claims:
       - pt.def.03
       - pt.def.04
@@ -175,10 +175,6 @@ timeline:
     text: EIP-8182 proposes private transfers built into Ethereum
     claims:
       - pt.hist.03
-  - date: '2026-12-06'
-    text: The Ethereum Foundation warns about the BN254 curve
-    claims:
-      - pt.cur.01
 status:
   - name: BN254 security warning
     what: The curve behind many privacy apps, Tornado Cash included
@@ -275,18 +271,17 @@ claims:
     type: definition
     text: >-
       Stealth addresses preserve the recipient's privacy: only the recipient can access the funds,
-      because only the recipient has the private key. Apart from that, transaction data recorded
-      onchain is publicly visible, including who sent it and how much.
+      because only the recipient has the private key. When a payment is announced under the
+      standard, the event includes the address that made the announcement, and its recommended
+      metadata includes the amount.
     source:
       url: https://github.com/ethereum/ERCs/blob/ceb9c40e2f78/ERCS/erc-5564.md
-      also:
-        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md
       passage: >-
         "The recipients alone can access the funds stored at their stealth addresses, as they are
         the sole possessors of the necessary private key." / "thereby preserving the recipient's
-        privacy and leaving the sender as the only party privy to this information" / "the
-        transaction data recorded onchain remains publicly visible. Anyone can see who sent how much
-        to whom"
+        privacy and leaving the sender as the only party privy to this information" / "emit
+        Announcement(schemeId, stealthAddress, msg.sender, ephemeralPubKey, metadata);" / "Bytes
+        26-57 are the amount of ETH being sent."
     as_of: '2026-12-27'
     checked: '2026-12-27'
     next_review: '2027-06-25'
@@ -351,8 +346,8 @@ claims:
     type: definition
     text: >-
       Even a perfect proof fails if the wallet flow leaks the link, for example by acting from the
-      wallet that registered, by funding the new wallet from a known one, or by sending both
-      transactions from the same IP address or RPC provider.
+      wallet that registered, or by funding the new wallet from a known one. Sending both
+      transactions from the same IP address or RPC provider can also weaken privacy.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/latest/privacy-apps-on-ethereum/index.md
       passage: >-
@@ -438,9 +433,9 @@ claims:
     type: current
     text: >-
       As of December 2026, ethereum.org reports that Tornado Cash's proofs rely on BN254, an
-      elliptic curve that the Ethereum Foundation says should now be treated as insecure, in a post
-      dated 6 December 2026. Its users are advised to withdraw their funds calmly in the coming
-      weeks. The same curve underlies many other zero-knowledge systems.
+      elliptic curve that the Ethereum Foundation says should now be treated as insecure. Its users
+      are advised to withdraw their funds calmly in the coming weeks. The same curve underlies many
+      other zero-knowledge systems.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/zero-knowledge-proofs/index.md
       passage: >-

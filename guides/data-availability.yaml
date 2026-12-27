@@ -22,10 +22,10 @@ intro:
     claims:
       - da.def.02
   - text: >-
-      Rollups can post this data in blobs: large packets attached to blocks that Ethereum's smart
-      contracts cannot read. The network must serve them for about 18 days, which is long enough to
-      download and check them. They are not permanent storage, so whoever needs the data later has
-      to keep it.
+      Rollups can post this data in blobs: large packets attached to blocks that Ethereum's virtual
+      machine (the EVM) cannot read. The network must serve them for about 18 days, which is long
+      enough to download and check them. They are not permanent storage, so whoever needs the data
+      later has to keep it.
     claims:
       - da.def.03
       - da.def.04
@@ -268,7 +268,7 @@ claims:
     type: definition
     text: >-
       Blobs are attached to blocks and let rollups send their data more cheaply. The data in them is
-      not accessible to the EVM, which runs smart contracts.
+      not accessible to the EVM.
     source:
       url: https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/danksharding/index.md
       passage: >-
@@ -482,15 +482,16 @@ claims:
   da.cur.03:
     type: current
     text: >-
-      As of 27 December 2026, the consensus specifications set the Glamsterdam fork on mainnet for
-      26 January 2027.
+      As of 27 December 2026, the consensus specifications set the Gloas fork on mainnet for 26
+      January 2027. Gloas is the consensus-layer part of the Glamsterdam upgrade, which Forkcast
+      lists as upcoming on that date.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/b75686326971/configs/mainnet.yaml
       also:
-        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-7773.md
+        - https://github.com/ethereum/forkcast/blob/72feccf47556/src/data/upgrades.ts
       passage: >-
-        "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC" / "title: Hardfork Meta -
-        Glamsterdam"
+        "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC" / "and "Gloas" (consensus
+        layer upgrade, named after a star)" / "status: 'Upcoming', activationDate: 'Jan 26, 2027'"
     as_of: '2026-12-27'
     checked: '2026-12-27'
     next_review: '2027-01-26'
