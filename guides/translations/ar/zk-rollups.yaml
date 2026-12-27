@@ -13,7 +13,7 @@ strings:
       How ZK rollups scale Ethereum: batches, validity proofs, withdrawals, SNARKs and STARKs,
       sequencers and what can go wrong, with dated talks and sources.
     ar: >-
-      كيف توسّع شبكات ZK rollup إيثيريوم: الدفعات وإثباتات الصحة والسحب، وإثباتات SNARK مع STARK،
+      كيف توسّع شبكات ZK rollup إيثيريوم: الدفعات وإثباتات الصلاحية والسحب، وإثباتات SNARK مع STARK،
       وجهات الترتيب والمخاطر، مع محاضرات مؤرّخة ومصادر.
   - en: >-
       A ZK rollup is a separate chain that does its work away from Ethereum and reports back. It
@@ -117,7 +117,7 @@ strings:
       Shows what changes when fault proofs are swapped for validity proofs in an existing rollup,
       and how general-purpose proving programs made that far less work.
     ar: >-
-      تبيّن ما يتغير حين تحل إثباتات الصحة (validity proofs) محل إثباتات الخطأ (fault proofs) في
+      تبيّن ما يتغير حين تحل إثباتات الصلاحية (validity proofs) محل إثباتات الخطأ (fault proofs) في
       شبكة rollup قائمة، وكيف قلّلت برامج الإثبات العامة الجهد اللازم لذلك كثيرًا.
   - en: What ZK would improve
     ar: ما الذي ستحسّنه ZK
