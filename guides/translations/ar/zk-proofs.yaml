@@ -13,8 +13,8 @@ strings:
       What zero-knowledge proofs are, how ZK-rollups use validity proofs, and the precompiles
       Ethereum added in 2017 to verify zkSNARKs, with dated talks.
     ar: >-
-      ما هي إثباتات المعرفة الصفرية، وكيف تستخدم شبكات ZK-rollup إثباتات الصحة، وما أضافه إيثيريوم
-      في 2017 من عقود مسبقة التصريف للتحقق من zkSNARK، مع محاضرات مؤرّخة.
+      ما هي إثباتات المعرفة الصفرية، وكيف تستخدم شبكات ZK-rollup إثباتات الصلاحية، وما أُضيف في 2017
+      من عقود مسبقة التصريف للتحقق من zkSNARK، مع محاضرات مؤرّخة.
   - en: >-
       A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a
       statement is true without revealing anything beyond the fact that it is true.
@@ -29,8 +29,8 @@ strings:
     ar: >-
       للفكرة على إيثيريوم أهمية مزدوجة. فهي قادرة على إبقاء التفاصيل خاصة، ولأن التحقق من الإثبات
       أرخص من إعادة تنفيذ العمل فهي تساعد إيثيريوم على التوسع. وتستخدمها شبكات ZK-rollup للتوسع: إذ
-      تنفّذ دفعات من المعاملات خارج السلسلة الرئيسية وتنشر إثبات صحة يتحقق منه إيثيريوم. وهذا وحده
-      لا يجعل معاملات شبكة rollup خاصة.
+      تنفّذ دفعات من المعاملات خارج السلسلة الرئيسية وتنشر إثبات صلاحية يتحقق منه إيثيريوم. وهذا
+      وحده لا يجعل معاملات شبكة rollup خاصة.
   - en: Introduction to SNARKs
     ar: مقدمة إلى إثباتات SNARK
   - en: >-
