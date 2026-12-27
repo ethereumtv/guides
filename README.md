@@ -72,9 +72,9 @@ parts:
 limits: Today's price of gas, because ...
 ```
 
-A block is exactly one of these: `p` (a paragraph), `formula`, `code`, `table` (`head`, `rows`, and `wide` for a table that needs the room), `steps` (a list of `t` and `d`), `qa` (a list of `q` and `a`), `quote` (`text`, `talk`, `at`, `who`, `where`) or `widget` (an interactive tool the site knows by name). Blocks, steps and questions cite `claims`; when one of those claims expires, the site hides that block and nothing else. `calc` shows the arithmetic behind a figure that is our own, and `source_talk` (`talk`, `at`, `who`) credits a recording. Entries in `start_here` may add `level` and `minutes`.
+A block is exactly one of these: `p` (a paragraph), `formula`, `code`, `table` (`head`, `rows`, and `wide` for a table that needs the room), `steps` (a list of `t` and `d`), `qa` (a list of `q` and `a`), `quote` (`text`, `talk`, `at`, `who`, `where`) or `widget` (an interactive tool the site knows by name). Blocks, steps and questions cite `claims`; when one of those claims expires, the site hides that block. It then also hides what that chapter says without a source of its own, its takeaway included, until the claim is checked again. `calc` shows the arithmetic behind a figure that is our own, and `source_talk` (`talk`, `at`, `who`) credits a recording. Entries in `start_here` may add `level` and `minutes`.
 
-The topic page shows the introduction, one box per part and the talks. The full guide is at the same address followed by `/guide`. Its chapters are in English only for now.
+The topic page shows the introduction, one box per part and the talks. The full guide is at the same address followed by `/guide`, and `seo` is the search text of that page; the topic page keeps its own. Its chapters are in English only for now.
 
 ## Translations
 

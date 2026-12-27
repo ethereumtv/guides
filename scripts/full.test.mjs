@@ -8,6 +8,7 @@ const chapter = (id, blocks = [{ p: 'Some words.', claims: ['x.def.01'] }]) => (
 const part = (id, chapters) => ({ id, name: id, line: 'A line.', for: 'For everyone.', action: 'Start here', chapters })
 const guide = () => ({
   topic: 'x', path: '/topics/a/x', name: 'Gas', title: 'Gas, explained',
+  seo: { title: 'How it works', description: 'All of it.', claims: ['x.def.02'] },
   intro: [{ text: 'First.', claims: ['x.def.01'] }],
   start_here: [], timeline: [], status: [],
   parts: [
@@ -31,6 +32,7 @@ test('the topic page gets one box per part, no chapters, and only the claims it 
   const short = shortGuide(guide())
   assert.equal(short.parts, undefined)
   assert.equal(short.limits, undefined)
+  assert.equal(short.seo, undefined, 'the search text belongs to the page of its own')
   assert.deepEqual(short.levels.map(l => [l.id, l.chapters, l.minutes]), [['basics', 1, 1], ['deeper', 1, 1], ['hood', 2, 1]])
   assert.deepEqual(Object.keys(short.claims), ['x.def.01'])
   assert.deepEqual([...citedClaims(guide())], ['x.def.01', 'x.def.02'])

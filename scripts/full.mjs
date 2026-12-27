@@ -17,16 +17,15 @@ export const blockClaims = b => [
   ...[...(Array.isArray(b.steps) ? b.steps : []), ...(Array.isArray(b.qa) ? b.qa : [])].flatMap(x => x.claims ?? []),
 ]
 
-/** The claims the topic page needs: the introduction, the talks, the search text, the two lists. */
+/** The claims the topic page needs: the introduction, the talks and the two lists. */
 const shortClaims = g => new Set([
   ...(g.intro ?? []).flatMap(x => x.claims ?? []),
   ...(g.start_here ?? []).flatMap(x => x.note_depends_on ?? []),
   ...(g.timeline ?? []).flatMap(x => x.claims ?? []),
   ...(g.status ?? []).flatMap(x => x.claims ?? []),
-  ...(g.seo?.claims ?? []),
 ])
 
-export const citedClaims = g => new Set([...shortClaims(g), ...chaptersOf(g).flatMap(c => (c.blocks ?? []).flatMap(blockClaims))])
+export const citedClaims = g => new Set([...shortClaims(g), ...(g.seo?.claims ?? []), ...chaptersOf(g).flatMap(c => (c.blocks ?? []).flatMap(blockClaims))])
 
 /** The words a reader reads in a block; code and tables are looked at, not read. */
 const readText = b => [
@@ -46,7 +45,8 @@ export function minutesOf(part) {
  */
 export function shortGuide(g) {
   if (!isFull(g)) return g
-  const { parts, limits, claims, ...rest } = g
+  // The search title and description belong to the guide's own page; the topic page keeps its own.
+  const { parts, limits, seo, claims, ...rest } = g
   const keep = shortClaims(g)
   return {
     ...rest,
