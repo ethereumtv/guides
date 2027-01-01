@@ -1,0 +1,184 @@
+# Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: clients
+language: fr
+reviewed: '2027-01-01'
+strings:
+  - en: Clients & Nodes
+    fr: Clients et nœuds
+  - en: How Ethereum nodes and clients work
+    fr: Comment fonctionnent les nœuds et les clients d’Ethereum
+  - en: Ethereum Nodes and Clients Explained, From Basics to Code
+    fr: Nœuds et clients Ethereum expliqués, des bases au code
+  - en: >-
+      What a node does, what it takes to run one, why Ethereum has many clients, and how they sync,
+      store state and talk to each other, with dates and sources.
+    fr: >-
+      Ce que fait un nœud, ce qu’il faut pour en exploiter un, pourquoi Ethereum a tant de clients,
+      et comment ils se synchronisent, stockent l’état et communiquent.
+  - en: >-
+      Ethereum has no central server. It exists on thousands of separate computers, called nodes,
+      that each keep a copy, check every new block and pass it on. The software they run is called a
+      client, and several independent teams write one.
+    fr: >-
+      Ethereum n’a pas de serveur central. Il existe sur des milliers d’ordinateurs distincts,
+      appelés nœuds, qui en gardent chacun une copie, vérifient chaque nouveau bloc et le
+      transmettent. Le logiciel qu’ils font tourner s’appelle un client, et plusieurs équipes
+      indépendantes en développent un.
+  - en: >-
+      This guide starts with what a node does for you and how to run one. It then explains how nodes
+      catch up, what they store and what happens when two clients disagree. It ends with the exact
+      messages, rules and storage layouts, for people who build on them.
+    fr: >-
+      Ce guide commence par ce qu’un nœud fait pour vous et comment en exploiter un. Il explique
+      ensuite comment les nœuds rattrapent leur retard, ce qu’ils stockent et ce qui se passe quand
+      deux clients sont en désaccord. Il se termine par les messages, les règles et les formats de
+      stockage exacts, pour les personnes qui développent sur cette base.
+  - en: 'Run Your Own Ethereum Node in One Command: The BuidlGuidl Client'
+    fr: "Faites tourner votre propre nœud Ethereum en une commande\_: le client BuidlGuidl"
+  - en: What a node does and which computer to buy, from someone who helps people set them up.
+    fr: >-
+      Ce que fait un nœud et quel ordinateur acheter, par quelqu’un qui aide les autres à en
+      installer.
+  - en: Why nodes matter
+    fr: Pourquoi les nœuds comptent
+  - en: The execution client
+    fr: Le client d’exécution
+  - en: The consensus client
+    fr: Le client de consensus
+  - en: Which drives to avoid
+    fr: Quels disques éviter
+  - en: >-
+      The speaker presents their own tool. They recommend at least 2 TB, which leaves little room
+      today. The archive size mentioned is out of date.
+    fr: "L’outil présenté est celui de l’intervenant. Il y est recommandé au moins 2\_To, ce qui laisse peu de marge aujourd’hui. La taille d’archive mentionnée n’est plus à jour."
+  - en: 'When Clients Disagree: Picking a Side Safely'
+    fr: "Quand les clients sont en désaccord\_: choisir son camp sans risque"
+  - en: >-
+      What a chain split costs validators, and how to set up clients so that you end up on the right
+      side.
+    fr: >-
+      Ce qu’une scission de la chaîne coûte aux validateurs, et comment configurer ses clients pour
+      se retrouver du bon côté.
+  - en: What voting for the wrong chain costs
+    fr: Ce que coûte un vote pour la mauvaise chaîne
+  - en: Why a backup pair can mislead you
+    fr: Pourquoi une paire de secours peut vous induire en erreur
+  - en: Asking several clients at once
+    fr: Interroger plusieurs clients à la fois
+  - en: The speaker makes Vero, one of the tools of this kind. The loss figures are the speaker's own.
+    fr: >-
+      L’intervenant développe Vero, l’un des outils de ce type. Les chiffres de pertes sont les
+      siens.
+  - en: 'How client diversity saved Holesky: Lessons for the future'
+    fr: "Comment la diversité des clients a sauvé Holesky\_: leçons pour l’avenir"
+  - en: Two developers of the Lodestar client tell how the test network was rescued, hour by hour.
+    fr: >-
+      Deux développeurs du client Lodestar racontent, heure par heure, le sauvetage du réseau de
+      test.
+  - en: Why memory ran out
+    fr: Pourquoi la mémoire a manqué
+  - en: The optimistic trap
+    fr: Le piège du mode optimiste
+  - en: The surround vote problem
+    fr: Le problème du vote englobant (surround vote)
+  - en: Why different clients helped
+    fr: Pourquoi avoir des clients différents a aidé
+  - en: Given before Fusaka and Glamsterdam.
+    fr: Conférence donnée avant Fusaka et Glamsterdam.
+  - en: devp2p, libp2p, ethp2p - Untangling Ethereum's Networking Stack
+    fr: "devp2p, libp2p, ethp2p\_: démêler la pile réseau d’Ethereum"
+  - en: Why every node takes part in two networks, and where the bandwidth goes.
+    fr: Pourquoi chaque nœud participe à deux réseaux, et où passe la bande passante.
+  - en: Two separate networks
+    fr: Deux réseaux distincts
+  - en: devp2p, since 2015
+    fr: devp2p, depuis 2015
+  - en: libp2p
+    fr: libp2p
+  - en: The bandwidth limit
+    fr: La limite de bande passante
+  - en: The last part is about research that isn't in any upgrade.
+    fr: La dernière partie porte sur des recherches qui ne figurent dans aucune mise à niveau.
+  - en: Geth Roadmap
+    fr: La feuille de route de Geth
+  - en: >-
+      The lead of the Geth team on dropping history and on how the archive shrank from 20 TB to 2
+      TB.
+    fr: "Le responsable de l’équipe Geth parle de l’abandon de l’historique et de la façon dont l’archive est passée de 20\_To à 2\_To."
+  - en: History expiry
+    fr: L’expiration de l’historique
+  - en: The new archive
+    fr: La nouvelle archive
+  - en: Logs don't need an archive node
+    fr: Les journaux (logs) n’exigent pas de nœud d’archive
+  - en: Plans and dates for Glamsterdam in this talk are out of date.
+    fr: Les plans et les dates de Glamsterdam donnés dans cette conférence ne sont plus à jour.
+  - en: The first version of Ethereum, Frontier, goes live.
+    fr: La première version d’Ethereum, Frontier, est mise en service.
+  - en: A Geth bug splits the chain at block 2,686,351.
+    fr: Un bug de Geth scinde la chaîne au bloc 2 686 351.
+  - en: The Merge. Every node now needs two clients.
+    fr: The Merge. Chaque nœud a désormais besoin de deux clients.
+  - en: Geth, Nethermind and Besu accept an invalid block on the Holesky test network.
+    fr: Geth, Nethermind et Besu acceptent un bloc invalide sur le réseau de test Holesky.
+  - en: Execution clients can drop the blocks from before the Merge.
+    fr: Les clients d’exécution peuvent abandonner les blocs antérieurs à The Merge.
+  - en: Fusaka. Nodes keep only a sample of the blob data.
+    fr: Fusaka. Les nœuds ne gardent qu’un échantillon des données de blobs.
+  - en: >-
+      Blocks with attester slashings become invalid for a while. Every node needs an updated
+      consensus client.
+    fr: >-
+      Les blocs avec slashing pour votes contradictoires deviennent invalides pour un temps. Chaque
+      nœud a besoin d’un client de consensus à jour.
+  - en: Glamsterdam is due. Both clients need an update.
+    fr: Glamsterdam est prévue. Les deux clients ont besoin d’une mise à jour.
+  - en: Attester slashings are paused
+    fr: Le slashing pour votes contradictoires est suspendu
+  - en: Scheduled · 7 January 2027
+    fr: Programmée · 7 janvier 2027
+  - en: >-
+      Temporary, until the Izar upgrade. Proposing two blocks is still punished, and validators
+      should keep their protection on. EIP-8560 is in Last Call.
+    fr: >-
+      Provisoire, jusqu’à la mise à niveau Izar. Proposer deux blocs reste puni, et les validateurs
+      doivent garder leur protection active. L’EIP-8560 est au stade Last Call (dernier appel à
+      commentaires).
+  - en: Parallel checks and more time
+    fr: Des vérifications en parallèle et plus de temps
+  - en: Scheduled · Glamsterdam
+    fr: Programmée · Glamsterdam
+  - en: >-
+      Due on 26 January 2027. Each block will list what it touches, and its transactions will arrive
+      separately.
+    fr: >-
+      Prévu le 26 janvier 2027. Chaque bloc listera ce qu’il touche, et ses transactions arriveront
+      séparément.
+  - en: Faster joining and less blob traffic
+    fr: Rejoindre le réseau plus vite, avec moins de trafic de blobs
+  - en: >-
+      Network changes, not chain rules. Clients can ship them earlier, but snap/2 works only for
+      blocks after the upgrade.
+    fr: >-
+      Ce sont des changements du réseau, pas des règles de la chaîne. Les clients peuvent les livrer
+      plus tôt, mais snap/2 ne fonctionne que pour les blocs postérieurs à la mise à niveau.
+  - en: A moving window of history
+    fr: Une fenêtre glissante d’historique
+  - en: Draft
+    fr: Brouillon
+  - en: >-
+      EIP-4444 would make it the rule for all nodes. Some clients already offer a moving window as
+      an option.
+    fr: >-
+      L’EIP-4444 en ferait la règle pour tous les nœuds. Certains clients proposent déjà une fenêtre
+      glissante en option.
+  - en: Checking a proof as well as running the block
+    fr: Vérifier une preuve en plus d’exécuter le bloc
+  - en: Declined
+    fr: Refusé
+  - en: >-
+      EIP-8025 was declined in 2026 and remains a draft. It may be proposed again for a later
+      upgrade.
+    fr: >-
+      L’EIP-8025 a été refusée en 2026 et reste un brouillon. Elle pourrait être proposée à nouveau
+      pour une mise à niveau ultérieure.

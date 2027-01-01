@@ -1,0 +1,173 @@
+# Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: clients
+language: ar
+reviewed: '2027-01-01'
+strings:
+  - en: Clients & Nodes
+    ar: برامج العميل والعُقد
+  - en: How Ethereum nodes and clients work
+    ar: كيف تعمل عُقد إيثيريوم وبرامج العميل
+  - en: Ethereum Nodes and Clients Explained, From Basics to Code
+    ar: شرح عُقد إيثيريوم وبرامج العميل، من الأساسيات إلى الكود
+  - en: >-
+      What a node does, what it takes to run one, why Ethereum has many clients, and how they sync,
+      store state and talk to each other, with dates and sources.
+    ar: >-
+      ما الذي تفعله العقدة، وما يلزم لتشغيلها، ولماذا تتعدد برامج العميل في إيثيريوم، وكيف تتزامن
+      وتخزّن الحالة وتتواصل فيما بينها، مع تواريخ ومصادر.
+  - en: >-
+      Ethereum has no central server. It exists on thousands of separate computers, called nodes,
+      that each keep a copy, check every new block and pass it on. The software they run is called a
+      client, and several independent teams write one.
+    ar: >-
+      ليس لإيثيريوم خادم مركزي. فهو موجود على آلاف الحواسيب المنفصلة، وتسمى العُقد، ويحتفظ كل منها
+      بنسخة ويتحقق من كل كتلة جديدة ويمررها إلى غيره. ويسمى البرنامج الذي تشغّله العُقد برنامج
+      العميل، وتطوّر عدة فرق مستقلة برامج من هذا النوع.
+  - en: >-
+      This guide starts with what a node does for you and how to run one. It then explains how nodes
+      catch up, what they store and what happens when two clients disagree. It ends with the exact
+      messages, rules and storage layouts, for people who build on them.
+    ar: >-
+      يبدأ هذا الدليل بما تفعله العقدة من أجلك وبكيفية تشغيلها. ثم يشرح كيف تلحق العُقد بالشبكة، وما
+      الذي تخزّنه، وما الذي يحدث حين يختلف برنامجا عميل. وينتهي بالرسائل والقواعد وبنى التخزين
+      الدقيقة، لمن يطوّرون بالاعتماد عليها.
+  - en: 'Run Your Own Ethereum Node in One Command: The BuidlGuidl Client'
+    ar: 'شغّل عقدة إيثيريوم الخاصة بك بأمر واحد: برنامج العميل BuidlGuidl'
+  - en: What a node does and which computer to buy, from someone who helps people set them up.
+    ar: ما الذي تفعله العقدة وأي حاسوب تشتري، من شخص يساعد الناس على إعدادها.
+  - en: Why nodes matter
+    ar: لماذا العُقد مهمة
+  - en: The execution client
+    ar: برنامج عميل التنفيذ
+  - en: The consensus client
+    ar: برنامج عميل الإجماع
+  - en: Which drives to avoid
+    ar: أي الأقراص ينبغي تجنبها
+  - en: >-
+      The speaker presents their own tool. They recommend at least 2 TB, which leaves little room
+      today. The archive size mentioned is out of date.
+    ar: >-
+      الأداة المعروضة هي أداة المتحدث نفسه. ويوصي بسعة لا تقل عن 2 تيرابايت، وهي لا تترك اليوم سوى
+      مساحة ضئيلة. أما حجم الأرشيف المذكور فلم يعد محدّثًا.
+  - en: 'When Clients Disagree: Picking a Side Safely'
+    ar: 'حين تختلف برامج العميل: كيف تختار جانبًا بأمان'
+  - en: >-
+      What a chain split costs validators, and how to set up clients so that you end up on the right
+      side.
+    ar: كم يكلّف انقسام السلسلة المدققين، وكيف تُعدّ برامج العميل لتنتهي في الجانب الصحيح.
+  - en: What voting for the wrong chain costs
+    ar: كم يكلّف التصويت للسلسلة الخاطئة
+  - en: Why a backup pair can mislead you
+    ar: لماذا قد يضللك زوج احتياطي من برامج العميل
+  - en: Asking several clients at once
+    ar: سؤال عدة برامج عميل في آن واحد
+  - en: The speaker makes Vero, one of the tools of this kind. The loss figures are the speaker's own.
+    ar: المتحدث هو مطوّر Vero، وهي إحدى الأدوات من هذا النوع. وأرقام الخسائر من تقديره هو.
+  - en: 'How client diversity saved Holesky: Lessons for the future'
+    ar: 'كيف أنقذ تنوّع برامج العميل شبكة Holesky: دروس للمستقبل'
+  - en: Two developers of the Lodestar client tell how the test network was rescued, hour by hour.
+    ar: اثنان من مطوّري برنامج العميل Lodestar يرويان ساعة بساعة كيف أُنقذت شبكة الاختبار.
+  - en: Why memory ran out
+    ar: لماذا نفدت الذاكرة
+  - en: The optimistic trap
+    ar: فخ الوضع المتفائل
+  - en: The surround vote problem
+    ar: مشكلة التصويت المحيط (surround vote)
+  - en: Why different clients helped
+    ar: لماذا أفاد اختلاف برامج العميل
+  - en: Given before Fusaka and Glamsterdam.
+    ar: قُدّمت هذه المحاضرة قبل Fusaka وGlamsterdam.
+  - en: devp2p, libp2p, ethp2p - Untangling Ethereum's Networking Stack
+    ar: 'devp2p وlibp2p وethp2p: فك تشابك شبكات إيثيريوم'
+  - en: Why every node takes part in two networks, and where the bandwidth goes.
+    ar: لماذا تشارك كل عقدة في شبكتين، وأين يُستهلك عرض النطاق.
+  - en: Two separate networks
+    ar: شبكتان منفصلتان
+  - en: devp2p, since 2015
+    ar: devp2p، منذ 2015
+  - en: libp2p
+    ar: libp2p
+  - en: The bandwidth limit
+    ar: حد عرض النطاق
+  - en: The last part is about research that isn't in any upgrade.
+    ar: يتناول الجزء الأخير أبحاثًا ليست ضمن أي ترقية.
+  - en: Geth Roadmap
+    ar: خارطة طريق Geth
+  - en: >-
+      The lead of the Geth team on dropping history and on how the archive shrank from 20 TB to 2
+      TB.
+    ar: >-
+      قائد فريق Geth يتحدث عن التخلي عن السجل التاريخي وعن تقلّص الأرشيف من 20 تيرابايت إلى 2
+      تيرابايت.
+  - en: History expiry
+    ar: انتهاء صلاحية السجل التاريخي
+  - en: The new archive
+    ar: الأرشيف الجديد
+  - en: Logs don't need an archive node
+    ar: السجلات (logs) لا تحتاج إلى عقدة أرشيف
+  - en: Plans and dates for Glamsterdam in this talk are out of date.
+    ar: خطط Glamsterdam ومواعيدها الواردة في هذه المحاضرة لم تعد محدّثة.
+  - en: The first version of Ethereum, Frontier, goes live.
+    ar: انطلاق Frontier، الإصدار الأول من إيثيريوم.
+  - en: A Geth bug splits the chain at block 2,686,351.
+    ar: خطأ برمجي في Geth يقسم السلسلة عند الكتلة 2,686,351.
+  - en: The Merge. Every node now needs two clients.
+    ar: حدث The Merge. باتت كل عقدة تحتاج إلى برنامجي عميل.
+  - en: Geth, Nethermind and Besu accept an invalid block on the Holesky test network.
+    ar: برامج Geth وNethermind وBesu تقبل كتلة غير صالحة على شبكة الاختبار Holesky.
+  - en: Execution clients can drop the blocks from before the Merge.
+    ar: يمكن لبرامج عميل التنفيذ التخلي عن الكتل السابقة لحدث The Merge.
+  - en: Fusaka. Nodes keep only a sample of the blob data.
+    ar: ترقية Fusaka. لا تحتفظ العُقد إلا بعيّنة من بيانات blob.
+  - en: >-
+      Blocks with attester slashings become invalid for a while. Every node needs an updated
+      consensus client.
+    ar: >-
+      تصبح الكتل التي تتضمن اقتطاعًا بسبب تصويت متناقض غير صالحة لفترة. وتحتاج كل عقدة إلى برنامج
+      عميل إجماع محدّث.
+  - en: Glamsterdam is due. Both clients need an update.
+    ar: موعد Glamsterdam المقرر. ويحتاج برنامجا العميل كلاهما إلى تحديث.
+  - en: Attester slashings are paused
+    ar: تعليق الاقتطاع بسبب التصويت المتناقض
+  - en: Scheduled · 7 January 2027
+    ar: مجدول · 7 يناير 2027
+  - en: >-
+      Temporary, until the Izar upgrade. Proposing two blocks is still punished, and validators
+      should keep their protection on. EIP-8560 is in Last Call.
+    ar: >-
+      مؤقت، حتى ترقية Izar. يظل اقتراح كتلتين معاقَبًا عليه، وعلى المدققين إبقاء الحماية مفعّلة.
+      وEIP-8560 في مرحلة Last Call (النداء الأخير للتعليقات).
+  - en: Parallel checks and more time
+    ar: تحقق متوازٍ ووقت أطول
+  - en: Scheduled · Glamsterdam
+    ar: مجدول · Glamsterdam
+  - en: >-
+      Due on 26 January 2027. Each block will list what it touches, and its transactions will arrive
+      separately.
+    ar: مقرر في 26 يناير 2027. ستسرد كل كتلة ما تمسّه، وستصل معاملاتها منفصلة.
+  - en: Faster joining and less blob traffic
+    ar: انضمام أسرع وحركة blob أقل
+  - en: >-
+      Network changes, not chain rules. Clients can ship them earlier, but snap/2 works only for
+      blocks after the upgrade.
+    ar: >-
+      هذه تغييرات في الشبكة، لا قواعد للسلسلة. ويمكن لبرامج العميل إصدارها قبل ذلك، لكن snap/2 لا
+      يعمل إلا مع الكتل التي تلي الترقية.
+  - en: A moving window of history
+    ar: نافذة متحركة من السجل التاريخي
+  - en: Draft
+    ar: مسودة
+  - en: >-
+      EIP-4444 would make it the rule for all nodes. Some clients already offer a moving window as
+      an option.
+    ar: >-
+      من شأن EIP-4444 أن يجعلها القاعدة لكل العُقد. وتتيح بعض برامج العميل نافذة متحركة بالفعل
+      كخيار.
+  - en: Checking a proof as well as running the block
+    ar: التحقق من إثبات إلى جانب تنفيذ الكتلة
+  - en: Declined
+    ar: مرفوض
+  - en: >-
+      EIP-8025 was declined in 2026 and remains a draft. It may be proposed again for a later
+      upgrade.
+    ar: رُفض EIP-8025 في 2026 وما زال مسودة. ويمكن اقتراحه مجددًا لترقية لاحقة.
