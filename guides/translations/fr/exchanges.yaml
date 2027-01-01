@@ -1,7 +1,7 @@
 # Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: exchanges
 language: fr
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Exchanges & AMMs
     fr: Exchanges et AMM
@@ -34,10 +34,11 @@ strings:
       Dans les versions v3 et v4, la formule s’applique à l’intérieur de la fourchette de prix
       choisie par chaque fournisseur de liquidité.
   - en: >-
-      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
-      The catch is that when prices move, a liquidity provider can end up worse off than if they had
-      simply held the tokens, which is known as impermanent loss.
-    fr: "Sur Uniswap, n’importe qui peut apporter les jetons d’un pool, et les frais d’échange reviennent aux fournisseurs de liquidité. Mais il y a un revers\_: quand les prix bougent, un fournisseur de liquidité peut se retrouver avec moins que s’il avait simplement gardé ses jetons. C’est ce qu’on appelle la perte impermanente."
+      On Uniswap, anyone can supply the tokens in a pool. Swap fees go to these liquidity providers,
+      except for a share the protocol can keep for itself. The catch is that when prices move, a
+      liquidity provider can end up worse off than if they had simply held the tokens, which is
+      known as impermanent loss.
+    fr: "Sur Uniswap, n’importe qui peut apporter les jetons d’un pool. Les frais d’échange reviennent à ces fournisseurs de liquidité, sauf une part que le protocole peut garder pour lui. Mais il y a un revers\_: quand les prix bougent, un fournisseur de liquidité peut se retrouver dans une situation moins favorable que s’il avait simplement gardé ses jetons. C’est ce qu’on appelle la perte impermanente."
   - en: >-
       Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
       in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate

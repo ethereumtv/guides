@@ -1,7 +1,7 @@
 # Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: exchanges
 language: hi
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Exchanges & AMMs
     hi: एक्सचेंज और AMM
@@ -38,13 +38,15 @@ strings:
       जबकि पूल के आकार के मुकाबले बड़े ट्रेड कीमत को ज़्यादा बदल देते हैं। v3 और v4 में यह फ़ॉर्मूला
       हर लिक्विडिटी प्रोवाइडर के चुने हुए कीमत के दायरे के भीतर लागू होता है।
   - en: >-
-      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
-      The catch is that when prices move, a liquidity provider can end up worse off than if they had
-      simply held the tokens, which is known as impermanent loss.
+      On Uniswap, anyone can supply the tokens in a pool. Swap fees go to these liquidity providers,
+      except for a share the protocol can keep for itself. The catch is that when prices move, a
+      liquidity provider can end up worse off than if they had simply held the tokens, which is
+      known as impermanent loss.
     hi: >-
-      Uniswap पर कोई भी व्यक्ति पूल में टोकन डाल सकता है, और स्वैप की फ़ीस इन्हीं लिक्विडिटी
-      प्रोवाइडर को मिलती है। पेच यह है कि कीमतें बदलने पर लिक्विडिटी प्रोवाइडर उस स्थिति से घाटे में
-      रह सकता है जिसमें वह टोकन बस अपने पास रखे रहता। इसे इम्परमानेंट लॉस कहते हैं।
+      Uniswap पर कोई भी व्यक्ति पूल में टोकन डाल सकता है। स्वैप की फ़ीस इन्हीं लिक्विडिटी प्रोवाइडर
+      को मिलती है, सिवाय उस हिस्से के जिसे प्रोटोकॉल अपने पास रख सकता है। पेच यह है कि कीमतें बदलने
+      पर लिक्विडिटी प्रोवाइडर उस स्थिति से घाटे में रह सकता है जिसमें वह टोकन बस अपने पास रखे रहता।
+      इसे इम्परमानेंट लॉस कहते हैं।
   - en: >-
       Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
       in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate

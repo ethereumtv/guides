@@ -3,7 +3,7 @@ topic: private-transactions
 path: /topics/privacy/private-transactions
 name: Private Transactions
 title: How private transactions work on Ethereum
-checked: '2026-12-27'
+checked: '2027-01-01'
 seo:
   title: "Private Transactions on Ethereum: How They Work"
   description: "How private transactions work on Ethereum: stealth addresses, mixers, privacy pools and what still leaks, with dated talks, sources and known risks."
@@ -206,9 +206,9 @@ status:
       - pt.cur.04
   - name: Frame transactions (EIP-8141)
     what: Lets privacy apps cover fees
-    status: Draft · Hegotá
+    status: Draft · Bogotá
     text: >-
-      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      Planned for the Bogotá upgrade, which has no confirmed date. It can help privacy tools pay fees
       without exposing an address, but does not hide the sender or amount by itself.
     link: https://eips.ethereum.org/EIPS/eip-8141
     claims:
@@ -504,21 +504,24 @@ claims:
   pt.cur.05:
     type: current
     text: >-
-      As of 27 December 2026, EIP-8141 (frame transactions) is a Draft scheduled for inclusion in
-      the Hegotá upgrade, whose mainnet activation date is blank. It could let privacy tools cover
-      transaction costs without exposing user addresses onchain, but changing how a payment is
-      authorized does not by itself hide the sender or the amount.
+      As of 1 January 2027, frame transactions (EIP-8141, a Draft) are planned for the
+      Bogotá upgrade, which has no confirmed mainnet date. They could let privacy tools
+      cover transaction costs without exposing user addresses onchain, but changing how a
+      payment is authorized does not by itself hide the sender or the amount.
     source:
-      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
       also:
-        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8141.md
-        - https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/privacy/index.md
       passage: >-
-        "### EIPs Scheduled for Inclusion" / "* [EIP-8141](./eip-8141.md): Frame Transaction" /
-        "status: Draft" / "Frame transactions also allow gas fee abstraction, allowing privacy tools
-        to cover transaction costs without exposing user addresses onchain." / "Changing how a
-        payment is authorized does not by itself hide the sender or the amount."
-    as_of: '2026-12-27'
-    checked: '2026-12-27'
+        "**Bogotá**: brings [frame transactions](#frame-transactions) and related account
+        changes to the execution layer." / "That is not a confirmed date." / "It now
+        describes the original plan, not an upcoming network activation." / "status:
+        Draft" / "Frame transactions also allow gas fee abstraction, allowing privacy
+        tools to cover transaction costs without exposing user addresses onchain." /
+        "Changing how a payment is authorized does not by itself hide the sender or the
+        amount."
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
     next_review: '2027-01-26'
     status: verified

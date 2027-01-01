@@ -1,7 +1,7 @@
 # Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: staking
 language: pt-BR
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Staking & Validators
     pt-BR: Staking e validadores
@@ -47,6 +47,17 @@ strings:
       offline deixa de receber recompensas e paga pequenas penalidades. O slashing é diferente: pune
       quem assina mensagens contraditórias, remove o validador e custa mais quando muitos sofrem
       slashing mais ou menos ao mesmo tempo.
+  - en: >-
+      One rule changes for a while. From 7 January 2027, validators are not slashed for
+      contradictory votes, so undoing a final block could cost an attacker less than it does above.
+      The pause is a precaution against forged signatures and lasts until a later upgrade called
+      Izar. Anyone running a node or a validator needs to update before it starts.
+    pt-BR: >-
+      Uma regra muda por um tempo. A partir de 7 de janeiro de 2027, os validadores não sofrem
+      slashing por votos contraditórios, então desfazer um bloco final poderia custar a um atacante
+      menos do que o indicado acima. A pausa é uma precaução contra assinaturas falsificadas e dura
+      até uma atualização posterior chamada Izar. Quem opera um nó ou um validador precisa atualizar
+      antes que a pausa comece.
   - en: >-
       There are several ways to stake. At home you run the machine and hold every key. A staking
       service runs the validator for you. A pool combines smaller amounts and often gives you a
@@ -227,24 +238,27 @@ strings:
       se fundir em validadores maiores.
   - en: Choose when a compounding validator pays out
     pt-BR: Escolher quando um validador de composição paga
-  - en: Draft
-    pt-BR: Rascunho
+  - en: Declined
+    pt-BR: Recusado
   - en: >-
       Would let a compounding validator set the balance above which rewards are paid out
-      automatically. Considered for the Hegotá upgrade, which has no date yet.
+      automatically. Core developers declined it on 17 December 2026 for the upgrade they were
+      planning. It remains a draft.
     pt-BR: >-
       Permitiria que um validador de composição definisse o saldo acima do qual as recompensas são
-      pagas automaticamente. Está em consideração para a atualização Hegotá, que ainda não tem data.
+      pagas automaticamente. Os desenvolvedores principais a recusaram em 17 de dezembro de 2026
+      para a atualização que estavam planejando. Ela continua sendo um rascunho.
   - en: Registering new keys before the signatures change
     pt-BR: Registrar novas chaves antes que as assinaturas mudem
-  - en: Draft · Hegotá
-    pt-BR: Rascunho · Hegotá
+  - en: Draft · Heze
+    pt-BR: Rascunho · Heze
   - en: >-
-      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
-      ahead of a future change of signatures.
+      Planned for the Heze upgrade, which has no date yet. Lets a validator's withdrawal address
+      register quantum-safe key material ahead of a future change of signatures.
     pt-BR: >-
-      Programada para a Hegotá. Permite que o endereço de saque de um validador registre material de
-      chave resistente a computadores quânticos antes de uma futura troca de assinaturas.
+      Prevista para a atualização Heze, que ainda não tem data. Permite que o endereço de saque de
+      um validador registre chaves resistentes a computadores quânticos antes de uma futura troca de
+      assinaturas.
   - en: EthStaker at Devconnect Istanbul 2023
     pt-BR: EthStaker na Devconnect Istanbul 2023
   - en: Pause on attester slashings (EIP-8560)

@@ -1,7 +1,7 @@
 # Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: staking
 language: ar
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Staking & Validators
     ar: التخزين والمدققون
@@ -44,6 +44,16 @@ strings:
       زاد ما يُنشأ من ETH جديد، لكن قلّ ما يكسبه كل مدقق. والمدقق الذي ينقطع اتصاله تفوته المكافآت
       ويدفع غرامات صغيرة. أما الاقتطاع (slashing) فمختلف: فهو عقوبة على توقيع رسائل متناقضة، ويُخرج
       المدقق من الشبكة، وتزيد تكلفته حين يطال مدققين كثيرين في الفترة نفسها تقريبًا.
+  - en: >-
+      One rule changes for a while. From 7 January 2027, validators are not slashed for
+      contradictory votes, so undoing a final block could cost an attacker less than it does above.
+      The pause is a precaution against forged signatures and lasts until a later upgrade called
+      Izar. Anyone running a node or a validator needs to update before it starts.
+    ar: >-
+      تتغير قاعدة واحدة لفترة. فاعتبارًا من 7 يناير 2027 لا يُقتطع من المدققين بسبب الأصوات
+      المتناقضة، ولذلك قد يكلّف التراجع عن كتلة نهائية المهاجمَ أقل مما ذُكر أعلاه. وهذا الإيقاف
+      المؤقت احتياط من التوقيعات المزوّرة، ويستمر حتى ترقية لاحقة اسمها Izar. وعلى كل من يشغّل عقدة
+      أو مدققًا أن يحدّث برامجه قبل أن يبدأ.
   - en: >-
       There are several ways to stake. At home you run the machine and hold every key. A staking
       service runs the validator for you. A pool combines smaller amounts and often gives you a
@@ -217,24 +227,25 @@ strings:
       الخروج بها إلى نحو أربعة أضعاف، والسرعة التي يمكنهم الاندماج بها في مدققين أكبر إلى نحو الضعف.
   - en: Choose when a compounding validator pays out
     ar: اختيار متى يصرف المدقق التراكمي مكافآته
-  - en: Draft
-    ar: مسودة
+  - en: Declined
+    ar: مرفوض
   - en: >-
       Would let a compounding validator set the balance above which rewards are paid out
-      automatically. Considered for the Hegotá upgrade, which has no date yet.
+      automatically. Core developers declined it on 17 December 2026 for the upgrade they were
+      planning. It remains a draft.
     ar: >-
-      من شأنه أن يتيح للمدقق التراكمي تحديد الرصيد الذي تُصرف المكافآت تلقائيًا إذا تجاوزه. وهو قيد
-      النظر لترقية Hegotá، التي لا موعد لها بعد.
+      من شأنه أن يتيح للمدقق التراكمي تحديد الرصيد الذي تُصرف المكافآت تلقائيًا إذا تجاوزه. وقد رفضه
+      المطورون الأساسيون في 17 ديسمبر 2026 للترقية التي كانوا يخططون لها. وما زال مسودة.
   - en: Registering new keys before the signatures change
     ar: تسجيل مفاتيح جديدة قبل تغيّر التوقيعات
-  - en: Draft · Hegotá
-    ar: مسودة · Hegotá
+  - en: Draft · Heze
+    ar: مسودة · Heze
   - en: >-
-      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
-      ahead of a future change of signatures.
+      Planned for the Heze upgrade, which has no date yet. Lets a validator's withdrawal address
+      register quantum-safe key material ahead of a future change of signatures.
     ar: >-
-      مجدول لترقية Hegotá. يتيح لعنوان السحب الخاص بالمدقق تسجيل مفاتيح آمنة من الحوسبة الكمومية قبل
-      تغيير مقبل في التوقيعات.
+      من المخطط إدراجه في ترقية Heze، التي لا موعد لها بعد. يتيح لعنوان السحب الخاص بالمدقق تسجيل
+      مفاتيح آمنة من الحوسبة الكمومية قبل تغيير مقبل في التوقيعات.
   - en: EthStaker at Devconnect Istanbul 2023
     ar: فعالية EthStaker ضمن Devconnect Istanbul 2023
   - en: Pause on attester slashings (EIP-8560)
