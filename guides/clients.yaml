@@ -584,7 +584,6 @@ parts:
         check that it is genuine.
     - claims:
       - cl.cur.18
-      - cl.cur.19
       - cl.cur.02
       p: >-
         The next step is a window that moves with time, so that a full node needs only 400 to 650 GB.
@@ -1583,7 +1582,6 @@ parts:
         with the gas limit, and the node wouldn't need the state.
     - claims:
       - cl.cur.62
-      - cl.cur.63
       - cl.cur.64
       - cl.cur.74
       p: >-
@@ -1778,7 +1776,6 @@ status:
   link: https://eips.ethereum.org/EIPS/eip-4444
   claims:
   - cl.cur.18
-  - cl.cur.19
   - cl.cur.02
 - name: Optional execution proofs
   what: Checking a proof as well as running the block
@@ -1788,7 +1785,6 @@ status:
   link: https://eips.ethereum.org/EIPS/eip-8025
   claims:
   - cl.cur.62
-  - cl.cur.63
   - cl.cur.68
 sources:
 - https://ethereum.org/developers/docs/nodes-and-clients/
@@ -1953,22 +1949,12 @@ claims:
     status: verified
   cl.cur.18:
     type: current
-    text: "EIP-4444, a draft, says that clients must stop serving historical headers, bodies and receipts older than 14,299 epochs on the p2p layer."
+    text: "The abstract of EIP-4444, a draft, says that clients must stop serving historical headers, bodies and receipts older than 14,299 epochs on the p2p layer."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4444.md
       passage: >-
         Clients must stop serving historical headers, bodies, and receipts older than 14,299 epochs on
         the p2p layer. Clients may locally prune this historical data.
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-01-26'
-    status: verified
-  cl.cur.19:
-    type: current
-    text: "The text of EIP-4444 gives its status as Draft."
-    source:
-      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4444.md
-      passage: 'status: Draft'
     as_of: '2027-01-01'
     checked: '2027-01-01'
     next_review: '2027-01-26'
@@ -2113,7 +2099,7 @@ claims:
     status: verified
   cl.cur.35:
     type: current
-    text: Each block can move the gas limit by at most 1/1024.
+    text: "The ±1/1024 elasticity rule from EIP-1559 moves the realized gas limit block by block."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8261.md
       passage: with the ±1/1024 elasticity rule
@@ -2413,16 +2399,6 @@ claims:
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8081.md
       passage: '* [EIP-8025](./eip-8025.md): Optional Execution Proofs'
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-01-26'
-    status: verified
-  cl.cur.63:
-    type: current
-    text: "The text of EIP-8025 gives its status as Draft."
-    source:
-      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8025.md
-      passage: 'status: Draft'
     as_of: '2027-01-01'
     checked: '2027-01-01'
     next_review: '2027-01-26'
@@ -2749,7 +2725,7 @@ claims:
     status: verified
   cl.def.19:
     type: definition
-    text: A node doesn't have to be online all the time.
+    text: "A node doesn't have to be online all the time, except for a consensus layer validator node, but it should be online as much as possible."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2826,7 +2802,7 @@ claims:
     status: verified
   cl.def.26:
     type: definition
-    text: Preconfigured machines and launchers do the setup for you.
+    text: "Launchers provide automatic client installation and configuration."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2897,7 +2873,7 @@ claims:
     status: verified
   cl.def.32:
     type: definition
-    text: A new node must be given a recent checkpoint to join safely.
+    text: "For a new node to safely join the network, it must provide a recent checkpoint found out-of-band."
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/p2p-interface.md
@@ -2909,7 +2885,7 @@ claims:
     status: verified
   cl.def.33:
     type: definition
-    text: Clients use port 30303 by default, TCP for connections and UDP for discovery.
+    text: "By default, Ethereum clients use a listener (TCP) port and a discovery (UDP) port, both on 30303."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2943,7 +2919,7 @@ claims:
     status: verified
   cl.def.36:
     type: definition
-    text: "Lighthouse's documentation says to open port 9000, for TCP and UDP, so that Lighthouse can find and connect to peers."
+    text: "ethereum.org's Raspberry Pi tutorial says to open port 9000, for TCP and UDP, so that Lighthouse can find and connect to peers."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/tutorials/run-node-raspberry-pi/index.md
@@ -2963,7 +2939,7 @@ claims:
     status: verified
   cl.def.38:
     type: definition
-    text: A checkpoint can be compared with several independent public sources.
+    text: "Checkpoints can be checked against several independent public sources, such as block explorers or multiple nodes."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/weak-subjectivity/index.md
@@ -3140,8 +3116,7 @@ claims:
     status: verified
   cl.def.54:
     type: definition
-    text: >-
-      Because old validators can sign for free, a new node has to start from a recent trusted checkpoint.
+    text: "Because signatures can be generated at basically no cost, clients need to anchor to a recent trusted checkpoint, also known as a weak subjectivity checkpoint."
     source:
       url: https://blog.ethereum.org/en/2025/07/08/partial-history-exp
       passage: >-
@@ -3246,7 +3221,7 @@ claims:
     status: verified
   cl.def.65:
     type: definition
-    text: The newer archive, stored by path, needs about 2 TB, or 6.5 TB with old proofs.
+    text: "Geth's path-based archive requires around 2 TB of storage. If it stores full flat states alongside the historical trie data, the requirement increases to approximately 6.5 TB."
     source:
       url: https://geth.ethereum.org/docs/fundamentals/archive
       passage: >-
@@ -3365,7 +3340,7 @@ claims:
     status: verified
   cl.def.76:
     type: definition
-    text: newPayload answers with a payload status.
+    text: "The payload status that newPayload returns has a status field."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: '- `status`: `enum` - `"VALID" | "INVALID" | "SYNCING" | "ACCEPTED" | "INVALID_BLOCK_HASH"`'
@@ -3459,7 +3434,7 @@ claims:
     status: verified
   cl.def.85:
     type: definition
-    text: forkchoiceUpdatedV3 has a timeout of 8 seconds.
+    text: "The Cancun Engine API specification gives forkchoiceUpdatedV3 a timeout of 8 seconds."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/cancun.md
       passage: '* timeout: 8s'
@@ -3710,8 +3685,7 @@ claims:
     status: verified
   cl.hist.09:
     type: history
-    text: >-
-      Old blocks stay available as long as one source keeps them: institutions, torrents or other nodes.
+    text: "For access to the old history, the Ethereum Foundation describes a 1-of-N trust assumption."
     source:
       url: https://blog.ethereum.org/en/2025/07/08/partial-history-exp
       passage: we maintain a 1-of-N trust assumption
@@ -3876,8 +3850,7 @@ claims:
     status: verified
   cl.hist.24:
     type: history
-    text: >-
-      With more than a third of the network on that client, finality would have been lost for a time.
+    text: "A client with more than 1/3 of the network would have caused a temporary loss in finality and more missed blocks."
     source:
       url: https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/
       passage: >-
@@ -3912,9 +3885,7 @@ claims:
     status: verified
   cl.hist.27:
     type: history
-    text: >-
-      From the Merge to early 2024 Geth could have refused some large blocks that other clients accept,
-      because of a limit on message size.
+    text: "The threat in the blog post would have forced the majority of nodes, running Geth, to reject blocks that a minority would accept."
     source:
       url: https://blog.ethereum.org/en/2024/03/21/sepolia-incident
       passage: >-
@@ -4365,7 +4336,7 @@ claims:
     status: verified
   cn.def.22:
     type: definition
-    text: A new transaction goes in full to a small random set of peers and as a hash to the others.
+    text: "Complete transactions are typically sent to a small, random fraction of connected peers. All other peers receive a notification of the transaction hash."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/eth.md
       passage: |-
@@ -4378,9 +4349,7 @@ claims:
     status: verified
   cn.def.23:
     type: definition
-    text: >-
-      The current version of the eth protocol is eth/72, and messages are limited to 16.7 MiB, in practice
-      10.
+    text: "RLPx limits the size of a single message to 16.7 MiB. The practical limits for the eth protocol are lower, typically 10 MiB."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/eth.md
       passage: |-
@@ -4391,7 +4360,7 @@ claims:
     status: verified
   cn.def.24:
     type: definition
-    text: Since eth/69 a node announces which blocks it can serve.
+    text: "EIP-7642 modifies the eth protocol to announce the historical block range served by the node."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7642.md
       passage: |-
@@ -4751,7 +4720,7 @@ claims:
     status: verified
   cn.def.59:
     type: definition
-    text: Without the proof for the start, a dishonest peer could skip accounts unnoticed.
+    text: "When accounts are requested from a starting hash, malicious nodes may skip ahead and return a gapped reply."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: |-
@@ -4862,7 +4831,7 @@ claims:
     status: verified
   cn.def.69:
     type: definition
-    text: One mode makes a client sync from another client.
+    text: "The consume sync mode makes a client sync from another client using the Engine API."
     source:
       url: >-
         https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/docs/running_tests/running.md
