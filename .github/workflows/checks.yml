@@ -66,6 +66,7 @@ jobs:
     permissions:
       contents: read
       statuses: write
+      actions: read
     env:
       # Subscription token from `claude setup-token`; usage counts against the plan, not API billing.
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -77,6 +78,27 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm install -g @anthropic-ai/claude-code@2.1.353
+      # A claim that passed in an earlier run on this pull request and has not changed since is not
+      # asked again (scripts/carry.mjs). Without an earlier report, every changed claim is checked.
+      - name: Get the report of the last run on this pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          BRANCH: ${{ github.head_ref }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X GET "repos/$REPO/actions/workflows/checks.yml/runs" -f branch="$BRANCH" -f event=pull_request -f status=completed -f per_page=10 \
+            --jq '.workflow_runs[] | [.id, .head_sha] | @tsv' > "$RUNNER_TEMP/runs"
+          while read -r id sha; do
+            git merge-base --is-ancestor "$sha" "$SHA" || continue
+            if gh run download "$id" --repo "$REPO" -n verify-report -D "$RUNNER_TEMP/earlier"; then
+              echo "EARLIER_REPORT=$RUNNER_TEMP/earlier/verify-report.json" >> "$GITHUB_ENV"
+              echo "EARLIER_SHA=$sha" >> "$GITHUB_ENV"
+              break
+            fi
+          done < "$RUNNER_TEMP/runs"
       # On a pull request, a rejected claim is reported as a failed "facts" status, which blocks
       # the merge without sending a failure email; the author fixes the claim and pushes again.
       # The job itself fails only when the check breaks. On main and on schedule, a rejected

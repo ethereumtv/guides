@@ -2353,7 +2353,7 @@ claims:
     status: verified
   cl.cur.58:
     type: current
-    text: "According to the snap specification, the scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet."
+    text: "According to the snap specification, with the conventional pivot at HEAD-64, this scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet
@@ -3221,7 +3221,7 @@ claims:
     status: verified
   cl.def.65:
     type: definition
-    text: "Geth's path-based archive requires around 2 TB of storage. If it stores full flat states alongside the historical trie data, the requirement increases to approximately 6.5 TB."
+    text: "On Ethereum mainnet, a path-based Geth archive node with full flat state history requires around 2 TB of storage. If it also stores the historical trie data, the requirement increases to approximately 6.5 TB."
     source:
       url: https://geth.ethereum.org/docs/fundamentals/archive
       passage: >-
@@ -3638,7 +3638,7 @@ claims:
     status: verified
   cl.hist.05:
     type: history
-    text: Prysm and other consensus clients could not keep up with valid votes for old blocks.
+    text: "Some consensus clients, including Prysm, could not process valid attestations with an old target checkpoint in an optimal way."
     source:
       url: https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/
       passage: >-
@@ -4636,7 +4636,7 @@ claims:
     status: verified
   cn.def.51:
     type: definition
-    text: Flat storage values are stored under account hash and storage hash.
+    text: "Geth stores snapshot storage trie values under a prefix, the account hash and the storage hash."
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/core/rawdb/schema.go
       passage: >-
