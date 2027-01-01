@@ -1859,7 +1859,7 @@ claims:
     status: verified
   cl.cur.06:
     type: current
-    text: ethrex can prune but offers no archive.
+    text: "ethereum.org's table of execution clients lists Pruned, and not Archive, as the state pruning of ethrex."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -1953,7 +1953,7 @@ claims:
     status: verified
   cl.cur.18:
     type: current
-    text: EIP-4444, still a draft, would stop nodes serving blocks older than 14,299 epochs.
+    text: "EIP-4444, a draft, says that clients must stop serving historical headers, bodies and receipts older than 14,299 epochs on the p2p layer."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4444.md
       passage: >-
@@ -1965,7 +1965,7 @@ claims:
     status: verified
   cl.cur.19:
     type: current
-    text: EIP-4444 has the status Draft.
+    text: "The text of EIP-4444 gives its status as Draft."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4444.md
       passage: 'status: Draft'
@@ -1975,7 +1975,7 @@ claims:
     status: verified
   cl.cur.20:
     type: current
-    text: The pause starts at epoch 501,248, on 7 January 2027 at 06:27 UTC.
+    text: "EIP-8560 gives epoch 501248, on 7 January 2027 at 06:27:35 UTC, as the activation on Ethereum mainnet."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: '| Ethereum mainnet | 501248                              | 2027-01-07 06:27:35 |'
@@ -1985,7 +1985,7 @@ claims:
     status: verified
   cl.cur.21:
     type: current
-    text: The voting rules stay, and validators should keep their slashing protection on.
+    text: "EIP-8560 says that the slashing conditions themselves are unchanged, and that validators are expected to keep their slashing protection enabled."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: >-
@@ -2018,9 +2018,7 @@ claims:
     status: verified
   cl.cur.27:
     type: current
-    text: >-
-      Block access lists record every account and storage slot a block touches, with the values afterwards,
-      so clients can read and run in parallel.
+    text: "EIP-7928 specifies block access lists, which record all accounts and storage locations accessed during block execution, along with their post-execution values. They enable parallel disk reads and parallel transaction validation."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7928.md
       passage: >-
@@ -2045,7 +2043,7 @@ claims:
     status: verified
   cl.cur.29:
     type: current
-    text: Validators then get most of the slot to check the execution part.
+    text: "Under EIP-7732, execution and data availability validation is deferred for most of the remainder of the slot."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md
       passage: >-
@@ -2057,7 +2055,7 @@ claims:
     status: verified
   cl.cur.30:
     type: current
-    text: snap/2 replaces the healing messages with block access lists.
+    text: "EIP-8189 specifies snap/2, which removes the GetTrieNodes and TrieNodes messages and adds GetBlockAccessLists and BlockAccessLists."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8189.md
       passage: >-
@@ -2103,8 +2101,7 @@ claims:
     status: verified
   cl.cur.34:
     type: current
-    text: >-
-      After the upgrade the next proposer has half a slot and the other validators three quarters.
+    text: "EIP-7732 gives the next proposer half a slot to validate the payload, and every other validator three quarters of a slot."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md
       passage: >-
@@ -2126,7 +2123,7 @@ claims:
     status: verified
   cl.cur.36:
     type: current
-    text: 60 to 80% of transactions in a block touch different storage.
+    text: "According to EIP-7928, 60 to 80% of transactions access disjoint storage slots."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7928.md
       passage: 60-80% of transactions access disjoint storage slots, enabling effective parallelization.
@@ -2136,7 +2133,7 @@ claims:
     status: verified
   cl.cur.37:
     type: current
-    text: A list averages about 92 KiB, compressed.
+    text: "EIP-7928 gives an average block access list size of about 92.1 KiB, compressed."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7928.md
       passage: '**Average BAL size**: ~92.1 KiB (compressed)'
@@ -2157,7 +2154,7 @@ claims:
     status: verified
   cl.cur.39:
     type: current
-    text: newPayloadV5, from Amsterdam, has a timeout of 6 seconds.
+    text: "The Amsterdam Engine API specification gives newPayloadV5 a timeout of 6 seconds."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/amsterdam.md
       passage: |-
@@ -2169,7 +2166,7 @@ claims:
     status: verified
   cl.cur.40:
     type: current
-    text: It adds the block access list and the slot number.
+    text: "The ExecutionPayloadV4 structure in the Amsterdam Engine API specification appends two new fields, blockAccessList and slotNumber."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/amsterdam.md
       passage: 'appends two new fields: `blockAccessList` and `slotNumber`'
@@ -2179,7 +2176,7 @@ claims:
     status: verified
   cl.cur.41:
     type: current
-    text: forkchoiceUpdatedV4 adds the custody columns, the slot number and a target gas limit.
+    text: "In the Amsterdam Engine API specification, forkchoiceUpdatedV4 takes a custodyColumns parameter, and its payload attributes include slotNumber and targetGasLimit."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/amsterdam.md
       passage: >-
@@ -2191,7 +2188,7 @@ claims:
     status: verified
   cl.cur.42:
     type: current
-    text: The target gas limit tells the builder which limit to aim for.
+    text: "The Amsterdam Engine API specification says that client software must use the target gas limit supplied in the payload attributes when constructing a payload."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/amsterdam.md
       passage: >-
@@ -2203,7 +2200,7 @@ claims:
     status: verified
   cl.cur.43:
     type: current
-    text: forkchoiceUpdatedV4 has a timeout of 8 seconds.
+    text: "The Amsterdam Engine API specification gives forkchoiceUpdatedV4 a timeout of 8 seconds."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/amsterdam.md
       passage: '* timeout: 8s'
@@ -2213,7 +2210,7 @@ claims:
     status: verified
   cl.cur.44:
     type: current
-    text: getPayloadV6 returns the new payload.
+    text: "In the Amsterdam Engine API specification, getPayloadV6 is updated to return the new ExecutionPayloadV4 structure."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/amsterdam.md
       passage: This method is updated to return the new `ExecutionPayloadV4` structure.
@@ -2236,7 +2233,7 @@ claims:
     status: verified
   cl.cur.46:
     type: current
-    text: An optimistic validator should still attest that a payload was on time.
+    text: "The Gloas specification says that an optimistic validator should still produce payload attestations."
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/optimistic-sync.md
@@ -2262,7 +2259,7 @@ claims:
     status: verified
   cl.cur.48:
     type: current
-    text: The starting block is typically 64 behind the head.
+    text: "In the snap/2 sync procedure, the pivot is typically 64 blocks behind the head."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: 1. Select a pivot `P` (typically `HEAD-64`).
@@ -2272,7 +2269,7 @@ claims:
     status: verified
   cl.cur.49:
     type: current
-    text: Each list is checked against the hash in its block header.
+    text: "EIP-8189 says that received block access lists must be validated against the block access list hash in the corresponding block header."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8189.md
       passage: >-
@@ -2284,7 +2281,7 @@ claims:
     status: verified
   cl.cur.50:
     type: current
-    text: Lists must be applied in block order, and the final root is checked.
+    text: "EIP-8189 says that block access lists must be applied in strict block order, with each hash verified before application."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8189.md
       passage: >-
@@ -2305,7 +2302,7 @@ claims:
     status: verified
   cl.cur.52:
     type: current
-    text: Fetch the lists for the new blocks, verify each and apply it; repeat when the pivot moves.
+    text: "In the snap/2 sync procedure, the node fetches the block access lists of the new blocks as the chain advances from the pivot."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: 3. As the chain advances from `P` to `P+K`, fetch BALs for `P+1..P+K` via
@@ -2315,7 +2312,7 @@ claims:
     status: verified
   cl.cur.53:
     type: current
-    text: At the end the node rebuilds all tries and compares the root.
+    text: "In the snap/2 sync procedure, once the flat state is consistent with the latest pivot, the node reconstructs all tries locally and verifies the resulting root against the last header."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: |-
@@ -2327,9 +2324,7 @@ claims:
     status: verified
   cl.cur.54:
     type: current
-    text: >-
-      If the chain reorganizes past the starting block and the lists of the old branch are gone, the sync
-      starts again.
+    text: "EIP-8189 says that if the required orphaned block access lists are unavailable, the node must discard its state and restart the sync."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8189.md
       passage: >-
@@ -2372,9 +2367,7 @@ claims:
     status: verified
   cl.cur.58:
     type: current
-    text: >-
-      It takes a reorganization deeper than 64 blocks. The specification says that none has occurred on
-      mainnet.
+    text: "According to the snap specification, the scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet
@@ -2384,7 +2377,7 @@ claims:
     status: verified
   cl.cur.59:
     type: current
-    text: Votes cast during the pause are not punished later by an attester slashing.
+    text: "According to EIP-8560, offenses committed while it applies are not punished by an attester slashing after Izar."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: The return of the penalty at Izar does not reach back.
@@ -2394,7 +2387,7 @@ claims:
     status: verified
   cl.cur.60:
     type: current
-    text: The punishment for proposing two blocks stays.
+    text: "EIP-8560 does not affect proposer slashings."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: Proposer slashings are not affected.
@@ -2404,9 +2397,7 @@ claims:
     status: verified
   cl.cur.61:
     type: current
-    text: >-
-      Optional execution proofs would let a node check a block without holding its state, in a time that
-      does not grow with the gas limit.
+    text: "EIP-8025, a draft, describes verification of execution proofs as stateless, and as constant time with respect to the payload's gas limit and the size of the execution state."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8025.md
       passage: >-
@@ -2418,7 +2409,7 @@ claims:
     status: verified
   cl.cur.62:
     type: current
-    text: Optional execution proofs were declined for Hegotá.
+    text: "EIP-8081 lists EIP-8025, Optional Execution Proofs, among the EIPs declined for inclusion."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8081.md
       passage: '* [EIP-8025](./eip-8025.md): Optional Execution Proofs'
@@ -2428,7 +2419,7 @@ claims:
     status: verified
   cl.cur.63:
     type: current
-    text: EIP-8025 is a draft.
+    text: "The text of EIP-8025 gives its status as Draft."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8025.md
       passage: 'status: Draft'
@@ -2438,7 +2429,7 @@ claims:
     status: verified
   cl.cur.64:
     type: current
-    text: Nodes that check proofs would still run the transactions themselves.
+    text: "According to EIP-8025, proof-verifying nodes still re-execute payloads themselves."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8025.md
       passage: Proof-verifying nodes still re-execute payloads themselves;
@@ -2448,7 +2439,7 @@ claims:
     status: verified
   cl.cur.65:
     type: current
-    text: Missing or extra entries in the list make the block invalid.
+    text: "EIP-7928 says that missing or spurious entries in the block access list invalidate the block."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7928.md
       passage: The BAL MUST be complete and accurate. Missing or spurious entries invalidate the block.
@@ -2468,7 +2459,7 @@ claims:
     status: verified
   cl.cur.67:
     type: current
-    text: Sampled blob transactions don't change the consensus rules.
+    text: "EIP-8070 does not change consensus rules."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8070.md
       passage: does not change consensus rules
@@ -2604,7 +2595,7 @@ claims:
     status: verified
   cl.def.05:
     type: definition
-    text: The network consists of thousands of independent computers.
+    text: "The Ethereum network is made up of thousands of independent computers called nodes."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-what-is-the-ethereum-network.json
@@ -2626,7 +2617,7 @@ claims:
     status: verified
   cl.def.07:
     type: definition
-    text: All clients follow one specification.
+    text: "ethereum.org says that the client implementations all follow a single specification."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -2636,7 +2627,7 @@ claims:
     status: verified
   cl.def.08:
     type: definition
-    text: Your own node checks every transaction and block itself.
+    text: "Your own node verifies all the transactions and blocks against consensus rules by itself."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -2802,7 +2793,7 @@ claims:
     status: verified
   cl.def.23:
     type: definition
-    text: 4 TB covers a full node with all blocks and room to grow.
+    text: "ethereum.org says that 4 TB covers a node with full chain history plus room to grow."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2857,7 +2848,7 @@ claims:
     status: verified
   cl.def.28:
     type: definition
-    text: Both clients share a secret file, which one command can create.
+    text: "The two clients use a shared secret file, which the command openssl rand -hex 32 can create."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2896,7 +2887,7 @@ claims:
     status: verified
   cl.def.31:
     type: definition
-    text: Try a testnet first.
+    text: "ethereum.org advises running a client on a testnet first, to help make sure everything is working correctly."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2930,7 +2921,7 @@ claims:
     status: verified
   cl.def.34:
     type: definition
-    text: Opening the RPC port to the internet lets anyone control the node.
+    text: "Exposing the RPC port to the internet will let anyone on the internet control the node."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2952,7 +2943,7 @@ claims:
     status: verified
   cl.def.36:
     type: definition
-    text: Lighthouse uses port 9000 for TCP and UDP.
+    text: "Lighthouse's documentation says to open port 9000, for TCP and UDP, so that Lighthouse can find and connect to peers."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/tutorials/run-node-raspberry-pi/index.md
@@ -3024,7 +3015,7 @@ claims:
     status: verified
   cl.def.43:
     type: definition
-    text: The execution clients and their languages.
+    text: "ethereum.org has a table of the execution clients and the languages they are written in."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -3046,7 +3037,7 @@ claims:
     status: verified
   cl.def.45:
     type: definition
-    text: The consensus clients and their languages.
+    text: "ethereum.org has a table of the consensus clients and the languages they are written in."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -3106,7 +3097,7 @@ claims:
     status: verified
   cl.def.50:
     type: definition
-    text: Reth offers full sync only; so does Erigon.
+    text: "ethereum.org's table of execution clients lists Full as the sync strategy of both Reth and Erigon."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -3245,7 +3236,7 @@ claims:
     status: verified
   cl.def.64:
     type: definition
-    text: Nobody needs an archive node for ordinary use.
+    text: "ethereum.org says that users never need an archive node for a standard interaction with the network."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/archive-nodes/index.md
@@ -3287,7 +3278,7 @@ claims:
     status: verified
   cl.def.68:
     type: definition
-    text: A bug in a consensus client with more than 33% can stop finality.
+    text: "A bug in a consensus client with over 33% of the Ethereum nodes could prevent the consensus layer from finalizing."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/client-diversity/index.md
@@ -3311,9 +3302,7 @@ claims:
     status: verified
   cl.def.70:
     type: definition
-    text: >-
-      After more than four epochs without finality, validators that don't vote correctly start losing
-      stake until the others hold two thirds.
+    text: "The inactivity leak is activated if the consensus layer has gone more than four epochs without finalizing."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md
@@ -3325,9 +3314,7 @@ claims:
     status: verified
   cl.def.71:
     type: definition
-    text: >-
-      A slashed validator loses 1/4096 at once and later a share that grows with the total slashed, up
-      to everything at one third.
+    text: "According to EIP-8560, slashed validators lose 1/4096 of their effective balance immediately. A later penalty reaches their entire effective balance when the total slashed is one third of all stake."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: reaches their entire effective balance when that total is one third of all stake
@@ -3336,7 +3323,7 @@ claims:
     status: verified
   cl.def.72:
     type: definition
-    text: Validators that miss source and target votes pay as much as they would have earned.
+    text: "Validators that miss the target and source votes have a value removed from their balance that equals the reward they would have received."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md
@@ -3346,7 +3333,7 @@ claims:
     status: verified
   cl.def.73:
     type: definition
-    text: The leak goes on until the active validators hold more than two thirds.
+    text: "During the inactivity leak, the remaining active validators will eventually control more than two thirds of the stake."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/index.md
@@ -3396,7 +3383,7 @@ claims:
     status: verified
   cl.def.78:
     type: definition
-    text: getPayload must answer at once.
+    text: "The Paris Engine API specification says that client software must respond to getPayload immediately."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: >-
@@ -3490,7 +3477,7 @@ claims:
     status: verified
   cl.def.87:
     type: definition
-    text: Tokens should be accepted only within 60 seconds of their time stamp.
+    text: "The execution client should only accept tokens whose iat timestamp is within 60 seconds of the current time."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/authentication.md
       passage: >-
@@ -3512,7 +3499,7 @@ claims:
     status: verified
   cl.def.89:
     type: definition
-    text: The token does not protect against someone who can read the traffic.
+    text: "The Engine API authentication is not meant to stop attackers who can read network traffic from replaying earlier messages."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/authentication.md
       passage: >-
@@ -3541,7 +3528,7 @@ claims:
     status: verified
   cl.def.92:
     type: definition
-    text: Several consensus clients steering one execution client is undefined.
+    text: "An execution client has undefined behavior when multiple consensus clients simultaneously control its chain head."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/common.md
       passage: thus has undefined behavior when multiple Consensus Layers simultaneously control the head
@@ -3561,7 +3548,7 @@ claims:
     status: verified
   cl.def.94:
     type: definition
-    text: ACCEPTED means a well-formed block off the main chain that has not been fully checked.
+    text: "ACCEPTED means that the payload doesn't extend the canonical chain and hasn't been fully validated, while its ancestors are known and comprise a well-formed chain."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: |-
@@ -3573,8 +3560,7 @@ claims:
     status: verified
   cl.def.95:
     type: definition
-    text: >-
-      In the first version of the API, INVALID_BLOCK_HASH meant that the hash didn't match the contents.
+    text: "In the Paris Engine API specification, newPayload answers INVALID_BLOCK_HASH if the block hash validation has failed."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: >-
@@ -3585,7 +3571,7 @@ claims:
     status: verified
   cl.def.96:
     type: definition
-    text: Since Shanghai INVALID replaces INVALID_BLOCK_HASH.
+    text: "In the Shanghai Engine API specification, the INVALID_BLOCK_HASH status in the response of newPayloadV2 is supplanted by INVALID."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/shanghai.md
       passage: '`INVALID_BLOCK_HASH` status value is supplanted by `INVALID`.'
@@ -3654,7 +3640,7 @@ claims:
     status: verified
   cl.hist.03:
     type: history
-    text: Without the blocks from before the Merge a node fits on a 2 TB disk.
+    text: "According to the Ethereum Foundation, a node without the block data from before the Merge fits on a 2 TB disk."
     source:
       url: https://blog.ethereum.org/en/2025/07/08/partial-history-exp
       passage: 2 TB disk
@@ -3702,9 +3688,7 @@ claims:
     status: verified
   cl.hist.07:
     type: history
-    text: >-
-      On 8 July 2025 all execution clients could drop the blocks from before the Merge, saving 300 to
-      500 GB.
+    text: "On 8 July 2025 the Ethereum Foundation said that removing the block data from before the Merge reduces the disk space required for a node by 300 to 500 GB."
     source:
       url: https://blog.ethereum.org/en/2025/07/08/partial-history-exp
       passage: >-
@@ -4050,7 +4034,7 @@ claims:
     status: verified
   cl.hist.38:
     type: history
-    text: Hoodi was launched because of the full queue.
+    text: "After the Pectra incident on Holesky, the network was replaced by Hoodi."
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md
@@ -4091,7 +4075,7 @@ claims:
     status: verified
   cl.hist.42:
     type: history
-    text: After the Berlin failure developers noted that tests should use the real mainnet settings.
+    text: "After the Berlin incident, having chain configurations on Hive identical to mainnet was noted as the only way to catch such an issue."
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Berlin/berlin-retro.md
@@ -4134,9 +4118,7 @@ claims:
     status: verified
   cl.hist.47:
     type: history
-    text: >-
-      On 27 December 2026 clientdiversity.org said that there are no reliable sources for the execution
-      clients that validators use.
+    text: "clientdiversity.org says that there are no reliable sources for validator execution client usage."
     source:
       url: https://clientdiversity.org/
       passage: There are no reliable sources for validator execution client usage
@@ -4169,7 +4151,7 @@ claims:
     status: verified
   cn.def.03:
     type: definition
-    text: How the consensus client finds the bad block from latestValidHash.
+    text: "A table in the optimistic sync specification maps latestValidHash to the block that is to be invalidated."
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/optimistic-sync.md
@@ -4193,7 +4175,7 @@ claims:
     status: verified
   cn.def.05:
     type: definition
-    text: The error codes -38001 to -38006.
+    text: "The Engine API specification defines the error codes -38001 to -38006."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/common.md
       passage: |-
@@ -4219,7 +4201,7 @@ claims:
     status: verified
   cn.def.07:
     type: definition
-    text: When only the attributes are wrong, the new head still stands.
+    text: "If the validation of the payload attributes fails, the update of the forkchoice state must not be rolled back."
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: >-
@@ -4438,7 +4420,7 @@ claims:
     status: verified
   cn.def.27:
     type: definition
-    text: Each topic keeps 8 mesh peers, between 6 and 12, and checks every 0.7 seconds.
+    text: "In the gossipsub parameters, the target number of mesh peers per topic is 8, the low watermark is 6, the high watermark is 12 and the heartbeat interval is 0.7 seconds."
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/p2p-interface.md
@@ -4498,7 +4480,7 @@ claims:
     status: verified
   cn.def.33:
     type: definition
-    text: A node must keep at least 4 of 128 custody groups.
+    text: "An honest node custodies and serves samples from at least 4 custody groups."
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/das-core.md
       passage: >-
@@ -4549,7 +4531,7 @@ claims:
     status: verified
   cn.def.38:
     type: definition
-    text: A block may carry at most 21 blobs since 7 January 2026.
+    text: "The mainnet configuration sets a maximum of 21 blobs per block from 7 January 2026."
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml
       passage: |-
@@ -4719,7 +4701,7 @@ claims:
     status: verified
   cn.def.54:
     type: definition
-    text: The drive should manage about 50,000 random reads and 15,000 random writes a second.
+    text: "EIP-7870 recommends drives with at least about 50,000 random 4K read IOPS and 15,000 random 4K write IOPS."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7870.md
       passage: |-
@@ -4780,7 +4762,7 @@ claims:
     status: verified
   cn.def.60:
     type: definition
-    text: Peers only have to serve the state of the last 128 blocks.
+    text: "Peers must make snapshot data served by GetAccountRange and GetStorageRanges available for the last 128 blocks."
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: |-
@@ -4791,7 +4773,7 @@ claims:
     status: verified
   cn.def.61:
     type: definition
-    text: The two slashable pairs of votes.
+    text: "Two attestations are slashable if they differ and have the same target epoch, or if one surrounds the other."
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md
       passage: |-
