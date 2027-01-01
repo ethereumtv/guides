@@ -172,6 +172,10 @@ tier2:
       - https://lamport.azurewebsites.net/pubs/
     licence: varies; facts only
     copy: false
+  - name: Security researchers about their own published attacks (what a team did, on which hardware and at what cost, never that it was used outside the lab)
+    prefixes: [https://sgx.fail/, https://wiretap.fail/, https://tee.fail/, https://batteringram.eu/, https://github.com/ddropattack/ddrop/]
+    licence: varies; facts only
+    copy: false
   - name: L2BEAT (rollup risk and data)
     prefixes: [https://l2beat.com/, https://github.com/l2beat/]
     licence: varies; facts only
