@@ -2093,10 +2093,10 @@ claims:
     status: verified
   cl.cur.33:
     type: current
-    text: "EIP-7732 gives the attesting deadline on Ethereum mainnet as one third of the slot."
+    text: "The mainnet configuration sets the attestation deadline before Gloas at 3,333 basis points of the slot, about 33%, and the Gloas one at 2,500."
     source:
-      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md
-      passage: the attesting deadline (one third of the slot in Ethereum mainnet)
+      url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml
+      passage: "ATTESTATION_DUE_BPS: 3333"
     as_of: '2027-01-01'
     checked: '2027-01-01'
     next_review: '2027-01-26'
@@ -2738,7 +2738,7 @@ claims:
     status: verified
   cl.def.17:
     type: definition
-    text: "Someone who runs a node without staking may not get the financial rewards that validators earn."
+    text: "Someone who runs a node may not get the financial rewards that validators earn."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-run-a-node.json
@@ -2867,7 +2867,7 @@ claims:
     status: verified
   cl.def.29:
     type: definition
-    text: Example command for Geth.
+    text: "ethereum.org gives an example command that starts Geth on mainnet."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2880,7 +2880,7 @@ claims:
     status: verified
   cl.def.30:
     type: definition
-    text: Example command for Lighthouse.
+    text: "ethereum.org gives an example command that starts a Lighthouse beacon node on mainnet and connects it to an execution client."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -3368,7 +3368,7 @@ claims:
     status: verified
   cl.def.75:
     type: definition
-    text: The multiplier is 3.
+    text: "The Bellatrix specification sets the proportional slashing multiplier to 3."
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/beacon-chain.md
@@ -4486,7 +4486,7 @@ claims:
     status: verified
   cn.def.32:
     type: definition
-    text: An uncompressed gossip message may be at most 10 MiB.
+    text: "The uncompressed payload in a gossipsub message may be at most 10 MiB."
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/p2p-interface.md
@@ -4815,7 +4815,7 @@ claims:
     status: verified
   cn.def.63:
     type: definition
-    text: "EIP-3076 says to refuse an attestation whose source epoch is less than the minimum source epoch in the signer's record, or whose target epoch is less than or equal to the minimum target epoch."
+    text: "EIP-3076 says to refuse to sign an attestation whose source epoch is less than the minimum source epoch in the signer's recorded attestations. The same holds if its target epoch is less than or equal to the minimum target epoch, except for a repeat signing."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-3076.md
       passage: >-
@@ -4860,7 +4860,7 @@ claims:
     status: verified
   cn.def.67:
     type: definition
-    text: consume direct
+    text: "The consume direct command runs tests through a client's own statetest or blocktest interface."
     source:
       url: >-
         https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/docs/running_tests/running.md
@@ -4870,7 +4870,7 @@ claims:
     status: verified
   cn.def.68:
     type: definition
-    text: consume rlp
+    text: "With consume rlp, a client imports RLP-encoded blocks when it starts up."
     source:
       url: >-
         https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/docs/running_tests/running.md
