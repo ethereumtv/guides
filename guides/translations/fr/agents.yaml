@@ -1,0 +1,197 @@
+# Translation of guides/agents.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: agents
+language: fr
+reviewed: '2027-01-01'
+strings:
+  - en: Onchain Agents
+    fr: Agents onchain
+  - en: How AI agents use a wallet, and how to stay in control
+    fr: Comment les agents IA utilisent un portefeuille, et comment garder le contrôle
+  - en: 'Onchain AI Agents Explained: Wallets, Limits, x402, ERC-8004'
+    fr: "Agents IA onchain\_: portefeuilles, limites, x402, ERC-8004"
+  - en: >-
+      What an onchain AI agent is, how it pays, what can go wrong and how to limit it, down to the
+      exact rules of x402, ERC-8004 and smart account permissions.
+    fr: >-
+      Ce qu’est un agent IA onchain, comment il paie, ce qui peut mal tourner et comment le limiter,
+      jusqu’aux règles de x402 et de l’ERC-8004.
+  - en: >-
+      An onchain agent is an AI program that can use a wallet. You give it a task in plain words,
+      and it can pay, trade or sign on its own while it works. That is useful, and it brings a new
+      kind of risk: the program reads things written by strangers, and what it reads can change what
+      it does.
+    fr: "Un agent onchain est un programme d’IA qui peut utiliser un portefeuille. Vous lui confiez une tâche avec des mots ordinaires, et il peut payer, échanger ou signer seul pendant qu’il travaille. C’est utile, et cela crée un nouveau risque\_: le programme lit des textes écrits par des inconnus, et ce qu’il lit peut changer ce qu’il fait."
+  - en: >-
+      One idea runs through this guide. You can't be sure that an agent will never be fooled, so
+      what protects your money is what the wallet refuses to do. We start with that, and end with
+      the exact contracts, signatures and attacks behind it.
+    fr: >-
+      Une idée traverse ce guide. Vous ne pouvez pas être sûr qu’un agent ne sera jamais trompé,
+      donc ce qui protège votre argent, c’est ce que le portefeuille refuse de faire. Nous
+      commençons par là et finissons par les contrats, les signatures et les attaques exacts qui se
+      cachent derrière.
+  - en: Why an agent must not approve itself
+    fr: Pourquoi un agent ne doit pas s’approuver lui-même
+  - en: Nine minutes, one clear problem and one clear answer. The best first step after the basics.
+    fr: >-
+      Neuf minutes, un problème clair et une réponse claire. La meilleure première étape après les
+      bases.
+  - en: A wallet with a spending cap
+    fr: Un portefeuille avec un plafond de dépenses
+  - en: How the cap can be lifted
+    fr: Comment le plafond peut être levé
+  - en: Something an agent can't have
+    fr: Quelque chose qu’un agent ne peut pas avoir
+  - en: >-
+      The "nine out of ten agents" result comes from an earlier version of the paper. The version of
+      2 December 2026 reports different experiments.
+    fr: "Le résultat «\_neuf agents sur dix\_» vient d’une version antérieure de l’article. La version du 2 décembre 2026 rapporte d’autres expériences."
+  - en: Do agents need crypto at all?
+    fr: "Les agents ont-ils vraiment besoin de crypto\_?"
+  - en: An investor explains a change of mind. A useful counterweight to the enthusiasm.
+    fr: Un investisseur explique un changement d’avis. Un contrepoids utile à l’enthousiasme.
+  - en: The wrong prediction
+    fr: La prédiction erronée
+  - en: Agents and x402
+    fr: Les agents et x402
+  - en: Why agents use cards
+    fr: Pourquoi les agents utilisent des cartes
+  - en: Where agents help with crypto
+    fr: Là où les agents aident avec la crypto
+  - en: >-
+      The figures are the speaker's own. The talk also expects agents to end phishing and hacks,
+      which the research in this guide does not support so far.
+    fr: >-
+      Les chiffres sont ceux de l’intervenant. L’exposé prévoit aussi que les agents mettront fin à
+      l’hameçonnage et aux piratages, ce que les recherches citées dans ce guide ne confirment pas
+      pour l’instant.
+  - en: x402, by the person who started it
+    fr: x402, par la personne qui l’a lancé
+  - en: The idea, the layers and a live payment from the command line.
+    fr: L’idée, les couches et un paiement en direct depuis la ligne de commande.
+  - en: What x402 is
+    fr: Ce qu’est x402
+  - en: Like the sticker on a cash register
+    fr: Comme l’autocollant sur une caisse
+  - en: A live payment
+    fr: Un paiement en direct
+  - en: >-
+      Recorded in February 2026, on a day we could not confirm. The project has since adopted a technical charter, and several schemes in this guide are newer.
+    fr: >-
+      Enregistré en février 2026, un jour que nous n’avons pas pu confirmer. Le projet a depuis adopté une charte technique, et plusieurs schémas de ce guide sont plus récents.
+  - en: A passport and reviews for agents
+    fr: Un passeport et des avis pour les agents
+  - en: One of the authors of ERC-8004 answers critical questions, fake reviews included.
+    fr: L’un des auteurs de l’ERC-8004 répond à des questions critiques, faux avis compris.
+  - en: The three registries
+    fr: Les trois registres
+  - en: Who is behind the passport?
+    fr: "Qui se cache derrière le passeport\_?"
+  - en: Fake reviewers
+    fr: Les faux évaluateurs
+  - en: >-
+      The validation registry was expected within weeks. At the end of December 2026 it still had no
+      listed address.
+    fr: >-
+      Le registre de validation était attendu sous quelques semaines. Fin décembre 2026, il n’avait
+      toujours pas d’adresse publiée.
+  - en: Anatomy of a $7.5 million mistake
+    fr: Anatomie d’une erreur à 7,5 millions de dollars
+  - en: Follows one attack step by step and draws rules from it that also apply to agents.
+    fr: Suit une attaque étape par étape et en tire des règles qui valent aussi pour les agents.
+  - en: How the trap was built
+    fr: Comment le piège a été construit
+  - en: The keys were never stolen
+    fr: Les clés n’ont jamais été volées
+  - en: Simulate, deny by default
+    fr: Simuler, refuser par défaut
+  - en: Limits outside the script
+    fr: Des limites en dehors du script
+  - en: >-
+      The bot is not known to use AI, as the speaker says. The second half presents a product of the
+      speaker's company.
+    fr: >-
+      Rien n’indique que le bot utilise l’IA, comme le dit l’intervenant. La seconde moitié présente
+      un produit de son entreprise.
+  - en: First version of x402's basic payment scheme.
+    fr: Première version du schéma de paiement de base de x402.
+  - en: Pectra lets ordinary accounts use contract code (EIP-7702), and with it limited keys.
+    fr: >-
+      Pectra permet aux comptes ordinaires d’utiliser le code d’un contrat (EIP-7702), et avec lui
+      des clés limitées.
+  - en: ERC-8004, the register for agents, is proposed.
+    fr: L’ERC-8004, le registre des agents, est proposé.
+  - en: Version 2 of the x402 specification.
+    fr: Version 2 de la spécification x402.
+  - en: The first two ERC-8004 registries start on Ethereum. BSC and Base follow days later.
+    fr: >-
+      Les deux premiers registres ERC-8004 démarrent sur Ethereum. BSC et Base suivent quelques
+      jours plus tard.
+  - en: ERC-8183, escrow for agent jobs, is proposed.
+    fr: L’ERC-8183, un séquestre pour les missions d’agents, est proposé.
+  - en: A trading bot loses about $7.5 million without a stolen key.
+    fr: Un bot de trading perd environ 7,5 millions de dollars sans qu’aucune clé soit volée.
+  - en: ERC-8478 proposes to check that a payment goes to the right agent.
+    fr: L’ERC-8478 propose de vérifier qu’un paiement va au bon agent.
+  - en: Accounts that can enforce a limit
+    fr: Des comptes qui peuvent imposer une limite
+  - en: Live
+    fr: En service
+  - en: Both work on Ethereum today. The permission standards below build on contract accounts.
+    fr: >-
+      Les deux fonctionnent sur Ethereum aujourd’hui. Les normes de permission ci-dessous s’appuient
+      sur des comptes-contrats.
+  - en: Paying for a web request
+    fr: Payer pour une requête web
+  - en: In use
+    fr: Utilisé
+  - en: Version 2 is the current specification. New schemes and extensions keep being added.
+    fr: >-
+      La version 2 est la spécification actuelle. De nouveaux schémas et extensions continuent de
+      s’ajouter.
+  - en: A public list of agents and reviews
+    fr: Une liste publique d’agents et d’avis
+  - en: Deployed, draft text
+    fr: Déployé, texte en brouillon
+  - en: Contracts are on Ethereum and other networks. The standard itself is still a draft.
+    fr: >-
+      Les contrats sont sur Ethereum et d’autres réseaux. La norme elle-même est encore un
+      brouillon.
+  - en: Independent checks of the work
+    fr: Des contrôles indépendants du travail
+  - en: Not deployed
+    fr: Non déployé
+  - en: No address is listed, and the text is being revised.
+    fr: Aucune adresse n’est publiée, et le texte est en cours de révision.
+  - en: Asking a wallet for a limited permission
+    fr: Demander à un portefeuille une permission limitée
+  - en: Draft
+    fr: Brouillon
+  - en: Usable where a wallet supports them. Details may change.
+    fr: Utilisables là où un portefeuille les prend en charge. Les détails peuvent changer.
+  - en: A payment someone else submits
+    fr: Un paiement que quelqu’un d’autre soumet
+  - en: In use, draft text
+    fr: Utilisé, texte en brouillon
+  - en: The default payment method of x402 on EVM chains, although the document was never finalised.
+    fr: >-
+      Le mode de paiement par défaut de x402 sur les chaînes EVM, bien que le document n’ait jamais
+      été finalisé.
+  - en: Holding money until the work is judged
+    fr: Bloquer l’argent jusqu’à ce que le travail soit jugé
+  - en: Proposals from 2026.
+    fr: Des propositions de 2026.
+  - en: Rules written for agent wallets
+    fr: Des règles écrites pour les portefeuilles d’agents
+  - en: Final text
+    fr: Texte définitif
+  - en: Final means that the document is frozen. It does not mean that wallets use it.
+    fr: >-
+      Définitif signifie que le document est figé. Cela ne veut pas dire que des portefeuilles
+      l’utilisent.
+  - en: Buying through a shopping agent
+    fr: Acheter par l’intermédiaire d’un agent d’achat
+  - en: Version 0.2
+    fr: Version 0.2
+  - en: A protocol for shopping agents that covers more than crypto payments.
+    fr: Un protocole pour agents d’achat qui couvre plus que les paiements en crypto.

@@ -1,0 +1,193 @@
+# Translation of guides/agents.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: agents
+language: pt-BR
+reviewed: '2027-01-01'
+strings:
+  - en: Onchain Agents
+    pt-BR: Agentes onchain
+  - en: How AI agents use a wallet, and how to stay in control
+    pt-BR: Como agentes de IA usam uma carteira, e como manter o controle
+  - en: 'Onchain AI Agents Explained: Wallets, Limits, x402, ERC-8004'
+    pt-BR: 'Agentes de IA onchain: carteiras, limites, x402, ERC-8004'
+  - en: >-
+      What an onchain AI agent is, how it pays, what can go wrong and how to limit it, down to the
+      exact rules of x402, ERC-8004 and smart account permissions.
+    pt-BR: >-
+      O que é um agente de IA onchain, como ele paga, o que pode dar errado e como limitá-lo, até as
+      regras exatas do x402 e da ERC-8004.
+  - en: >-
+      An onchain agent is an AI program that can use a wallet. You give it a task in plain words,
+      and it can pay, trade or sign on its own while it works. That is useful, and it brings a new
+      kind of risk: the program reads things written by strangers, and what it reads can change what
+      it does.
+    pt-BR: >-
+      Um agente onchain é um programa de IA que pode usar uma carteira. Você lhe dá uma tarefa em
+      palavras comuns, e ele pode pagar, negociar ou assinar sozinho enquanto trabalha. Isso é útil
+      e traz um tipo novo de risco: o programa lê coisas escritas por estranhos, e o que ele lê pode
+      mudar o que ele faz.
+  - en: >-
+      One idea runs through this guide. You can't be sure that an agent will never be fooled, so
+      what protects your money is what the wallet refuses to do. We start with that, and end with
+      the exact contracts, signatures and attacks behind it.
+    pt-BR: >-
+      Uma ideia percorre este guia. Você não pode ter certeza de que um agente nunca será enganado,
+      então o que protege seu dinheiro é o que a carteira se recusa a fazer. Começamos por aí e
+      terminamos com os contratos, as assinaturas e os ataques exatos por trás disso.
+  - en: Why an agent must not approve itself
+    pt-BR: Por que um agente não deve aprovar a si mesmo
+  - en: Nine minutes, one clear problem and one clear answer. The best first step after the basics.
+    pt-BR: >-
+      Nove minutos, um problema claro e uma resposta clara. O melhor primeiro passo depois do
+      básico.
+  - en: A wallet with a spending cap
+    pt-BR: Uma carteira com teto de gastos
+  - en: How the cap can be lifted
+    pt-BR: Como o teto pode ser removido
+  - en: Something an agent can't have
+    pt-BR: Algo que um agente não pode ter
+  - en: >-
+      The "nine out of ten agents" result comes from an earlier version of the paper. The version of
+      2 December 2026 reports different experiments.
+    pt-BR: >-
+      O resultado de “nove em cada dez agentes” vem de uma versão anterior do artigo. A versão de 2
+      de dezembro de 2026 traz outros experimentos.
+  - en: Do agents need crypto at all?
+    pt-BR: Os agentes precisam mesmo de cripto?
+  - en: An investor explains a change of mind. A useful counterweight to the enthusiasm.
+    pt-BR: Um investidor explica uma mudança de opinião. Um contrapeso útil ao entusiasmo.
+  - en: The wrong prediction
+    pt-BR: A previsão errada
+  - en: Agents and x402
+    pt-BR: Agentes e x402
+  - en: Why agents use cards
+    pt-BR: Por que os agentes usam cartões
+  - en: Where agents help with crypto
+    pt-BR: Onde os agentes ajudam com cripto
+  - en: >-
+      The figures are the speaker's own. The talk also expects agents to end phishing and hacks,
+      which the research in this guide does not support so far.
+    pt-BR: >-
+      Os números são de quem fala. A palestra também espera que os agentes acabem com o phishing e
+      os hacks, o que a pesquisa deste guia não confirma até agora.
+  - en: x402, by the person who started it
+    pt-BR: x402, pela pessoa que o começou
+  - en: The idea, the layers and a live payment from the command line.
+    pt-BR: A ideia, as camadas e um pagamento ao vivo pela linha de comando.
+  - en: What x402 is
+    pt-BR: O que é o x402
+  - en: Like the sticker on a cash register
+    pt-BR: Como o adesivo em uma caixa registradora
+  - en: A live payment
+    pt-BR: Um pagamento ao vivo
+  - en: >-
+      Recorded in February 2026, on a day we could not confirm. The project has since adopted a technical charter, and several schemes in this guide are newer.
+    pt-BR: >-
+      Gravado em fevereiro de 2026, em um dia que não conseguimos confirmar. Desde então o projeto adotou um estatuto técnico, e vários esquemas deste guia são mais novos.
+  - en: A passport and reviews for agents
+    pt-BR: Um passaporte e avaliações para agentes
+  - en: One of the authors of ERC-8004 answers critical questions, fake reviews included.
+    pt-BR: Um dos autores da ERC-8004 responde a perguntas críticas, inclusive sobre avaliações falsas.
+  - en: The three registries
+    pt-BR: Os três registros
+  - en: Who is behind the passport?
+    pt-BR: Quem está por trás do passaporte?
+  - en: Fake reviewers
+    pt-BR: Avaliadores falsos
+  - en: >-
+      The validation registry was expected within weeks. At the end of December 2026 it still had no
+      listed address.
+    pt-BR: >-
+      O registro de validação era esperado em algumas semanas. No fim de dezembro de 2026, ainda não
+      tinha endereço publicado.
+  - en: Anatomy of a $7.5 million mistake
+    pt-BR: Anatomia de um erro de US$ 7,5 milhões
+  - en: Follows one attack step by step and draws rules from it that also apply to agents.
+    pt-BR: Acompanha um ataque passo a passo e tira dele regras que também valem para agentes.
+  - en: How the trap was built
+    pt-BR: Como a armadilha foi montada
+  - en: The keys were never stolen
+    pt-BR: As chaves nunca foram roubadas
+  - en: Simulate, deny by default
+    pt-BR: Simular, negar por padrão
+  - en: Limits outside the script
+    pt-BR: Limites fora do script
+  - en: >-
+      The bot is not known to use AI, as the speaker says. The second half presents a product of the
+      speaker's company.
+    pt-BR: >-
+      Não se sabe se o bot usa IA, como se diz na palestra. A segunda metade apresenta um produto da
+      empresa de quem fala.
+  - en: First version of x402's basic payment scheme.
+    pt-BR: Primeira versão do esquema básico de pagamento do x402.
+  - en: Pectra lets ordinary accounts use contract code (EIP-7702), and with it limited keys.
+    pt-BR: >-
+      A Pectra permite que contas comuns usem código de contratos (EIP-7702) e, com ele, chaves
+      limitadas.
+  - en: ERC-8004, the register for agents, is proposed.
+    pt-BR: É proposta a ERC-8004, o registro de agentes.
+  - en: Version 2 of the x402 specification.
+    pt-BR: Versão 2 da especificação do x402.
+  - en: The first two ERC-8004 registries start on Ethereum. BSC and Base follow days later.
+    pt-BR: Os dois primeiros registros da ERC-8004 começam no Ethereum. BSC e Base seguem dias depois.
+  - en: ERC-8183, escrow for agent jobs, is proposed.
+    pt-BR: É proposta a ERC-8183, uma custódia de garantia para trabalhos de agentes.
+  - en: A trading bot loses about $7.5 million without a stolen key.
+    pt-BR: Um bot de trading perde cerca de US$ 7,5 milhões sem que nenhuma chave seja roubada.
+  - en: ERC-8478 proposes to check that a payment goes to the right agent.
+    pt-BR: A ERC-8478 propõe verificar se um pagamento vai para o agente certo.
+  - en: Accounts that can enforce a limit
+    pt-BR: Contas que podem impor um limite
+  - en: Live
+    pt-BR: Em vigor
+  - en: Both work on Ethereum today. The permission standards below build on contract accounts.
+    pt-BR: >-
+      As duas funcionam no Ethereum hoje. Os padrões de permissão abaixo se apoiam em contas de
+      contrato.
+  - en: Paying for a web request
+    pt-BR: Pagar por uma requisição web
+  - en: In use
+    pt-BR: Em uso
+  - en: Version 2 is the current specification. New schemes and extensions keep being added.
+    pt-BR: A versão 2 é a especificação atual. Novos esquemas e extensões continuam sendo adicionados.
+  - en: A public list of agents and reviews
+    pt-BR: Uma lista pública de agentes e avaliações
+  - en: Deployed, draft text
+    pt-BR: Implantado, texto em rascunho
+  - en: Contracts are on Ethereum and other networks. The standard itself is still a draft.
+    pt-BR: Os contratos estão no Ethereum e em outras redes. O padrão em si ainda é um rascunho.
+  - en: Independent checks of the work
+    pt-BR: Verificações independentes do trabalho
+  - en: Not deployed
+    pt-BR: Não implantado
+  - en: No address is listed, and the text is being revised.
+    pt-BR: Nenhum endereço está publicado, e o texto está sendo revisto.
+  - en: Asking a wallet for a limited permission
+    pt-BR: Pedir a uma carteira uma permissão limitada
+  - en: Draft
+    pt-BR: Rascunho
+  - en: Usable where a wallet supports them. Details may change.
+    pt-BR: Utilizável onde uma carteira oferece suporte. Os detalhes podem mudar.
+  - en: A payment someone else submits
+    pt-BR: Um pagamento que outra pessoa envia
+  - en: In use, draft text
+    pt-BR: Em uso, texto em rascunho
+  - en: The default payment method of x402 on EVM chains, although the document was never finalised.
+    pt-BR: >-
+      O método de pagamento padrão do x402 em redes EVM, embora o documento nunca tenha sido
+      finalizado.
+  - en: Holding money until the work is judged
+    pt-BR: Reter o dinheiro até o trabalho ser avaliado
+  - en: Proposals from 2026.
+    pt-BR: Propostas de 2026.
+  - en: Rules written for agent wallets
+    pt-BR: Regras escritas para carteiras de agentes
+  - en: Final text
+    pt-BR: Texto final
+  - en: Final means that the document is frozen. It does not mean that wallets use it.
+    pt-BR: Final significa que o documento está congelado. Não significa que as carteiras o usem.
+  - en: Buying through a shopping agent
+    pt-BR: Comprar por meio de um agente de compras
+  - en: Version 0.2
+    pt-BR: Versão 0.2
+  - en: A protocol for shopping agents that covers more than crypto payments.
+    pt-BR: Um protocolo para agentes de compras que cobre mais do que pagamentos em cripto.
