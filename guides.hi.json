@@ -2,10 +2,10 @@
   "language": "hi",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "129375327912dfdb37564b79bf7d4652360677c0",
+    "commit": "bbaef6ee75d249ec697cc066aef36546bf4e4289",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2026-12-28T16:51:13Z"
+      "completed_at": "2027-01-02T11:41:22Z"
     }
   },
   "guides": [
@@ -15,7 +15,7 @@
       "path": "/topics/protocol/account-abstraction",
       "name": "अकाउंट एब्स्ट्रैक्शन",
       "title": "Ethereum पर अकाउंट एब्स्ट्रैक्शन कैसे काम करता है",
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "intro": [
         {
           "text": "अकाउंट एब्स्ट्रैक्शन से कोई Ethereum अकाउंट यह खुद तय कर सकता है कि किसी काम को मंज़ूरी किन नियमों से मिलेगी। ये नियम smart contract कोड में लिखे होते हैं, इसलिए अकाउंट सिर्फ़ एक प्राइवेट-की के सिग्नेचर पर निर्भर नहीं रहता। इसी वजह से कई काम एक साथ करना, फ़ीस किसी और से भरवाना और प्राइवेट-की खोने पर रिकवरी मुमकिन होते हैं।",
@@ -158,7 +158,7 @@
         {
           "date": null,
           "upcoming": true,
-          "text": "EIP-8141 Hegotá के लिए शेड्यूल में है, जिसकी मेननेट तारीख तय नहीं है",
+          "text": "EIP-8141 की योजना Bogotá अपग्रेड के लिए है, जिसकी कोई तारीख पक्की नहीं हुई है",
           "claims": [
             "aa.cur.03"
           ]
@@ -190,13 +190,13 @@
         {
           "name": "EIP-8141",
           "what": "फ़्रेम ट्रांज़ैक्शन",
-          "status": "ड्राफ़्ट · Hegotá",
+          "status": "ड्राफ़्ट · Bogotá",
           "text": "आने वाले एक अपग्रेड के लिए शेड्यूल में है; मेननेट की तारीख तय नहीं। लाइव नहीं है।",
           "link": "https://eips.ethereum.org/EIPS/eip-8141",
           "claims": [
             "aa.cur.03"
           ],
-          "status_en": "Draft · Hegotá"
+          "status_en": "Draft · Bogotá"
         }
       ],
       "sources": [
@@ -296,14 +296,17 @@
         },
         "aa.cur.03": {
           "type": "current",
-          "text": "As of 21 December 2026, EIP-8141 (Frame Transaction) is a Draft scheduled for inclusion in Hegotá, an upgrade with no announced mainnet date; it is not live.",
+          "text": "As of 1 January 2027, frame transactions (EIP-8141, a Draft) are planned for Bogotá, an upgrade with no confirmed mainnet date. They were first planned for Hegotá, a single upgrade that core developers split into several on 29 December 2026.",
           "source": {
-            "url": "https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8081.md",
-            "passage": "EIP-8081 EIPs Scheduled for Inclusion: EIP-8141; eip-8141 status: Draft; Forkcast hegota status Planning, activationDate 2027, tagline \"Frame Tx sole headliner\""
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md"
+            ],
+            "passage": "\"**Bogotá**: brings [frame transactions](#frame-transactions) and related account changes to the execution layer.\" / \"That is not a confirmed date.\" / \"It now describes the original plan, not an upcoming network activation.\" / \"On December 29, 2026, core developers [agreed to separate validator key registration from frame transactions]\" / \"status: Draft\""
           },
-          "as_of": "2026-12-21",
-          "checked": "2026-12-21",
-          "next_review": "2027-01-20",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
           "status": "verified"
         }
       },
@@ -316,6 +319,662 @@
           "aa.def.03",
           "aa.hist.01"
         ]
+      }
+    },
+    {
+      "file": "guides/clients.yaml",
+      "topic": "clients",
+      "path": "/topics/protocol/clients",
+      "name": "क्लाइंट और नोड",
+      "title": "Ethereum के नोड और क्लाइंट कैसे काम करते हैं",
+      "checked": "2027-01-01",
+      "intro": [
+        {
+          "text": "Ethereum का कोई केंद्रीय सर्वर नहीं है। यह हज़ारों अलग-अलग कंप्यूटरों पर मौजूद है, जिन्हें नोड कहते हैं। हर नोड एक कॉपी रखता है, हर नए ब्लॉक की जाँच करता है और उसे आगे भेजता है। वे जो सॉफ़्टवेयर चलाते हैं उसे क्लाइंट कहते हैं, और कई स्वतंत्र टीमें अपना-अपना क्लाइंट बनाती हैं।",
+          "claims": [
+            "cl.def.01",
+            "cl.def.05",
+            "cl.def.06",
+            "cl.def.07"
+          ]
+        },
+        {
+          "text": "यह गाइड इस बात से शुरू होती है कि नोड आपके लिए क्या करता है और उसे कैसे चलाएँ। फिर यह समझाती है कि नोड बाकी नेटवर्क की बराबरी पर कैसे आते हैं, क्या स्टोर करते हैं और दो क्लाइंट असहमत हों तो क्या होता है। आखिर में, इन पर कुछ बनाने वालों के लिए, सटीक मैसेज, नियम और स्टोरेज के ढाँचे दिए गए हैं।",
+          "claims": [
+            "cl.def.08"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "run-your-own-ethereum-node-one-command-buidlguidl-faber",
+          "title": "एक कमांड में अपना Ethereum नोड चलाएँ: BuidlGuidl क्लाइंट",
+          "speaker": "Spencer Faber",
+          "event": "BuidlGuidl's Builder Bootcamp",
+          "recorded": "2025-11-18",
+          "level": "Beginner",
+          "minutes": 23,
+          "moments": [
+            {
+              "at": 12,
+              "label": "नोड क्यों मायने रखते हैं"
+            },
+            {
+              "at": 107,
+              "label": "एक्ज़ीक्यूशन क्लाइंट"
+            },
+            {
+              "at": 151,
+              "label": "कंसेंसस क्लाइंट"
+            },
+            {
+              "at": 624,
+              "label": "किन ड्राइव से बचें"
+            }
+          ],
+          "note": "वक्ता अपना ही टूल पेश करते हैं। वे कम से कम 2 TB की सलाह देते हैं, जिसमें आज बहुत कम जगह बचती है। आर्काइव का जो आकार बताया गया है, वह पुराना हो चुका है।",
+          "why": "नोड क्या करता है और कौन-सा कंप्यूटर खरीदें, ऐसे व्यक्ति से जो लोगों को नोड लगाने में मदद करता है।"
+        },
+        {
+          "talk": "when-clients-disagree-picking-side-safely-winter",
+          "title": "जब क्लाइंट असहमत हों: सुरक्षित तरीके से पक्ष चुनना",
+          "speaker": "Luca Winter",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "level": "Intermediate",
+          "minutes": 17,
+          "moments": [
+            {
+              "at": 175,
+              "label": "गलत चेन के लिए वोट देने की कीमत"
+            },
+            {
+              "at": 429,
+              "label": "बैकअप जोड़ी आपको गुमराह क्यों कर सकती है"
+            },
+            {
+              "at": 473,
+              "label": "एक साथ कई क्लाइंट से पूछना"
+            }
+          ],
+          "note": "वक्ता Vero बनाते हैं, जो इसी तरह का एक टूल है। नुकसान के आँकड़े वक्ता के अपने हैं।",
+          "why": "चेन बँटने पर वैलिडेटर को कितना नुकसान होता है, और क्लाइंट कैसे सेट करें कि आप सही तरफ़ रहें।"
+        },
+        {
+          "talk": "how-client-diversity-saved-holesky-lessons-future",
+          "title": "क्लाइंट की विविधता ने Holesky को कैसे बचाया: भविष्य के लिए सबक",
+          "speaker": "Phil Ngo and Nico Flaig",
+          "event": "Protocol Berg",
+          "recorded": "2025-06-12",
+          "level": "Advanced",
+          "minutes": 26,
+          "moments": [
+            {
+              "at": 304,
+              "label": "मेमोरी क्यों खत्म हो गई"
+            },
+            {
+              "at": 392,
+              "label": "ऑप्टिमिस्टिक मोड का जाल"
+            },
+            {
+              "at": 807,
+              "label": "सराउंड वोट की समस्या"
+            },
+            {
+              "at": 999,
+              "label": "अलग-अलग क्लाइंट होने से मदद क्यों मिली"
+            }
+          ],
+          "note": "यह टॉक Fusaka और Glamsterdam से पहले दी गई थी।",
+          "why": "Lodestar क्लाइंट के दो डेवलपर घंटे-दर-घंटे बताते हैं कि टेस्ट नेटवर्क को कैसे बचाया गया।"
+        },
+        {
+          "talk": "devp2p-libp2p-ethp2p-untangling-ethereums-networking-cortes",
+          "title": "devp2p, libp2p, ethp2p: Ethereum के नेटवर्किंग स्टैक को सुलझाना",
+          "speaker": "Mikel Cortes",
+          "event": "Devcon 8",
+          "recorded": "2026-11-05",
+          "level": "Advanced",
+          "minutes": 25,
+          "moments": [
+            {
+              "at": 125,
+              "label": "दो अलग नेटवर्क"
+            },
+            {
+              "at": 161,
+              "label": "devp2p, 2015 से"
+            },
+            {
+              "at": 322,
+              "label": "libp2p"
+            },
+            {
+              "at": 718,
+              "label": "बैंडविड्थ की सीमा"
+            }
+          ],
+          "note": "आखिरी हिस्सा ऐसी रिसर्च के बारे में है जो किसी अपग्रेड में शामिल नहीं है।",
+          "why": "हर नोड दो नेटवर्क में हिस्सा क्यों लेता है, और बैंडविड्थ कहाँ खर्च होती है।"
+        },
+        {
+          "talk": "geth-roadmap-lange",
+          "title": "Geth का रोडमैप",
+          "speaker": "Felix Lange",
+          "event": "EthClient Summit",
+          "recorded": "2025-11-20",
+          "level": "Advanced",
+          "minutes": 23,
+          "moments": [
+            {
+              "at": 117,
+              "label": "इतिहास की समाप्ति (history expiry)"
+            },
+            {
+              "at": 403,
+              "label": "नया आर्काइव"
+            },
+            {
+              "at": 486,
+              "label": "लॉग के लिए आर्काइव नोड ज़रूरी नहीं"
+            }
+          ],
+          "note": "इस टॉक में Glamsterdam की योजनाएँ और तारीखें पुरानी हो चुकी हैं।",
+          "why": "Geth टीम के प्रमुख बताते हैं कि पुराना इतिहास कैसे हटाया जा रहा है और आर्काइव 20 TB से घटकर 2 TB कैसे हुआ।"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015-07-30",
+          "text": "Ethereum का पहला संस्करण, Frontier, लाइव हुआ।",
+          "claims": [
+            "cl.hist.45"
+          ]
+        },
+        {
+          "date": "2016-11-24",
+          "text": "Geth के एक बग से ब्लॉक 26,86,351 पर चेन बँट गई।",
+          "claims": [
+            "cl.hist.11"
+          ]
+        },
+        {
+          "date": "2022-09-15",
+          "text": "The Merge। अब हर नोड को दो क्लाइंट चाहिए।",
+          "claims": [
+            "cl.hist.01",
+            "cl.hist.02"
+          ]
+        },
+        {
+          "date": "2025-02-24",
+          "text": "Geth, Nethermind और Besu ने Holesky टेस्ट नेटवर्क पर एक अमान्य ब्लॉक स्वीकार कर लिया।",
+          "claims": [
+            "cl.hist.04"
+          ]
+        },
+        {
+          "date": "2025-07-08",
+          "text": "एक्ज़ीक्यूशन क्लाइंट The Merge से पहले के ब्लॉक हटा सकते हैं।",
+          "claims": [
+            "cl.hist.07"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "Fusaka। नोड ब्लॉब डेटा का सिर्फ़ एक सैंपल रखते हैं।",
+          "claims": [
+            "cl.hist.22",
+            "cn.def.33"
+          ]
+        },
+        {
+          "date": "2027-01-07",
+          "text": "अटेस्टर स्लैशिंग वाले ब्लॉक कुछ समय के लिए अमान्य हो जाएँगे। हर नोड को अपडेट किया हुआ कंसेंसस क्लाइंट चाहिए।",
+          "claims": [
+            "cl.cur.13",
+            "cl.cur.20",
+            "cl.cur.69"
+          ],
+          "upcoming": true
+        },
+        {
+          "date": "2027-01-26",
+          "text": "Glamsterdam आने वाला है। दोनों क्लाइंट इसके लिए तैयार होने चाहिए।",
+          "claims": [
+            "cl.cur.22",
+            "cl.cur.71"
+          ],
+          "upcoming": true
+        }
+      ],
+      "status": [
+        {
+          "name": "अटेस्टर स्लैशिंग में विराम",
+          "what": "अटेस्टर स्लैशिंग पर रोक",
+          "status": "शेड्यूल में · 7 जनवरी 2027",
+          "text": "यह Izar अपग्रेड तक के लिए अस्थायी है। दो ब्लॉक प्रपोज़ करने की सज़ा अब भी मिलेगी, और वैलिडेटर को अपनी सुरक्षा चालू रखनी चाहिए। EIP-8560 अंतिम रिव्यू (Last Call) में है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-8560",
+          "claims": [
+            "cl.cur.13",
+            "cl.cur.20",
+            "cl.cur.21",
+            "cl.cur.60"
+          ],
+          "status_en": "Scheduled · 7 January 2027"
+        },
+        {
+          "name": "Access lists and separate payloads",
+          "what": "साथ-साथ जाँच और ज़्यादा समय",
+          "status": "शेड्यूल में · Glamsterdam",
+          "text": "26 जनवरी 2027 के लिए शेड्यूल में है। हर ब्लॉक में सूची होगी कि वह किन चीज़ों को छूता है, और उसके ट्रांज़ैक्शन अलग से आएँगे।",
+          "link": "https://forkcast.org/upgrade/glamsterdam",
+          "claims": [
+            "cl.cur.22",
+            "cl.cur.66",
+            "cl.cur.27",
+            "cl.cur.28"
+          ],
+          "status_en": "Scheduled · Glamsterdam"
+        },
+        {
+          "name": "snap/2 and sampled blob transactions",
+          "what": "तेज़ी से जुड़ना और कम ब्लॉब ट्रैफ़िक",
+          "status": "शेड्यूल में · Glamsterdam",
+          "text": "ये नेटवर्क के बदलाव हैं, चेन के नियम नहीं। क्लाइंट इन्हें पहले भी जारी कर सकते हैं, लेकिन snap/2 सिर्फ़ अपग्रेड के बाद के ब्लॉक के लिए काम करता है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-8189",
+          "claims": [
+            "cl.cur.47",
+            "cl.cur.67",
+            "cl.cur.51"
+          ],
+          "status_en": "Scheduled · Glamsterdam"
+        },
+        {
+          "name": "Dropping all blocks after about nine weeks",
+          "what": "इतिहास की खिसकती विंडो",
+          "status": "ड्राफ़्ट",
+          "text": "लागू होने पर EIP-4444 इसे सभी नोड के लिए नियम बना देगा। कुछ क्लाइंट खिसकती विंडो का विकल्प पहले से देते हैं।",
+          "link": "https://eips.ethereum.org/EIPS/eip-4444",
+          "claims": [
+            "cl.cur.18",
+            "cl.cur.02"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "Optional execution proofs",
+          "what": "ब्लॉक चलाने के साथ-साथ प्रूफ़ की जाँच",
+          "status": "अस्वीकृत",
+          "text": "EIP-8025 को 2026 में अस्वीकार कर दिया गया था और यह अब भी ड्राफ़्ट है। इसे बाद के किसी अपग्रेड के लिए फिर से प्रस्तावित किया जा सकता है।",
+          "link": "https://eips.ethereum.org/EIPS/eip-8025",
+          "claims": [
+            "cl.cur.62",
+            "cl.cur.68"
+          ],
+          "status_en": "Declined"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/nodes-and-clients/",
+        "https://ethereum.org/developers/docs/nodes-and-clients/run-a-node/",
+        "https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727",
+        "https://clientdiversity.org/",
+        "https://eips.ethereum.org/EIPS/eip-7870",
+        "https://eips.ethereum.org/EIPS/eip-7928",
+        "https://eips.ethereum.org/EIPS/eip-8189",
+        "https://eips.ethereum.org/EIPS/eip-8560",
+        "https://eips.ethereum.org/EIPS/eip-4444"
+      ],
+      "claims": {
+        "cl.cur.02": {
+          "type": "current",
+          "text": "Full node sizes were measured in September 2026. Clients that support history expiry need less: about 1.2-1.4 TB with post-merge history only, or about 400-650 GB with rolling expiry, which Geth does not support yet.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md",
+            "passage": "about 1.2-1.4TB with post-merge history only, or about 400-650GB with rolling expiry (not yet supported by Geth)"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.13": {
+          "type": "current",
+          "text": "EIP-8560, in Last Call, specifies that from mainnet epoch 501248, on 7 January 2027, until the Izar upgrade, nodes treat blocks with an attester slashing as invalid.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+            "passage": "until the Izar upgrade, a node treats a beacon block as invalid if it contains an attester slashing, and ignores every attester slashing received outside a block"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.18": {
+          "type": "current",
+          "text": "The specification section of EIP-4444, a draft, says that clients should not serve headers, block bodies and receipts older than 14,299 epochs on the p2p network.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4444.md",
+            "passage": "Clients must stop serving historical headers, bodies, and receipts older than 14,299 epochs on the p2p layer. Clients may locally prune this historical data."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.20": {
+          "type": "current",
+          "text": "EIP-8560 gives epoch 501248, on 7 January 2027 at 06:27:35 UTC, as the activation on Ethereum mainnet.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+            "passage": "| Ethereum mainnet | 501248                              | 2027-01-07 06:27:35 |"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.21": {
+          "type": "current",
+          "text": "EIP-8560 says that the slashing conditions themselves are unchanged, and that validators are expected to keep their slashing protection enabled.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+            "passage": "themselves are unchanged, and validators are expected to keep their slashing protection enabled."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.22": {
+          "type": "current",
+          "text": "The mainnet configuration sets the Gloas fork for epoch 505600, on 26 January 2027 at 14:40:23 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "GLOAS_FORK_EPOCH: 505600  # January 26, 2027, 02:40:23pm UTC"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.27": {
+          "type": "current",
+          "text": "EIP-7928 specifies block access lists, which record all accounts and storage locations accessed during block execution, along with their post-execution values. They enable parallel disk reads and parallel transaction validation.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7928.md",
+            "passage": "record all accounts and storage locations accessed during block execution, along with their post-execution values. BALs enable parallel disk reads, parallel transaction validation, parallel state root computation and executionless state updates."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.28": {
+          "type": "current",
+          "text": "EIP-7732 specifies that the beacon block carries a builder's signed commitment to later reveal the corresponding execution payload.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md",
+            "passage": "it is replaced by a signed commitment (a `SignedExecutionPayloadBid` object) from a builder to later reveal the corresponding execution payload"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.47": {
+          "type": "current",
+          "text": "The Glamsterdam meta EIP lists eth/70, eth/71, eth/72 and snap/2 among its other networking EIPs.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md",
+            "passage": "* [EIP-7975](./eip-7975.md): eth/70 - Partial Block Receipt Lists\n* [EIP-8070](./eip-8070.md): eth/72 - Sparse Blobpool\n* [EIP-8136](./eip-8136.md): Cell-Level Deltas for Data Column Broadcast\n* [EIP-8159](./eip-8159.md): eth/71 - Block Access List Exchange\n* [EIP-8189](./eip-8189.md): snap/2 - BAL-Based State Healing"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.51": {
+          "type": "current",
+          "text": "According to EIP-8189, snap/2 is only meaningful for post-Amsterdam blocks.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8189.md",
+            "passage": "snap/2 is only meaningful for post-Amsterdam blocks"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.60": {
+          "type": "current",
+          "text": "EIP-8560 does not affect proposer slashings.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+            "passage": "Proposer slashings are not affected."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.62": {
+          "type": "current",
+          "text": "EIP-8081 lists EIP-8025, Optional Execution Proofs, among the EIPs declined for inclusion in the Hegotá upgrade.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8081.md",
+            "passage": "* [EIP-8025](./eip-8025.md): Optional Execution Proofs"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.66": {
+          "type": "current",
+          "text": "Block-level access lists (EIP-7928) and enshrined proposer-builder separation (EIP-7732) are scheduled for inclusion in Glamsterdam.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md",
+            "passage": "* [EIP-7928](./eip-7928.md): Block-Level Access Lists"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.67": {
+          "type": "current",
+          "text": "EIP-8070 does not change consensus rules.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8070.md",
+            "passage": "does not change consensus rules"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.68": {
+          "type": "current",
+          "text": "A declined proposal may be proposed again for a later upgrade.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7723.md",
+            "passage": "**MAY** still be `Proposed for Inclusion` in a subsequent upgrade"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.69": {
+          "type": "current",
+          "text": "Everyone who runs an Ethereum node or validator should update the consensus client before 7 January 2027 at 06:27:35 UTC. Those who run validators should update both the beacon node and the validator client.",
+          "source": {
+            "url": "https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727",
+            "passage": "\"If you run an Ethereum node or validator, update your consensus client before January 7, 2027 at 06:27:35 UTC. If you run validators, update both your beacon node and validator client.\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.cur.71": {
+          "type": "current",
+          "text": "Glamsterdam is scheduled for 26 January 2027 on mainnet. The consensus client releases listed on 29 December 2026 already include it, but a compatible execution client is needed too.",
+          "source": {
+            "url": "https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727",
+            "passage": "\"Glamsterdam is scheduled for January 26, 2027 on mainnet. The consensus client releases listed above already include it, but you will also need a compatible execution client.\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "cl.def.01": {
+          "type": "definition",
+          "text": "A node is any instance of Ethereum client software that is connected to other computers also running Ethereum software.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md",
+            "passage": "A \"node\" is any instance of Ethereum client software that is connected to other computers also running Ethereum software, forming a network."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.def.05": {
+          "type": "definition",
+          "text": "The Ethereum network is made up of thousands of independent computers called nodes.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-what-is-the-ethereum-network.json",
+            "passage": "thousands of independent computers called nodes"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.def.06": {
+          "type": "definition",
+          "text": "A client checks data against the rules of the protocol.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md",
+            "passage": "A client is an implementation of Ethereum that verifies data against the protocol rules and keeps the network secure."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.def.07": {
+          "type": "definition",
+          "text": "ethereum.org says that the client implementations all follow a single specification.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md",
+            "passage": "What these implementations have in common is they all follow a single specification."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.def.08": {
+          "type": "definition",
+          "text": "Your own node verifies all the transactions and blocks against consensus rules by itself.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md",
+            "passage": "Your node verifies all the transactions and blocks against consensus rules by itself."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.01": {
+          "type": "history",
+          "text": "Since the Merge, on 15 September 2022, a full node needs both an execution and a consensus client.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/merge/index.md",
+            "passage": "As a result, a full Ethereum node now requires both an execution client and a consensus client."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.02": {
+          "type": "history",
+          "text": "The Merge took place on 15 September 2022.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/merge/index.md",
+            "passage": "The Merge was executed on September 15, 2022."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.04": {
+          "type": "history",
+          "text": "On 24 February 2025 Geth, Nethermind and Besu accepted an invalid block on Holesky; Erigon and Reth rejected it.",
+          "source": {
+            "url": "https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md",
+            "passage": "- Erigon and Reth correctly rejected the invalid block\n- Geth, Nethermind, and Besu accepted the invalid block"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.07": {
+          "type": "history",
+          "text": "On 8 July 2025 the Ethereum Foundation said that removing the block data from before the Merge reduces the disk space required for a node by 300 to 500 GB.",
+          "source": {
+            "url": "https://blog.ethereum.org/en/2025/07/08/partial-history-exp",
+            "passage": "users can expect to reduce the disk space required for an Ethereum node by 300-500 GB by removing the block data prior to the Merge"
+          },
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.11": {
+          "type": "history",
+          "text": "On 24 November 2016 a Geth bug split the chain at block 2,686,351.",
+          "source": {
+            "url": "https://blog.ethereum.org/en/2016/11/25/security-alert-11242016-consensus-bug-geth-v1-4-19-v1-5-2",
+            "passage": "This caused a network fork at block #2686351 (Nov-24-2016 14:12:07 UTC). The new Geth release 1.5.3 fixes the journaling issue and repairs the fork."
+          },
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.22": {
+          "type": "history",
+          "text": "The mainnet configuration sets the Fulu fork for 3 December 2025 at 21:49:11 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "FULU_FORK_EPOCH: 411392  # December 3, 2025, 09:49:11pm UTC"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cl.hist.45": {
+          "type": "history",
+          "text": "ethereum.org's list of network upgrades dates Frontier to 30 July 2015.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "passage": "dateTimeAsString: \"2015-07-30T15:26:13.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "cn.def.33": {
+          "type": "definition",
+          "text": "An honest node custodies and serves samples from at least 4 custody groups.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/das-core.md",
+            "passage": "| `CUSTODY_REQUIREMENT`      | `Uint64(4)`   | Minimum number of custody groups an honest node custodies and serves samples from |"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        }
       }
     },
     {
@@ -1080,7 +1739,7 @@
       "path": "/topics/defi/exchanges",
       "name": "एक्सचेंज और AMM",
       "title": "विकेंद्रीकृत एक्सचेंज कैसे काम करते हैं",
-      "checked": "2026-12-23",
+      "checked": "2027-01-01",
       "intro": [
         {
           "text": "विकेंद्रीकृत एक्सचेंज (DEX) पर लोग Ethereum पर टोकन जब चाहें ट्रेड कर सकते हैं, और इसके लिए उन्हें अपने एसेट का कंट्रोल नहीं छोड़ना पड़ता। ये बाज़ार कभी बंद नहीं होते। ऐसा ही एक एक्सचेंज, Uniswap, ऑटोमेटेड मार्केट मेकर (AMM) है। इसमें खरीदारों और बेचने वालों को मिलाने वाली ऑर्डर बुक नहीं होती। ट्रेडर सीधे दो टोकन वाले एक पूल से स्वैप करता है, और एक टोकन के बदले दूसरा लेने पर कीमत बदलती जाती है।",
@@ -1096,7 +1755,7 @@
           ]
         },
         {
-          "text": "Uniswap पर कोई भी व्यक्ति पूल में टोकन डाल सकता है, और स्वैप की फ़ीस इन्हीं लिक्विडिटी प्रोवाइडर को मिलती है। पेच यह है कि कीमतें बदलने पर लिक्विडिटी प्रोवाइडर उस स्थिति से घाटे में रह सकता है जिसमें वह टोकन बस अपने पास रखे रहता। इसे इम्परमानेंट लॉस कहते हैं।",
+          "text": "Uniswap पर कोई भी व्यक्ति पूल में टोकन डाल सकता है। स्वैप की फ़ीस इन्हीं लिक्विडिटी प्रोवाइडर को मिलती है, सिवाय उस हिस्से के जिसे प्रोटोकॉल अपने पास रख सकता है। पेच यह है कि कीमतें बदलने पर लिक्विडिटी प्रोवाइडर उस स्थिति से घाटे में रह सकता है जिसमें वह टोकन बस अपने पास रखे रहता। इसे इम्परमानेंट लॉस कहते हैं।",
           "claims": [
             "ex.def.04",
             "ex.def.05"
@@ -1254,14 +1913,17 @@
         },
         "ex.def.04": {
           "type": "definition",
-          "text": "Anyone can become a liquidity provider on Uniswap by depositing token pairs into a pool, and swap fees accrue to liquidity providers.",
+          "text": "Anyone can become a liquidity provider on Uniswap by depositing token pairs into a pool, and swap fees accrue to liquidity providers. When a protocol fee is enabled, a share goes to the protocol: in v2 and v3 it is taken from the liquidity providers' fee, and in v4 the swapper pays it on top.",
           "source": {
             "url": "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx",
-            "passage": "\"Anyone can become a liquidity provider (LP) by depositing token pairs into a pool.\" / \"These fees accrue to LPs\""
+            "also": [
+              "https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/fees.mdx"
+            ],
+            "passage": "\"Anyone can become a liquidity provider (LP) by depositing token pairs into a pool.\" / \"These fees accrue to LPs, and protocol fees may apply when enabled\" / \"In v2 and v3, the protocol fee is taken from the LP fee. In v4, the protocol fee is additive to what the swapper pays.\""
           },
-          "as_of": "2026-12-23",
-          "checked": "2026-12-23",
-          "next_review": "2027-06-21",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-06-29",
           "status": "verified"
         },
         "ex.def.05": {
@@ -2957,7 +3619,7 @@
       "path": "/topics/security/post-quantum",
       "name": "पोस्ट-क्वांटम",
       "title": "Ethereum क्वांटम कंप्यूटर के लिए कैसे तैयार हो रहा है",
-      "checked": "2026-12-23",
+      "checked": "2027-01-01",
       "intro": [
         {
           "text": "कौन-सी चीज़ किसकी है, यह साबित करने के लिए Ethereum क्रिप्टोग्राफ़ी का इस्तेमाल करता है। आपका वॉलेट हर ट्रांज़ैक्शन को एक सीक्रेट-की से साइन करता है, और वैलिडेटर नए ब्लॉक पर अपने वोट इसी तरह साइन करते हैं। काफ़ी ताकतवर क्वांटम कंप्यूटर सार्वजनिक जानकारी से सीक्रेट-की निकालकर ऐसे सिग्नेचर की जालसाज़ी कर सकता है। आज के क्वांटम कंप्यूटर इसके लिए बहुत छोटे हैं और बहुत ज़्यादा गलतियाँ करते हैं, और कोई नहीं जानता कि इतनी काबिल मशीन कब बनेगी।",
@@ -3142,21 +3804,43 @@
       ],
       "status": [
         {
-          "name": "Hegotá",
-          "what": "क्वांटम-सुरक्षित अकाउंट का रास्ता खोलने वाला नेटवर्क अपग्रेड",
-          "status": "काम जारी",
-          "text": "इसमें फ़्रेम ट्रांज़ैक्शन और पोस्ट-क्वांटम-की रजिस्ट्रेशन का आना शेड्यूल में है। मेननेट की कोई तारीख पक्की नहीं हुई है।",
-          "link": "https://forkcast.org/upgrade/hegota/",
+          "name": "Heze",
+          "what": "वैलिडेटर क्वांटम-सुरक्षित-की रजिस्टर करेंगे",
+          "status": "योजना में · तारीख तय नहीं",
+          "text": "Glamsterdam के बाद का पहला कदम। क्वांटम-सुरक्षित-की रजिस्टर करना बदलाव की तैयारी है, लेकिन इससे किसी के भी साइन करने का तरीका नहीं बदलता।",
+          "link": "https://forkcast.org/upgrade/heze/",
           "claims": [
             "pq.cur.02"
           ],
-          "status_en": "In development"
+          "status_en": "Planned · no date"
+        },
+        {
+          "name": "Izar",
+          "what": "वैलिडेटर क्वांटम-सुरक्षित सिग्नेचर अपनाएँगे",
+          "status": "योजना में · तारीख तय नहीं",
+          "text": "इसमें PQ Orbit (EIP-8558) नाम का एक अंतरिम डिज़ाइन इस्तेमाल होता है, जो अभी ड्राफ़्ट है। सिग्नेचर अभी एक ही प्रूफ़ में नहीं जोड़े जाते, इसलिए एक बार में कम वैलिडेटर वोट देते हैं।",
+          "link": "https://forkcast.org/upgrade/izar/",
+          "claims": [
+            "pq.cur.03"
+          ],
+          "status_en": "Planned · no date"
+        },
+        {
+          "name": "Bogotá",
+          "what": "अकाउंट चाहें तो क्वांटम-सुरक्षित सिग्नेचर अपना सकेंगे",
+          "status": "योजना में · तारीख तय नहीं",
+          "text": "इसमें फ़्रेम ट्रांज़ैक्शन (EIP-8141) आएँगे। अकाउंट अपने-आप नहीं बदले जाएँगे, और पहले वॉलेट को इसका सपोर्ट जोड़ना होगा।",
+          "link": "https://forkcast.org/upgrade/bogota/",
+          "claims": [
+            "pq.cur.04"
+          ],
+          "status_en": "Planned · no date"
         },
         {
           "name": "पोस्ट-क्वांटम बेस लेयर",
           "what": "पूरे नेटवर्क का लक्ष्य",
           "status": "लक्ष्य",
-          "text": "दिसंबर 2026 की स्थिति के मुताबिक, Ethereum की पोस्ट-क्वांटम योजना में बेस लेयर को पोस्ट-क्वांटम बनाने का लक्ष्य 2027 की पहली छमाही है। यह नेटवर्क का लक्ष्य है, वॉलेट यूज़र के लिए आखिरी तारीख नहीं।",
+          "text": "Ethlabs ने Ethereum के पोस्ट-क्वांटम बदलाव के लिए 2027 की पहली छमाही का लक्ष्य रखा है। यह नेटवर्क का लक्ष्य है, कोई गारंटी नहीं, और वॉलेट यूज़र के लिए आखिरी तारीख भी नहीं।",
           "link": "https://pq.ethereum.org/plan/",
           "claims": [
             "pq.cur.01"
@@ -3293,26 +3977,50 @@
         },
         "pq.cur.01": {
           "type": "current",
-          "text": "As of December 2026, the target in Ethereum's post-quantum plan is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users.",
+          "text": "As of 1 January 2027, the first half of 2027 is the target that Ethlabs has set for Ethereum's post-quantum transition. It is not a guarantee, and it is not a deadline for wallet users.",
           "source": {
-            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md",
-            "passage": "\"As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users.\""
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"It is the [target that Ethlabs has set](https://pq.ethereum.org/plan/) for Ethereum's post-quantum transition. It is not a guarantee that every part of the network will be quantum-resistant by then, and it is not a deadline for wallet users.\""
           },
-          "as_of": "2026-12-23",
-          "checked": "2026-12-23",
-          "next_review": "2027-01-22",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
           "status": "verified"
         },
         "pq.cur.02": {
           "type": "current",
-          "text": "As of December 2026, frame transactions (EIP-8141) are the main feature scheduled for the Hegotá upgrade, along with post-quantum key registration (EIP-8483), and Hegotá does not have a confirmed mainnet activation date.",
+          "text": "As of 1 January 2027, validators and block builders are planned to be able to register quantum-resistant keys (EIP-8483) in Heze and its execution-layer companion. This prepares for the switch but does not change how anyone signs. No mainnet date is confirmed.",
           "source": {
-            "url": "https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/hegota/index.md",
-            "passage": "\"Frame transactions are the main feature scheduled for the upgrade.\" / \"Post-quantum key registration (EIP-8483)\" / \"Hegotá does not have a confirmed mainnet activation date.\""
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Validators and block builders can register quantum-resistant keys, known as leanXMSS keys ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). This prepares for the switch, but does not change how anyone signs.\" / \"The upgrades after Glamsterdam do not have confirmed dates.\""
           },
-          "as_of": "2026-12-23",
-          "checked": "2026-12-23",
-          "next_review": "2027-01-22",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "pq.cur.03": {
+          "type": "current",
+          "text": "As of 1 January 2027, validators are planned to switch to quantum-resistant signatures in Izar, which has no confirmed date. Core developers scheduled PQ Orbit (EIP-8558), an interim design that is still a draft. Its signatures are not combined into a single proof, so only the largest validators and a rotating sample of the rest vote in each epoch.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"Validators switch to quantum-resistant signatures.\" / \"is an interim design, and it is still a draft.\" / \"Validators sign with hash-based leanXMSS signatures, which are not combined into a single proof. To keep blocks manageable, only the largest validators and a rotating sample of the rest vote in each\" / \"The upgrades after Glamsterdam do not have confirmed dates.\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "pq.cur.04": {
+          "type": "current",
+          "text": "As of 1 January 2027, frame transactions (EIP-8141) are planned for Bogotá, which has no confirmed date. They let accounts opt in to quantum-resistant signatures. Accounts are not moved automatically, and wallets must add support first.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"let accounts opt in to quantum-resistant signatures. Accounts are not moved automatically, and wallets must add support first.\" / \"but it is not a confirmed date.\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
           "status": "verified"
         }
       },
@@ -3333,7 +4041,7 @@
       "path": "/topics/privacy/private-transactions",
       "name": "प्राइवेट ट्रांज़ैक्शन",
       "title": "Ethereum पर प्राइवेट ट्रांज़ैक्शन कैसे काम करते हैं",
-      "checked": "2026-12-27",
+      "checked": "2027-01-01",
       "intro": [
         {
           "text": "Ethereum को सार्वजनिक ही बनाया गया है। कोई भी किसी एड्रेस को खोजकर उसका बैलेंस, उसके भुगतान और वे सभी पक्ष देख सकता है जिनसे उसका लेन-देन हुआ है। एड्रेस कोई नाम नहीं है, लेकिन किसी असली व्यक्ति से जुड़ी एक कड़ी ही अक्सर बाकी सब जोड़ने के लिए काफ़ी होती है। प्राइवेट ट्रांज़ैक्शन इन कड़ियों को तोड़ने के तरीके हैं, और इनमें नेटवर्क फिर भी जाँच सकता है कि हर भुगतान वैध है।",
@@ -3593,13 +4301,13 @@
         {
           "name": "फ़्रेम ट्रांज़ैक्शन (EIP-8141)",
           "what": "प्राइवेसी ऐप को फ़ीस भरने देता है",
-          "status": "ड्राफ़्ट · Hegotá",
-          "text": "Hegotá अपग्रेड के लिए शेड्यूल में है, जिसकी अभी कोई तारीख नहीं है। यह एड्रेस ज़ाहिर किए बिना फ़ीस चुकाने में प्राइवेसी टूल की मदद कर सकता है, लेकिन अपने-आप में भेजने वाले या रकम को नहीं छिपाता।",
+          "status": "ड्राफ़्ट · Bogotá",
+          "text": "इसकी योजना Bogotá अपग्रेड के लिए है, जिसकी कोई तारीख पक्की नहीं हुई है। इससे प्राइवेसी टूल किसी एड्रेस को उजागर किए बिना फ़ीस चुका सकते हैं, लेकिन यह अपने-आप में न भेजने वाले को छिपाता है, न रकम को।",
           "link": "https://eips.ethereum.org/EIPS/eip-8141",
           "claims": [
             "pt.cur.05"
           ],
-          "status_en": "Draft · Hegotá"
+          "status_en": "Draft · Bogotá"
         }
       ],
       "sources": [
@@ -3831,17 +4539,17 @@
         },
         "pt.cur.05": {
           "type": "current",
-          "text": "As of 27 December 2026, EIP-8141 (frame transactions) is a Draft scheduled for inclusion in the Hegotá upgrade, whose mainnet activation date is blank. It could let privacy tools cover transaction costs without exposing user addresses onchain, but changing how a payment is authorized does not by itself hide the sender or the amount.",
+          "text": "As of 1 January 2027, frame transactions (EIP-8141, a Draft) are planned for the Bogotá upgrade, which has no confirmed mainnet date. They could let privacy tools cover transaction costs without exposing user addresses onchain, but changing how a payment is authorized does not by itself hide the sender or the amount.",
           "source": {
-            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md",
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md",
             "also": [
-              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8141.md",
-              "https://github.com/ethereum/ethereum-org-website/blob/26880cd95bd4/public/content/roadmap/privacy/index.md"
+              "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md",
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/privacy/index.md"
             ],
-            "passage": "\"### EIPs Scheduled for Inclusion\" / \"* [EIP-8141](./eip-8141.md): Frame Transaction\" / \"status: Draft\" / \"Frame transactions also allow gas fee abstraction, allowing privacy tools to cover transaction costs without exposing user addresses onchain.\" / \"Changing how a payment is authorized does not by itself hide the sender or the amount.\""
+            "passage": "\"**Bogotá**: brings [frame transactions](#frame-transactions) and related account changes to the execution layer.\" / \"That is not a confirmed date.\" / \"It now describes the original plan, not an upcoming network activation.\" / \"status: Draft\" / \"Frame transactions also allow gas fee abstraction, allowing privacy tools to cover transaction costs without exposing user addresses onchain.\" / \"Changing how a payment is authorized does not by itself hide the sender or the amount.\""
           },
-          "as_of": "2026-12-27",
-          "checked": "2026-12-27",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
           "next_review": "2027-01-26",
           "status": "verified"
         }
@@ -3864,7 +4572,7 @@
       "path": "/topics/protocol/staking",
       "name": "Staking और वैलिडेटर",
       "title": "Ethereum पर staking कैसे काम करती है",
-      "checked": "2026-12-27",
+      "checked": "2027-01-01",
       "intro": [
         {
           "text": "Ethereum की सुरक्षा वैलिडेटर करते हैं। हर वैलिडेटर के पीछे stake, यानी दाँव पर लगाया गया ETH, होता है, जिसे बेईमानी करने पर नष्ट किया जा सकता है। वैलिडेटर चलाने के लिए 32 ETH जमा करने होते हैं और तीन सॉफ़्टवेयर चलाने होते हैं: एक्ज़ीक्यूशन क्लाइंट, कंसेंसस क्लाइंट और वैलिडेटर क्लाइंट।",
@@ -3887,6 +4595,14 @@
             "st.def.06",
             "st.def.07",
             "st.def.08"
+          ]
+        },
+        {
+          "text": "एक नियम कुछ समय के लिए बदल रहा है। 7 जनवरी 2027 से परस्पर विरोधी वोट के लिए वैलिडेटर स्लैश नहीं होंगे, इसलिए फ़ाइनल ब्लॉक को पलटने में हमलावर को ऊपर बताए गए से कम खर्च आ सकता है। यह रोक जाली सिग्नेचर से बचने की सावधानी है और Izar नाम के एक बाद के अपग्रेड तक चलेगी। नोड या वैलिडेटर चलाने वाले हर व्यक्ति को इसके शुरू होने से पहले अपडेट करना होगा।",
+          "claims": [
+            "st.cur.01",
+            "st.cur.02",
+            "st.cur.08"
           ]
         },
         {
@@ -4143,24 +4859,24 @@
         {
           "name": "भुगतान की अपनी सीमा (EIP-8148)",
           "what": "कंपाउंडिंग वैलिडेटर कब भुगतान करे, यह चुनना",
-          "status": "ड्राफ़्ट",
-          "text": "लागू होने पर कंपाउंडिंग वैलिडेटर वह बैलेंस तय कर सकेगा जिससे ऊपर के रिवॉर्ड अपने-आप निकालकर दे दिए जाएँ। इस पर Hegotá अपग्रेड के लिए विचार हो रहा है, जिसकी अभी कोई तारीख नहीं है।",
+          "status": "अस्वीकृत",
+          "text": "लागू होने पर कंपाउंडिंग वैलिडेटर वह बैलेंस तय कर सकेगा जिससे ऊपर के रिवॉर्ड अपने-आप निकालकर दे दिए जाएँ। कोर डेवलपर ने 17 दिसंबर 2026 को इसे उस अपग्रेड के लिए अस्वीकार कर दिया जिसकी वे योजना बना रहे थे। यह अब भी ड्राफ़्ट है।",
           "link": "https://eips.ethereum.org/EIPS/eip-8148",
           "claims": [
             "st.cur.05"
           ],
-          "status_en": "Draft"
+          "status_en": "Declined"
         },
         {
           "name": "वैलिडेटर के लिए पोस्ट-क्वांटम-की (EIP-8483)",
           "what": "सिग्नेचर बदलने से पहले नई साइनिंग-की रजिस्टर करना",
-          "status": "ड्राफ़्ट · Hegotá",
-          "text": "Hegotá के लिए शेड्यूल में है। सिग्नेचर में आगे होने वाले बदलाव से पहले ही, इससे वैलिडेटर का विदड्रॉल एड्रेस क्वांटम-सुरक्षित-की का डेटा रजिस्टर कर सकता है।",
+          "status": "ड्राफ़्ट · Heze",
+          "text": "इसकी योजना Heze अपग्रेड के लिए है, जिसकी अभी कोई तारीख नहीं है। सिग्नेचर में आगे होने वाले बदलाव से पहले ही, इससे वैलिडेटर का विदड्रॉल एड्रेस क्वांटम-सुरक्षित-की का डेटा रजिस्टर कर सकता है।",
           "link": "https://eips.ethereum.org/EIPS/eip-8483",
           "claims": [
             "st.cur.07"
           ],
-          "status_en": "Draft · Hegotá"
+          "status_en": "Draft · Heze"
         }
       ],
       "sources": [
@@ -4474,16 +5190,16 @@
         },
         "st.cur.05": {
           "type": "current",
-          "text": "As of 27 December 2026, EIP-8148 is a Draft and is listed as considered for inclusion in the Hegotá upgrade, whose mainnet activation date is blank. It would let validators with compounding credentials set the balance above which rewards are swept to their withdrawal address. Dmitry Gusakov is one of its authors.",
+          "text": "As of 1 January 2027, EIP-8148 is a Draft. Core developers declined it on 17 December 2026 for the Hegotá upgrade. It would let validators with compounding credentials set the balance above which rewards are swept to their withdrawal address. Dmitry Gusakov is one of its authors.",
           "source": {
-            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8148.md",
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md",
             "also": [
-              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md"
+              "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8148.md"
             ],
-            "passage": "\"author: Dmitry Gusakov (@dgusakov)\" / \"status: Draft\" / \"This mechanism allows validators to specify above which balance they want their rewards to be swept to their withdrawal address\" / \"### Considered for Inclusion\" / \"* [EIP-8148](./eip-8148.md): Custom sweep threshold for validators.\""
+            "passage": "\"core developers scheduled EIP-7851, EIP-8151 and EIP-8163 and declined most other candidates, including the validator sweep-threshold proposal (EIP-8148)\" / \"author: Dmitry Gusakov (@dgusakov)\" / \"status: Draft\""
           },
-          "as_of": "2026-12-27",
-          "checked": "2026-12-27",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
           "next_review": "2027-01-26",
           "status": "verified"
         },
@@ -4501,16 +5217,28 @@
         },
         "st.cur.07": {
           "type": "current",
-          "text": "As of 27 December 2026, EIP-8483 is a Draft scheduled for inclusion in the Hegotá upgrade. It lets the execution address in a validator's withdrawal credentials commit post-quantum key material for that validator.",
+          "text": "As of 1 January 2027, EIP-8483 is a Draft planned for the Heze upgrade and its execution-layer companion, with no mainnet date set. It lets the execution address in a validator's withdrawal credentials commit post-quantum key material for that validator.",
           "source": {
-            "url": "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md",
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md",
             "also": [
-              "https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8483.md"
+              "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8483.md"
             ],
-            "passage": "\"### EIPs Scheduled for Inclusion\" / \"* [EIP-8483](./eip-8483.md): Post-Quantum Material Registration\" / \"status: Draft\" / \"with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator\""
+            "passage": "\"lets validators and block builders [register post-quantum keys](#heze).\" / \"No Mainnet date is set\" / \"status: Draft\" / \"with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator\""
           },
-          "as_of": "2026-12-27",
-          "checked": "2026-12-27",
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "st.cur.08": {
+          "type": "current",
+          "text": "Node operators and validators need to update their clients before 7 January 2027, when a temporary pause on attester slashings takes effect on mainnet.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md",
+            "passage": "\"A temporary pause on attester slashings ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)) takes effect on Mainnet at 06:27:35 UTC.\" / \"Node operators and validators need to [update their clients](/staking/#validator-notice) before then.\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
           "next_review": "2027-01-26",
           "status": "verified"
         }
