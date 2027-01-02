@@ -64,11 +64,16 @@ test('mistakes in a chapter are named', () => {
   assert.match(problems(two)[0], /3 parts/)
 })
 
-test('a translated page has its boxes once every one of them is translated', () => {
+test('a translated page has its boxes, in English where one waits', () => {
   const short = shortGuide(guide())
   const strings = requiredStrings(guide()).map(en => ({ en, fr: `fr ${en}` }))
   const fr = localizeGuide(short, tableOf({ language: 'fr', strings }))
   assert.deepEqual(fr.levels.map(l => [l.id, l.name, l.chapters]), [['basics', 'fr basics', 1], ['deeper', 'fr deeper', 1], ['hood', 'fr hood', 2]])
   const less = strings.filter(s => s.en !== 'deeper')
-  assert.equal(localizeGuide(short, tableOf({ language: 'fr', strings: less })).levels, undefined)
+  const partly = localizeGuide(short, tableOf({ language: 'fr', strings: less }))
+  assert.deepEqual(partly.levels.map(l => l.name), ['fr basics', 'deeper', 'fr hood'])
+  assert.deepEqual(partly.untranslated, ['deeper'])
+  const names = new Set(short.levels.flatMap(l => [l.name, l.for, l.action]))
+  const none = strings.filter(s => !names.has(s.en))
+  assert.equal(localizeGuide(short, tableOf({ language: 'fr', strings: none })).levels, undefined)
 })

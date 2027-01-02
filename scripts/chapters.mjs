@@ -86,28 +86,33 @@ export function localizeChapter(chapter, entry, language) {
 }
 
 /**
- * The whole text in another language, or null when the guide's overview was never translated.
- * `previous` is that file as published now; it stands in for an overview string that waits.
+ * The whole text in another language, or null when the guide's overview, or the words around its
+ * chapters, were never translated. A sentence that waits is the English one, as in the overview.
  */
-export function localizeFull(g, overview, doc, language, previous = null) {
-  const guide = localizeGuide(g, overview, previous)
-  if (!guide) return null
-  const tr = s => overview.get(norm(s))
-  const parts = g.parts.map(p => {
-    const old = previous?.parts?.find(x => x.id === p.id)
-    return {
-      ...p,
-      name: tr(p.name) ?? old?.name,
-      line: tr(p.line) ?? old?.line,
-      for: tr(p.for) ?? old?.for,
-      action: tr(p.action) ?? old?.action,
-      chapters: p.chapters.map(c => localizeChapter(c, doc?.chapters?.find(x => x?.id === c.id), language)),
-    }
-  })
-  if (parts.some(p => !p.name || !p.line || !p.for || !p.action)) return null
-  const { limits, levels, ...rest } = guide
-  const left = g.limits && (tr(g.limits) ?? previous?.limits)
-  return { ...rest, parts, ...(left ? { limits: left } : {}) }
+export function localizeFull(g, overview, doc, language) {
+  const guide = localizeGuide(g, overview)
+  const has = s => overview.has(norm(s))
+  if (!guide || !g.parts.some(p => has(p.name))) return null
+  const english = new Set(guide.untranslated ?? [])
+  const tr = s => {
+    if (s && !has(s)) english.add(s)
+    return overview.get(norm(s ?? '')) ?? s
+  }
+  const parts = g.parts.map(p => ({
+    ...p,
+    name: tr(p.name),
+    line: tr(p.line),
+    for: tr(p.for),
+    action: tr(p.action),
+    chapters: p.chapters.map(c => localizeChapter(c, doc?.chapters?.find(x => x?.id === c.id), language)),
+  }))
+  const { limits, levels, untranslated, ...rest } = guide
+  return {
+    ...rest,
+    parts,
+    ...(g.limits ? { limits: tr(g.limits) } : {}),
+    ...(english.size ? { untranslated: [...english] } : {}),
+  }
 }
 
 /** Each box of a localized overview says how many of its chapters are wholly translated. */

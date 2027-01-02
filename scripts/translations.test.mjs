@@ -28,51 +28,39 @@ test('a full translation gives the same guide in the other language', () => {
   assert.deepEqual(fr.claims, guide().claims)
 })
 
-test('when the English changes, the published translation stays until a new one is merged', () => {
+test('when the English changes, the old translation goes and the new English shows until it is translated', () => {
   const doc = translate(guide())
-  const published = localizeGuide(guide(), tableOf(doc))
   const edited = guide()
-  edited.name = 'Gas fees'
   edited.seo.title = 'New search title'
   edited.intro[1].text = 'The limit is 100M.'
   edited.timeline[0].text = 'Pectra went live.'
   edited.status[0].status = 'Final'
   edited.start_here[0].note = 'New note.'
   edited.start_here[0].moments.push({ at: 9, label: 'New moment' })
-  // npm run translations drops the old English, so only the published file still has the old text.
-  const table = tableOf(translate(guide()))
-  const fr = localizeGuide(edited, table, published)
+  const fr = localizeGuide(edited, tableOf(doc))
   assert.equal(fr.name, 'fr Gas')
-  assert.equal(fr.seo.title, 'fr Search title')
-  assert.deepEqual(fr.intro.map(p => p.text), ['fr First.', 'fr The limit is 60M.'])
-  assert.equal(fr.timeline[0].text, 'fr Pectra.')
-  assert.equal(fr.status[0].status, 'fr Draft')
-  assert.equal(fr.status[0].status_en, 'Draft')
-  assert.equal(fr.start_here[0].note, 'fr Note.')
-  assert.deepEqual(fr.start_here[0].moments.map(m => m.label), ['fr Start'])
+  assert.equal(fr.seo, undefined)
+  assert.deepEqual(fr.intro.map(p => p.text), ['fr First.', 'The limit is 100M.'])
+  assert.equal(fr.timeline[0].text, 'Pectra went live.')
+  assert.equal(fr.status[0].status, 'Final')
+  assert.equal(fr.status[0].status_en, 'Final')
+  assert.equal(fr.start_here[0].note, 'New note.')
+  assert.deepEqual(fr.start_here[0].moments.map(m => m.label), ['fr Start', 'New moment'])
+  assert.deepEqual(new Set(fr.untranslated), new Set(['The limit is 100M.', 'New note.', 'New moment', 'Pectra went live.', 'Final']))
+  assert.doesNotMatch(JSON.stringify(fr), /60M/)
   const { errors, notes } = checkTranslations([file(doc)], [{ doc: edited }])
   assert.deepEqual(errors, [])
-  assert.match(notes[0], /7 string/)
-  // It also survives the next publish, and gives way once the new translation is merged.
-  assert.deepEqual(localizeGuide(edited, table, fr), fr)
-  assert.equal(localizeGuide(edited, tableOf(translate(edited)), fr).intro[1].text, 'fr The limit is 100M.')
+  assert.match(notes[0], /6 string/)
+  const done = localizeGuide(edited, tableOf(translate(edited)))
+  assert.equal(done.intro[1].text, 'fr The limit is 100M.')
+  assert.equal(done.untranslated, undefined)
 })
 
-test('a new paragraph waits for its translation and never repeats another one', () => {
-  const doc = translate(guide())
-  const published = localizeGuide(guide(), tableOf(doc))
-  const edited = guide()
-  edited.intro.splice(1, 0, { text: 'Brand new.', claims: ['x.cur.01'] })
-  assert.deepEqual(localizeGuide(edited, tableOf(doc), published).intro.map(p => p.text), ['fr First.', 'fr The limit is 60M.'])
-})
-
-test('a review date or a held claim still applies to a translation that is waiting', () => {
-  const doc = translate(guide())
-  const published = localizeGuide(guide(), tableOf(doc))
+test('a held claim still applies to a sentence that waits', () => {
   const edited = guide()
   edited.intro[1].text = 'The limit is 100M.'
   edited.claims['x.cur.01'].status = 'held'
-  assert.equal(localizeGuide(edited, tableOf(doc), published).claims['x.cur.01'].status, 'held')
+  assert.equal(localizeGuide(edited, tableOf(translate(guide()))).claims['x.cur.01'].status, 'held')
 })
 
 test('the alert lists what waits, by guide, and is empty when nothing does', () => {
@@ -86,9 +74,9 @@ test('the alert lists what waits, by guide, and is empty when nothing does', () 
   assert.equal(waitingReport(waiting([{ doc: edited }], all)), '### x\n\n- Changed. (fr, es, pt-BR, hi, ar)')
 })
 
-test('a guide whose title was never translated is not published in that language', () => {
-  const edited = { ...guide(), title: 'New title' }
-  assert.equal(localizeGuide(edited, tableOf(translate(guide()))), null)
+test('a guide that was never translated is not published in that language', () => {
+  assert.equal(localizeGuide(guide(), new Map()), null)
+  assert.equal(localizeGuide({ ...guide(), title: 'New title' }, tableOf(translate(guide()))).title, 'New title')
   assert.deepEqual(localizeData({ source: {}, guides: [guide()] }, 'es', [file(translate(guide()))]).guides, [])
 })
 

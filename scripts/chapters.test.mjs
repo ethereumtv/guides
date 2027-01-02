@@ -79,10 +79,11 @@ test('a guide says which of its chapters are still in English', () => {
   assert.equal(fr.limits, 'fr Prices today.')
   assert.deepEqual(fr.parts[0].chapters.map(c => c.language), ['fr', 'en'])
   assert.equal(localizeFull(g, new Map(), null, 'fr'), null)
-  // An edited line keeps its published translation, as the overview does.
+  // An edited line shows the new English, as the overview does.
   const edited = guide(); edited.parts[0].line = 'Another line.'
-  assert.equal(localizeFull(edited, overview(g), null, 'fr', fr).parts[0].line, 'fr A line.')
-  assert.equal(localizeFull(edited, overview(g), null, 'fr'), null)
+  const waiting = localizeFull(edited, overview(g), null, 'fr')
+  assert.equal(waiting.parts[0].line, 'Another line.')
+  assert.deepEqual(waiting.untranslated, ['Another line.'])
 })
 
 test('coverage counts a chapter only when every passage is translated', () => {

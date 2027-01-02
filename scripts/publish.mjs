@@ -3,7 +3,7 @@
 // "success", and judges every review date itself, so this file never makes a stale fact visible.
 //
 // Beside it goes one file per language (guides.fr.json for guides.json) with the translated guides.
-// Where a translation is behind the English, the text published before stays (translations.mjs).
+// Where a translation is behind the English, the new English shows (translations.mjs).
 //
 // A guide with parts (full.mjs) is in guides.json in its short form. Its
 // whole text is in guides.full.<topic>.json. guides.full.json holds every guide in full: it is what
@@ -90,22 +90,18 @@ const short = writeEnglish(out, data)
 const translations = loadTranslations()
 const chapters = loadChapters()
 for (const language of LANGUAGES) {
-  const published = previous && read(inLanguage(previous, language))
   const of = (list, topic) => list.find(x => x.language === language && x.topic === topic)?.doc
-  const before = readFullIn(previous, language)
   const full = {
     language,
     source: data.source,
     guides: data.guides.filter(isFull).flatMap(g => {
       const overview = of(translations, g.topic)
-      const guide = overview && localizeFull(
-        g, tableOf(overview), of(chapters, g.topic), language, before?.guides.find(x => x.topic === g.topic),
-      )
+      const guide = overview && localizeFull(g, tableOf(overview), of(chapters, g.topic), language)
       return guide ? [guide] : []
     }),
   }
   writeFullIn(out, language, full)
-  const overviews = localizeData(short, language, translations, published)
+  const overviews = localizeData(short, language, translations)
   write(inLanguage(out, language), {
     ...overviews,
     guides: overviews.guides.map(o => {

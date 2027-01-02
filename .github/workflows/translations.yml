@@ -1,8 +1,8 @@
 name: translations
 
 # Alerts when a guide has changed in English and its translations have not. It keeps one open issue
-# with the list, and closes it once everything is translated. The site shows the previous
-# translation meanwhile. It never blocks a change to the English.
+# with the list, and closes it once everything is translated. The site shows the new English for
+# those sentences meanwhile. It never blocks a change to the English.
 on:
   push:
     branches: [main]
@@ -41,7 +41,7 @@ jobs:
             exit 0
           fi
           {
-            echo "These English sentences changed or are new. Until they are translated, the site keeps showing the previous translation, and leaves out text that never had one."
+            echo "These English sentences changed or are new. Until they are translated, the site shows them in English."
             echo
             head -c 60000 "$RUNNER_TEMP/list.md"
           } > "$RUNNER_TEMP/body.md"
