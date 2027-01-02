@@ -1,7 +1,7 @@
 # Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: clients
 language: hi
-reviewed: '2027-01-01'
+reviewed: '2027-01-02'
 strings:
   - en: Clients & Nodes
     hi: क्लाइंट और नोड
@@ -128,8 +128,10 @@ strings:
     hi: >-
       अटेस्टर स्लैशिंग वाले ब्लॉक कुछ समय के लिए अमान्य हो जाएँगे। हर नोड को अपडेट किया हुआ कंसेंसस
       क्लाइंट चाहिए।
-  - en: Glamsterdam is due. Both clients need an update.
-    hi: Glamsterdam आने वाला है। दोनों क्लाइंट को अपडेट चाहिए।
+  - en: Glamsterdam is due. Both clients need to be ready for it.
+    hi: Glamsterdam आने वाला है। दोनों क्लाइंट इसके लिए तैयार होने चाहिए।
+  - en: Pause in attester slashings
+    hi: अटेस्टर स्लैशिंग में विराम
   - en: Attester slashings are paused
     hi: अटेस्टर स्लैशिंग पर रोक
   - en: Scheduled · 7 January 2027

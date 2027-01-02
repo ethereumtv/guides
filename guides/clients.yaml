@@ -1728,13 +1728,13 @@ timeline:
   - cl.cur.69
   upcoming: true
 - date: '2027-01-26'
-  text: Glamsterdam is due. Both clients need an update.
+  text: Glamsterdam is due. Both clients need to be ready for it.
   claims:
   - cl.cur.22
   - cl.cur.71
   upcoming: true
 status:
-- name: No punishment for contradictory votes
+- name: Pause in attester slashings
   what: Attester slashings are paused
   status: Scheduled · 7 January 2027
   text: >-
@@ -1816,8 +1816,9 @@ claims:
   cl.cur.02:
     type: current
     text: >-
-      Full node sizes were measured in September 2026; dropping old history takes them to 1.2-1.4 TB,
-      or 400-650 GB with rolling expiry, which Geth does not support yet.
+      Full node sizes were measured in September 2026. Clients that support history expiry need
+      less: about 1.2-1.4 TB with post-merge history only, or about 400-650 GB with rolling expiry,
+      which Geth does not support yet.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -1830,7 +1831,9 @@ claims:
     status: verified
   cl.cur.03:
     type: current
-    text: "A consensus client adds 15 to 90 GB of beacon data, plus about 500 GB of blob data when running a supernode."
+    text: >-
+      A consensus client generally needs another 15 to 90 GB for beacon data, depending on the
+      client and its enabled features, plus around 500 GB of blob data when running a supernode.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -1936,7 +1939,10 @@ claims:
     status: verified
   cl.cur.17:
     type: current
-    text: "In the Gloas specification, the minimum number of epochs for block requests is computed from the exit and consolidation churn limits."
+    text: >-
+      In the Gloas specification, the minimum number of epochs for block requests is computed from
+      the minimum validator withdrawability delay and two churn limit quotients, one of them for
+      consolidations.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/p2p-interface.md
       passage: |-
@@ -1949,7 +1955,9 @@ claims:
     status: verified
   cl.cur.18:
     type: current
-    text: "The abstract of EIP-4444, a draft, says that clients must stop serving historical headers, bodies and receipts older than 14,299 epochs on the p2p layer."
+    text: >-
+      The specification section of EIP-4444, a draft, says that clients should not serve headers,
+      block bodies and receipts older than 14,299 epochs on the p2p network.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4444.md
       passage: >-
@@ -2053,7 +2061,10 @@ claims:
     status: verified
   cl.cur.31:
     type: current
-    text: "EIP-8070 specifies that a node fetches full blob payloads only with a probability of 0.15, and otherwise samples the blobs."
+    text: >-
+      EIP-8070 specifies that for every new blob transaction, a node fetches the full blob payloads
+      only with a probability of 0.15, and otherwise samples the blobs. By default, block builders
+      should always fetch the full payloads of the transactions they intend to include.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8070.md
       passage: >-
@@ -2119,7 +2130,9 @@ claims:
     status: verified
   cl.cur.37:
     type: current
-    text: "EIP-7928 gives an average block access list size of about 92.1 KiB, compressed."
+    text: >-
+      EIP-7928 gives an average block access list size of about 92.1 KiB, compressed, at a 60
+      million block gas limit.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7928.md
       passage: '**Average BAL size**: ~92.1 KiB (compressed)'
@@ -2310,7 +2323,9 @@ claims:
     status: verified
   cl.cur.54:
     type: current
-    text: "EIP-8189 says that if the required orphaned block access lists are unavailable, the node must discard its state and restart the sync."
+    text: >-
+      EIP-8189 says that if the chain reorgs past the pivot block and the required orphaned block
+      access lists are unavailable, the syncing node must discard its state and restart the sync.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8189.md
       passage: >-
@@ -2343,7 +2358,10 @@ claims:
     status: verified
   cl.cur.57:
     type: current
-    text: "The snap specification says that serving peers must retain block access lists for non-canonical blocks in its data retention section, and that they should in its notes on GetBlockAccessLists."
+    text: >-
+      On keeping block access lists of non-canonical blocks within the EIP-7928 retention window,
+      the snap specification says serving peers must in its data retention section, and should in
+      its notes on GetBlockAccessLists.
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: must retain BALs for both canonical and non-canonical blocks
@@ -2353,7 +2371,10 @@ claims:
     status: verified
   cl.cur.58:
     type: current
-    text: "According to the snap specification, with the conventional pivot at HEAD-64, this scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet."
+    text: >-
+      The snap specification says a syncing node must restart if the chain reorgs past its pivot and
+      no peer kept the orphaned block access lists. With the pivot at HEAD-64, that takes a reorg
+      deeper than 64 blocks, which has not occurred on mainnet.
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: scenario requires a reorg deeper than 64 blocks, which has not occurred on mainnet
@@ -2395,7 +2416,9 @@ claims:
     status: verified
   cl.cur.62:
     type: current
-    text: "EIP-8081 lists EIP-8025, Optional Execution Proofs, among the EIPs declined for inclusion."
+    text: >-
+      EIP-8081 lists EIP-8025, Optional Execution Proofs, among the EIPs declined for inclusion in
+      the Hegotá upgrade.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8081.md
       passage: '* [EIP-8025](./eip-8025.md): Optional Execution Proofs'
@@ -2524,7 +2547,9 @@ claims:
     status: verified
   cl.def.01:
     type: definition
-    text: A node is a computer running Ethereum client software, connected to other such computers.
+    text: >-
+      A node is any instance of Ethereum client software that is connected to other computers also
+      running Ethereum software.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -2546,7 +2571,9 @@ claims:
     status: verified
   cl.def.03:
     type: definition
-    text: ethereum.org's minimum is 2 cores, 16 GB of memory, a 4 TB NVMe drive and 25 Mbit/s.
+    text: >-
+      ethereum.org's minimum is a CPU with 2 or more cores, 16 GB of memory, with 32 GB recommended
+      for stability, a 4 TB NVMe SSD and 25 or more Mbit/s of bandwidth.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2559,7 +2586,9 @@ claims:
     status: verified
   cl.def.04:
     type: definition
-    text: A bug in one client is a smaller risk when few nodes run it.
+    text: >-
+      A bug in one client is less of a risk to the network when that client runs on a minority of
+      nodes.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/client-diversity/index.md
@@ -2684,7 +2713,9 @@ claims:
     status: verified
   cl.def.15:
     type: definition
-    text: With your own node, a wallet doesn't leak your addresses and balances to intermediaries.
+    text: >-
+      With your own node, you can use dapps without having to leak your addresses and balances to
+      intermediaries.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/index.md
@@ -2885,7 +2916,9 @@ claims:
     status: verified
   cl.def.33:
     type: definition
-    text: "By default, Ethereum clients use a listener (TCP) port and a discovery (UDP) port, both on 30303."
+    text: >-
+      In its section on starting the execution client, ethereum.org says that clients by default use
+      a listener (TCP) port and a discovery (UDP) port, both on 30303.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -2909,7 +2942,8 @@ claims:
     status: verified
   cl.def.35:
     type: definition
-    text: The normal RPC port is 8545.
+    text: >-
+      The default port for the execution client's JSON-RPC is 8545.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
@@ -3034,7 +3068,9 @@ claims:
     status: verified
   cl.def.47:
     type: definition
-    text: Running every block since the start takes several weeks on ordinary hardware.
+    text: >-
+      On Ethereum Mainnet, executing every block from genesis takes several weeks on commodity
+      hardware.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/optimistic-sync.md
@@ -3289,7 +3325,10 @@ claims:
     status: verified
   cl.def.71:
     type: definition
-    text: "According to EIP-8560, slashed validators lose 1/4096 of their effective balance immediately. A later penalty reaches their entire effective balance when the total slashed is one third of all stake."
+    text: >-
+      According to EIP-8560, slashed validators lose 1/4096 of their effective balance immediately.
+      A later penalty grows with the total stake slashed in the 8,192 epochs before it, and reaches
+      their entire effective balance when that total is one third of all stake.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: reaches their entire effective balance when that total is one third of all stake
@@ -3320,7 +3359,8 @@ claims:
     status: verified
   cl.def.74:
     type: definition
-    text: The immediate loss is 1/4096 of the effective balance.
+    text: >-
+      A slashed validator immediately loses 1/4096 of its effective balance.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md
       passage: >-
@@ -3340,7 +3380,9 @@ claims:
     status: verified
   cl.def.76:
     type: definition
-    text: "The payload status that newPayload returns has a status field."
+    text: >-
+      The payload status that newPayload returns has a status field, which is VALID, INVALID,
+      SYNCING, ACCEPTED or INVALID_BLOCK_HASH.
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: '- `status`: `enum` - `"VALID" | "INVALID" | "SYNCING" | "ACCEPTED" | "INVALID_BLOCK_HASH"`'
@@ -3380,7 +3422,9 @@ claims:
     status: verified
   cl.def.80:
     type: definition
-    text: With payload attributes it also starts building a block, identified by a payloadId.
+    text: >-
+      forkchoiceUpdated can also start building a payload, identified by a payloadId, if the head
+      payload is valid and the payload attributes it carries pass validation.
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: >-
@@ -3422,7 +3466,9 @@ claims:
     status: verified
   cl.def.84:
     type: definition
-    text: "The consensus client must wait for the timeout before it aborts the call, and should retry when that is needed to keep progressing."
+    text: >-
+      When an Engine API method specifies a timeout, the consensus client must wait that long before
+      it aborts the call, and should retry when that is needed to keep progressing.
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/common.md
       passage: >-
@@ -3523,7 +3569,10 @@ claims:
     status: verified
   cl.def.94:
     type: definition
-    text: "ACCEPTED means that the payload doesn't extend the canonical chain and hasn't been fully validated, while its ancestors are known and comprise a well-formed chain."
+    text: >-
+      newPayload answers ACCEPTED when the payload's transactions all have non-zero length, its
+      block hash is valid, it doesn't extend the canonical chain, it hasn't been fully validated,
+      and its ancestors are known and comprise a well-formed chain.
     source:
       url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/engine/paris.md
       passage: |-
@@ -3594,7 +3643,8 @@ claims:
   cl.hist.01:
     type: history
     text: >-
-      Since the Merge, on 15 September 2022, a node needs both an execution and a consensus client.
+      Since the Merge, on 15 September 2022, a full node needs both an execution and a consensus
+      client.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/merge/index.md
@@ -3674,7 +3724,9 @@ claims:
     status: verified
   cl.hist.08:
     type: history
-    text: Accounts that have not moved since the start are not affected, because the state is kept.
+    text: >-
+      Removing the block data from before the Merge doesn't affect accounts dormant since genesis,
+      because the state of every account is still kept.
     source:
       url: https://blog.ethereum.org/en/2025/07/08/partial-history-exp
       passage: >-
@@ -3759,7 +3811,9 @@ claims:
     status: verified
   cl.hist.16:
     type: history
-    text: A version with the fix was announced the same day.
+    text: >-
+      OpenEthereum v3.2.3, which contains the fix for the consensus issue of 15 April 2021, was
+      announced the same day.
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Berlin/berlin-retro.md
@@ -3839,7 +3893,9 @@ claims:
     status: verified
   cl.hist.23:
     type: history
-    text: Participation fell to 75%, and validators missed about 382 ETH in rewards.
+    text: >-
+      During the Prysm incident of 4 December 2025, network participation was as low as 75%, and
+      validators missed about 382 ETH of attestation rewards.
     source:
       url: https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/
       passage: >-
@@ -3850,7 +3906,9 @@ claims:
     status: verified
   cl.hist.24:
     type: history
-    text: "A client with more than 1/3 of the network would have caused a temporary loss in finality and more missed blocks."
+    text: >-
+      In the Prysm incident of 4 December 2025, a client with more than 1/3 of the network would
+      have caused a temporary loss in finality and more missed blocks.
     source:
       url: https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/
       passage: >-
@@ -3861,7 +3919,9 @@ claims:
     status: verified
   cl.hist.25:
     type: history
-    text: The cause was a wrong address for the deposit contract in the settings.
+    text: >-
+      The root cause of the Holesky incident was that Geth, Nethermind and Besu had wrong deposit
+      contract addresses configured for that testnet.
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md
@@ -3885,7 +3945,9 @@ claims:
     status: verified
   cl.hist.27:
     type: history
-    text: "The threat in the blog post would have forced the majority of nodes, running Geth, to reject blocks that a minority would accept."
+    text: >-
+      The threat that the Ethereum Foundation's blog post discloses could have forced the majority
+      of nodes, running Geth, to reject blocks that a minority would accept.
     source:
       url: https://blog.ethereum.org/en/2024/03/21/sepolia-incident
       passage: >-
@@ -3895,7 +3957,9 @@ claims:
     status: verified
   cl.hist.28:
     type: history
-    text: The blog post describes it as a threat that existed until the Dencun upgrade.
+    text: >-
+      The Ethereum Foundation's blog post discloses a threat against the Ethereum network that was
+      present from the Merge until the Dencun hard fork.
     source:
       url: https://blog.ethereum.org/en/2024/03/21/sepolia-incident
       passage: >-
@@ -3906,7 +3970,9 @@ claims:
     status: verified
   cl.hist.29:
     type: history
-    text: Clients follow the chain with the most votes, which was the invalid one.
+    text: >-
+      Consensus clients are designed to follow the chain with the most attestation weight. In the
+      Holesky incident, that was the invalid chain.
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md
@@ -3918,7 +3984,9 @@ claims:
     status: verified
   cl.hist.30:
     type: history
-    text: Validators that had voted for the invalid chain risked a surround vote on the correct one.
+    text: >-
+      Validators that had attested to the justified checkpoint on the invalid chain risked a
+      surround vote if they attested to the correct chain.
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md
@@ -3940,7 +4008,9 @@ claims:
     status: verified
   cl.hist.32:
     type: history
-    text: That plan aimed at slot 3737760, on 28 February.
+    text: >-
+      Client teams planned to coordinate mass slashings on Holesky around slot 3737760, on 28
+      February 2025.
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md
@@ -3953,7 +4023,8 @@ claims:
   cl.hist.33:
     type: history
     text: >-
-      Clients added ways to start from a checkpoint that is not final, or to refuse a given block.
+      Some consensus clients added recovery features: Prysm can sync from a checkpoint that is not
+      final, and Lighthouse can mark given blocks as invalid.
     source:
       url: >-
         https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md
@@ -4025,7 +4096,8 @@ claims:
     status: verified
   cl.hist.40:
     type: history
-    text: The report came from OSS-Fuzz on 24 October 2020.
+    text: >-
+      On 24 October 2020 the Geth team was notified that one of its fuzzers had found a crash.
     source:
       url: https://blog.ethereum.org/en/2020/11/12/geth-security-release
       passage: On 2020-10-24, we were notified that one of our fuzzers had found a crash.
@@ -4135,7 +4207,9 @@ claims:
   cn.def.04:
     type: definition
     text: >-
-      All zeroes point to the first block with an execution payload; null points to the block itself.
+      When a payload is invalid, a latestValidHash of all zeroes means that the invalid block is the
+      first block with an execution payload in that chain; null means that it is the block in
+      question itself.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/optimistic-sync.md
@@ -4204,7 +4278,9 @@ claims:
     status: verified
   cn.def.10:
     type: definition
-    text: The Beacon API marks such answers with execution_optimistic.
+    text: >-
+      Consensus clients that provide the Beacon API must set execution_optimistic to true whenever a
+      request references optimistic blocks.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/optimistic-sync.md
@@ -4371,7 +4447,9 @@ claims:
     status: verified
   cn.def.25:
     type: definition
-    text: Blob transactions must not be broadcast, only announced.
+    text: >-
+      Nodes must not automatically broadcast blob transactions to their peers. The transactions are
+      only announced, and can then be requested.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4844.md
       passage: Nodes MUST NOT automatically broadcast blob transactions to their peers.
@@ -4399,7 +4477,8 @@ claims:
     status: verified
   cn.def.28:
     type: definition
-    text: The heartbeat is 0.7 seconds.
+    text: >-
+      On the consensus layer, the gossipsub heartbeat interval is 0.7 seconds.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/p2p-interface.md
@@ -4471,7 +4550,8 @@ claims:
     status: verified
   cn.def.35:
     type: definition
-    text: Each slot it downloads at least 8 groups to check that the data is there.
+    text: >-
+      At each slot, a node samples by downloading at least 8 custody groups.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/das-core.md
       passage: '`sampling_size = max(SAMPLES_PER_SLOT, custody_group_count)` custody groups'
@@ -4520,7 +4600,9 @@ claims:
     status: verified
   cn.def.40:
     type: definition
-    text: Asking for more groups adds to the list and doesn't reshuffle it.
+    text: >-
+      When a node raises its custody group count, its list of custody groups is extended rather than
+      reshuffled.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/das-core.md
       passage: extends the returned list (rather than being an entirely new shuffle)
@@ -4551,7 +4633,9 @@ claims:
     status: verified
   cn.def.43:
     type: definition
-    text: Geth's older archive, stored by hash, can exceed 20 TB and may take months to build.
+    text: >-
+      For Ethereum mainnet, the database of a hash-based Geth archive node can exceed 20 TB, and
+      syncing it from genesis may take months.
     source:
       url: https://geth.ethereum.org/docs/fundamentals/archive
       passage: >-
@@ -4572,7 +4656,9 @@ claims:
     status: verified
   cn.def.45:
     type: definition
-    text: Geth keeps one full state on disk and the newer changes as layers in memory.
+    text: >-
+      Geth's pathdb database has one persistent base layer, with newer changes stacked on top as
+      layers in memory.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/triedb/pathdb/database.go
       passage: |-
@@ -4584,7 +4670,8 @@ claims:
     status: verified
   cn.def.46:
     type: definition
-    text: "Geth allows at most 128 diff layers in its layer tree."
+    text: >-
+      Geth's pathdb package allows at most 128 diff layers in its layer tree.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/triedb/pathdb/config.go
       passage: "maxDiffLayers is the maximum diff layers allowed in the layer tree.\n\tmaxDiffLayers =\
@@ -4606,7 +4693,9 @@ claims:
     status: verified
   cn.def.48:
     type: definition
-    text: By default Geth keeps this history for 90,000 blocks.
+    text: >-
+      With the path-based state scheme, Geth by default keeps state history for the most recent
+      90,000 blocks.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/cmd/utils/flags.go
       passage: >-
@@ -4617,7 +4706,8 @@ claims:
     status: verified
   cn.def.49:
     type: definition
-    text: The disk layer has a write buffer in memory.
+    text: >-
+      In Geth's pathdb database, the disk layer has a buffer that aggregates writes.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/triedb/pathdb/disklayer.go
       passage: buffer *buffer // Live buffer to aggregate writes
@@ -4682,7 +4772,8 @@ claims:
   cn.def.55:
     type: definition
     text: >-
-      The --history.chain flag takes all, postmerge, postprague, postosaka, or a block number and hash.
+      Geth's --history.chain flag takes all, postmerge, postprague, postosaka, or a block number and
+      hash.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/core/history/historymode.go
       passage: want "all", "postmerge", "postprague", "postosaka", or "custom"
@@ -4691,7 +4782,9 @@ claims:
     status: verified
   cn.def.56:
     type: definition
-    text: A custom cutoff is a block number and a hash.
+    text: >-
+      Geth's history.chain option accepts a block number and block hash, to keep blockchain history
+      from that block.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/cmd/utils/flags.go
       passage: to keep from that block
@@ -4700,7 +4793,9 @@ claims:
     status: verified
   cn.def.57:
     type: definition
-    text: A peer returns a run of accounts with Merkle proofs for both ends.
+    text: >-
+      Unless its reply covers the entire state, a peer that returns a range of accounts must send
+      Merkle proofs for the requested starting hash and the last returned account.
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: |-
@@ -4720,7 +4815,9 @@ claims:
     status: verified
   cn.def.59:
     type: definition
-    text: "When accounts are requested from a starting hash, malicious nodes may skip ahead and return a gapped reply."
+    text: >-
+      When accounts are requested from a starting hash, a malicious node could skip ahead and return
+      a gapped reply, but a proof of non-existence for the starting hash prevents this.
     source:
       url: https://github.com/ethereum/devp2p/blob/42ceb27d730e/execution/snap.md
       passage: |-
@@ -4766,7 +4863,11 @@ claims:
     status: verified
   cn.def.63:
     type: definition
-    text: "EIP-3076 says to refuse to sign an attestation whose source epoch is less than the minimum source epoch in the signer's recorded attestations. The same holds if its target epoch is less than or equal to the minimum target epoch, except for a repeat signing."
+    text: >-
+      Under EIP-3076, after importing an interchange file, a signer must refuse to sign an
+      attestation whose source epoch is less than the minimum source epoch in its attestations in
+      that file. The same holds if the target epoch is less than or equal to the minimum target
+      epoch there, except for a repeat signing.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-3076.md
       passage: >-
@@ -4777,7 +4878,9 @@ claims:
     status: verified
   cn.def.64:
     type: definition
-    text: The importing client must also refuse votes that conflict with the record.
+    text: >-
+      Under EIP-3076, after importing an interchange file, a signer must refuse to sign any
+      attestation that is slashable with respect to the attestations in that file.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-3076.md
       passage: >-

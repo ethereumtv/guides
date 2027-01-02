@@ -1,7 +1,7 @@
 # Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: clients
 language: ar
-reviewed: '2027-01-01'
+reviewed: '2027-01-02'
 strings:
   - en: Clients & Nodes
     ar: برامج العميل والعُقد
@@ -125,8 +125,10 @@ strings:
     ar: >-
       تصبح الكتل التي تتضمن اقتطاعًا بسبب تصويت متناقض غير صالحة لفترة. وتحتاج كل عقدة إلى برنامج
       عميل إجماع محدّث.
-  - en: Glamsterdam is due. Both clients need an update.
-    ar: موعد Glamsterdam المقرر. ويحتاج برنامجا العميل كلاهما إلى تحديث.
+  - en: Glamsterdam is due. Both clients need to be ready for it.
+    ar: موعد Glamsterdam المقرر. ويجب أن يكون برنامجا العميل كلاهما جاهزين له.
+  - en: Pause in attester slashings
+    ar: إيقاف مؤقت للاقتطاع بسبب التصويت المتناقض
   - en: Attester slashings are paused
     ar: تعليق الاقتطاع بسبب التصويت المتناقض
   - en: Scheduled · 7 January 2027

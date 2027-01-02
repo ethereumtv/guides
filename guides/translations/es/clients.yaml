@@ -1,7 +1,7 @@
 # Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: clients
 language: es
-reviewed: '2027-01-01'
+reviewed: '2027-01-02'
 strings:
   - en: Clients & Nodes
     es: Clientes y nodos
@@ -134,8 +134,10 @@ strings:
     es: >-
       Los bloques con slashing de atestadores pasan a ser inválidos durante un tiempo. Cada nodo
       necesita un cliente de consenso actualizado.
-  - en: Glamsterdam is due. Both clients need an update.
-    es: Está prevista Glamsterdam. Ambos clientes necesitan una actualización.
+  - en: Glamsterdam is due. Both clients need to be ready for it.
+    es: Está prevista Glamsterdam. Ambos clientes deben estar listos.
+  - en: Pause in attester slashings
+    es: Pausa del slashing de atestadores
   - en: Attester slashings are paused
     es: El slashing de atestadores queda en pausa
   - en: Scheduled · 7 January 2027

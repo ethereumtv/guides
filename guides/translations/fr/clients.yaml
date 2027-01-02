@@ -1,7 +1,7 @@
 # Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: clients
 language: fr
-reviewed: '2027-01-01'
+reviewed: '2027-01-02'
 strings:
   - en: Clients & Nodes
     fr: Clients et nœuds
@@ -131,8 +131,10 @@ strings:
     fr: >-
       Les blocs avec slashing pour votes contradictoires deviennent invalides pour un temps. Chaque
       nœud a besoin d’un client de consensus à jour.
-  - en: Glamsterdam is due. Both clients need an update.
-    fr: Glamsterdam est prévue. Les deux clients ont besoin d’une mise à jour.
+  - en: Glamsterdam is due. Both clients need to be ready for it.
+    fr: Glamsterdam est prévue. Les deux clients doivent être prêts.
+  - en: Pause in attester slashings
+    fr: Pause du slashing pour votes contradictoires
   - en: Attester slashings are paused
     fr: Le slashing pour votes contradictoires est suspendu
   - en: Scheduled · 7 January 2027
