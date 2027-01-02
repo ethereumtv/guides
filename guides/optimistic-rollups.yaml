@@ -522,7 +522,7 @@ parts:
       transactions.
     blocks:
     - p: >-
-        Without trouble, all the moves of a dispute take in the order of hours. The rest of the week is
+        Without censorship, one side's moves in a single match take in the order of hours. The rest of the week is
         a reserve. The honest side has to get its moves into Ethereum, and an attacker who can keep them
         out until the clock ends wins with a lie.
       claims:
@@ -1756,8 +1756,9 @@ claims:
   or.cur.08:
     type: current
     text: >-
-      OP Stack documentation advises to wait for a safe block for low values and a finalized one for high
-      values.
+      The OP Stack's guide for exchanges and bridges says to take off-chain actions, such as crediting a
+      transfer, only once the transaction is in a safe block, and to wait for a finalized block for
+      high-value actions.
     source:
       url: >-
         https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/exchanges-and-bridges.mdx
@@ -2910,8 +2911,9 @@ claims:
   or.def.25:
     type: definition
     text: >-
-      According to the BoLD paper, the moves of a dispute without censorship typically take on the
-      order of several hours.
+      The BoLD paper says that the time an honest party needs to make all its moves in one instance of
+      the challenge subprotocol, in the absence of censorship, is typically on the order of several
+      hours.
     source:
       url: https://arxiv.org/html/2404.10491v1
       passage: >-
