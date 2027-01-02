@@ -1981,7 +1981,7 @@ claims:
     text: >-
       Under EIP-1559 the gas target of a block is half its gas limit. The base fee changes by the
       parent block's base fee times that block's distance from its gas target, divided by the target
-      and then by 8, rounded down. An increase is at least 1 wei.
+      and then by 8, rounded down. An increase is at least 1.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
       passage: >-
