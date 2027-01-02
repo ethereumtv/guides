@@ -1,0 +1,198 @@
+# Translation of guides/gas.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: gas
+language: pt-BR
+reviewed: '2027-01-01'
+strings:
+  - en: Gas & Fees
+    pt-BR: Gas e taxas
+  - en: How gas and fees work on Ethereum
+    pt-BR: Como funcionam o gas e as taxas no Ethereum
+  - en: Ethereum Gas Fees Explained, From Basics to Opcodes
+    pt-BR: Taxas de gas do Ethereum explicadas, do básico aos opcodes
+  - en: >-
+      What gas is, how the base fee moves, why transactions fail, what rollups pay and how the EVM
+      charges for every step, with formulas, dates and sources.
+    pt-BR: >-
+      O que é gas, como a taxa base se move, por que transações falham, o que os rollups pagam e
+      como a EVM cobra por cada passo. Com fontes.
+  - en: >-
+      Every action on Ethereum uses some of the network's capacity: sending ETH, swapping tokens,
+      launching a contract. Gas is the unit that measures how much. The fee you pay is the gas your
+      transaction used, multiplied by the price of gas at that moment.
+    pt-BR: >-
+      Toda ação no Ethereum usa parte da capacidade da rede: enviar ETH, trocar tokens, lançar um
+      contrato. Gas é a unidade que mede quanto. A taxa que você paga é o gas que sua transação
+      usou, multiplicado pelo preço do gas naquele momento.
+  - en: >-
+      That price has two parts. The base fee is set by the protocol, moves with demand and is
+      destroyed. The tip is optional and goes to the address named in the block, which belongs to
+      the validator or to the builder who assembled the block. This guide starts there and goes all
+      the way down to what each storage write costs inside the EVM, Ethereum's virtual machine.
+    pt-BR: >-
+      Esse preço tem duas partes. A taxa base é definida pelo protocolo, varia com a demanda e é
+      destruída. A gorjeta é opcional e vai para o endereço indicado no bloco, que pertence ao
+      validador ou ao construtor que montou o bloco. Este guia começa aí e vai até o custo de cada
+      gravação no armazenamento dentro da EVM, a máquina virtual do Ethereum.
+  - en: The fee system, explained before it launched
+    pt-BR: O sistema de taxas, explicado antes do lançamento
+  - en: >-
+      A calm walk through the base fee, the tip and the burn, with the common misunderstandings at
+      the end.
+    pt-BR: >-
+      Uma explicação tranquila da taxa base, da gorjeta e da queima, com os mal-entendidos comuns no
+      final.
+  - en: Three goals of the change
+    pt-BR: Três objetivos da mudança
+  - en: How fast the price can climb
+    pt-BR: Com que velocidade o preço pode subir
+  - en: Why the fee is burned
+    pt-BR: Por que a taxa é queimada
+  - en: What it does not do
+    pt-BR: O que a mudança não faz
+  - en: >-
+      Recorded ten months before launch. "Miners" are validators today, and the block sizes
+      mentioned are old.
+    pt-BR: >-
+      Gravada dez meses antes do lançamento. Os “mineradores” hoje são validadores, e os tamanhos de
+      bloco citados são antigos.
+  - en: The attacks that taught Ethereum to price gas
+    pt-BR: Os ataques que ensinaram o Ethereum a precificar o gas
+  - en: >-
+      Told by someone who was woken at 3 in the morning to fix it. The best way to see why gas
+      prices matter.
+    pt-BR: >-
+      Contado por alguém que foi acordado às 3 da manhã para resolver o problema. A melhor forma de
+      ver por que os preços do gas importam.
+  - en: Opcodes in two minutes
+    pt-BR: Opcodes em dois minutos
+  - en: The first attack
+    pt-BR: O primeiro ataque
+  - en: Cutting the gas limit
+    pt-BR: A redução do limite de gas
+  - en: 19 million empty accounts
+    pt-BR: 19 milhões de contas vazias
+  - en: >-
+      The speaker calls the instruction EXTCODEHASH. That one did not exist in 2016. The repair,
+      EIP-150, lists EXTCODESIZE.
+    pt-BR: >-
+      O palestrante chama a instrução de EXTCODEHASH. Ela não existia em 2016. A correção, a
+      EIP-150, lista EXTCODESIZE.
+  - en: Why the design works, by the economist who proved it
+    pt-BR: Por que o design funciona, pelo economista que o provou
+  - en: Builds the fee system up from the problems it has to solve. No formulas needed.
+    pt-BR: >-
+      Constrói o sistema de taxas a partir dos problemas que ele precisa resolver. Sem necessidade
+      de fórmulas.
+  - en: Why blockchains are harder
+    pt-BR: Por que é mais difícil em blockchains
+  - en: A posted price instead of a bid
+    pt-BR: Um preço anunciado em vez de um lance
+  - en: Why the fee can't go to the producer
+    pt-BR: Por que a taxa não pode ir para o produtor
+  - en: What the tip is for
+    pt-BR: Para que serve a gorjeta
+  - en: Recorded before the Merge, when miners still produced blocks about every 13 seconds.
+    pt-BR: >-
+      Gravada antes do The Merge, quando mineradores ainda produziam blocos a cada 13 segundos, mais
+      ou menos.
+  - en: How the gas limit got to 60 million
+    pt-BR: Como o limite de gas chegou a 60 milhões
+  - en: >-
+      What had to be fixed before blocks could grow, and why running transactions in parallel comes
+      next.
+    pt-BR: >-
+      O que precisou ser corrigido antes que os blocos pudessem crescer, e por que executar
+      transações em paralelo é o próximo passo.
+  - en: When a big block split a testnet
+    pt-BR: Quando um bloco grande dividiu uma rede de teste
+  - en: From 30 to 36 million
+    pt-BR: De 30 para 36 milhões
+  - en: From 36 to 60 million
+    pt-BR: De 36 para 60 milhões
+  - en: What stops parallel execution
+    pt-BR: O que impede a execução em paralelo
+  - en: The speaker is a co-author of the access list proposal presented here.
+    pt-BR: O palestrante é coautor da proposta de listas de acesso apresentada aqui.
+  - en: Out of gas, still running
+    pt-BR: Sem gas, e ainda em execução
+  - en: >-
+      Shows with small examples how Glamsterdam's two kinds of gas can break checks that are safe
+      today.
+    pt-BR: >-
+      Mostra com pequenos exemplos como os dois tipos de gas da Glamsterdam podem quebrar
+      verificações que hoje são seguras.
+  - en: The 63/64 rule
+    pt-BR: A regra dos 63/64
+  - en: The reservoir
+    pt-BR: O reservatório
+  - en: A failure that isn't final
+    pt-BR: Uma falha que não é definitiva
+  - en: Gas that goes up
+    pt-BR: Gas que aumenta
+  - en: What to check
+    pt-BR: O que verificar
+  - en: >-
+      The speaker works for ChainSecurity, which found the problem. In late November the developers
+      kept the rules as they were.
+    pt-BR: >-
+      O palestrante trabalha na ChainSecurity, que encontrou o problema. No fim de novembro, os
+      desenvolvedores mantiveram as regras como estavam.
+  - en: Ethereum launches with a block gas limit of 5000.
+    pt-BR: O Ethereum é lançado com um limite de 5.000 unidades de gas por bloco.
+  - en: Tangerine Whistle raises the price of reading state after the Shanghai attacks.
+    pt-BR: A Tangerine Whistle aumenta o preço de ler o estado após os ataques de Xangai.
+  - en: Berlin introduces cold and warm access prices.
+    pt-BR: A Berlin introduz preços de acesso a frio e a quente.
+  - en: London brings the base fee, the tip and the burn (EIP-1559).
+    pt-BR: A London traz a taxa base, a gorjeta e a queima (EIP-1559).
+  - en: Dencun gives rollups blobs with their own price.
+    pt-BR: A Dencun dá aos rollups blobs com preço próprio.
+  - en: Pectra adds a minimum price for transactions that are mostly data.
+    pt-BR: A Pectra adiciona um preço mínimo para transações compostas principalmente de dados.
+  - en: >-
+      Fusaka caps a transaction at 16,777,216 gas, limits how far the blob price can fall and sets
+      the default limit to 60 million.
+    pt-BR: >-
+      A Fusaka limita cada transação a 16.777.216 unidades de gas, restringe quanto o preço dos
+      blobs pode cair e define o limite padrão em 60 milhões.
+  - en: Blob capacity rises to 14 per block on average and 21 at most.
+    pt-BR: A capacidade de blobs sobe para 14 por bloco em média e 21 no máximo.
+  - en: Glamsterdam is scheduled, with new prices for permanent data.
+    pt-BR: A Glamsterdam está programada, com novos preços para dados permanentes.
+  - en: New prices for permanent data
+    pt-BR: Novos preços para dados permanentes
+  - en: Scheduled
+    pt-BR: Programada
+  - en: >-
+      Set for 26 January 2027, 14:40 UTC, in the mainnet configuration of the consensus
+      specification. Running on Sepolia since 6 October and on Hoodi since 15 December 2026. The
+      upgrade's own document had no mainnet date yet when we checked.
+    pt-BR: >-
+      Marcada para 26 de janeiro de 2027, às 14h40 UTC, na configuração da rede principal da
+      especificação de consenso. Em funcionamento na Sepolia desde 6 de outubro e na Hoodi desde 15
+      de dezembro de 2026. Quando verificamos, o documento da própria atualização ainda não tinha
+      data para a rede principal.
+  - en: More room in every block
+    pt-BR: Mais espaço em cada bloco
+  - en: >-
+      Recommended by the mainnet configuration of the consensus specification from the same moment.
+      Each validator can still choose another value.
+    pt-BR: >-
+      Recomendado pela configuração da rede principal da especificação de consenso a partir do mesmo
+      momento. Cada validador ainda pode escolher outro valor.
+  - en: A base fee for each kind of work
+    pt-BR: Uma taxa base para cada tipo de trabalho
+  - en: Draft
+    pt-BR: Rascunho
+  - en: Withdrawn from Glamsterdam on 29 October 2025. In no upgrade today.
+    pt-BR: Retirada da Glamsterdam em 29 de outubro de 2025. Hoje não está em nenhuma atualização.
+  - en: No more gas back for emptying a slot
+    pt-BR: Sem devolução de gas ao esvaziar um slot
+  - en: Declined
+    pt-BR: Recusada
+  - en: >-
+      Declined on 17 December 2026 for the upgrade then called Hegotá, which has since been split
+      up.
+    pt-BR: >-
+      Recusada em 17 de dezembro de 2026 para a atualização então chamada Hegotá, que desde então
+      foi dividida.

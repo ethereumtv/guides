@@ -1,0 +1,2631 @@
+# Gas & Fees: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: gas
+path: /topics/protocol/gas
+name: Gas & Fees
+title: How gas and fees work on Ethereum
+checked: '2027-01-01'
+seo:
+  title: Ethereum Gas Fees Explained, From Basics to Opcodes
+  description: >-
+    What gas is, how the base fee moves, why transactions fail, what rollups pay and how the EVM charges
+    for every step, with formulas, dates and sources.
+  claims:
+  - ga.def.01
+  - ga.def.02
+  - ga.def.06
+  - ga.def.18
+intro:
+- text: >-
+    Every action on Ethereum uses some of the network's capacity: sending ETH, swapping tokens, launching
+    a contract. Gas is the unit that measures how much. The fee you pay is the gas your transaction used,
+    multiplied by the price of gas at that moment.
+  claims:
+  - ga.def.01
+- text: >-
+    That price has two parts. The base fee is set by the protocol, moves with demand and is destroyed.
+    The tip is optional and goes to the address named in the block, which belongs to the validator or
+    to the builder who assembled the block. This guide starts there and goes all the way down to what
+    each storage write costs inside the EVM, Ethereum's virtual machine.
+  claims:
+  - ga.def.02
+  - ga.def.03
+parts:
+- id: basics
+  name: The basics
+  line: What you pay, why it moves, and what to do when something goes wrong.
+  for: For everyone. What you pay, and what to do when it goes wrong.
+  action: Start here
+  chapters:
+  - id: what-is-gas
+    title: What is gas, and why does it exist?
+    takeaway: Gas measures work. Paying for it stops anyone from jamming the network.
+    blocks:
+    - p: >-
+        Many computers around the world run Ethereum, and each of them repeats every transaction to check
+        it. If that were free, one person could send an endless program and stop everyone. So every step
+        has a price, counted in gas, and every transaction must say in advance how much gas it may use
+        at most.
+      claims:
+      - ga.def.01
+      - ga.def.04
+    - p: >-
+        Gas is not a coin. You can't hold it or trade it. It is a measurement, like litres at a petrol
+        station: the amount depends on what you do, and the price per unit depends on how busy the network
+        is. You always pay in ETH.
+      claims:
+      - ga.def.05
+    - p: >-
+        Gas prices are tiny, so they are quoted in **gwei**. One gwei is a billionth of an ETH. The
+        smallest unit of all is the **wei**: one gwei is a billion wei.
+      claims:
+      - ga.def.05
+    - quote:
+        text: Every other node on the network has to run that, so you can't have an infinite loop.
+        talk: 2016-shanghai-attacks-history-technical-deep-dive-jameson
+        at: 526
+        who: Hudson Jameson
+        where: DeFi Security Summit 2024
+  - id: what-you-pay
+    title: What exactly do you pay?
+    takeaway: Gas used × (base fee + tip). A plain ETH transfer uses 21,000 gas.
+    blocks:
+    - formula: fee = gas used × (base fee + tip)
+    - p: >-
+        Say you send ETH to a friend. A plain transfer to an existing account uses 21,000 gas. If the
+        base fee is 10 gwei and you add a tip of 2 gwei, you pay 21,000 × 12 = 252,000 gwei, which is
+        0.000252 ETH. Of that, 0.00021 ETH is destroyed and 0.000042 ETH goes to the fee recipient named
+        in the block. That is the validator, or the builder who assembled the block.
+      claims:
+      - ga.def.02
+    - widget: calculator
+      caption: >-
+        Try it. Pick an action, then change the price. The amounts of gas come from the price list further
+        down.
+    - p: >-
+        The amount you send makes no difference. Moving 1 ETH or 1,000 ETH is the same work, so it costs
+        the same gas. What costs more is doing more: calling a contract, and above all storing something
+        new.
+      claims:
+      - ga.cur.01
+  - id: why-price-moves
+    title: Why does the price keep changing?
+    takeaway: When blocks are more than half full the price rises. When they are emptier it falls.
+    blocks:
+    - p: >-
+        Every 12 seconds Ethereum has room for one block, and each block has a maximum size. Sometimes
+        a validator is offline and the turn passes without a block. The protocol aims for blocks that
+        are half full. After a block that is fuller than that, the base fee goes up. After a block that
+        is emptier, it goes down. At ordinary prices, one block changes it by 12.5% at most.
+      claims:
+      - ga.def.06
+      - ga.def.07
+      - ga.def.45
+      - ga.def.17
+    - widget: simulator
+      caption: Add blocks and watch the base fee react. This runs the protocol's own rule.
+    - p: >-
+        The steps look small, but they add up quickly. After 20 full blocks in a row, which takes about
+        four minutes, the base fee is ten times higher. At some point people stop paying, blocks empty
+        out and the price comes back down.
+      claims:
+      - ga.def.07
+      calc: 1.125 to the power of 20 is about 10.5. Twenty blocks of 12 seconds are 240 seconds.
+    - p: >-
+        You don't have to follow any of this yourself. The base fee is written in every block, so your
+        wallet reads it and suggests a price. Before August 2021 there was no such price. Users bid
+        against each other without knowing what others offered, and often paid too much.
+      claims:
+      - ga.def.08
+      - ga.hist.01
+      - ga.hist.03
+  - id: when-it-goes-wrong
+    title: What if a transaction fails or gets stuck?
+    takeaway: A failed transaction still costs money. A waiting one can be replaced.
+    blocks:
+    - qa:
+      - q: My transaction failed. Why did I still pay?
+        a: >-
+          Because the network did the work before it found out. If a contract refuses your transaction
+          halfway, you pay for the gas used up to that point and the rest comes back. If it runs out of
+          gas, everything you allowed is spent and the changes are undone. One thing can survive a
+          failure: if you also signed permission for your account to run a contract's code (a
+          "delegation"), check it separately. It can stay active.
+        claims:
+        - ga.def.01
+        - ga.def.09
+        - ga.def.10
+        - ga.def.41
+      - q: Why does my wallet show more than I end up paying?
+        a: >-
+          It shows the most the transaction could cost: the gas limit times your maximum price. Your
+          account must hold that much, plus any ETH you are sending. What isn't needed is never taken
+          from you in the end.
+        claims:
+        - ga.def.11
+        - ga.def.12
+      - q: My transaction has been waiting for ages. What can I do?
+        a: >-
+          Its maximum price is probably below the current base fee. You can wait for the price to fall,
+          or send a new transaction with the same number (the "nonce") and a higher price. Geth, one of
+          the main node programs, accepts a replacement if both the maximum price and the tip are at least
+          10% higher. Most wallets call this "speed up". Their "cancel" button does the same thing, with
+          a transaction that does nothing. A cancellation competes with the first transaction, so check
+          which of the two went through.
+        claims:
+        - ga.def.02
+        - ga.cur.02
+      - q: How do I pay less?
+        a: >-
+          Wait, if it isn't urgent: the base fee falls whenever blocks are less than half full. Or use
+          a layer 2 network, which is the next chapter.
+        claims:
+        - ga.def.06
+      - q: Can someone else pay for me?
+        a: >-
+          Yes, if the app or wallet supports it. Smart accounts let an app pay your gas, or let you pay
+          in a token other than ETH. Somebody still pays ETH to the network.
+        claims:
+        - ga.def.13
+      - q: I set the tip to zero. Is that a problem?
+        a: The transaction is valid, but whoever builds the block has little reason to include it.
+        claims:
+        - ga.def.03
+  - id: layer-2
+    title: Why are layer 2 networks cheaper?
+    takeaway: They do the work elsewhere and share the cost of one entry on Ethereum.
+    blocks:
+    - p: >-
+        A rollup is a network that runs transactions outside Ethereum and then posts their data to
+        Ethereum. Many users share one posting, so each pays a small part of it. Ethereum only has to
+        store the data for a while, not repeat the work.
+      claims:
+      - ga.def.14
+    - p: >-
+        Since March 2024 rollups have their own kind of space for this data, called **blobs**, with its
+        own price. A busy day for ordinary transactions no longer raises the price of this space directly,
+        though since December 2025 it does influence how far that price can fall. That is why a layer
+        2 fee usually has two parts: a little for running your transaction there, and a little for its
+        share of the data on Ethereum.
+      claims:
+      - ga.def.15
+      - ga.hist.02
+      - ga.def.16
+      - ga.def.23
+      - ga.hist.04
+    - p: >-
+        If that is all you needed, you now know how gas works. From here the guide explains the same
+        system again with its real numbers.
+- id: deeper
+  name: Going deeper
+  line: The formulas, the limits, the price list and what rollups pay.
+  for: For the curious. The formulas, the price list and what is changing.
+  action: Go deeper
+  chapters:
+  - id: base-fee
+    title: How is the base fee calculated?
+    takeaway: The next base fee follows from the last block alone, so anyone can compute it exactly.
+    blocks:
+    - p: >-
+        The rule comes from [EIP-1559](https://ethereumtv.co/eips/eip-1559), live since 5 August 2021.
+        Each block has a gas limit. The target is half of it. The further the last block was from the
+        target, the more the base fee moves, up to one eighth.
+      claims:
+      - ga.def.17
+      - ga.hist.03
+    - code: |
+        target = parent.gas_limit // 2
+
+        if parent.gas_used == target:
+            base_fee = parent.base_fee
+
+        elif parent.gas_used > target:
+            change   = parent.base_fee * (parent.gas_used - target) // target // 8
+            base_fee = parent.base_fee + max(change, 1)
+
+        else:
+            change   = parent.base_fee * (target - parent.gas_used) // target // 8
+            base_fee = parent.base_fee - change
+      caption: >-
+        The base fee rule, simplified from EIP-1559. The // sign divides and drops the remainder. Fees
+        are in wei.
+      claims:
+      - ga.def.17
+    - table:
+        head:
+        - The last block was
+        - Next base fee
+        - After 5 such blocks
+        - After 10
+        rows:
+        - - Full
+          - +12.5%
+          - ×1.80
+          - ×3.25
+        - - 75% full
+          - +6.25%
+          - ×1.35
+          - ×1.83
+        - - Half full
+          - unchanged
+          - ×1.00
+          - ×1.00
+        - - 25% full
+          - −6.25%
+          - ×0.72
+          - ×0.52
+        - - Empty
+          - −12.5%
+          - ×0.51
+          - ×0.26
+      calc: >-
+        Our calculation from the rule above, for ordinary prices. At a few wei, rounding changes the
+        percentages.
+    - p: >-
+        Two details matter if you compute this yourself. The rise is always at least 1 wei, so the fee
+        can leave zero. At a few wei that is more than 12.5%. The fall has no such minimum, and because
+        of the rounding the base fee gets stuck at 7 wei instead of reaching zero.
+      claims:
+      - ga.def.17
+      calc: With empty blocks the change is base fee ÷ 8, rounded down. At 7 wei that is 0.
+    - p: >-
+        Since the rise is limited, a wallet knows the worst case for the next few blocks. A common choice
+        is a maximum price of twice the current base fee plus the tip, which is the default in Geth's
+        Go library. That survives five full blocks in a row, but not six.
+      claims:
+      - ga.cur.03
+      calc: 1.125⁵ = 1.80 and 1.125⁶ = 2.03.
+  - id: who-gets-the-money
+    title: Who gets the money, and why is part of it burned?
+    takeaway: The burn is not only about the supply of ETH. Without it the price could be faked.
+    blocks:
+    - p: >-
+        The tip goes to the fee recipient named in the block: the validator, or a builder who assembled
+        the block for them. The base fee goes to nobody. It is removed from the sender's balance and never
+        credited to anyone.
+      claims:
+      - ga.def.12
+    - p: >-
+        The reason is a loophole. Suppose the base fee is 100 and you only want to pay 50. If block
+        producers kept the base fee, one of them could let you bid 100 on the chain and hand you back 50
+        in private. The official price would mean nothing. Burning the base fee closes this. Tim
+        Roughgarden, who analysed the design, points out that burning isn't the only answer. The money
+        could also go to a treasury or to later blocks. It just can't go to the producer of the same
+        block.
+      source_talk:
+        talk: mechanism-design-ethereum-beyond-roughgarden
+        at: 1171
+        who: Tim Roughgarden
+    - p: >-
+        Does the burn make ETH scarcer? Only while more is burned than the protocol creates to pay
+        validators. The proposal itself says that this can't be promised in either direction, because
+        nobody controls demand.
+      claims:
+      - ga.def.19
+    - p: >-
+        The tip matters most when blocks are full. Then the base fee is briefly too low, more people want
+        in than fit, and the tip decides. The rest of the time a small tip is enough.
+      source_talk:
+        talk: mechanism-design-ethereum-beyond-roughgarden
+        at: 1512
+        who: Tim Roughgarden
+  - id: gas-limit
+    title: Who decides how big a block can be?
+    takeaway: >-
+      Validators do, a tiny step at a time. The usual setting is 60 million gas, and 200 million is
+      planned.
+    blocks:
+    - p: >-
+        The block gas limit is not fixed in the protocol. Each block may set it slightly higher or lower
+        than the block before, by less than 1/1024 of it. Validators choose the direction in their
+        software settings. The default there is 60 million, set for the Fusaka upgrade of December 2025.
+      claims:
+      - ga.def.20
+      - ga.cur.04
+      - ga.cur.05
+    - p: >-
+        At 60 million, a block has room for 2,857 plain transfers and nothing else. That is about 238
+        per second. In practice blocks aim to be half full and contain much heavier transactions, so the
+        real number is far lower.
+      claims:
+      - ga.cur.04
+      - ga.cur.01
+      calc: 60,000,000 ÷ 21,000 = 2,857. Divided by 12 seconds, 238.
+    - p: >-
+        Raising the limit makes room, but every node has to keep up. Toni Wahrstätter describes how the
+        limit stayed at 30 million for years, and how an early push for more met a real obstacle: beyond
+        roughly 39 million, some node software would have broken off from the network. So the limit first
+        moved to 36 million, just below that line. Making the largest possible blocks smaller gave room
+        for more, and 45 and 60 million followed.
+      source_talk:
+        talk: 30m-300m-engineering-behind-ethereums-gas-limit-wahrstatter
+        at: 261
+        who: Toni Wahrstätter
+    - p: >-
+        The next step is bigger. The mainnet settings in Ethereum's consensus specification now recommend
+        200 million gas from the moment the Glamsterdam upgrade activates. It is a recommendation.
+        Validators can still choose otherwise, and at 1/1024 per block the climb from 60 to 200 million
+        takes a little over four hours at the very least.
+      claims:
+      - ga.cur.06
+      - ga.cur.07
+      - ga.def.20
+      calc: >-
+        ln(200 ÷ 60) ÷ ln(1 + 1/1024) is about 1,233 blocks, or 4.1 hours if every slot has a block.
+    - p: >-
+        One transaction can't fill a block by itself. Since Fusaka, a single transaction may use at most
+        16,777,216 gas (2²⁴).
+      claims:
+      - ga.def.21
+      - ga.hist.04
+  - id: price-list
+    title: What costs the most gas?
+    takeaway: Arithmetic is almost free. Storing something new forever is what costs.
+    blocks:
+    - p: >-
+        A gas price should follow the real burden on the computers that run Ethereum. Adding two numbers
+        takes 3 gas. Reading a value from disk takes 2,100. Writing a new value that every node must keep
+        from now on takes 22,100. That is why well-written contracts avoid storage.
+      claims:
+      - ga.cur.01
+      - ga.cur.31
+    - p: >-
+        These prices are about to change. The Glamsterdam upgrade, set for 26 January 2027, makes new
+        storage several times more expensive so that the limit per block can rise. Both prices are below.
+      claims:
+      - ga.cur.08
+      - ga.cur.09
+    - table:
+        wide: true
+        head:
+        - What a transaction does
+        - Gas now
+        - Gas from Glamsterdam
+        rows:
+        - - '**The transaction itself**'
+          - ''
+          - ''
+        - - Send ETH to an existing account
+          - 21,000
+          - 21,000
+        - - Send ETH to an address never used before
+          - 21,000
+          - 204,600
+        - - Call a contract without sending ETH (before the contract's own work)
+          - 21,000
+          - 15,000
+        - - Data attached to the transaction, per byte (zero byte / other)
+          - 4 / 16
+          - 4 / 16
+        - - Same, when the transaction is mostly data (minimum price)
+          - 10 / 40
+          - 64 / 64
+        - - '**Storage**'
+          - ''
+          - ''
+        - - Read a slot for the first time in the transaction
+          - 2,100
+          - 2,100
+        - - Read it again
+          - '100'
+          - '100'
+        - - Fill an empty slot
+          - 22,100
+          - 110,020
+        - - Change a slot that already has a value
+          - 5,000
+          - 12,100
+        - - Empty a slot (before the refund)
+          - 5,000
+          - 12,100
+        - - Refund for emptying it
+          - 4,800
+          - 11,616
+        - - Temporary storage, read or write (TLOAD, TSTORE)
+          - '100'
+          - '100'
+        - - '**Other accounts and contracts**'
+          - ''
+          - ''
+        - - Touch an account for the first time
+          - 2,600
+          - 3,000
+        - - Send ETH from a contract to an existing account
+          - 11,600
+          - 14,300
+        - - Create a contract from a contract
+          - 32,000
+          - 195,600
+        - - Store the contract's code
+          - 200 per byte
+          - 1,530 per byte
+        - - '**Computing**'
+          - ''
+          - ''
+        - - Add / multiply / jump
+          - 3 / 5 / 8
+          - 3 / 5 / 8
+        - - Hash data (KECCAK256)
+          - 30 + 6 per 32 bytes
+          - 30 + 6 per 32 bytes
+        - - Emit a log
+          - 375 + 375 per topic + 8 per byte
+          - 375 + 375 per topic + 8 per byte
+        - - Check a signature (ecrecover)
+          - 3,000
+          - 3,000
+      caption: >-
+        Storage and account rows assume the first touch in the transaction, unless they say otherwise.
+      claims:
+      - ga.cur.01
+      - ga.cur.09
+      - ga.cur.10
+      - ga.cur.11
+      - ga.cur.12
+      - ga.cur.13
+      - ga.cur.31
+      - ga.cur.32
+      calc: >-
+        Rows that combine several charges are added up by us: for example 2,100 + 20,000 = 22,100 now,
+        and 2,100 + 10,000 + 97,920 = 110,020 from Glamsterdam.
+    - p: >-
+        More gas doesn't mean the same increase in ETH. The fee is gas times price, and if the block limit
+        rises at the same time there is more room, which pushes the price down. How the two will balance
+        is not known in advance.
+      source_talk:
+        talk: glamsterdam-app-developers-what-ethereums-next-fork-kothari
+        at: 693
+        who: Rahul Kothari
+  - id: blobs
+    title: What does a rollup pay?
+    takeaway: >-
+      Blobs have their own market. Since Fusaka the ordinary base fee keeps its price from sinking too
+      low.
+    blocks:
+    - p: >-
+        A blob is a packet of 128 KiB. It uses 131,072 units of "blob gas", which has nothing to do with
+        ordinary gas. Contracts can't read a blob's content, and nodes may delete it after about 18 days.
+        Blobs arrived with [EIP-4844](https://ethereumtv.co/eips/eip-4844) on 13 March 2024.
+      claims:
+      - ga.def.15
+      - ga.hist.02
+      - ga.def.22
+    - p: >-
+        The blob base fee follows the same idea as the base fee: above target it rises, below target it
+        falls. Since 7 January 2026 the target is 14 blobs per block and the maximum is 21.
+      claims:
+      - ga.cur.14
+    - code: |
+        blob_base_fee ≈ 1 wei × e^(excess_blob_gas / 11,684,671)
+
+        # after each block
+        excess_blob_gas = max(0, excess_blob_gas + blob_gas_used − 14 × 131,072)
+      caption: >-
+        The blob price since January 2026, simplified. Clients use an integer approximation of the
+        exponential, and the rule in the next paragraph can replace the second line.
+      claims:
+      - ga.def.16
+      - ga.cur.14
+      calc: >-
+        A full block (21 blobs) raises the price by about 8.2%. An empty one lowers it by about 14.5%.
+    - p: >-
+        This price could fall all the way to its minimum of 1 wei, which is practically nothing. At that
+        point it no longer worked as a signal: rollups mostly paid for the transaction carrying the blobs,
+        so a cheaper blob didn't bring more demand. [EIP-7918](https://ethereumtv.co/eips/eip-7918), part
+        of Fusaka, stops the fall once blob gas costs less than a sixteenth of the ordinary base fee.
+        The price can still sit below that line for a few blocks, for example when the ordinary base fee
+        jumps.
+      claims:
+      - ga.def.23
+      - ga.hist.04
+    - p: >-
+        At that line, blobs are a bargain. Filling one blob's worth of space with ordinary transaction
+        data costs 640 times as much if no byte is zero, and 160 times as much if all of them are.
+      claims:
+      - ga.def.23
+      - ga.cur.01
+      calc: >-
+        At the floor one blob costs 8,192 × base fee. 131,072 non-zero bytes of transaction data cost
+        at least 131,072 × 40 = 5,242,880 × base fee. The ratio is 640. Zero bytes cost 10 instead of
+        40, which gives 160. Only the data is compared, not the transaction around it.
+    - p: >-
+        What you pay on a layer 2 is up to that network. The exact formulas of the OP Stack and Arbitrum
+        are [near the end](#l2-formulas).
+  - id: glamsterdam
+    title: What changes with Glamsterdam?
+    takeaway: New data gets dearer, blocks get bigger, and gas splits into two kinds.
+    blocks:
+    - p: >-
+        [Glamsterdam](https://ethereumtv.co/upgrades/glamsterdam) is set for 26 January 2027 at 14:40 UTC
+        in the mainnet configuration of the consensus specification. It already runs on the Sepolia and
+        Hoodi test networks. It is the first rise in the price of accessing state since the Berlin
+        upgrade of 2021.
+      claims:
+      - ga.cur.08
+      - ga.cur.15
+      - ga.cur.11
+      - ga.cur.29
+    - steps:
+      - t: New data costs what it weighs
+        d: >-
+          Everything that makes Ethereum's database grow is charged at 1,530 gas per byte: 64 bytes for
+          a storage slot, 120 for an account, and each byte of contract code. The price was chosen to
+          keep growth near 120 GiB a year at a limit of 150 million gas.
+        claims:
+        - ga.cur.09
+      - t: That gas is counted separately
+        d: >-
+          Gas for new data and gas for everything else fill two separate counters. A block is full when
+          either of them reaches the limit, and the base fee follows the fuller one.
+        claims:
+        - ga.cur.16
+      - t: The flat 21,000 is taken apart
+        d: >-
+          A transaction pays 12,000 for itself, 3,000 for touching the recipient and 6,000 for moving
+          ETH. The usual transfer still adds up to 21,000. A transfer to an account that has delegated to
+          a contract costs 3,000 more, plus whatever that code does. Opening a new account adds 183,600.
+        claims:
+        - ga.cur.10
+      - t: Transactions full of data pay more
+        d: >-
+          The minimum price for data rises to 64 gas per byte, which keeps the largest possible block
+          small while the limit goes up.
+        claims:
+        - ga.cur.12
+      - t: Refunds no longer make room
+        d: >-
+          You still get gas back for emptying storage, but the block counts the full amount of work done.
+        claims:
+        - ga.cur.17
+    - p: >-
+        Why now? After the limit went from 30 to 60 million, the new data added each day went from about
+        105 to 326 MiB. At 200 million and the old prices, the authors expected about 387 GiB a year.
+      claims:
+      - ga.hist.05
+    - p: >-
+        One contract shows the problem well. Jochem Brouwer found in November 2026 that the XEN token
+        alone holds about one in ten of all storage slots on Ethereum. Minting it writes six slots each
+        time, and people do it whenever the base fee is low enough to make a profit. Cheaper gas means
+        more permanent data.
+      source_talk:
+        talk: using-ethereum-gas-economics-blow-up-state-size-brouwer
+        at: 91
+        who: Jochem Brouwer
+    - p: >-
+        If you only use Ethereum, there is nothing to do. If you maintain contracts, wallets or bots,
+        read [the two kinds of gas](#two-kinds) below before the upgrade.
+      claims:
+      - ga.cur.18
+- id: hood
+  name: Under the hood
+  line: The exact charging rules, for people who write contracts, wallets and clients.
+  for: For developers. The exact rules, down to single opcodes.
+  action: See the exact rules
+  chapters:
+  - id: charging-steps
+    title: How is a transaction charged, step by step?
+    takeaway: The full gas limit is paid up front, and the unused part comes back at the end.
+    blocks:
+    - p: This is the order in Ethereum's executable specification for the rules in force today.
+      claims:
+      - ga.def.12
+    - steps:
+      - t: Check the prices
+        d: >-
+          `maxFeePerGas` must be at least the base fee and at least `maxPriorityFeePerGas`. The price
+          actually paid is the base fee plus the smaller of the tip and what is left under the maximum.
+          This is also what the `GASPRICE` opcode returns.
+        claims:
+        - ga.def.24
+      - t: Check the balance against the worst case
+        d: >-
+          The sender must hold `gasLimit × maxFeePerGas + value`, even if the price paid will be much
+          lower. For a blob transaction, the maximum blob fee is added.
+        claims:
+        - ga.def.11
+        - ga.def.25
+      - t: Check the room in the block
+        d: >-
+          The transaction's gas *limit*, not its later use, must fit in the gas still available in the
+          block. A limit set far too high can keep a transaction out.
+        claims:
+        - ga.def.26
+      - t: Charge the intrinsic gas
+        d: >-
+          21,000, plus the data, plus access lists and account delegations. Creating a contract adds
+          32,000, plus 2 gas for every started 32 bytes of setup code. The limit must cover this and also
+          the minimum price for the data. If it doesn't, the transaction is invalid and never enters a
+          block.
+        claims:
+        - ga.def.27
+        - ga.def.10
+        - ga.def.42
+        - ga.def.46
+        - ga.cur.01
+      - t: Take the money, then run
+        d: >-
+          `gasLimit × price` leaves the balance and the nonce goes up. Whatever happens next, the nonce
+          stays used and the gas used is paid for. Account delegations are applied here too, and a failed
+          call doesn't undo them.
+        claims:
+        - ga.def.12
+        - ga.def.41
+      - t: Apply the refund
+        d: Refunds for emptied storage are taken off, but never more than a fifth of the gas used.
+        claims:
+        - ga.def.28
+      - t: Apply the data minimum
+        d: >-
+          If the result is below 21,000 plus the floor price of the data, the floor is charged. Blob data
+          is priced apart and is never refunded, even if the transaction fails.
+        claims:
+        - ga.def.28
+        - ga.def.29
+      - t: Settle
+        d: >-
+          Unused gas is returned at the price paid. The tip on the gas used goes to the fee recipient.
+          The base fee part is credited to nobody.
+        claims:
+        - ga.def.12
+    - code: |
+        tokens = zero_bytes + 4 * nonzero_bytes
+
+        intrinsic = 21_000 + 4 * tokens + access_list + authorizations + creation
+        floor     = 21_000 + 10 * tokens              # EIP-7623
+        assert gas_limit >= max(intrinsic, floor)     # checked before it runs
+
+        used   = intrinsic + execution
+        used  -= min(used // 5, refund_counter)       # EIP-3529
+        used   = max(used, floor)
+
+        sender_pays = used * (base_fee + tip) + blob_gas * blob_base_fee
+      caption: The rules in force until Glamsterdam, simplified from the Osaka specification.
+      claims:
+      - ga.def.27
+      - ga.def.28
+      - ga.def.42
+      - ga.cur.01
+    - p: >-
+        Note the order. The refund is applied first and the floor second, so a refund can't bring a
+        data-heavy transaction below the floor.
+      claims:
+      - ga.def.28
+  - id: storage
+    title: How exactly are storage reads and writes priced?
+    takeaway: >-
+      Three values decide the price of a write, namely the original, the current and the new one.
+    blocks:
+    - p: >-
+        Since the Berlin upgrade of April 2021, the first touch of an account or slot in a transaction
+        is "cold" and expensive. Every later touch is "warm" and costs 100. The list of touched items
+        lasts for the whole transaction, but if a call reverts, what it added is removed again.
+      claims:
+      - ga.hist.06
+      - ga.def.30
+    - p: >-
+        For a write (`SSTORE`), the EVM compares the value at the start of the transaction, the value
+        now and the new value. Below, 0, x, y and z are different values.
+      claims:
+      - ga.def.31
+    - table:
+        wide: true
+        head:
+        - Original, current → new
+        - Case
+        - Gas now
+        - Refund now
+        - Gas from Glamsterdam
+        - Refund from Glamsterdam
+        rows:
+        - - 0, 0 → x
+          - Fill an empty slot
+          - 20,000
+          - ''
+          - 10,000 + 97,920 state
+          - ''
+        - - x, x → y
+          - First change
+          - 2,900
+          - ''
+          - 10,000
+          - ''
+        - - x, x → 0
+          - Empty a slot
+          - 2,900
+          - 4,800
+          - 10,000
+          - 11,616
+        - - x, y → z
+          - Change it again
+          - '0'
+          - ''
+          - '0'
+          - ''
+        - - x, y → 0
+          - Empty it after a change
+          - '0'
+          - 4,800
+          - '0'
+          - 11,616
+        - - x, y → x
+          - Restore the original
+          - '0'
+          - 2,800
+          - '0'
+          - 10,000
+        - - 0, x → 0
+          - Undo a fill
+          - '0'
+          - 19,900
+          - '0'
+          - 10,000, and 97,920 state returned
+        - - x, x → x
+          - Write the same value
+          - '0'
+          - ''
+          - '0'
+          - ''
+      caption: >-
+        On top of each row comes the access charge. Now: 2,100 if the slot is cold, plus 100 where the
+        row shows 0. From Glamsterdam: 2,100 if cold or 100 if warm, in every row. If an emptied slot
+        is filled again in the same transaction, the refund for emptying it is taken back.
+      claims:
+      - ga.def.31
+      - ga.cur.11
+      - ga.cur.01
+    - p: >-
+        Two rules catch people out. `SSTORE` fails outright if 2,300 gas or less is left, whatever the
+        write would cost. And refunds only arrive at the end, so they never help a transaction that is
+        about to run out.
+      claims:
+      - ga.def.32
+      - ga.def.33
+      - ga.def.35
+    - p: >-
+        Undoing a fill in the same transaction gives almost everything back, as long as the limit of a
+        fifth isn't reached. Reentrancy locks long relied on that. Since Dencun, `TSTORE` and `TLOAD`
+        do that job for 100 gas each, with nothing left behind.
+      claims:
+      - ga.def.33
+      - ga.cur.01
+      - ga.cur.31
+    - p: >-
+        An access list ([EIP-2930](https://ethereumtv.co/eips/eip-2930)) pays for the first touch in
+        advance. Today a slot in the list costs 1,900. That saves 100 overall if your first use of the
+        slot is a read, and 200 if it is a write. But each address in the list costs 2,400, and that only
+        saves 2,500 if the address would otherwise be touched cold, so check the whole list. From
+        Glamsterdam each byte of the list is charged as well, so the same slot costs 4,048, far more than
+        it saves. Lists stop being a way to save gas.
+      claims:
+      - ga.cur.01
+      - ga.cur.13
+      - ga.def.44
+      calc: >-
+        A listed slot costs 100 to read instead of 2,100, and a first write drops the 2,100 surcharge
+        completely. From Glamsterdam: 2,000 + 32 bytes × 64 = 4,048. Listing a slot can still protect
+        a call that has too little gas to pay for a cold read.
+  - id: calls
+    title: How does gas travel between contracts?
+    takeaway: >-
+      A call can pass on at most 63/64 of the remaining gas, rounded so that the caller may keep very
+      little.
+    blocks:
+    - p: >-
+        When one contract calls another, it hands over part of its gas. Since October 2016
+        ([EIP-150](https://ethereumtv.co/eips/eip-150)) one 64th stays behind, rounded down. If the inner
+        call burns everything it got, the outer contract can often still finish and handle the failure.
+        But with little gas left, that 64th may be too small for it, or even zero.
+      claims:
+      - ga.def.34
+      - ga.hist.07
+    - code: |
+        available = gas_left − memory_cost − extra_gas
+        passed_on = min(requested, available − available // 64)
+        if value > 0:
+            passed_on += 2_300        # stipend, on top
+      caption: >-
+        Gas given to a call. extra_gas is the account access, plus 9,000 when ETH is sent, plus 25,000
+        when that creates an account.
+      claims:
+      - ga.def.34
+      - ga.def.35
+      - ga.cur.01
+      - ga.cur.31
+    - p: >-
+        The rule also limits depth. After 100 nested calls only about a fifth of the gas remains. It
+        replaced an older attack, in which someone called a contract from so deep in the call stack that
+        its own calls failed.
+      claims:
+      - ga.def.34
+      calc: (63/64)¹⁰⁰ = 0.207.
+    - p: >-
+        **The 2,300 stipend.** A call that sends ETH gives the receiver 2,300 gas on top. That is enough
+        to emit a log. By an explicit rule it is too little to change permanent storage, but temporary
+        storage (`TSTORE`) has no such rule and can be changed. Solidity's `transfer` and `send` rely
+        on exactly this number. It is not a safe thing to build on: the prices around it have changed
+        several times, and a receiver that does slightly more will fail.
+      claims:
+      - ga.def.35
+      - ga.def.32
+      - ga.def.43
+      - ga.cur.19
+    - p: >-
+        **Failing on purpose is cheaper than failing by accident.** `REVERT` undoes the changes and gives
+        back the gas that is left. Running out of gas, or hitting an invalid instruction, uses up
+        everything that call had.
+      claims:
+      - ga.def.09
+    - p: >-
+        **Too little gas as an attack.** If a relayer executes your action through a contract, they choose
+        the gas limit. They can choose it so that the inner call runs out while the outer contract still
+        has enough to write "done, failed". The action is lost and can't be retried. The defence is to
+        check, before the call, that enough gas is there to pass on, or to revert when the call failed
+        for lack of gas.
+      source_talk:
+        talk: glamsterdam-hard-fork-out-gas-still-running-sachinoglou
+        at: 169
+        who: Ioannis Sachinoglou
+  - id: memory-data
+    title: What do memory, data and code cost?
+    takeaway: Memory gets dearer the more you use, and data has two prices.
+    blocks:
+    - formula: memory = 3 × words + words² ÷ 512, rounded down
+    - p: >-
+        A word is 32 bytes, and a started word counts as a whole one. When memory grows, you pay the
+        difference between the new total and the old one. For small amounts the first part dominates: 1
+        KiB costs 98 gas. Then the square takes over, and 1 MiB costs 2,195,456. You pay for the highest
+        address you touch in a call, once, and a new call starts with empty memory.
+      claims:
+      - ga.def.36
+      calc: '32 words: 96 + 2 = 98. 32,768 words: 98,304 + 2,097,152 = 2,195,456.'
+    - p: >-
+        **Transaction data** costs 4 gas per zero byte and 16 per other byte. If a transaction does
+        little else, a higher minimum applies: 10 and 40. The minimum came with
+        [EIP-7623](https://ethereumtv.co/eips/eip-7623) in May 2025. Before it, a block could reach 7.15
+        MB, while the average was around 100 KB.
+      claims:
+      - ga.def.27
+      - ga.hist.08
+      - ga.cur.01
+      - ga.hist.21
+    - p: >-
+        You are at the minimum when execution uses less than 6 gas per token, where a zero byte is one
+        token and another byte is four. With 1,000 non-zero bytes, that means less than 24,000 gas of
+        execution, counted after refunds and if nothing else was added at the start.
+      claims:
+      - ga.def.27
+      calc: >-
+        The floor is 10 per token and the standard price 4, so the difference is 6. 1,000 × 4 × 6 =
+        24,000.
+    - p: >-
+        **Contract code** costs 200 gas per byte today, on top of 32,000 for the creation and 2 gas per
+        word of setup code. A contract at the 24 KiB limit costs about 4.97 million gas to put in place.
+        From Glamsterdam it will be about 37.8 million, and the size limit goes up to 64 KiB.
+      claims:
+      - ga.cur.01
+      - ga.cur.09
+      - ga.cur.20
+      - ga.cur.31
+      calc: >-
+        Now: 21,000 + 32,000 + 24,576 × 200 = 4,968,200. From Glamsterdam: 24,000 + 183,600 + 24,576 ×
+        1,530 + 768 × 6 = 37,813,488. Both without the setup code and its data.
+    - p: >-
+        **Heavy mathematics** has its own fixed-price functions, the precompiles: 3,000 gas to recover
+        an Ethereum signature, 6,900 to check a passkey signature (P-256), 50,000 to check one point of
+        a blob, and 45,000 plus 34,000 per pair for the pairing used by many zero-knowledge proofs.
+      claims:
+      - ga.cur.01
+      - ga.cur.32
+  - id: two-kinds
+    title: What are the two kinds of gas in Glamsterdam?
+    takeaway: State gas pays for permanent data and may sit in a reserve that contracts can't see.
+    blocks:
+    - p: >-
+        [EIP-8037](https://ethereumtv.co/eips/eip-8037) splits gas into **execution gas** and **state
+        gas**. You still set one gas limit and pay one price. But a transaction may now exceed 16,777,216
+        gas, and whatever is above that line goes into a **reservoir** that can only pay for new data.
+        That is how a large contract can still be deployed at the new price.
+      claims:
+      - ga.cur.16
+      - ga.cur.21
+    - widget: tanks
+      caption: >-
+        A transaction with a limit of 20 million gas. The reservoir pays for new data first. Only when
+        it is empty does new data draw on execution gas.
+    - code: |
+        evm_gas   = tx.gas − intrinsic_gas
+        gas_left  = min(16_777_216 − intrinsic_gas, evm_gas)
+        reservoir = evm_gas − gas_left
+
+        block.gas_used = max(execution_gas_used, state_gas_used)
+      caption: Simplified from EIP-8037.
+      claims:
+      - ga.cur.16
+      - ga.cur.21
+    - p: 'For contract developers, four things that used to be true no longer are:'
+    - steps:
+      - t: gasleft() doesn't show everything
+        d: The `GAS` opcode returns execution gas only. The reservoir is invisible to the contract.
+        claims:
+        - ga.cur.21
+      - t: The reservoir ignores the 63/64 rule
+        d: >-
+          A call receives all of it. An inner call can run out of execution gas while plenty of state
+          gas remains, so the outer contract may still be able to write storage after a failure it could
+          not have recorded before.
+        claims:
+        - ga.cur.21
+      - t: gasleft() can go up
+        d: >-
+          If new data is undone, its state gas comes back, first to execution gas if it was borrowed from
+          there. Code that subtracts two readings can get a negative number, which reverts in checked
+          arithmetic and wraps around in unchecked.
+        claims:
+        - ga.cur.22
+      - t: Running out can happen before the code starts
+        d: >-
+          Opening an account is charged after the transaction is accepted. A transfer to a new address
+          with a limit of 21,000 is included, moves nothing and costs the fee.
+        claims:
+        - ga.cur.23
+    - p: >-
+        These are not only theory. In autumn 2026 the security firm ChainSecurity found projects that
+        would become vulnerable, and the Hoodi test was postponed while they were studied. In late
+        November the developers decided to go ahead with EIP-8037 without changing it. The Ethereum Foundation
+        advises checking any contract with fixed gas amounts, `transfer` or `send`, logic that branches
+        on `gasleft()`, or transactions signed in advance.
+      claims:
+      - ga.hist.09
+      - ga.cur.19
+      - ga.cur.15
+  - id: estimating
+    title: How do wallets and nodes pick the numbers?
+    takeaway: >-
+      The limit comes from a trial run, the base fee from arithmetic, and the tip from recent blocks.
+    blocks:
+    - p: >-
+        **The gas limit.** `eth_estimateGas` runs the transaction on the node's current state and searches
+        for the smallest limit that works. Geth narrows it down by halving and stops once the result is
+        within 1.5%. The estimate is only true for the state it ran on. If someone else's transaction
+        lands first, yours may need more, so wallets add a margin.
+      claims:
+      - ga.cur.24
+    - p: >-
+        You can't use the gas a transaction *consumed* as its limit. It may need more on the way than
+        it uses in the end, because of the 63/64 rule and because refunds only come afterwards.
+      claims:
+      - ga.def.34
+      - ga.def.33
+    - p: >-
+        **The base fee.** `eth_feeHistory` returns past base fees and, for each block, the tips paid at
+        the percentiles you ask for. It also includes the base fee of the block after the newest one,
+        since that is already determined.
+      claims:
+      - ga.cur.25
+    - p: >-
+        **The tip.** Geth's own suggestion looks at the last 20 blocks, takes the three lowest tips of
+        each and returns the 60th percentile, with a ceiling of 500 gwei. Other clients and wallets do
+        this differently.
+      claims:
+      - ga.cur.26
+    - code: |
+        const block = await client.getBlock()
+        const tip   = await client.estimateMaxPriorityFeePerGas()
+
+        const maxPriorityFeePerGas = tip
+        const maxFeePerGas = block.baseFeePerGas * 2n + tip   // room for 5 full blocks
+      caption: >-
+        A common recipe, here with the viem library. It is the same rule as in the chapter on the base
+        fee.
+      claims:
+      - ga.cur.03
+    - p: >-
+        **Replacing.** Geth accepts a new transaction with the same nonce when `maxFeePerGas` *and*
+        `maxPriorityFeePerGas` are both at least 10% higher. For blob transactions its default is
+        stricter: both must at least double, and so must the maximum blob fee.
+      claims:
+      - ga.cur.02
+      - ga.cur.27
+  - id: l2-formulas
+    title: How do layer 2 networks compute their fee?
+    takeaway: Both large families estimate the compressed size of your transaction and charge for it.
+    blocks:
+    - p: >-
+        **OP Stack** (the software behind OP Mainnet and other networks). Three parts are added up: gas
+        on the layer 2, the data fee for Ethereum, and an operator fee that each chain can set.
+      claims:
+      - ga.def.37
+      - ga.def.38
+    - code: |
+        l1_price  = 16 * base_fee_scalar * l1_base_fee + blob_scalar * l1_blob_base_fee
+        size      = max(100, −42.5856 + 0.8365 * fastlz_size(tx))      # bytes
+        data_fee  = size * l1_price / 1e6
+
+        operator_fee = gas * operator_scalar * 100 + operator_constant   # since Jovian
+      caption: >-
+        Simplified from the Fjord and Jovian specifications. Each chain chooses its own scalars. The two
+        for the data price are in millionths. The operator scalar is multiplied by 100 per unit of gas
+        since Jovian.
+      claims:
+      - ga.def.37
+      - ga.def.38
+    - p: >-
+        On these chains the base fee is collected instead of burned. A chain can also set a minimum base
+        fee.
+      claims:
+      - ga.def.39
+    - p: >-
+        **Arbitrum** turns the data cost into layer 2 gas and adds it to the gas you use. That is why
+        the gas estimate for the same action changes from hour to hour there. The size is estimated by
+        compressing your transaction with Brotli at its fastest setting, and the price per byte adjusts
+        so that, over time, the network collects what it spends.
+      claims:
+      - ga.def.40
+      - ga.def.47
+    - code: |
+        data_cost = l1_price_per_byte * brotli_size(tx)
+        gas_limit = l2_gas + data_cost / l2_gas_price
+      caption: Simplified from Arbitrum's documentation.
+      claims:
+      - ga.def.40
+    - p: >-
+        The practical lesson is the same on both: on a layer 2, smaller and more repetitive transaction
+        data can save more than fewer instructions. Never copy a gas limit from one network to another.
+  - id: attacks
+    title: How have attackers used wrong gas prices?
+    takeaway: >-
+      Whenever something was too cheap, somebody found it. The price list is the result of ten years of
+      repairs.
+    blocks:
+    - p: >-
+        In September 2016, during the Devcon conference in Shanghai, an attacker sent transactions full
+        of an instruction that was cheap to call and slow to run, because it read from disk. Nodes crashed
+        or fell behind. Miners cut the block gas limit within hours, and the network kept going because
+        one of the two main clients held up. A second wave created about 19 million empty accounts.
+      source_talk:
+        talk: 2016-shanghai-attacks-history-technical-deep-dive-jameson
+        at: 654
+        who: Hudson Jameson
+    - table:
+        wide: true
+        head:
+        - When
+        - What was wrong
+        - What changed
+        rows:
+        - - Oct 2016, Tangerine Whistle
+          - Reading accounts and storage was far too cheap
+          - EXTCODESIZE from 20 to 700, SLOAD from 50 to 200, calls from 40 to 700 (EIP-150)
+        - - Dec 2019, Istanbul
+          - The database had grown, so reads got slower
+          - >-
+            SLOAD from 200 to 800 (EIP-1884), while transaction data got cheaper, 68 to 16 per non-zero
+            byte (EIP-2028)
+        - - Apr 2021, Berlin
+          - Hostile transactions could still take 20 to 80 seconds to run in tests
+          - 'Cold and warm prices: 2,600 per account, 2,100 per slot (EIP-2929)'
+        - - Aug 2021, London
+          - '"Gas tokens" stored junk when gas was cheap to collect refunds later'
+          - Refund for emptying a slot from 15,000 to 4,800, capped at a fifth (EIP-3529)
+        - - May 2025, Pectra
+          - Blocks made of data could reach 7.15 MB
+          - A minimum price for data-heavy transactions (EIP-7623)
+        - - Dec 2025, Fusaka
+          - One transaction could fill a block
+          - At most 16,777,216 gas per transaction (EIP-7825)
+        - - Planned, Jan 2027, Glamsterdam
+          - The database grows too fast for higher limits
+          - 1,530 gas per new byte, counted separately (EIP-8037)
+      claims:
+      - ga.hist.07
+      - ga.hist.10
+      - ga.hist.06
+      - ga.hist.11
+      - ga.hist.08
+      - ga.hist.04
+      - ga.cur.09
+      - ga.hist.22
+      - ga.hist.23
+      - ga.hist.24
+      - ga.hist.03
+      - ga.hist.21
+      - ga.def.21
+      - ga.cur.08
+    - p: >-
+        There is a lesson in it for contract authors. Gas prices are not a constant of nature. They have
+        changed again and again, and contracts that assume a fixed price can break.
+      claims:
+      - ga.hist.12
+  - id: design
+    title: Is this a good way to sell block space?
+    takeaway: >-
+      For users, largely yes. It has known weak spots, and one price for many resources is the biggest.
+    blocks:
+    - p: >-
+        **What theory says.** Roughgarden proved that under this design a block producer gains nothing
+        by cheating on the rules, that producers and users gain nothing by secret deals, and that users
+        can simply state what they are willing to pay. The last point fails during a sudden rush. These
+        proofs assume a producer who only cares about fees. Bahrani, Garimidi and Roughgarden showed in
+        2023 that once producers also profit from the *content* of a block (MEV), no fee mechanism of
+        real use can guarantee all of this.
+      claims:
+      - ga.hist.13
+      - ga.hist.14
+    - p: >-
+        **What the data says.** A 2022 study of mainnet found shorter waiting times and smaller
+        differences between what people paid in the same block, but only a small effect on the level of
+        fees. An earlier one, a month after launch, found that the goals were met on average but block
+        sizes swung widely and the price reacted slowly to sudden demand.
+      claims:
+      - ga.hist.15
+      - ga.hist.16
+    - p: >-
+        **Known weak spots.** With steps larger than a safe bound, this kind of rule can become unstable
+        or even chaotic. And someone who controls many blocks could leave some of them empty to push the
+        base fee down. The authors of EIP-1559 expected this to pay only with more than half of the mining
+        power. A 2023 paper showed that it can pay with less.
+      claims:
+      - ga.hist.17
+      - ga.hist.18
+    - p: >-
+        **One price for everything.** Computing, disk, bandwidth and permanent data are different things,
+        but gas adds them into one number with fixed exchange rates. If one of them is the bottleneck,
+        everything gets dearer. The alternative is a separate price for each, which Diamandis and others
+        worked out in 2022. Blobs were the first step. Glamsterdam's separate counter for state is the
+        second, though it still has one shared price.
+      claims:
+      - ga.hist.19
+      - ga.def.16
+      - ga.cur.16
+    - p: >-
+        The next step has been drafted but not adopted. EIP-7999 would give each resource its own base
+        fee and let you set one maximum in ETH for all of them. It was withdrawn from Glamsterdam in
+        October 2025 and remains a draft.
+      claims:
+      - ga.cur.28
+limits: >-
+  What we left out: today's price of gas, because it is out of date the moment it is printed, and average
+  fees on particular layer 2 networks, for which we found no source that meets our rules. Prices are for
+  Ethereum mainnet. Other chains that run the EVM may charge differently.
+start_here:
+- talk: eip-1559-overview-beiko
+  title: The fee system, explained before it launched
+  speaker: Tim Beiko
+  event: ETHOnline 2020
+  recorded: '2020-10-23'
+  minutes: 24
+  level: Start with this one
+  why: >-
+    A calm walk through the base fee, the tip and the burn, with the common misunderstandings at the end.
+  moments:
+  - at: 299
+    label: Three goals of the change
+  - at: 552
+    label: How fast the price can climb
+  - at: 809
+    label: Why the fee is burned
+  - at: 893
+    label: What it does not do
+  note: >-
+    Recorded ten months before launch. "Miners" are validators today, and the block sizes mentioned are
+    old.
+- talk: 2016-shanghai-attacks-history-technical-deep-dive-jameson
+  title: The attacks that taught Ethereum to price gas
+  speaker: Hudson Jameson
+  event: DeFi Security Summit 2024
+  recorded: '2024-11-09'
+  minutes: 25
+  level: A good story
+  why: >-
+    Told by someone who was woken at 3 in the morning to fix it. The best way to see why gas prices
+    matter.
+  moments:
+  - at: 480
+    label: Opcodes in two minutes
+  - at: 654
+    label: The first attack
+  - at: 779
+    label: Cutting the gas limit
+  - at: 909
+    label: 19 million empty accounts
+  note: >-
+    The speaker calls the instruction EXTCODEHASH. That one did not exist in 2016. The repair, EIP-150,
+    lists EXTCODESIZE.
+- talk: mechanism-design-ethereum-beyond-roughgarden
+  title: Why the design works, by the economist who proved it
+  speaker: Tim Roughgarden
+  event: ETHconomics at Devconnect Amsterdam 2022
+  recorded: '2022-04-21'
+  minutes: 60
+  level: Theory
+  why: Builds the fee system up from the problems it has to solve. No formulas needed.
+  moments:
+  - at: 460
+    label: Why blockchains are harder
+  - at: 1086
+    label: A posted price instead of a bid
+  - at: 1171
+    label: Why the fee can't go to the producer
+  - at: 1512
+    label: What the tip is for
+  note: Recorded before the Merge, when miners still produced blocks about every 13 seconds.
+- talk: 30m-300m-engineering-behind-ethereums-gas-limit-wahrstatter
+  title: How the gas limit got to 60 million
+  speaker: Toni Wahrstätter
+  event: EthCC[9]
+  recorded: '2026-04-01'
+  minutes: 19
+  level: Engineering
+  why: >-
+    What had to be fixed before blocks could grow, and why running transactions in parallel comes next.
+  moments:
+  - at: 154
+    label: When a big block split a testnet
+  - at: 295
+    label: From 30 to 36 million
+  - at: 374
+    label: From 36 to 60 million
+  - at: 668
+    label: What stops parallel execution
+  note: The speaker is a co-author of the access list proposal presented here.
+- talk: glamsterdam-hard-fork-out-gas-still-running-sachinoglou
+  title: Out of gas, still running
+  speaker: Ioannis Sachinoglou
+  event: Devcon 8
+  recorded: '2026-11-04'
+  minutes: 20
+  level: For contract developers
+  why: >-
+    Shows with small examples how Glamsterdam's two kinds of gas can break checks that are safe today.
+  moments:
+  - at: 214
+    label: The 63/64 rule
+  - at: 460
+    label: The reservoir
+  - at: 621
+    label: A failure that isn't final
+  - at: 827
+    label: Gas that goes up
+  - at: 1035
+    label: What to check
+  note: >-
+    The speaker works for ChainSecurity, which found the problem. In late November the developers kept
+    the rules as they were.
+timeline:
+- date: '2015-07-30'
+  text: Ethereum launches with a block gas limit of 5000.
+  claims:
+  - ga.hist.20
+- date: '2016-10-18'
+  text: Tangerine Whistle raises the price of reading state after the Shanghai attacks.
+  claims:
+  - ga.hist.07
+  - ga.hist.22
+- date: '2021-04-15'
+  text: Berlin introduces cold and warm access prices.
+  claims:
+  - ga.hist.06
+  - ga.def.30
+- date: '2021-08-05'
+  text: London brings the base fee, the tip and the burn (EIP-1559).
+  claims:
+  - ga.hist.03
+  - ga.def.12
+- date: '2024-03-13'
+  text: Dencun gives rollups blobs with their own price.
+  claims:
+  - ga.hist.02
+  - ga.def.16
+- date: '2025-05-07'
+  text: Pectra adds a minimum price for transactions that are mostly data.
+  claims:
+  - ga.hist.08
+  - ga.hist.21
+  - ga.def.42
+- date: '2025-12-03'
+  text: >-
+    Fusaka caps a transaction at 16,777,216 gas, limits how far the blob price can fall and sets the
+    default limit to 60 million.
+  claims:
+  - ga.hist.04
+  - ga.cur.05
+  - ga.def.21
+  - ga.def.23
+- date: '2026-01-07'
+  text: Blob capacity rises to 14 per block on average and 21 at most.
+  claims:
+  - ga.cur.14
+- date: '2027-01-26'
+  text: Glamsterdam is scheduled, with new prices for permanent data.
+  claims:
+  - ga.cur.08
+  upcoming: true
+status:
+- name: Glamsterdam gas prices
+  what: New prices for permanent data
+  status: Scheduled
+  text: >-
+    Set for 26 January 2027, 14:40 UTC, in the mainnet configuration of the consensus specification.
+    Running on Sepolia since 6 October and on Hoodi since 15 December 2026. The upgrade's own document
+    had no mainnet date yet when we checked.
+  link: https://eips.ethereum.org/EIPS/eip-8037
+  claims:
+  - ga.cur.08
+  - ga.cur.15
+  - ga.cur.29
+- name: 200 million gas limit
+  what: More room in every block
+  status: Scheduled
+  text: >-
+    Recommended by the mainnet configuration of the consensus specification from the same moment. Each
+    validator can still choose another value.
+  link: https://eips.ethereum.org/EIPS/eip-8261
+  claims:
+  - ga.cur.06
+  - ga.cur.07
+- name: Separate price for each resource (EIP-7999)
+  what: A base fee for each kind of work
+  status: Draft
+  text: Withdrawn from Glamsterdam on 29 October 2025. In no upgrade today.
+  link: https://eips.ethereum.org/EIPS/eip-7999
+  claims:
+  - ga.cur.28
+- name: Ending the refund for emptied storage (EIP-3298)
+  what: No more gas back for emptying a slot
+  status: Declined
+  text: >-
+    Declined on 17 December 2026 for the upgrade then called Hegotá, which has since been split up.
+  link: https://eips.ethereum.org/EIPS/eip-3298
+  claims:
+  - ga.cur.30
+sources:
+- https://ethereum.org/developers/docs/gas/
+- https://eips.ethereum.org/EIPS/eip-1559
+- https://eips.ethereum.org/EIPS/eip-2929
+- https://eips.ethereum.org/EIPS/eip-3529
+- https://eips.ethereum.org/EIPS/eip-4844
+- https://eips.ethereum.org/EIPS/eip-7623
+- https://eips.ethereum.org/EIPS/eip-7918
+- https://eips.ethereum.org/EIPS/eip-8037
+- https://eips.ethereum.org/EIPS/eip-2780
+claims:
+  ga.cur.01:
+    type: current
+    text: >-
+      Ethereum's execution specification for BPO2, the second blob-only upgrade, sets a base cost of
+      21,000 gas per transaction, 32,000 more for creating a contract, and 4 gas per token of data,
+      or 10 at the floor price. It sets 2,600 for a cold account access, 2,100 for a cold storage
+      access, 100 for a warm access, 20,000 for setting a storage slot, 5,000 for a cold storage
+      write and 4,800 as the refund for clearing a slot. An access list costs 2,400 per address and
+      1,900 per storage key.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      also:
+        - https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/__init__.py
+      passage: 'COLD_ACCOUNT_ACCESS: Final[Uint] = Uint(2600)'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.02:
+    type: current
+    text: >-
+      By default, Geth's pool for ordinary transactions replaces a transaction with the same nonce
+      only if the maximum fee and the tip are both at least 10% higher.
+    source:
+      url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/core/txpool/legacypool/list.go
+      also:
+        - https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/core/txpool/legacypool/legacypool.go
+      passage: if tx.GasFeeCapIntCmp(thresholdFeeCap) < 0 || tx.GasTipCapIntCmp(thresholdTip) < 0 {
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.03:
+    type: current
+    text: >-
+      When Geth's Go contract-binding library builds a dynamic-fee (EIP-1559) transaction and no fee
+      cap is set, it uses the tip plus twice the base fee of the latest block header as the fee cap.
+    source:
+      url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/accounts/abi/bind/v2/base.go
+      passage: >-
+        new(big.Int).Mul(head.BaseFee, big.NewInt(basefeeWiggleMultiplier)),
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.04:
+    type: current
+    text: "According to EIP-8037, the gas limit increased from 30 million to 60 million gas units."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8037.md
+      passage: After the increase in gas limit from `30M` to `60M` gas units
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.05:
+    type: current
+    text: "EIP-7935 recommends a gas limit of 60 million for Fusaka, as the value in the default configurations of execution clients."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7935.md
+      passage: >-
+        They should all update the gas limit value generated in their default configurations to 60M.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.06:
+    type: current
+    text: "The mainnet configuration schedules a gas limit of 200,000,000 from epoch 505600, on 26 January 2027."
+    source:
+      url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml
+      passage: 'GAS_LIMIT: 200000000'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.07:
+    type: current
+    text: "The gas limit schedule in EIP-8261 is recommended client behavior. The EIP changes no consensus rules, and a block whose gas limit differs from the scheduled value remains valid."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8261.md
+      passage: This EIP changes no consensus rules.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.08:
+    type: current
+    text: "The mainnet configuration sets the Gloas fork for epoch 505600, on 26 January 2027 at 14:40:23 UTC."
+    source:
+      url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml
+      passage: 'GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.09:
+    type: current
+    text: >-
+      EIP-8037 proposes a cost of 1,530 gas per byte of new state, targeting an average state growth of
+      120 GiB per year at a reference block gas limit of 150 million. It counts 64 bytes for a new
+      storage slot, 120 for a new account, and every byte of new contract code.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8037.md
+      passage: >-
+        targeting an average state growth of 120 GiB per year at a reference block gas limit of `150M`
+        gas units
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.10:
+    type: current
+    text: "EIP-2780 specifies a transaction base cost of 12,000 gas, 3,000 for the recipient's account access and 6,000 for a value transfer, so a plain ETH transfer to an existing account stays at 21,000. A new account adds 183,600 state gas."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2780.md
+      passage: A plain ETH transfer to an existing account remains at `21,000` execution gas
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.11:
+    type: current
+    text: "EIP-8038, a proposal in Last Call, would change the prices of state access and writes on activation, for example to 3,000 gas for a cold account access and 10,000 for a storage write."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8038.md
+      passage: >-
+        additionally charge `STORAGE_WRITE` if the new value is different from the current value and the
+        current value equals the original value
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.12:
+    type: current
+    text: "EIP-7976 proposes a calldata floor cost of 64 gas per byte."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7976.md
+      passage: the floor cost is `64` gas per calldata byte (both zero and non-zero)
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.13:
+    type: current
+    text: "EIP-7981 specifies a flat 64 gas per byte of access list data."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7981.md
+      passage: flat 64 gas per byte of access list data
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.14:
+    type: current
+    text: >-
+      The mainnet configuration sets a maximum of 21 blobs per block from 7 January 2026. Ethereum's
+      execution specification for BPO2 sets a target of 14 blobs per block, a maximum of 21 and a
+      blob price update fraction of 11,684,671.
+    source:
+      url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml
+      also:
+        - https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+        - https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/__init__.py
+      passage: >-
+        MAX_BLOBS_PER_BLOCK: 21
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.15:
+    type: current
+    text: >-
+      On call ACDC #192 on 26 November 2026, execution-layer developers decided that Glamsterdam
+      ships with EIP-8037 as it is, with no specification change to that proposal. The upgrade of the
+      Hoodi test network was set for 15 December 2026.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acdc/2026-11-26_192/tldr.json
+      passage: >-
+        EL green light: Glamsterdam ships as-is with EIP-8037; no spec change
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.16:
+    type: current
+    text: "EIP-8037 meters state gas separately from execution gas. Only the gas used in the bottleneck resource is considered when checking if the block is full and when updating the base fee."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8037.md
+      passage: >-
+        only the gas used in the bottleneck resource is considered when checking if the block is full
+        and when updating the base fee for the next block
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.17:
+    type: current
+    text: "EIP-7778 proposes that gas refunds should not reduce the gas counted toward the block gas limit."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7778.md
+      passage: >-
+        should not reduce the gas counted toward the block gas limit, while still being applied to transaction
+        gas costs for users
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.18:
+    type: current
+    text: >-
+      The Ethereum Foundation's post on testing the Glamsterdam repricing says that regular users
+      don't need to act.
+    source:
+      url: https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing
+      passage: If you are a regular user, no action is needed.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.19:
+    type: current
+    text: Fixed stipends, hardcoded gas, gasleft() logic and presigned transactions are at risk.
+    source:
+      url: https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing
+      passage: >-
+        such as fixed stipends (Solidity's transfer/send 2,300 gas), hardcoded gas values in calls, logic
+        that branches on gasleft(), or presigned transactions with fixed gas limits
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.20:
+    type: current
+    text: "EIP-7954 specifies an increase of the maximum contract code size from 24,576 to 65,536 bytes."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7954.md
+      passage: from 24,576 bytes to 65,536 bytes
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.21:
+    type: current
+    text: "In EIP-8037 the state gas reservoir is passed to a child frame in full, and the GAS opcode returns the remaining gas without the reservoir."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8037.md
+      passage: >-
+        `state_gas_reservoir` is passed to a child frame in full: the 63/64 rule applies to `gas_left`
+        only.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.22:
+    type: current
+    text: "Under EIP-8037 a frame's remaining gas can be higher after an operation than before it, so the difference between two GAS reads can be negative."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8037.md
+      passage: This reverts under checked arithmetic and wraps under unchecked arithmetic.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.23:
+    type: current
+    text: "Under EIP-2780 a transaction that runs out of runtime gas is not invalid. It is included and its execution is skipped."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2780.md
+      passage: >-
+        Running out of runtime gas does not invalidate the transaction. Instead, the transaction is included,
+        execution is skipped
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.24:
+    type: current
+    text: >-
+      Geth allows eth_estimateGas to overestimate by a ratio of 1.5%.
+    source:
+      url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/internal/ethapi/api.go
+      passage: >-
+        estimateGasErrorRatio is the amount of overestimation eth_estimateGas is
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.25:
+    type: current
+    text: eth_feeHistory returns base fees including the next block's.
+    source:
+      url: https://github.com/ethereum/execution-apis/blob/074c220c6a19/src/eth/fee_market.yaml
+      passage: >-
+        This includes the next block after the newest of the returned range, because this value can be
+        derived from the newest block.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.26:
+    type: current
+    text: >-
+      By default, Geth's tip suggestion starts from the last 20 blocks, samples up to three of the
+      lowest tips in each and returns the 60th percentile, with a ceiling of 500 gwei.
+    source:
+      url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/eth/gasprice/gasprice.go
+      also:
+        - https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/eth/ethconfig/config.go
+      passage: const sampleNumber = 3 // Number of transactions sampled in a block
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.27:
+    type: current
+    text: >-
+      By default, Geth's blob pool replaces a blob transaction only if the maximum fee, the tip and
+      the maximum blob fee are all at least 100% higher.
+    source:
+      url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/core/txpool/blobpool/config.go
+      also:
+        - https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/core/txpool/blobpool/blobpool.go
+      passage: 'PriceBump: 100,'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.28:
+    type: current
+    text: EIP-7999 is a draft, withdrawn from Glamsterdam on 29 October 2025.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/7999.json
+      passage: '"status": "Withdrawn", "call": null, "date": "2025-10-29"'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.29:
+    type: current
+    text: >-
+      The activation table of the Glamsterdam meta EIP gives 6 October 2026 for Sepolia and 15
+      December 2026 for Hoodi. Its row for mainnet is empty.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md
+      passage: >-
+        | Hoodi        | 143616           | 1797361944 (2026-12-15 19:12:24 UTC) |
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.30:
+    type: current
+    text: >-
+      Core developers declined EIP-3298 on 17 December 2026 for the upgrade then called Hegotá. On
+      29 December 2026 they separated its two parts, Bogotá and Heze.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/3298.json
+      also:
+        - https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acde/2026-12-17_251/tldr.json
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: '"status": "Declined", "call": "acde/251", "date": "2026-12-17"'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.31:
+    type: current
+    text: >-
+      Ethereum's execution specification for BPO2 sets 3 gas for ADD, 5 for MUL, 8 for JUMP, 30 plus
+      6 per word for KECCAK256, 375 plus 375 per topic and 8 per byte of data for a log, and 100 for
+      TLOAD and TSTORE. CREATE costs 32,000 and stored code 200 per byte. A call that sends ETH
+      costs 9,000 more, and a new account 25,000.
+    source:
+      url: https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      also:
+        - https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/__init__.py
+      passage: >-
+        CODE_DEPOSIT_PER_BYTE: Final[Uint] = Uint(200)
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.cur.32:
+    type: current
+    text: >-
+      Ethereum's execution specification for BPO2 sets 3,000 gas for the ECRECOVER precompile, 6,900
+      for P256VERIFY and 50,000 for the point evaluation of a blob. The pairing check costs 45,000
+      plus 34,000 per pairing.
+    source:
+      url: https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      also:
+        - https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/__init__.py
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1108.md
+      passage: >-
+        PRECOMPILE_P256VERIFY: Final[Uint] = Uint(6900)
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ga.def.01:
+    type: definition
+    text: >-
+      Gas measures computational effort; the fee is gas used times price and is paid whether or not the
+      transaction succeeds.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: >-
+        The gas fee is **the amount of gas used to do some operation, multiplied by the cost per unit
+        gas**. The fee is paid regardless of whether a transaction succeeds or fails.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.02:
+    type: definition
+    text: >-
+      The price per gas is a base fee set by the protocol plus a tip. A transfer of 21,000 gas at 10 +
+      2 gwei costs 0.000252 ETH.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: >-
+        When Jordan sends the money, 1.000252 ETH will be deducted from Jordan's account. Taylor will
+        be credited 1.0000 ETH. The validator receives the tip of 0.000042 ETH. The `base fee` of 0.00021
+        ETH is burned.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.03:
+    type: definition
+    text: A transaction paying only the base fee is valid but unlikely to be included.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: >-
+        A transaction that only pays the `base fee` is technically valid but unlikely to be included because
+        it offers no incentive to the validators
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.04:
+    type: definition
+    text: Fees prevent spam and endless loops, and each transaction sets a limit.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: >-
+        each transaction is required to set a limit to how many computational steps of code execution
+        it can use
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.05:
+    type: definition
+    text: Gas is paid in ETH and quoted in gwei, a billionth of an ETH and a billion wei.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: >-
+        Gas fees have to be paid in Ethereum's native currency, ether (ETH). Gas prices are usually quoted
+        in gwei
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.06:
+    type: definition
+    text: Blocks target half the gas limit; the base fee rises above it and falls below it.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: Each block has a target size of half the current gas limit
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.07:
+    type: definition
+    text: >-
+      According to ethereum.org, the base fee increases or decreases by a maximum of 12.5% per
+      block.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: The base fee will increase or decrease by a maximum of 12.5% per block
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.08:
+    type: definition
+    text: >-
+      Because changes in the base fee are limited, wallets can set gas fees automatically for users.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: >-
+        Because these base fee changes are constrained, the maximum difference in base fee from block
+        to block is predictable. This then allows wallets to auto-set the gas fees for users
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.09:
+    type: definition
+    text: >-
+      REVERT undoes changes without using up the remaining gas; running out of gas or an invalid instruction
+      uses all of it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-140.md
+      passage: Both of these options will consume all remaining gas.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.10:
+    type: definition
+    text: >-
+      Below the minimum gas a transaction is rejected before inclusion; running out during execution spends
+      all the gas.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md
+      passage: >-
+        if a transaction runs out of gas during execution (e.g., a smart contract uses up all the gas
+        halfway), the EVM will revert any changes, but all the gas provided will still be consumed
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.11:
+    type: definition
+    text: >-
+      On top of the ETH being sent, the sender must be able to afford the gas limit times the
+      maximum fee per gas.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: assert signer.balance >= transaction.gas_limit * transaction.max_fee_per_gas
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.12:
+    type: definition
+    text: >-
+      The gas limit is paid up front, unused gas is returned, the fee recipient gets only the tip and
+      the base fee is credited to nobody.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: >-
+        miner only receives the priority fee; note that the base fee is not given to anyone (it is burned)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.13:
+    type: definition
+    text: With account abstraction an app can pay users' gas or accept other tokens.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/account-abstraction/index.md
+      passage: Applications can pay users' gas fees or allow payment in tokens other than ETH
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.14:
+    type: definition
+    text: Rollups execute outside layer 1 and post their data to it.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/index.md
+      passage: >-
+        Rollups perform transaction execution outside layer 1 and then the data is posted to layer 1
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.15:
+    type: definition
+    text: Blob data can't be read by the EVM; only a commitment to it can.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4844.md
+      passage: >-
+        large amount of data that cannot be accessed by EVM execution, but whose commitment can be accessed
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.16:
+    type: definition
+    text: Blob gas is a separate kind of gas with its own price rule.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4844.md
+      passage: It is independent of normal gas and follows its own targeting rule, similar to EIP-1559.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.17:
+    type: definition
+    text: >-
+      Under EIP-1559 the gas target of a block is half its gas limit. The base fee changes by the
+      parent block's base fee times that block's distance from its gas target, divided by the target
+      and then by 8, rounded down. An increase is at least 1.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: >-
+        base_fee_per_gas_delta = max(parent_base_fee_per_gas * gas_used_delta // parent_gas_target //
+        BASE_FEE_MAX_CHANGE_DENOMINATOR, 1)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.18:
+    type: definition
+    text: Senders always pay the base fee of the block that includes them.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: >-
+        Senders will always pay the base fee per gas of the block their transaction was included in
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.19:
+    type: definition
+    text: Whether ETH becomes scarcer depends on burn against issuance and can't be promised.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: >-
+        Since we cannot control user demand for block space, we cannot assert at the moment whether ETH
+        will end up inflationary or deflationary
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.20:
+    type: definition
+    text: A block may change the gas limit by less than 1/1024 of the parent's.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: assert block.gas_limit < parent_gas_limit + parent_gas_limit // 1024
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.21:
+    type: definition
+    text: A transaction may use at most 16,777,216 gas.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7825.md
+      passage: >-
+        This proposal introduces a protocol-level cap on the maximum gas usage per transaction to 16,777,216
+        (2^24) gas.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.22:
+    type: definition
+    text: >-
+      EIP-4844 sets a minimum period of around 18 days for which blobs must be kept.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4844.md
+      passage: >-
+        these blobs must be kept for at least a certain period
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.23:
+    type: definition
+    text: EIP-7918 ties a reserve price for blob gas to 1/16 of the base fee.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7918.md
+      passage: This ratio is `1/16` with the proposed constant.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.24:
+    type: definition
+    text: The tip is capped by what is left under the maximum fee.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: >-
+        priority_fee_per_gas = min(transaction.max_priority_fee_per_gas, transaction.max_fee_per_gas -
+        block.base_fee_per_gas)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.25:
+    type: definition
+    text: A blob transaction adds its maximum blob fee to the balance check.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/fork.py
+      passage: max_gas_fee += Uint(calculate_total_blob_gas(tx)) * Uint( tx.max_fee_per_blob_gas )
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.26:
+    type: definition
+    text: A transaction whose gas limit exceeds the gas left in the block can't be included.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/fork.py
+      passage: 'if tx.gas > gas_available:'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.27:
+    type: definition
+    text: >-
+      A transaction's intrinsic gas adds up a base cost and the costs of data, contract creation,
+      access list and authorizations. The data floor is the base cost plus a floor price per data
+      token. A zero byte counts as one token, any other byte as four.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/transactions.py
+      passage: tokens_in_calldata = num_zeros + num_non_zeros * Uint(4)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.28:
+    type: definition
+    text: The refund is at most a fifth of the gas used and is applied before the data floor.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/fork.py
+      passage: tx_gas_used_before_refund // Uint(5), Uint(tx_output.refund_counter)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.29:
+    type: definition
+    text: The blob fee is burned and not refunded if the transaction fails.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4844.md
+      passage: >-
+        is deducted from the sender balance before transaction execution and burned, and is not refunded
+        in case of transaction failure
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.30:
+    type: definition
+    text: >-
+      Touched accounts and slots stay warm for the transaction, unless the scope that touched them reverts.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2929.md
+      passage: >-
+        if a scope reverts, the access lists should be in the state they were in before that scope was
+        entered
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.31:
+    type: definition
+    text: >-
+      The gas cost and refund of SSTORE depend on the slot's original value, its current value and
+      the new value. A cold slot costs an additional access charge. If a cleared slot is filled
+      again in the same transaction, the refund for clearing it is reversed.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/instructions/storage.py
+      passage: 'if original_value == current_value and current_value != new_value:'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.32:
+    type: definition
+    text: >-
+      SSTORE fails with an out-of-gas error when the gas left is no more than the call stipend.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/instructions/storage.py
+      passage: 'if evm.gas_left <= GasCosts.CALL_STIPEND:'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.33:
+    type: definition
+    text: Refunds are applied only after execution, and undoing a fill refunds almost all of it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-3529.md
+      passage: >-
+        Refunds are currently only applied _after_ transaction execution, so they cannot affect how much
+        gas is available to any particular call frame during execution.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.34:
+    type: definition
+    text: >-
+      In Ethereum's execution specification for BPO2, the gas passed on by a message call is limited.
+      From the gas left in the current frame, the memory cost and the extra gas are subtracted, and
+      one 64th of the result, rounded down, is held back. The call gets the smaller of the gas it
+      asked for and what remains.
+    source:
+      url: https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      passage: >-
+        gas = min(gas, max_message_call_gas(gas_left - memory_cost - extra_gas))
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.35:
+    type: definition
+    text: The stipend is 2,300 gas, added when a call sends ETH.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      passage: 'CALL_STIPEND: Final[Uint] = Uint(2300)'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.36:
+    type: definition
+    text: Memory costs 3 gas per word plus the square of the words divided by 512, rounded down.
+    source:
+      url: >-
+        https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      passage: quadratic_cost = size_in_words ** Uint(2) // Uint(512)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.37:
+    type: definition
+    text: >-
+      Since Fjord, the OP Stack data fee is the transaction's estimated compressed size, based on
+      FastLZ and at least 100 bytes, times a price made up of the layer 1 base fee and blob base
+      fee, each weighted by a configured scalar.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/protocol/fjord/exec-engine.md
+      passage: estimatedSizeScaled = max(minTransactionSize * 1e6, intercept + fastlzCoef*fastlzSize)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.38:
+    type: definition
+    text: >-
+      Since Jovian, the OP Stack operator fee is gas times the operator fee scalar times 100, plus
+      the operator fee constant.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/protocol/jovian/exec-engine.md
+      passage: >-
+        \text{operatorFee} = (\text{gas} \times \text{operatorFeeScalar} \times 100) + \text{operatorFeeConstant}
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.39:
+    type: definition
+    text: >-
+      On the OP Stack, base fees are not burned but added to the Base Fee Vault. Starting with
+      Jovian, a minimum base fee can be configured.
+    source:
+      url: https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/protocol/exec-engine.md
+      passage: >-
+        base fees are not burned
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.40:
+    type: definition
+    text: Arbitrum converts the data cost into layer 2 gas.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/1036aad14f20/content/docs/arbitrum-essentials/how-to-estimate-gas.mdx
+      passage: >-
+        Arbitrum converts the parent chain cost into extra child chain gas units and adds them to the
+        execution gas.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.41:
+    type: definition
+    text: >-
+      An account delegation that was processed stays in place even if the execution of the transaction
+      fails.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: the processed delegation indicators is *not rolled back*
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.42:
+    type: definition
+    text: >-
+      A transaction whose gas limit is below its intrinsic cost or below the data floor, whichever is
+      higher, is invalid.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7623.md
+      passage: >-
+        Any transaction with a gas limit below `21000 + TOTAL_COST_FLOOR_PER_TOKEN * tokens_in_calldata`
+        or below its intrinsic gas cost (take the maximum of these two calculations) is considered invalid.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.43:
+    type: definition
+    text: Writing to temporary storage is not subject to the gas stipend check.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1153.md
+      passage: '`TSTORE` is not subject to the gas stipend check'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.44:
+    type: definition
+    text: The first write to a cold storage slot pays an additional surcharge of 2,100 gas.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2929.md
+      passage: >-
+        If it is not, charge an additional `COLD_SLOAD_COST` gas, and add the pair to `accessed_storage_keys`.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.45:
+    type: definition
+    text: >-
+      Time is divided into slots of twelve seconds, and a slot can stay empty when a validator is offline.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/blocks/index.md
+      passage: >-
+        occasionally validators might be offline when called to propose a block, meaning slots can sometimes
+        go empty.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.46:
+    type: definition
+    text: >-
+      Creating a contract costs an extra 2 gas for every started 32 bytes of setup code (initcode).
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-3860.md
+      passage: >-
+        extra gas cost
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.def.47:
+    type: definition
+    text: >-
+      Arbitrum estimates a transaction's share of the data by compressing it with Brotli at its
+      lowest level, which is the fastest setting. The price for the data adjusts over time so that
+      the amount collected is as close as possible to the costs that must be covered.
+    source:
+      url: https://github.com/OffchainLabs/arbitrum-docs/blob/1036aad14f20/content/docs/how-arbitrum-works/deep-dives/gas-and-fees.mdx
+      passage: >-
+        Each transaction is individually compressed using the Brotli compressor at its lowest
+        compression level (fastest setting).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.01:
+    type: history
+    text: >-
+      Before EIP-1559, Ethereum priced fees with a first-price auction, which led to frequent
+      overpayment.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md
+      passage: leading to frequent fee overpayment
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.02:
+    type: history
+    text: >-
+      The Dencun upgrade activated on 13 March 2024 and included EIP-4844.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: 'dateTimeAsString: "2024-03-13T13:55:35.000Z"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.03:
+    type: history
+    text: >-
+      The London upgrade activated on 5 August 2021 and included EIP-1559 and EIP-3529.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: 'dateTimeAsString: "2021-08-05T12:33:42.000Z"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.04:
+    type: history
+    text: >-
+      The Fusaka upgrade activated on 3 December 2025. It included EIP-7825, EIP-7918 and EIP-7935.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7607.md
+      passage: 'dateTimeAsString: "2025-12-03T21:49:11.000Z"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.05:
+    type: history
+    text: >-
+      According to EIP-8037, average new state per day rose from about 105 to about 326 MiB after
+      the gas limit went from 30 to 60 million. Extrapolated to a limit of 200 million, state would
+      grow by about 387 GiB per year.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8037.md
+      passage: >-
+        the average size of new state created each day more than tripled, from ~105 MiB to ~326 MiB
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.06:
+    type: history
+    text: >-
+      The Berlin upgrade activated on 15 April 2021 and included EIP-2929.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: 'dateTimeAsString: "2021-04-15T10:07:03.000Z"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.07:
+    type: history
+    text: >-
+      The Tangerine Whistle upgrade activated on 18 October 2016 and included EIP-150.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: 'dateTimeAsString: "2016-10-18T13:19:31.000Z"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.08:
+    type: history
+    text: "According to EIP-7623, calldata pricing before its change permitted execution payloads of up to 7.15 MB, while the average size was around 100 KB."
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7623.md
+      passage: >-
+        The current calldata pricing permits EL payloads of up to 7.15 MB, while the average size is much
+        smaller at around 100 KB.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.09:
+    type: history
+    text: >-
+      In October 2026 ChainSecurity found that the gas changes in EIP-8037 and EIP-8038 would let
+      attackers exploit some existing contracts, and DeFi projects were identified as vulnerable.
+      Developers delayed the Glamsterdam fork on the Hoodi test network while the effects were
+      analysed.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acde/2026-10-22_248/tldr.json
+      also:
+        - https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acdt/2026-10-26_102/tldr.json
+      passage: >-
+        13 major DeFi projects identified as vulnerable; responsible disclosure ongoing
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.10:
+    type: history
+    text: >-
+      EIP-1884, included in the Istanbul upgrade, raised the cost of SLOAD from 200 to 800 gas.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1884.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1679.md
+      passage: The `SLOAD` (`0x54`) operation changes from `200` to `800` gas
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.11:
+    type: history
+    text: >-
+      EIP-3529 cut the refund for clearing a storage slot from 15,000 to 4,800 gas and limited
+      refunds to a fifth of the gas used, so that gas tokens are no longer viable.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-3529.md
+      passage: >-
+        Gas tokens will become valueless.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.12:
+    type: history
+    text: >-
+      According to EIP-1884, contracts that assume a certain fixed gas cost for calls may stop
+      working when gas costs change.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1884.md
+      passage: >-
+        Contracts that assume a certain fixed gas cost for calls (or internal sections) may cease to
+        function.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.13:
+    type: history
+    text: >-
+      Roughgarden: EIP-1559 satisfies MMIC and OCA-proofness, and is DSIC except in a sudden demand spike.
+    source:
+      url: https://arxiv.org/abs/2106.01340
+      passage: >-
+        it satisfies the MMIC and OCA-proofness conditions, and is also dominant-strategy incentive compatible
+        (DSIC) except when there is a sudden demand spike
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.14:
+    type: history
+    text: >-
+      With active block producers no non-trivial fee mechanism is incentive-compatible for both sides.
+    source:
+      url: https://arxiv.org/abs/2307.01686
+      passage: >-
+        no non-trivial or approximately welfare-maximizing transaction fee mechanism can be incentive-compatible
+        for both users and block producers
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.15:
+    type: history
+    text: >-
+      A 2022 study found that EIP-1559 reduced waiting times and differences in gas price within a
+      block, but had only a small effect on gas fee levels.
+    source:
+      url: https://arxiv.org/abs/2201.05574
+      passage: EIP-1559 has only a small effect on gas fee levels and consensus security
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.16:
+    type: history
+    text: >-
+      A study of the period after launch, titled 'Ethereum's EIP-1559 One Month Later', found that
+      EIP-1559 achieves its goals on average, but with chaotic short-term swings in block size and
+      slow adjustment to bursts of demand.
+    source:
+      url: https://arxiv.org/abs/2110.04753
+      passage: >-
+        although EIP-1559 achieves its goals on average, short-term behavior is marked by intense,
+        chaotic oscillations in block sizes
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.17:
+    type: history
+    text: Larger steps can make the base fee unstable or chaotic.
+    source:
+      url: https://arxiv.org/abs/2102.10567
+      passage: >-
+        for larger step-sizes instability and even formally chaotic behavior are possible under a wide
+        range of settings
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.18:
+    type: history
+    text: Manipulating the base fee can pay with less than half of the block production.
+    source:
+      url: https://arxiv.org/abs/2304.11478
+      passage: >-
+        deviating from the honest strategy can be profitable for a miner with less than 50% of the mining
+        power
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.19:
+    type: history
+    text: >-
+      A 2022 paper says that fixing the relative prices of resources such as bandwidth, computation
+      and storage in one unit like gas limits scalability, and shows how to price them separately.
+    source:
+      url: https://arxiv.org/abs/2208.07919
+      passage: >-
+        Fixing the relative price of each resource in this way inhibits granular price discovery, limiting
+        scalability
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.20:
+    type: history
+    text: Frontier blocks had a gas limit of 5,000.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: had a [gas](/glossary/#gas) limit of 5,000
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.21:
+    type: history
+    text: >-
+      The Pectra upgrade activated on 7 May 2025 and included EIP-7623.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md
+      passage: >-
+        dateTimeAsString: "2025-05-07T10:05:11.000Z"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.22:
+    type: history
+    text: >-
+      EIP-150, the Tangerine Whistle upgrade, raised the gas cost of EXTCODESIZE from 20 to 700, of
+      SLOAD from 50 to 200 and of CALL from 40 to 700, after denial-of-service attacks had shown
+      that reading state was priced too low.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-150.md
+      passage: >-
+        Increase the gas cost of SLOAD to 200 (from 50).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.23:
+    type: history
+    text: >-
+      The Istanbul upgrade activated on 8 December 2019. It included EIP-2028, which cut the cost of
+      transaction data from 68 to 16 gas per non-zero byte.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2028.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1679.md
+        - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      passage: >-
+        The gas per non-zero byte is reduced from 68 to 16.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ga.hist.24:
+    type: history
+    text: >-
+      EIP-2929 quotes a study in which malicious transactions took around 20 to 80 seconds to
+      execute. The EIP raised the cost of the first access in a transaction to 2,600 gas for an
+      account and 2,100 for a storage slot.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2929.md
+      passage: >-
+        the malicious transactions took around 20 to 80 seconds to execute
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified

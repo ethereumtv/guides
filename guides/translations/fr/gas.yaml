@@ -1,0 +1,190 @@
+# Translation of guides/gas.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: gas
+language: fr
+reviewed: '2027-01-01'
+strings:
+  - en: Gas & Fees
+    fr: Gas et frais
+  - en: How gas and fees work on Ethereum
+    fr: Comment fonctionnent le gas et les frais sur Ethereum
+  - en: Ethereum Gas Fees Explained, From Basics to Opcodes
+    fr: Les frais de gas d’Ethereum expliqués, des bases aux opcodes
+  - en: >-
+      What gas is, how the base fee moves, why transactions fail, what rollups pay and how the EVM
+      charges for every step, with formulas, dates and sources.
+    fr: >-
+      Ce qu’est le gas, comment évolue le base fee, pourquoi des transactions échouent, ce que
+      paient les rollups et comment l’EVM facture chaque étape.
+  - en: >-
+      Every action on Ethereum uses some of the network's capacity: sending ETH, swapping tokens,
+      launching a contract. Gas is the unit that measures how much. The fee you pay is the gas your
+      transaction used, multiplied by the price of gas at that moment.
+    fr: "Chaque action sur Ethereum utilise une partie de la capacité du réseau\_: envoyer de l’ETH, échanger des jetons, lancer un contrat. Le gas est l’unité qui mesure cette quantité. Les frais que vous payez sont le gas utilisé par votre transaction, multiplié par le prix du gas à ce moment-là."
+  - en: >-
+      That price has two parts. The base fee is set by the protocol, moves with demand and is
+      destroyed. The tip is optional and goes to the address named in the block, which belongs to
+      the validator or to the builder who assembled the block. This guide starts there and goes all
+      the way down to what each storage write costs inside the EVM, Ethereum's virtual machine.
+    fr: >-
+      Ce prix a deux parties. Le base fee (frais de base) est fixé par le protocole, évolue avec la
+      demande et est détruit. Le pourboire est facultatif et va à l’adresse indiquée dans le bloc,
+      qui appartient au validateur ou au constructeur qui a assemblé le bloc. Ce guide part de là et
+      descend jusqu’au coût de chaque écriture en stockage dans l’EVM, la machine virtuelle
+      d’Ethereum.
+  - en: The fee system, explained before it launched
+    fr: Le système de frais, expliqué avant son lancement
+  - en: >-
+      A calm walk through the base fee, the tip and the burn, with the common misunderstandings at
+      the end.
+    fr: >-
+      Un tour d’horizon posé du base fee, du pourboire et de la destruction des frais, avec les
+      malentendus courants à la fin.
+  - en: Three goals of the change
+    fr: Trois objectifs du changement
+  - en: How fast the price can climb
+    fr: À quelle vitesse le prix peut grimper
+  - en: Why the fee is burned
+    fr: Pourquoi les frais sont détruits
+  - en: What it does not do
+    fr: Ce que le changement ne fait pas
+  - en: >-
+      Recorded ten months before launch. "Miners" are validators today, and the block sizes
+      mentioned are old.
+    fr: "Enregistré dix mois avant le lancement. Les «\_mineurs\_» sont aujourd’hui des validateurs, et les tailles de bloc citées sont anciennes."
+  - en: The attacks that taught Ethereum to price gas
+    fr: Les attaques qui ont appris à Ethereum à fixer le prix du gas
+  - en: >-
+      Told by someone who was woken at 3 in the morning to fix it. The best way to see why gas
+      prices matter.
+    fr: >-
+      Raconté par quelqu’un qu’on a réveillé à 3 heures du matin pour réparer le problème. La
+      meilleure façon de comprendre pourquoi les prix du gas comptent.
+  - en: Opcodes in two minutes
+    fr: Les opcodes en deux minutes
+  - en: The first attack
+    fr: La première attaque
+  - en: Cutting the gas limit
+    fr: Réduire la limite de gas
+  - en: 19 million empty accounts
+    fr: 19 millions de comptes vides
+  - en: >-
+      The speaker calls the instruction EXTCODEHASH. That one did not exist in 2016. The repair,
+      EIP-150, lists EXTCODESIZE.
+    fr: >-
+      L’orateur appelle l’instruction EXTCODEHASH. Elle n’existait pas en 2016. Le correctif,
+      l’EIP-150, cite EXTCODESIZE.
+  - en: Why the design works, by the economist who proved it
+    fr: Pourquoi la conception fonctionne, par l’économiste qui l’a prouvé
+  - en: Builds the fee system up from the problems it has to solve. No formulas needed.
+    fr: >-
+      Construit le système de frais à partir des problèmes qu’il doit résoudre. Aucune formule
+      nécessaire.
+  - en: Why blockchains are harder
+    fr: Pourquoi c’est plus difficile avec les blockchains
+  - en: A posted price instead of a bid
+    fr: Un prix affiché plutôt qu’une enchère
+  - en: Why the fee can't go to the producer
+    fr: Pourquoi les frais ne peuvent pas aller au producteur
+  - en: What the tip is for
+    fr: À quoi sert le pourboire
+  - en: Recorded before the Merge, when miners still produced blocks about every 13 seconds.
+    fr: >-
+      Enregistré avant The Merge, quand les mineurs produisaient encore des blocs toutes les 13
+      secondes environ.
+  - en: How the gas limit got to 60 million
+    fr: Comment la limite de gas est arrivée à 60 millions
+  - en: >-
+      What had to be fixed before blocks could grow, and why running transactions in parallel comes
+      next.
+    fr: >-
+      Ce qu’il a fallu corriger avant de pouvoir agrandir les blocs, et pourquoi l’exécution des
+      transactions en parallèle est la suite.
+  - en: When a big block split a testnet
+    fr: Quand un gros bloc a scindé un réseau de test
+  - en: From 30 to 36 million
+    fr: De 30 à 36 millions
+  - en: From 36 to 60 million
+    fr: De 36 à 60 millions
+  - en: What stops parallel execution
+    fr: Ce qui empêche l’exécution en parallèle
+  - en: The speaker is a co-author of the access list proposal presented here.
+    fr: L’orateur est coauteur de la proposition de listes d’accès présentée ici.
+  - en: Out of gas, still running
+    fr: À court de gas, et pourtant toujours en cours
+  - en: >-
+      Shows with small examples how Glamsterdam's two kinds of gas can break checks that are safe
+      today.
+    fr: >-
+      Montre, avec de petits exemples, comment les deux types de gas de Glamsterdam peuvent casser
+      des vérifications aujourd’hui sûres.
+  - en: The 63/64 rule
+    fr: La règle des 63/64
+  - en: The reservoir
+    fr: Le réservoir
+  - en: A failure that isn't final
+    fr: Un échec qui n’est pas définitif
+  - en: Gas that goes up
+    fr: Du gas qui augmente
+  - en: What to check
+    fr: Ce qu’il faut vérifier
+  - en: >-
+      The speaker works for ChainSecurity, which found the problem. In late November the developers
+      kept the rules as they were.
+    fr: >-
+      L’orateur travaille pour ChainSecurity, qui a découvert le problème. Fin novembre, les
+      développeurs ont gardé les règles telles quelles.
+  - en: Ethereum launches with a block gas limit of 5000.
+    fr: "Ethereum est lancé avec une limite de 5\_000 gas par bloc."
+  - en: Tangerine Whistle raises the price of reading state after the Shanghai attacks.
+    fr: Tangerine Whistle augmente le prix de la lecture de l’état après les attaques de Shanghai.
+  - en: Berlin introduces cold and warm access prices.
+    fr: Berlin introduit des prix d’accès à froid et à chaud.
+  - en: London brings the base fee, the tip and the burn (EIP-1559).
+    fr: London apporte le base fee, le pourboire et la destruction des frais (EIP-1559).
+  - en: Dencun gives rollups blobs with their own price.
+    fr: Dencun donne aux rollups des blobs, avec leur propre prix.
+  - en: Pectra adds a minimum price for transactions that are mostly data.
+    fr: Pectra ajoute un prix minimum pour les transactions composées surtout de données.
+  - en: >-
+      Fusaka caps a transaction at 16,777,216 gas, limits how far the blob price can fall and sets
+      the default limit to 60 million.
+    fr: "Fusaka plafonne une transaction à 16\_777\_216 gas, limite la baisse du prix des blobs et fixe la limite par défaut à 60 millions."
+  - en: Blob capacity rises to 14 per block on average and 21 at most.
+    fr: La capacité en blobs passe à 14 par bloc en moyenne et à 21 au maximum.
+  - en: Glamsterdam is scheduled, with new prices for permanent data.
+    fr: Glamsterdam est programmée, avec de nouveaux prix pour les données permanentes.
+  - en: New prices for permanent data
+    fr: Nouveaux prix pour les données permanentes
+  - en: Scheduled
+    fr: Programmée
+  - en: >-
+      Set for 26 January 2027, 14:40 UTC, in the mainnet configuration of the consensus
+      specification. Running on Sepolia since 6 October and on Hoodi since 15 December 2026. The
+      upgrade's own document had no mainnet date yet when we checked.
+    fr: "Fixée au 26 janvier 2027 à 14\_h\_40 UTC dans la configuration du réseau principal de la spécification de consensus. Active sur Sepolia depuis le 6 octobre et sur Hoodi depuis le 15 décembre 2026. Lors de notre vérification, le document de la mise à niveau n’indiquait pas encore de date pour le réseau principal."
+  - en: More room in every block
+    fr: Plus de place dans chaque bloc
+  - en: >-
+      Recommended by the mainnet configuration of the consensus specification from the same moment.
+      Each validator can still choose another value.
+    fr: >-
+      Recommandé par la configuration du réseau principal de la spécification de consensus à partir
+      du même moment. Chaque validateur peut toujours choisir une autre valeur.
+  - en: A base fee for each kind of work
+    fr: Un base fee pour chaque type de travail
+  - en: Draft
+    fr: Brouillon
+  - en: Withdrawn from Glamsterdam on 29 October 2025. In no upgrade today.
+    fr: >-
+      Retirée de Glamsterdam le 29 octobre 2025. Elle ne fait partie d’aucune mise à niveau
+      aujourd’hui.
+  - en: No more gas back for emptying a slot
+    fr: Plus de gas rendu quand on vide un emplacement
+  - en: Declined
+    fr: Refusée
+  - en: >-
+      Declined on 17 December 2026 for the upgrade then called Hegotá, which has since been split
+      up.
+    fr: >-
+      Refusée le 17 décembre 2026 pour la mise à niveau alors appelée Hegotá, qui a depuis été
+      scindée.

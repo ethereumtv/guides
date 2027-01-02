@@ -1,0 +1,181 @@
+# Translation of guides/gas.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: gas
+language: ar
+reviewed: '2027-01-01'
+strings:
+  - en: Gas & Fees
+    ar: الغاز والرسوم
+  - en: How gas and fees work on Ethereum
+    ar: كيف يعمل الغاز والرسوم على إيثيريوم
+  - en: Ethereum Gas Fees Explained, From Basics to Opcodes
+    ar: 'رسوم الغاز في إيثيريوم: من الأساسيات إلى تعليمات EVM'
+  - en: >-
+      What gas is, how the base fee moves, why transactions fail, what rollups pay and how the EVM
+      charges for every step, with formulas, dates and sources.
+    ar: >-
+      ما هو الغاز، وكيف تتحرك الرسوم الأساسية، ولماذا تفشل المعاملات، وماذا تدفع شبكات rollup، وكيف
+      تحاسب EVM على كل خطوة.
+  - en: >-
+      Every action on Ethereum uses some of the network's capacity: sending ETH, swapping tokens,
+      launching a contract. Gas is the unit that measures how much. The fee you pay is the gas your
+      transaction used, multiplied by the price of gas at that moment.
+    ar: >-
+      كل إجراء على إيثيريوم يستهلك جزءًا من سعة الشبكة: إرسال ETH أو مبادلة الرموز أو إطلاق عقد.
+      والغاز هو الوحدة التي تقيس هذا المقدار. والرسوم التي تدفعها هي الغاز الذي استهلكته معاملتك
+      مضروبًا في سعر الغاز في تلك اللحظة.
+  - en: >-
+      That price has two parts. The base fee is set by the protocol, moves with demand and is
+      destroyed. The tip is optional and goes to the address named in the block, which belongs to
+      the validator or to the builder who assembled the block. This guide starts there and goes all
+      the way down to what each storage write costs inside the EVM, Ethereum's virtual machine.
+    ar: >-
+      لهذا السعر جزآن. الرسوم الأساسية يحددها البروتوكول، وتتحرك مع الطلب، ثم تُحرق. أما الإكرامية
+      فاختيارية، وتذهب إلى العنوان المذكور في الكتلة، وهو يخص المدقق أو الباني الذي جمّع الكتلة.
+      يبدأ هذا الدليل من هنا وينزل حتى تكلفة كل عملية كتابة في التخزين داخل EVM، آلة إيثيريوم
+      الافتراضية.
+  - en: The fee system, explained before it launched
+    ar: نظام الرسوم كما شُرح قبل إطلاقه
+  - en: >-
+      A calm walk through the base fee, the tip and the burn, with the common misunderstandings at
+      the end.
+    ar: شرح هادئ للرسوم الأساسية والإكرامية والحرق، مع حالات سوء الفهم الشائعة في النهاية.
+  - en: Three goals of the change
+    ar: ثلاثة أهداف للتغيير
+  - en: How fast the price can climb
+    ar: ما مدى سرعة ارتفاع السعر
+  - en: Why the fee is burned
+    ar: لماذا تُحرق الرسوم
+  - en: What it does not do
+    ar: ما لا يفعله هذا التغيير
+  - en: >-
+      Recorded ten months before launch. "Miners" are validators today, and the block sizes
+      mentioned are old.
+    ar: سُجّلت قبل الإطلاق بعشرة أشهر. «المعدّنون» هم المدققون اليوم، وأحجام الكتل المذكورة قديمة.
+  - en: The attacks that taught Ethereum to price gas
+    ar: الهجمات التي علّمت إيثيريوم تسعير الغاز
+  - en: >-
+      Told by someone who was woken at 3 in the morning to fix it. The best way to see why gas
+      prices matter.
+    ar: يرويها شخص أُوقظ في الساعة 3 صباحًا لإصلاح المشكلة. أفضل طريقة لفهم أهمية أسعار الغاز.
+  - en: Opcodes in two minutes
+    ar: تعليمات EVM في دقيقتين
+  - en: The first attack
+    ar: الهجوم الأول
+  - en: Cutting the gas limit
+    ar: خفض حد الغاز
+  - en: 19 million empty accounts
+    ar: 19 مليون حساب فارغ
+  - en: >-
+      The speaker calls the instruction EXTCODEHASH. That one did not exist in 2016. The repair,
+      EIP-150, lists EXTCODESIZE.
+    ar: >-
+      يسمي المتحدث التعليمة EXTCODEHASH، وهي لم تكن موجودة في 2016. أما الإصلاح، EIP-150، فيذكر
+      EXTCODESIZE.
+  - en: Why the design works, by the economist who proved it
+    ar: لماذا ينجح التصميم، بلسان الاقتصادي الذي أثبت ذلك
+  - en: Builds the fee system up from the problems it has to solve. No formulas needed.
+    ar: تبني المحاضرة نظام الرسوم انطلاقًا من المشكلات التي عليه حلها. لا حاجة إلى معادلات.
+  - en: Why blockchains are harder
+    ar: لماذا الأمر أصعب في سلاسل الكتل
+  - en: A posted price instead of a bid
+    ar: سعر معلن بدل المزايدة
+  - en: Why the fee can't go to the producer
+    ar: لماذا لا يمكن أن تذهب الرسوم إلى منتج الكتلة
+  - en: What the tip is for
+    ar: ما فائدة الإكرامية
+  - en: Recorded before the Merge, when miners still produced blocks about every 13 seconds.
+    ar: سُجّلت قبل The Merge، حين كان المعدّنون لا يزالون ينتجون الكتل كل 13 ثانية تقريبًا.
+  - en: How the gas limit got to 60 million
+    ar: كيف وصل حد الغاز إلى 60 مليونًا
+  - en: >-
+      What had to be fixed before blocks could grow, and why running transactions in parallel comes
+      next.
+    ar: ما الذي وجب إصلاحه قبل أن تكبر الكتل، ولماذا يأتي تنفيذ المعاملات بالتوازي بعد ذلك.
+  - en: When a big block split a testnet
+    ar: حين قسمت كتلة كبيرة شبكة اختبار
+  - en: From 30 to 36 million
+    ar: من 30 إلى 36 مليونًا
+  - en: From 36 to 60 million
+    ar: من 36 إلى 60 مليونًا
+  - en: What stops parallel execution
+    ar: ما الذي يعيق التنفيذ المتوازي
+  - en: The speaker is a co-author of the access list proposal presented here.
+    ar: المتحدث مؤلف مشارك لمقترح قوائم الوصول المعروض هنا.
+  - en: Out of gas, still running
+    ar: نفد الغاز وما زال التنفيذ مستمرًا
+  - en: >-
+      Shows with small examples how Glamsterdam's two kinds of gas can break checks that are safe
+      today.
+    ar: توضح بأمثلة صغيرة كيف يمكن لنوعي الغاز في Glamsterdam أن يكسرا فحوصًا آمنة اليوم.
+  - en: The 63/64 rule
+    ar: قاعدة 63/64
+  - en: The reservoir
+    ar: الخزان
+  - en: A failure that isn't final
+    ar: فشل ليس نهائيًا
+  - en: Gas that goes up
+    ar: غاز يزداد
+  - en: What to check
+    ar: ما الذي ينبغي فحصه
+  - en: >-
+      The speaker works for ChainSecurity, which found the problem. In late November the developers
+      kept the rules as they were.
+    ar: >-
+      يعمل المتحدث في ChainSecurity التي اكتشفت المشكلة. وفي أواخر نوفمبر أبقى المطورون القواعد كما
+      هي.
+  - en: Ethereum launches with a block gas limit of 5000.
+    ar: ينطلق إيثيريوم بحد غاز قدره 5000 للكتلة.
+  - en: Tangerine Whistle raises the price of reading state after the Shanghai attacks.
+    ar: ترفع ترقية Tangerine Whistle سعر قراءة الحالة بعد هجمات شنغهاي.
+  - en: Berlin introduces cold and warm access prices.
+    ar: تقدّم ترقية Berlin أسعارًا للوصول البارد والوصول الدافئ.
+  - en: London brings the base fee, the tip and the burn (EIP-1559).
+    ar: تجلب ترقية London الرسوم الأساسية والإكرامية والحرق (EIP-1559).
+  - en: Dencun gives rollups blobs with their own price.
+    ar: تمنح ترقية Dencun شبكات rollup مساحة blob لها سعرها الخاص.
+  - en: Pectra adds a minimum price for transactions that are mostly data.
+    ar: تضيف ترقية Pectra سعرًا أدنى للمعاملات التي معظمها بيانات.
+  - en: >-
+      Fusaka caps a transaction at 16,777,216 gas, limits how far the blob price can fall and sets
+      the default limit to 60 million.
+    ar: >-
+      تضع ترقية Fusaka للمعاملة الواحدة سقفًا قدره 16,777,216 وحدة غاز، وتقيّد مدى انخفاض سعر blob،
+      وتضبط الحد الافتراضي على 60 مليونًا.
+  - en: Blob capacity rises to 14 per block on average and 21 at most.
+    ar: ترتفع سعة blob إلى 14 لكل كتلة في المتوسط و21 كحد أقصى.
+  - en: Glamsterdam is scheduled, with new prices for permanent data.
+    ar: ترقية Glamsterdam مجدولة، مع أسعار جديدة للبيانات الدائمة.
+  - en: New prices for permanent data
+    ar: أسعار جديدة للبيانات الدائمة
+  - en: Scheduled
+    ar: مجدول
+  - en: >-
+      Set for 26 January 2027, 14:40 UTC, in the mainnet configuration of the consensus
+      specification. Running on Sepolia since 6 October and on Hoodi since 15 December 2026. The
+      upgrade's own document had no mainnet date yet when we checked.
+    ar: >-
+      محددة في 26 يناير 2027 الساعة 14:40 بالتوقيت العالمي في إعدادات الشبكة الرئيسية ضمن مواصفات
+      الإجماع. تعمل على Sepolia منذ 6 أكتوبر وعلى Hoodi منذ 15 ديسمبر 2026. وعند تحققنا لم يكن في
+      وثيقة الترقية نفسها موعد للشبكة الرئيسية بعد.
+  - en: More room in every block
+    ar: مساحة أكبر في كل كتلة
+  - en: >-
+      Recommended by the mainnet configuration of the consensus specification from the same moment.
+      Each validator can still choose another value.
+    ar: >-
+      توصي به إعدادات الشبكة الرئيسية ضمن مواصفات الإجماع بدءًا من اللحظة نفسها. ولا يزال بإمكان كل
+      مدقق اختيار قيمة أخرى.
+  - en: A base fee for each kind of work
+    ar: رسوم أساسية لكل نوع من العمل
+  - en: Draft
+    ar: مسودة
+  - en: Withdrawn from Glamsterdam on 29 October 2025. In no upgrade today.
+    ar: سُحب من Glamsterdam في 29 أكتوبر 2025. وليس ضمن أي ترقية اليوم.
+  - en: No more gas back for emptying a slot
+    ar: لا استرداد للغاز عند إفراغ خانة تخزين
+  - en: Declined
+    ar: مرفوض
+  - en: >-
+      Declined on 17 December 2026 for the upgrade then called Hegotá, which has since been split
+      up.
+    ar: رُفض في 17 ديسمبر 2026 للترقية التي كانت تسمى حينها Hegotá، والتي قُسّمت منذ ذلك الحين.
