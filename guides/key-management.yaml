@@ -2381,14 +2381,12 @@ claims:
   km.def.22:
     type: definition
     text: >-
-      People who have just lost money are often contacted by fake recovery experts who promise
-      to get funds back for a fee. No one can reverse a blockchain transaction.
+      No one can reverse a blockchain transaction. People who have just lost money are often contacted
+      by fake recovery experts who promise to get funds back for a fee.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json
-      passage: >-
-        People who have just lost money are often contacted by fake "recovery experts" who promise to
-        get funds back for a fee.
+      passage: No one can reverse a blockchain transaction.
     checked: '2027-01-01'
     next_review: '2027-06-25'
     status: verified
