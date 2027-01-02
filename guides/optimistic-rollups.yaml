@@ -143,8 +143,8 @@ parts:
           - 12 to 15 minutes
       caption: >-
         Typical times from each network's own documentation. In the first row you trust the operator.
-        In the last one you trust Ethereum. OP Mainnet also announces parts of a block every 0.2 seconds,
-        before the block is complete.
+        In the last one you trust Ethereum. Some OP Stack chains also announce parts of a block about every
+        0.2 seconds, before the block is complete.
       claims:
       - or.cur.01
       - or.cur.02
@@ -1125,7 +1125,7 @@ parts:
           - Amazon's certificates, the isolation of its enclaves and the program inside
           - The mathematics, the program that is proven and the verifier's code
         - - Technology
-          - AWS Nitro Enclaves
+          - Nitro Enclaves
           - SP1
         - - Who can use it
           - Listed proposers with a registered signer
@@ -1953,9 +1953,9 @@ claims:
   or.cur.22:
     type: current
     text: >-
-      On Base, a claim with one proof has a deadline of 5 days. With both proofs, the
-      withdrawal waits until the earlier of that deadline and 1 day after Ethereum accepts the
-      second proof.
+      On Base, once the second proof (TEE + ZK) is accepted, the dispute game can resolve at
+      the earlier of its 5-day deadline and 1 day after that second proof was accepted on
+      Ethereum.
     source:
       url: https://docs.base.org/specifications/base-protocol/bridging/withdrawals
       passage: >-
@@ -2030,16 +2030,14 @@ claims:
   or.cur.28:
     type: current
     text: >-
-      On Arbitrum One, anyone can force a message that waits in the delayed inbox into the chain
-      once the force-inclusion window of 24 hours has passed.
+      If a message has been in Arbitrum One's delayed inbox queue for longer than the maximum
+      delay interval, currently 24 hours, anyone can force it into the main inbox.
     source:
       url: >-
-        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
-      also:
-      - https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/inside-arbitrum-nitro.mdx
       passage: >-
-        After a wait called the force-inclusion window, anyone can move it into the Sequencer Inbox
-        without the sequencer's help.
+        if a message has been in the delayed inbox queue for longer than the maximum delay
+        interval (currently 24 hours on Arbitrum One), anyone can
     as_of: '2027-01-01'
     checked: '2027-01-01'
     next_review: '2027-01-26'
@@ -2170,7 +2168,9 @@ claims:
     status: verified
   or.cur.38:
     type: current
-    text: "The OP Stack documentation lists 73 as the maximum depth of the claim tree."
+    text: >-
+      The standard value for the maximum depth of the OP Stack's claim tree is 73. Individual
+      chains can deviate from it.
     source:
       url: >-
         https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
@@ -2252,9 +2252,13 @@ claims:
     status: verified
   or.cur.45:
     type: current
-    text: Base's enclave proofs come from AWS Nitro Enclaves and its ZK proofs from SP1.
+    text: >-
+      Base has Nitro Enclave-backed proofs for the common proposal path. L2BEAT's entry for Base's
+      multiproof system says that it combines TEE attestations and SP1 ZK proofs.
     source:
       url: https://docs.base.org/specifications/base-protocol/proofs/overview
+      also:
+      - https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/base.ts
       passage: produces Nitro Enclave-backed proofs for the common proposal path
     as_of: '2026-12-27'
     checked: '2026-12-27'
@@ -2304,8 +2308,9 @@ claims:
   or.cur.50:
     type: current
     text: >-
-      When a withdrawal delay of an OP Stack chain is changed, the new value takes effect
-      immediately for everything already in flight.
+      The OP Stack's documentation for per-chain withdrawal delays, a feature that ships with
+      Upgrade 22, says that a new value takes effect immediately for everything already in
+      flight.
     source:
       url: >-
         https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/per-chain-withdrawal-delays.mdx
@@ -2488,8 +2493,8 @@ claims:
   or.cur.70:
     type: current
     text: >-
-      On OP Mainnet, a preconfirmation from a partial block, called a subblock, typically comes
-      after about 200 milliseconds and relies on trusting the sequencer.
+      On OP Stack chains that stream subblocks, a subblock preconfirmation typically takes
+      about 200 milliseconds and relies on trusting the sequencer.
     source:
       url: >-
         https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
@@ -2920,8 +2925,8 @@ claims:
   or.def.26:
     type: definition
     text: >-
-      In a bribery model with $10 billion at stake, 60 moves and 50,000 blocks, the defender needs a
-      budget of at least about $12 million.
+      In the paper's model without special rounds, with about $10 billion of assets at stake,
+      its theorem suggests that the defender's budget should be at least $12 million.
     source:
       url: https://arxiv.org/html/2502.20334v1
       passage: >-
@@ -3050,7 +3055,9 @@ claims:
     status: verified
   or.def.36:
     type: definition
-    text: Arbitrum AnyTrust chains keep their data with a committee instead of on Ethereum.
+    text: >-
+      On Arbitrum AnyTrust chains, batch data is kept offchain by a Data Availability
+      Committee.
     source:
       url: >-
         https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
@@ -3684,7 +3691,7 @@ claims:
   or.def.86:
     type: definition
     text: >-
-      The OP Stack's fault dispute game gives its program the hash of the Ethereum head at the time
+      The OP Stack's fault dispute game gives its program the parent L1 head hash at the time
       of the proposal.
     source:
       url: >-
@@ -3849,7 +3856,9 @@ claims:
     status: verified
   or.hist.13:
     type: history
-    text: '29 to 31 May 2026: an enclave problem halted claims on Base.'
+    text: >-
+      29 to 31 May 2026: withdrawals on Base were delayed because of a TEE enclave issue that
+      halted proposals.
     source:
       url: https://status.base.org/incidents/lj9f7jhbb2ys
       passage: Base Mainnet withdrawals are delayed due to a TEE enclave issue that halted proposals.
@@ -3870,8 +3879,8 @@ claims:
   or.hist.16:
     type: history
     text: >-
-      9 October 2026: claims on Base stalled; the incident opened at 13:48, claims resumed by 14:21 and
-      it closed at 19:15 UTC.
+      9 October 2026: proposals on Base halted. The incident opened at 13:48 UTC, proposals
+      had resumed by 14:21 and it was resolved at 19:15.
     source:
       url: https://status.base.org/incidents/3sryt3zgjxxk
       passage: We've identified the issue and proposals have resumed.

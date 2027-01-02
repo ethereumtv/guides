@@ -269,8 +269,8 @@ parts:
         - km.def.10
       - q: Someone offers to get my money back for a fee.
         a: >-
-          That is the second scam. Nobody can reverse a transaction, and people who have just lost money
-          are looked for on purpose.
+          That is the second scam. Nobody can reverse a transaction. Some of these scammers pose as the
+          police or a government agency, or send you to a fake site for reporting crimes.
         claims:
         - km.def.22
   - id: quantum-ai-news
@@ -2381,8 +2381,8 @@ claims:
   km.def.22:
     type: definition
     text: >-
-      No one can reverse a blockchain transaction. People who have just lost money are often contacted
-      by fake recovery experts who promise to get funds back for a fee.
+      Beware of recovery scams. Some scammers pose as police or government agencies, or send
+      people to fake crime-reporting websites. No one can reverse a blockchain transaction.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json
