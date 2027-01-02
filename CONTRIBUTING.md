@@ -12,7 +12,7 @@ Thank you for helping keep these guides accurate.
 
 Run `npm ci && npm run validate` before opening the pull request.
 
-If you change reader-facing text, the other languages keep the previous text until it is translated again. Run `npm run translations` and fill in the empty entries under `guides/translations/` in the same pull request if you can, have someone else check them, and set `reviewed` to that day. If you cannot, open the pull request anyway: a correction never waits for its translations, and they are updated automatically afterwards.
+If you change reader-facing text, the other languages show that sentence in English until it is translated again. Run `npm run translations` and fill in the empty entries under `guides/translations/` in the same pull request if you can, have someone else check them, and set `reviewed` to that day. If you cannot, open the pull request anyway: a correction never waits for its translations, and they are updated automatically afterwards.
 
 ## Fix a translation
 

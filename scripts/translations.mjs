@@ -1,7 +1,8 @@
 // Translated guides. English is the only source: a translation file is a list of English strings
-// from one guide, each beside its translation. When the English changes, the site keeps the
-// translation it already shows until a new one is merged, and the "translations" workflow opens an
-// issue that lists what is waiting.
+// from one guide, each beside its translation. When the English changes, the old translation is
+// dropped at once and that sentence shows the new English until it is translated again, so a
+// corrected fact never stays wrong in another language. The "translations" workflow opens an issue
+// that lists what is waiting.
 //
 // Usage: node scripts/translations.mjs [language ...]
 //   Brings the files of each language (default: all) in line with the guides: adds every missing
@@ -29,6 +30,9 @@ export function requiredStrings(g) {
     ...(g.start_here ?? []).flatMap(t => [t.title, t.why, ...(t.moments ?? []).map(m => m.label), t.note]),
     ...(g.timeline ?? []).map(t => t.text),
     ...(g.status ?? []).flatMap(s => [s.what, s.status, s.text]),
+    // A full guide: its three parts, which the topic page links to. Its chapters are in chapters.mjs.
+    ...(g.parts ?? g.levels ?? []).flatMap(p => [p.name, p.line, p.for, p.action]),
+    g.limits,
   ])
 }
 
@@ -64,100 +68,65 @@ export function tableOf(doc) {
 }
 
 /**
- * The guide in another language, or null when its name or title was never translated.
+ * The guide in another language, or null when neither its title nor its introduction has a
+ * translation.
  *
- * `previous` is this guide as now published in that language. Where the English has changed and no
- * new translation is merged yet, the text already on the page stays. A row that was never
- * translated is left out. Claims, sources, dates and links are the English guide's own, so review
- * dates and held claims work as they do there.
+ * A translation belongs to one exact English sentence. Where the English has changed, the new
+ * English shows until someone translates it: the old translation may state a fact that was
+ * corrected. `untranslated` lists those sentences, so the site can mark them as English. Claims,
+ * sources, dates and links are the English guide's own, so review dates and held claims work as
+ * they do there.
  */
-export function localizeGuide(g, table, previous = null) {
-  const tr = s => table.get(norm(s))
-  const name = s => tr(s) ?? s
-  const guideName = tr(g.name) ?? previous?.name
-  const title = tr(g.title) ?? previous?.title
-  if (!guideName || !title) return null
-  // The chapters of a full guide are in English only for now, so a translated page has no boxes that lead there.
+export function localizeGuide(g, table) {
+  const has = s => table.has(norm(s))
+  if (![g.title, ...(g.intro ?? []).map(p => p.text)].some(has)) return null
+  const english = new Set()
+  const tr = s => {
+    if (!s) return s
+    if (!has(s)) english.add(s)
+    return table.get(norm(s)) ?? s
+  }
+  const name = s => table.get(norm(s)) ?? s
   const { seo, levels, ...rest } = g
-  const seoTitle = seo && (tr(seo.title) ?? previous?.seo?.title)
-  const seoDescription = seo && (tr(seo.description) ?? previous?.seo?.description)
-  return {
+  const boxed = levels?.some(l => [l.name, l.for, l.action].some(has))
+  const searched = seo && has(seo.title) && has(seo.description)
+  const guide = {
     ...rest,
-    name: guideName,
-    title,
-    ...(seoTitle && seoDescription ? { seo: { ...seo, title: seoTitle, description: seoDescription } } : {}),
-    intro: keepRows(g.intro, previous?.intro, {
-      text: p => p.text,
-      keys: [claimsKey],
-      build: (p, old) => complete({ ...p, text: tr(p.text) ?? old?.text }, ['text']),
-    }),
-    start_here: keepRows(g.start_here, previous?.start_here, {
-      text: t => t.why,
-      keys: [t => t.talk],
-      build: (t, old) => {
-        const moments = (t.moments ?? []).map(m => ({
-          ...m,
-          label: tr(m.label) ?? old?.moments?.find(x => x.at === m.at)?.label,
-        }))
-        const row = {
-          ...t,
-          title: tr(t.title) ?? old?.title,
-          speaker: name(t.speaker),
-          event: name(t.event),
-          why: tr(t.why) ?? old?.why,
-          // A moment that is new in English waits for its label; the talk itself stays.
-          moments: old ? moments.filter(m => m.label) : moments,
-          note: tr(t.note) ?? old?.note,
-        }
-        return row.moments.every(m => m.label) ? complete(row, ['title', 'why', 'note']) : null
-      },
-    }),
-    timeline: keepRows(g.timeline, previous?.timeline, {
-      text: t => t.text,
-      keys: [t => `${t.date} ${claimsKey(t)}`, claimsKey, t => t.date],
-      build: (t, old) => complete({ ...t, text: tr(t.text) ?? old?.text }, ['text']),
-    }),
-    status: keepRows(g.status, previous?.status, {
-      text: s => s.text,
-      keys: [s => `${s.link} ${claimsKey(s)}`, s => s.link, claimsKey],
-      build: (s, old) => complete({
-        ...s,
-        name: name(s.name),
-        what: tr(s.what) ?? old?.what,
-        status: tr(s.status) ?? old?.status,
-        // The site colours a status by its English word, so the colour follows the word shown.
-        status_en: tr(s.status) ? s.status : old?.status_en,
-        text: tr(s.text) ?? old?.text,
-      }, ['what', 'status', 'text']),
-    }),
+    name: tr(g.name),
+    title: tr(g.title),
+    // The boxes that lead to the chapters, once their translation has begun.
+    ...(boxed ? { levels: levels.map(l => ({ ...l, name: tr(l.name), for: tr(l.for), action: tr(l.action) })) } : {}),
+    // Search engines get the topic's own title and description while these two wait.
+    ...(searched ? { seo: { ...seo, title: tr(seo.title), description: tr(seo.description) } } : {}),
+    intro: (g.intro ?? []).map(p => ({ ...p, text: tr(p.text) })),
+    start_here: (g.start_here ?? []).map(t => ({
+      ...t,
+      title: tr(t.title),
+      speaker: name(t.speaker),
+      event: name(t.event),
+      why: tr(t.why),
+      moments: (t.moments ?? []).map(m => ({ ...m, label: tr(m.label) })),
+      note: tr(t.note),
+    })),
+    timeline: (g.timeline ?? []).map(t => ({ ...t, text: tr(t.text) })),
+    status: (g.status ?? []).map(s => ({
+      ...s,
+      name: name(s.name),
+      what: tr(s.what),
+      status: tr(s.status),
+      // The site colours a status by its English word.
+      status_en: s.status,
+      text: tr(s.text),
+    })),
   }
-
-  /** Each row built from its translation, falling back on the published row it replaces. */
-  function keepRows(rows = [], published = [], { text, keys, build }) {
-    // A published row whose text another row still uses is not a candidate, or it would show twice.
-    const used = new Set(rows.map(r => tr(text(r))).filter(Boolean))
-    const free = published.filter(r => !used.has(text(r)))
-    return rows.flatMap(r => {
-      const own = published.find(x => tr(text(r)) && text(x) === tr(text(r)))
-      let old = own
-      for (const key of old ? [] : keys) {
-        const i = free.findIndex(x => key(x) && key(x) === key(r))
-        if (i >= 0) { [old] = free.splice(i, 1); break }
-      }
-      const row = build(r, old)
-      return row ? [row] : []
-    })
-  }
+  return { ...guide, ...(english.size ? { untranslated: [...english] } : {}) }
 }
 
-const claimsKey = r => (r.claims ?? []).join(' ')
-const complete = (row, fields) => (fields.every(f => row[f]) ? row : null)
-
-/** The published file for one language. `previous` is that file as it is published now. */
-export function localizeData(data, language, translations, previous = null) {
+/** The published file for one language. */
+export function localizeData(data, language, translations) {
   const guides = data.guides.flatMap(g => {
     const t = translations.find(x => x.language === language && x.topic === g.topic)
-    const guide = t && localizeGuide(g, tableOf(t.doc), previous?.guides?.find(x => x.topic === g.topic))
+    const guide = t && localizeGuide(g, tableOf(t.doc))
     return guide ? [guide] : []
   })
   return { language, source: data.source, guides }
@@ -221,7 +190,7 @@ export function checkTranslations(translations, guides) {
       if (len(guide.seo.description) > 160) err(`seo description is ${len(guide.seo.description)} characters, over 160`)
     }
     const missing = requiredStrings(guide).filter(s => !seen.has(s))
-    if (missing.length) notes.push(`${file}: ${missing.length} string(s) need a new translation; the site keeps the old text until then`)
+    if (missing.length) notes.push(`${file}: ${missing.length} string(s) need a new translation; the site shows the English until then`)
     const known = new Set([...requiredStrings(guide), ...optionalStrings(guide)])
     const unused = [...seen].filter(s => !known.has(s))
     if (unused.length) notes.push(`${file}: ${unused.length} string(s) are no longer in the guide`)
@@ -275,14 +244,23 @@ export function writeTranslation(language, topic, { reviewed, strings }) {
   )
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'translations.mjs')) {
-  const picked = process.argv.slice(2)
+async function main(picked) {
   if (picked[0] === '--waiting') {
-    const report = waitingReport(waiting(loadGuides(), loadTranslations()))
+    // Imported here because chapters.mjs is built on this file.
+    const { loadChapters, waitingChapters } = await import('./chapters.mjs')
+    const report = waitingReport([
+      ...waiting(loadGuides(), loadTranslations()),
+      ...waitingChapters(loadGuides(), loadChapters()),
+    ])
     if (report) console.log(report)
-    process.exit(0)
+    return
   }
   const unknown = picked.filter(l => !LANGUAGES.includes(l))
   if (unknown.length) { console.error(`Unknown language: ${unknown.join(', ')}. Use ${LANGUAGES.join(', ')}.`); process.exit(1) }
   sync(picked.length ? picked : LANGUAGES)
+}
+
+// Not awaited at the top level: chapters.mjs imports this file, and each would wait for the other.
+if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'translations.mjs')) {
+  main(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1) })
 }
