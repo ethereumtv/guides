@@ -1,0 +1,4006 @@
+# Optimistic Rollups: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: optimistic-rollups
+path: /topics/layer-2/optimistic-rollups
+name: Optimistic Rollups
+title: How optimistic rollups work
+checked: '2027-01-01'
+seo:
+  title: Optimistic Rollups Explained, From Basics to Fault Proofs
+  description: >-
+    What an optimistic rollup is, why withdrawals take days, and how disputes on Optimism, Arbitrum and
+    Base work, down to the last instruction.
+  claims:
+  - or.def.03
+  - or.def.12
+intro:
+- text: >-
+    An optimistic rollup is a network that does its work outside Ethereum and reports the results back.
+    Nobody proves that those results are right. They are believed unless somebody shows that they are
+    wrong.
+  claims:
+  - or.def.01
+  - or.def.03
+- text: >-
+    That sounds careless. This guide shows why it can work, what it asks of you, and where it can fail.
+    Read the first part and you know how to use such a network sensibly. Keep going and you will follow
+    a dispute down to the single instruction that Ethereum checks.
+  claims:
+  - or.def.04
+  - or.def.12
+parts:
+- id: basics
+  name: The basics
+  line: What an optimistic rollup is, how safe it is, and how to get your money out.
+  for: For everyone. What it is, how safe it is and how you get out.
+  action: Start here
+  chapters:
+  - id: what-is-it
+    title: What is an optimistic rollup?
+    takeaway: >-
+      A separate network that executes transactions cheaply and leaves the record of them on Ethereum.
+    blocks:
+    - p: >-
+        On Ethereum, every full node repeats every transaction. That makes cheating hard, and it makes
+        space scarce. A **rollup** moves the work elsewhere. It executes transactions on its own network
+        and posts the data of those transactions to Ethereum.
+      claims:
+      - or.def.01
+    - p: >-
+        Many transactions travel together in one batch, like parcels in one truck. They share the cost
+        of the trip, so each of them pays little.
+      claims:
+      - or.def.02
+    - p: >-
+        The data on Ethereum matters more than it seems. With it, anybody who follows the chain can replay
+        the transactions and work out who owns what. The company that runs the rollup can't keep a secret
+        version of the books.
+      claims:
+      - or.def.05
+    - p: >-
+        One question remains. Ethereum holds the data but does not replay it, so how does it know the
+        *result*? How does it know that you really have 2 ETH there, and not 200? There are two answers.
+        A [ZK rollup](#zk) attaches a mathematical proof. An **optimistic** rollup attaches nothing. It
+        states the result and gives everybody time to object.
+      claims:
+      - or.def.03
+      - or.def.04
+      - or.def.14
+      source_talk:
+        talk: rollups-ultimate-ethereum-scaling-strategy-arbitrum-jakub
+        at: 254
+        who: Finematics
+  - id: why-trust
+    title: Why trust a result that nobody proved?
+    takeaway: >-
+      Because one honest party that checks and can act in time is enough to stop a lie, and lying costs
+      money.
+    blocks:
+    - p: >-
+        Imagine a cashier who writes the day's total on a board outside the shop. All receipts hang next
+        to it. Anyone may add them up. If the total is wrong, anyone can prove it with the receipts, and
+        the cashier loses a deposit. If nobody objects within a week, the total stands.
+    - p: >-
+        That is the whole idea. The receipts are the transaction data on Ethereum. The total is a short
+        fingerprint of the rollup's state, called a **state root**. The proof that it is wrong is called
+        a **fraud proof** or *fault proof*. The week is the **challenge period**.
+      claims:
+      - or.def.04
+      - or.def.05
+    - p: >-
+        You don't need most people to be honest. You need one honest party that checks and objects in
+        time. That is a different promise from a bank, where you trust one company, and from Ethereum
+        itself, where a large number of independent validators must agree.
+      claims:
+      - or.def.06
+    - p: >-
+        It is still a condition. Somebody has to be watching, must have the money to take part in a dispute,
+        and must be able to get transactions into Ethereum during the challenge period. The rest of this
+        guide is about how that condition is kept.
+      claims:
+      - or.def.15
+    - qa:
+      - q: What if the operator disappears?
+        a: >-
+          The data was posted to Ethereum, so another computer can rebuild the last state of the rollup
+          from it. It needs a recent copy of the state or [an archive of the old data](#commitments).
+          There is also a way to send a transaction [without the operator](#ignored).
+        claims:
+        - or.def.07
+        - or.def.10
+      - q: Has anyone ever tried to cheat?
+        a: >-
+          Up to late 2024, most disputes came from honest mistakes, according to [a talk by L2BEAT's Luca
+          Donno](https://ethereumtv.co/talks/fraud-proofs-war-by-luca-donno-devcon-sea?t=1173). The team
+          there once tried it on purpose, on a nearly unused rollup, and [lost their deposit](#real-life).
+  - id: when-final
+    title: How long until my transaction counts?
+    takeaway: >-
+      Seconds in daily use, and roughly 12 to 30 minutes until it is as final as Ethereum. Not a week.
+    blocks:
+    - p: >-
+        This is the most common misunderstanding. The famous week concerns only money that *leaves* the
+        rollup through its official bridge. A payment or a trade inside the rollup does not wait for it.
+      claims:
+      - or.cur.04
+    - table:
+        head:
+        - What has happened
+        - OP Mainnet
+        - Base
+        - Arbitrum One
+        rows:
+        - - The operator has accepted it
+          - About 2 seconds
+          - About 0.2 seconds
+          - Under a second
+        - - The data is on Ethereum
+          - A few minutes
+          - About 2 minutes
+          - Minutes
+        - - Ethereum has made that final
+          - 15 to 30 minutes
+          - About 20 minutes
+          - 12 to 15 minutes
+      caption: >-
+        Typical times from each network's own documentation. In the first row you trust the operator.
+        In the last one you trust Ethereum. OP Mainnet also announces parts of a block every 0.2 seconds,
+        before the block is complete.
+      claims:
+      - or.cur.01
+      - or.cur.02
+      - or.cur.05
+      - or.cur.06
+      - or.cur.70
+    - p: >-
+        For a coffee, the first row is plenty. For a large sum from a stranger, wait for the last. Until
+        the data is on Ethereum, the operator, or somebody who stole its keys, could still make a payment
+        disappear.
+      claims:
+      - or.cur.07
+    - p: >-
+        And if somebody wins a dispute? Your transaction stays. A dispute removes a false *report about*
+        the rollup. It does not undo what happened on it.
+      claims:
+      - or.cur.03
+      - or.cur.47
+  - id: leaving
+    title: Why does it take days to leave, and can I avoid it?
+    takeaway: >-
+      The official bridge waits so that false claims can be stopped. Someone else may pay you sooner,
+      for a fee.
+    blocks:
+    - p: >-
+        When you move ETH to a rollup, it is locked in a contract on Ethereum and the same amount appears
+        on the other side. To leave, the contract has to release it. But the contract can't see the rollup.
+        It sees only a claim about it. If it paid out at once, a single false claim could empty the bridge.
+      claims:
+      - or.def.11
+    - p: >-
+        So it waits until the time to object is over. How long depends on the network. "Seven days" is
+        what most explanations say, and today it is true for some and not for others.
+      claims:
+      - or.def.08
+    - widget: exit
+      caption: >-
+        The rules as checked on 1 January 2027, with the time counted from the moment a claim that covers
+        your withdrawal is on Ethereum. Real withdrawals take a little longer, because the claim has to
+        be posted first and your own transactions need to be included.
+      claims:
+      - or.cur.09
+      - or.cur.10
+      - or.cur.11
+      - or.cur.18
+      - or.cur.19
+      - or.cur.64
+      - or.cur.22
+      - or.cur.23
+      - or.hist.25
+    - p: >-
+        **Withdrawals can also be paused.** These waits assume that they are not. On OP Stack networks
+        an emergency role can stop all withdrawals for a time, and then nobody can collect, however long
+        they have waited.
+      claims:
+      - or.def.35
+      - or.def.78
+    - p: >-
+        **The fast way.** Some bridges pay you earlier for a fee. Somebody with money on Ethereum pays
+        you now, takes over your withdrawal, and waits in your place. They can afford it because they
+        check the rollup themselves and know that your withdrawal is good.
+      claims:
+      - or.def.09
+    - p: >-
+        You take on two risks: that the provider's contracts fail, and that it runs short of money to
+        pay with. For a small sum that is often fine. For a large one, compare the fee with the wait.
+        The official bridge has no such middleman, and the wait itself does not get shorter when others
+        use a fast one.
+      claims:
+      - or.cur.25
+  - id: zk
+    title: What is the difference with a ZK rollup?
+    takeaway: >-
+      One waits for objections, the other proves in advance. The line between them is getting blurred.
+    blocks:
+    - table:
+        head:
+        - ''
+        - Optimistic rollup
+        - ZK rollup
+        rows:
+        - - Why a result is believed
+          - Nobody showed that it is wrong
+          - A proof shows that it is right
+        - - Who must be honest
+          - One party that checks and acts
+          - Nobody for correctness if the proof system is sound
+        - - Extra work on a normal day
+          - Almost none
+          - Making a proof for everything
+        - - Leaving through the official bridge
+          - Days
+          - As soon as the proof is verified and any safety delay is over
+        - - What could break it
+          - No one checks, the checker is silenced, or the dispute system has a bug
+          - A flaw in the proof system
+      claims:
+      - or.def.03
+      - or.def.14
+      - or.def.17
+    - p: >-
+        In January 2021 Vitalik Buterin [expected](https://vitalik.eth.limo/general/2021/01/05/rollup.html)
+        optimistic rollups to win in the short term and ZK rollups in the long term. The two have since
+        moved towards each other. Base, which started as an optimistic rollup, has accepted ZK proofs
+        since May 2026. OP Mainnet planned a mixture as well, and [put it on hold](#next) in December
+        2026.
+      claims:
+      - or.hist.11
+      - or.cur.51
+    - p: >-
+        The other half of the story is in our guide to [ZK
+        rollups](https://ethereumtv.co/topics/layer-2/zk-rollups).
+  - id: using-one
+    title: What should I watch out for?
+    takeaway: >-
+      Know which bridge you use, know who can change the rules, and don't confuse a pause with a theft.
+    blocks:
+    - qa:
+      - q: My withdrawal says "prove" and then "finalize". What is that?
+        a: >-
+          On OP Mainnet and Base, leaving takes three transactions: one on the rollup, one on Ethereum
+          that proves your withdrawal, and one that collects it. **On OP Mainnet the seven days start
+          with the second one.** If you forget it for a week, you wait another week.
+        claims:
+        - or.cur.12
+        - or.cur.13
+      - q: Can the operator take my money?
+        a: >-
+          Not by posting a false result, as long as somebody checks. But most rollups also have a group
+          of people who can [change the contracts](#overrule) in an emergency. You trust that group too.
+        claims:
+        - or.def.06
+        - or.def.30
+      - q: Can withdrawals be stopped?
+        a: >-
+          Yes, for a time. On OP Stack networks an emergency role can pause all withdrawals. It can't
+          pick out one person, and the network keeps running. A pause ends by itself after about three
+          months unless it is extended. Delays also happen without a pause being announced. In December
+          2026 withdrawals from Base were late for almost four days, and the notice gives no cause.
+        claims:
+        - or.def.35
+        - or.def.78
+        - or.hist.12
+      - q: Is every cheap network an optimistic rollup?
+        a: >-
+          No. Some keep their data somewhere other than Ethereum. Arbitrum's AnyTrust networks, for example,
+          leave it with a committee. If that committee kept the data to itself, outsiders could no longer
+          check anything.
+        claims:
+        - or.def.36
+        - or.def.05
+    - p: >-
+        If that is all you needed, you now know how optimistic rollups work. From here the guide goes
+        through the same system again, with the people, the numbers and the code.
+- id: deeper
+  name: Going deeper
+  line: Who runs what, how a dispute works, why it takes days, and who can overrule the code.
+  for: For the curious. The roles, the disputes and who can overrule them.
+  action: Go deeper
+  chapters:
+  - id: roles
+    title: Who does what in an optimistic rollup?
+    takeaway: >-
+      One party orders, one reports, anyone may object, and a small group holds the emergency brake.
+    blocks:
+    - table:
+        head:
+        - Role
+        - What it does
+        - What it can do wrong
+        rows:
+        - - Sequencer
+          - Puts transactions in order and answers users within seconds
+          - Ignore or delay you, or change its mind before the data is on Ethereum
+        - - Batcher
+          - Posts the transaction data to Ethereum
+          - Post late, or post something other than what the sequencer promised
+        - - Proposer
+          - Posts a claim about the resulting state, with a deposit
+          - Lie or stop
+        - - Challenger
+          - Recomputes the state and disputes false claims
+          - Sleep, or dispute true claims to cause delay
+        - - Guardian
+          - Pauses withdrawals and strikes out disputes (OP Stack)
+          - Stop honest withdrawals for a time
+        - - Security council, often with a second party
+          - Replaces the contracts
+          - Overrule the rules
+      caption: Arbitrum calls claims "assertions" and calls both proposers and challengers "validators".
+      claims:
+      - or.def.18
+      - or.def.19
+      - or.def.20
+      - or.def.21
+      - or.def.34
+    - p: >-
+        Note who is *not* in charge. The proposer does not decide what happened on the rollup. The chain
+        is whatever follows from the data on Ethereum, by fixed rules that every node applies. The proposer
+        only reports the outcome to a contract that can't work it out itself.
+      claims:
+      - or.def.41
+    - p: >-
+        On OP Stack chains and on Arbitrum One the sequencer is still a single operator. On OP Mainnet
+        and Arbitrum One, proposing and challenging are open to anyone. On Base this holds for claims
+        with a ZK proof. A new standard OP Stack chain starts with one designated proposer and one designated
+        challenger. On Arbitrum One one active proposer is enough for progress, and every ordinary node
+        already checks the claims and warns about a false one.
+      claims:
+      - or.def.74
+      - or.def.75
+      - or.cur.33
+      - or.cur.36
+      - or.def.79
+      - or.def.22
+      - or.def.21
+      - or.cur.77
+      - or.hist.26
+  - id: journey
+    title: What happens to a withdrawal, step by step?
+    takeaway: >-
+      The rollup writes a note, a claim about the rollup reaches Ethereum, and you show that your note
+      is in it.
+    blocks:
+    - p: >-
+        This is the path on OP Mainnet. The other networks follow the same pattern with other delays.
+    - steps:
+      - t: You start on the rollup
+        d: >-
+          Your ETH is taken out of circulation there, and a small contract called `L2ToL1MessagePasser`
+          stores a fingerprint of the withdrawal.
+        claims:
+        - or.cur.12
+        - or.def.83
+      - t: The data goes to Ethereum
+        d: >-
+          The batcher posts the batch that contains your transaction. After that, everybody can compute
+          the state that includes your withdrawal.
+        claims:
+        - or.def.18
+        - or.def.05
+      - t: A proposer makes a claim
+        d: >-
+          It posts a hash of the rollup's state at a certain moment. That creates a contract of its own,
+          a *dispute game*, in which anyone can object.
+        claims:
+        - or.def.19
+        - or.def.37
+      - t: You prove your withdrawal
+        d: >-
+          You send Ethereum a Merkle proof that your fingerprint is part of the claimed state. From this
+          transaction, seven days have to pass.
+        claims:
+        - or.cur.09
+        - or.cur.13
+        - or.hist.25
+      - t: The game ends
+        d: >-
+          Without objection it ends when the challengers' clock of 3.5 days has run out. Then another
+          3.5 days must pass, in which people can still react to a mistake. Together that makes seven.
+        claims:
+        - or.cur.10
+        - or.cur.11
+        - or.cur.15
+        - or.cur.17
+        - or.hist.25
+      - t: You collect
+        d: >-
+          The contract checks that your proof is old enough, that the game ended in favour of the claim,
+          that the game was not struck out, and that nothing is paused. Then it releases the ETH.
+        claims:
+        - or.cur.14
+    - p: >-
+        The two waits, seven days for your proof and seven for the game, run at the same time. If you
+        prove quickly, the total stays close to seven.
+      claims:
+      - or.cur.14
+      - or.cur.15
+      calc: >-
+        Game started at day 0, ends at day 3.5, usable at day 3.5 + 3.5 = 7. Proof sent at day p, usable
+        at day p + 7. The later of the two counts.
+  - id: ignored
+    title: What if the operator ignores me?
+    takeaway: You send your transaction to Ethereum instead, and the rollup's own rules force it in.
+    blocks:
+    - p: >-
+        A single sequencer can refuse you. If that were the end of it, the challenge game would be worth
+        little, because the operator could lock everyone in without telling a single lie. So every serious
+        rollup has a side door on Ethereum.
+      claims:
+      - or.def.10
+    - table:
+        head:
+        - Network
+        - Where you knock
+        - When it opens at the latest
+        rows:
+        - - OP Mainnet
+          - '`OptimismPortal` on Ethereum'
+          - When the 12-hour sequencing window ends
+        - - Base
+          - '`OptimismPortal` on Ethereum'
+          - When the window of 3,600 Ethereum blocks ends, about 12 hours
+        - - Arbitrum One
+          - The delayed inbox, then `forceInclusion`
+          - After 24 hours
+      claims:
+      - or.cur.26
+      - or.cur.27
+      - or.cur.28
+    - p: >-
+        The two designs differ in one detail. On the OP Stack you do nothing after knocking, since every
+        node is required to include what reached the portal. On Arbitrum somebody has to call `forceInclusion`
+        once the time is up. That can be you or anybody else. If the sequencer keeps delaying messages,
+        Arbitrum shortens the 24 hours by itself, down to 30 minutes.
+      claims:
+      - or.cur.26
+      - or.cur.28
+      - or.cur.31
+    - p: >-
+        A withdrawal can go through the side door as well. So the sequencer can delay your exit by
+        hours, but can't block it for good. Those who control the contracts can do more: on the OP Stack
+        they can pause withdrawals, and on Arbitrum they can pause the inbox. The price is an ordinary
+        Ethereum transaction, with Ethereum's fees.
+      claims:
+      - or.cur.29
+      - or.cur.30
+      - or.cur.26
+      - or.def.35
+      - or.cur.75
+  - id: bisection
+    title: How can Ethereum settle a dispute it can't afford to compute?
+    takeaway: >-
+      The two sides halve their disagreement until one instruction is left, and Ethereum runs only that
+      one.
+    blocks:
+    - p: >-
+        Say a claim covers an hour of the rollup, billions of tiny computing steps. Ethereum can't replay
+        that. The simplest designs replay one whole disputed transaction on Ethereum. OP Mainnet and Arbitrum
+        One play a game instead.
+      claims:
+      - or.def.13
+      - or.def.12
+    - p: >-
+        Two honest computers agree on every step. If you and I end with different results, there must
+        be a *first* step where we part ways. To find it, look at the middle. If we agree there, the error
+        is in the second half. If we don't, it is in the first. Then look at the middle of that half,
+        and so on.
+      claims:
+      - or.def.12
+      source_talk:
+        talk: joshua-gutow-fault-proofs-optimism-cannon
+        at: 480
+        who: Joshua Gutow
+    - widget: bisect
+      caption: >-
+        You are the honest challenger in a run of 64 steps. The proposer made one false step and everything
+        after it is wrong. The fingerprints are made up for this exercise.
+      claims:
+      - or.def.12
+    - p: >-
+        Halving is powerful. A run of 64 steps takes 6 rounds. A billion steps take 30, and a trillion
+        take 40. At the end, both sides agree on the state before one instruction and disagree on the
+        state after it. Ethereum runs that instruction and sees who lied.
+      claims:
+      - or.def.12
+      calc: 2^6 = 64. 2^30 = 1,073,741,824. 2^40 = 1,099,511,627,776.
+    - p: Whoever doesn't answer in time loses. So a liar can't win by falling silent.
+      claims:
+      - or.def.15
+  - id: why-a-week
+    title: Why about a week, and not an hour?
+    takeaway: >-
+      The wait is not for the computing. It is there to outlast an attacker who blocks the defender's
+      transactions.
+    blocks:
+    - p: >-
+        Without trouble, all the moves of a dispute take in the order of hours. The rest of the week is
+        a reserve. The honest side has to get its moves into Ethereum, and an attacker who can keep them
+        out until the clock ends wins with a lie.
+      claims:
+      - or.def.25
+      - or.def.24
+    - p: >-
+        The worst case is **strong censorship**: a majority of Ethereum's validators refuses to include
+        or accept blocks with the defender's transactions. Against that no fee helps. People would have
+        to notice, agree and fork Ethereum to leave the censors behind. A week is the community's estimate
+        of how long that takes. It is a judgement, not a calculation.
+      claims:
+      - or.def.23
+      - or.def.28
+      source_talk:
+        talk: fraud-proofs-war-by-luca-donno-devcon-sea
+        at: 1003
+        who: Luca Donno
+    - p: >-
+        The networks divide that time differently. On Arbitrum One the defender has the whole period.
+        On OP Mainnet each side's own clock is 3.5 days, and the other 3.5 days are there for people to
+        step in. Base waits five days, or one when both of its proofs agree. The shorter a player's own
+        time, the more the design relies on proofs and on people.
+      claims:
+      - or.cur.18
+      - or.cur.11
+      - or.cur.10
+      - or.cur.17
+      - or.cur.22
+      - or.hist.25
+    - p: >-
+        The cheaper attack is **bribery**. The attacker pays each block's proposer to leave the defender's
+        transactions out. The defender can bid for the same space. Who runs out of money first?
+    - widget: censor
+      caption: >-
+        The simplest model from the paper: one proposer per block, and each block goes to whoever pays
+        more. The default values are the authors' example for a prize of $10 billion. They are assumptions,
+        not a measurement of any network today, and the seven days are the model's, not the clock of OP
+        Mainnet.
+      claims:
+      - or.def.26
+      - or.def.27
+    - p: >-
+        Time works for the defender, who needs only a few dozen blocks. The attacker has to buy almost
+        all the others. In the paper's example about $12 million is enough to defend $10 billion. Cut
+        the week to a day, and the defender needs roughly seven times as much.
+      claims:
+      - or.def.26
+      calc: >-
+        Defender's budget = moves × prize / (blocks - moves + 1). With 60 moves, $10 billion and 50,000
+        blocks: 60 × 10,000,000,000 / 49,941 = about $12.0 million. With 7,200 blocks, one day: 60 ×
+        10,000,000,000 / 7,141 = about $84.0 million.
+      source_talk:
+        talk: economic-censorship-games-fraud-proofs-mamageishvili
+        at: 628
+        who: Akaki Mamageishvili
+  - id: overrule
+    title: Who can overrule the code?
+    takeaway: >-
+      A security council usually can. How much it may do, and how much warning you get, show how much
+      you have to trust it.
+    blocks:
+    - p: >-
+        Fault proofs are complicated programs, and complicated programs have bugs. So rollups keep a way
+        for people to step in. That protects you from a bug and exposes you to the people.
+      claims:
+      - or.cur.17
+      source_talk:
+        talk: trustless-interop-landscape-workshop-faster-canonical-dowman
+        at: 1069
+        who: Paul Dowman
+    - p: >-
+        The analysts of L2BEAT describe this with **stages**. The question behind them is simple: who
+        would have to turn bad for you to lose your exit?
+    - table:
+        head:
+        - Stage
+        - In short
+        - What it asks of a rollup with fraud proofs
+        rows:
+        - - '0'
+          - People are in charge
+          - Data and state roots are on Ethereum, and at least 5 outsiders can submit fraud proofs
+        - - '1'
+          - Code is in charge, a council can intervene
+          - >-
+            Apart from bugs, only 75% or more of the security council can block or fake a withdrawal for
+            good. Upgrades by others leave at least 7 days to exit
+        - - '2'
+          - Code is in charge
+          - >-
+            Anyone can submit fraud proofs, users get at least 30 days to exit before an unwanted upgrade,
+            and the council may act only on errors shown onchain
+      caption: >-
+        The framework as published by L2BEAT when we checked. The full list of requirements is longer.
+      claims:
+      - or.def.29
+      - or.def.30
+      - or.def.31
+      - or.def.32
+    - p: >-
+        A stage measures who holds power. It is not a grade for safety: a stage 2 rollup with a bug can
+        still lose everything. We don't print the stage of each network here, because it can change. L2BEAT
+        shows the current one.
+      claims:
+      - or.def.33
+    - table:
+        head:
+        - Network
+        - Warning before a normal upgrade
+        - Warning in an emergency
+        rows:
+        - - OP Mainnet
+          - None that the contracts enforce
+          - None
+        - - Arbitrum One
+          - >-
+            About 17 days: 8 on Arbitrum, 6.4 for the message to Ethereum and 3 on Ethereum. To be out
+            in time, start at once: without a dispute you have about 10 days to begin, and a dispute can
+            add more than 8
+          - None
+        - - Base
+          - None that the contracts enforce
+          - None
+      caption: >-
+        The delay that the contracts enforce once an upgrade is approved, as recorded on 14 December 2026.
+        On Arbitrum an upgrade by the DAO also needs an onchain vote first. Other networks may announce
+        upgrades earlier.
+      claims:
+      - or.cur.60
+      - or.hist.20
+      - or.cur.18
+      - or.hist.21
+      - or.cur.72
+      - or.hist.22
+      - or.hist.23
+      - or.cur.19
+      - or.cur.64
+      calc: >-
+        8 + 6.4 + 3 = 17.4 days. Less 6.4 days for your own withdrawal and 1 day to force it in, that
+        leaves 10. With a dispute the withdrawal can take 14.7 days, 8.3 more, which leaves less than 2.
+    - p: >-
+        This power is used. In 2026 Arbitrum's Security Council recovered about 30,766 ETH from the KelpDAO
+        exploiter in April, and in October it froze funds of the Binance exploiter. A day later 44.2 million
+        OP were moved out of the same exploiter's address on OP Mainnet by a temporary upgrade. You can
+        find that reassuring or alarming. Either way it shows that the last word is still with people.
+      claims:
+      - or.hist.01
+      - or.hist.02
+      - or.hist.03
+  - id: compare
+    title: How do OP Mainnet, Arbitrum One and Base differ?
+    takeaway: Same family, three different ways to settle a dispute. Base has become a hybrid.
+    blocks:
+    - table:
+        wide: true
+        head:
+        - ''
+        - OP Mainnet
+        - Arbitrum One
+        - Base
+        rows:
+        - - How a false claim is stopped
+          - A dispute game per claim, down to one instruction
+          - One dispute for everybody (BoLD), down to one instruction
+          - A ZK proof that contradicts it
+        - - What a claim needs
+          - A deposit
+          - A deposit
+          - A deposit and a proof from an enclave or a ZK prover
+        - - Wait if all goes well
+          - 7 days
+          - About 6.4 days
+          - >-
+            5 days from the claim, or 1 day from the second proof if that is earlier. Your own proof must
+            be a day old too
+        - - Wait in a dispute
+          - The game can take both clocks of 3.5 days plus clock extensions, then 3.5 days more
+          - About 14.7 days at most, plus the moves and any delay in getting into a block
+          - The false claim falls and you prove again against another
+        - - Deposit to make a claim
+          - 0.08 ETH
+          - 3,600 WETH, which can be pooled
+          - 0.05 ETH
+        - - Who may take part
+          - Anyone
+          - Anyone
+          - Anyone with a ZK proof. The enclave path is for listed proposers
+        - - Longest an operator can ignore you
+          - 12 hours
+          - 24 hours
+          - About 12 hours
+      caption: Settings checked on 1 January 2027. They can change with an upgrade.
+      claims:
+      - or.cur.09
+      - or.cur.11
+      - or.cur.18
+      - or.cur.19
+      - or.cur.64
+      - or.cur.22
+      - or.cur.32
+      - or.cur.33
+      - or.cur.34
+      - or.cur.35
+      - or.cur.36
+      - or.cur.42
+      - or.hist.19
+      - or.cur.56
+      - or.def.51
+      - or.def.75
+      - or.cur.39
+      - or.cur.10
+      - or.hist.25
+      - or.hist.26
+      calc: >-
+        45,818 blocks × 12 seconds = 549,816 seconds = 6.36 days. In a dispute on Arbitrum One: 2 × 6.36
+        + 2 = 14.7 days. The 0.08 ETH is 400,000 gas × 200 gwei.
+    - p: >-
+        Is Base still an optimistic rollup? Its claims come with a proof, but one proof from a secure
+        enclave is enough, and that one is believed unless somebody contradicts it within five days. So
+        the optimistic idea is still at work, one level down. "Hybrid" is the fairest word. The five days
+        used to be seven, until Base shortened them.
+      claims:
+      - or.cur.35
+      - or.cur.22
+      - or.cur.42
+      - or.cur.24
+    - p: >-
+        The difference in deposits is not a difference in seriousness. It follows from the way each game
+        handles an attacker who opens thousands of disputes at once. That is the subject of [a later
+        chapter](#attacks).
+- id: hood
+  name: Under the hood
+  line: >-
+    For developers. Commitments, clocks, bonds, the machine that settles disputes, and how to attack it.
+  for: For developers. Clocks, bonds and proofs, down to one instruction.
+  action: See the exact rules
+  chapters:
+  - id: commitments
+    title: What exactly does a proposer claim?
+    takeaway: >-
+      A 32-byte hash that commits to accounts, withdrawals and the last block. The dispute is about its
+      preimage.
+    blocks:
+    - code: |
+        payload     = state_root || withdrawal_storage_root || latest_block_hash
+        output_root = keccak256(version_byte || payload)        // version_byte = bytes32(0)
+      caption: >-
+        The output root of the OP Stack. The storage root of the withdrawal contract is lifted to the
+        top, so a withdrawal proof is one Merkle proof shorter.
+      claims:
+      - or.def.37
+    - p: >-
+        **Super roots.** Since a migration on 14 December 2026, OP Mainnet and Unichain share their dispute
+        contracts, and new claims there are super roots. A super root commits to one output root per chain
+        at one timestamp. It prepares messages between the two chains, and it works for a single chain
+        as well.
+      claims:
+      - or.cur.37
+      - or.def.38
+    - p: >-
+        **Arbitrum's assertions** carry more. Besides the final block hash and the position in the inbox,
+        an assertion contains a *history commitment*, a Merkle root over the block hashes of every block
+        it covers, up to 2^26 of them. Why the whole history? Because it leaves an attacker no freedom
+        later. Each side has committed to every intermediate step, and has to prove each midpoint against
+        that root.
+      claims:
+      - or.def.39
+      - or.def.40
+      source_talk:
+        talk: fraud-proofs-war-by-luca-donno-devcon-sea
+        at: 618
+        who: Luca Donno
+    - p: >-
+        In both designs the *input* is fixed as well. A claim is judged against the Ethereum data up to
+        a recorded point, so "which transactions were in the batch" is never up for debate, only what
+        follows from them.
+      claims:
+      - or.def.41
+      - or.def.85
+      - or.def.86
+    - p: >-
+        **The data has a shelf life.** Blobs are removed from Ethereum's nodes after about 18 days. That
+        is longer than a dispute normally takes on the three networks we compare, so a challenger who is
+        awake has the data. Somebody who wants to replay the chain from its first day needs an archive.
+      claims:
+      - or.def.16
+  - id: op-game
+    title: How is the OP Stack's dispute game built?
+    takeaway: >-
+      A binary tree of 73 levels. The top finds the wrong state, the bottom finds the wrong instruction.
+    blocks:
+    - p: >-
+        Every claim sits at a position in a binary tree. The position is one number, the *generalized
+        index*: 2^depth + index. The root is 1, its children 2 and 3, and so on. A claim at a position
+        commits to the state at the right-most leaf below it.
+      claims:
+      - or.def.48
+    - table:
+        head:
+        - Move
+        - When
+        - New position
+        rows:
+        - - Attack
+          - You disagree with the claim
+          - 2 × n, the first half of the disputed range
+        - - Defend
+          - You agree with the claim and with its parent
+          - 2 × (n + 1), further to the right
+        - - Step
+          - You are at the maximum depth
+          - None. The machine runs on Ethereum
+      claims:
+      - or.def.43
+      - or.def.44
+      - or.def.45
+      caption: An attack on position 6 lands on 12. A defense of position 4 lands on 10.
+      calc: 2 × 6 = 12 and 2 × (4 + 1) = 10.
+    - p: >-
+        **Two searches in one tree.** Down to depth 30 the claims are about the state of the chain. Below
+        that, they are about the memory of a virtual machine that computes a single transition. With super
+        roots, each second of chain time is cut into 128 steps: the first 127 derive at most one block
+        of one chain each, and the last one checks the messages between chains.
+      claims:
+      - or.def.42
+      - or.cur.38
+      - or.def.47
+    - p: >-
+        **Who wins.** The game is resolved from the bottom up. A claim is countered as soon as one of
+        its children stands uncountered. If the root is uncountered at the end, the proposer wins. The
+        honest side therefore doesn't need to win everywhere. It needs an answer to every false claim
+        that matters. A false claim that nobody answers wins as well.
+      claims:
+      - or.def.46
+      source_talk:
+        talk: joshua-gutow-fault-proofs-optimism-cannon
+        at: 568
+        who: Joshua Gutow
+    - p: >-
+        **Game types.** Contracts are chosen by number. OP Mainnet accepts type 9, `SUPER_CANNON_KONA`,
+        for withdrawals. The Guardian can change the accepted type. That is the brake to pull if a whole
+        type turns out to be broken.
+      claims:
+      - or.cur.32
+      - or.def.34
+  - id: clocks-bonds
+    title: How do the clocks and the deposits work?
+    takeaway: >-
+      Each side has 3.5 days in total, each move costs more than the last, and the bond goes to the leftmost
+      winner.
+    blocks:
+    - p: >-
+        **Clocks.** A claim inherits the clock of its grandparent, as on a chess clock. Your time runs
+        while it is your turn, and all your turns on a path share the same 3.5 days.
+      claims:
+      - or.def.49
+      - or.cur.11
+      - or.hist.25
+    - p: >-
+        If a move leaves its own side less than 3 hours for its next turn, that clock is raised to 3 hours.
+        At the point where the search enters the machine it is raised to 6 hours, because the whole program
+        has to run first. Just before the final step it is 27 hours, so that a large input can be loaded
+        and challenged. Without the extension, an honest player who takes over a line that others neglected
+        could be left with seconds.
+      claims:
+      - or.cur.39
+      - or.def.50
+      - or.def.77
+      - or.cur.66
+      calc: >-
+        10,800 seconds = 3 hours. Twice that is 6 hours. 10,800 + 86,400 = 97,200 seconds = 27 hours.
+    - code: |
+        def get_required_bond(depth):
+            gas = 400_000 * 1.09493 ** depth    # 400,000 at the root, about 300,000,000 at depth 73
+            return gas * 200 * 10**9            # wei, at an assumed 200 gwei
+      caption: >-
+        Each bond should pay for the answer to it, even when gas is expensive. The top is sized for loading
+        the largest input.
+      claims:
+      - or.def.51
+    - table:
+        head:
+        - Depth
+        - Bond for one move
+        rows:
+        - - '0'
+          - 0.08 ETH
+        - - '30'
+          - about 1.2 ETH
+        - - '50'
+          - about 7.4 ETH
+        - - '73'
+          - about 60 ETH
+      caption: Playing one path from depth 1 to 73 ties up about 691 ETH, divided between the two sides.
+      claims:
+      - or.def.51
+      - or.def.55
+      calc: 0.08 × 1.09493^30 = 1.22. 0.08 × 1.09493^50 = 7.45. 0.08 × 1.09493^73 = 60.0.
+    - p: >-
+        **Who gets it.** The bond of a false claim goes to the *leftmost* claim that countered it, or to
+        whoever called `step`. Left means earlier in the run. That rewards the party that found the
+        first point of disagreement, not the one that shouted first. If the whole game is struck out,
+        all bonds go back to those who paid them. The money is not paid at once. On OP Mainnet, 3.5 days
+        must pass after the result before the game can be closed, and another 3.5 after the winner asks
+        for the money. Other chains can set other values.
+      claims:
+      - or.def.52
+      - or.def.53
+      - or.def.80
+      - or.cur.71
+      - or.cur.10
+      - or.hist.25
+    - p: >-
+        **Freeloaders.** A dishonest player can place a claim that happens to counter a false one from
+        a position further left and so collect the honest player's reward. The outcome stays right, but
+        the money goes to the wrong person. So the specification tells the honest challenger to counter
+        those too.
+      claims:
+      - or.def.54
+  - id: last-step
+    title: What happens in the final step on Ethereum?
+    takeaway: A contract loads the state of a small computer, runs one instruction, and compares hashes.
+    blocks:
+    - p: >-
+        The rollup node's rules are compiled into a program for a deliberately simple machine. The same
+        machine exists twice: as fast software for everyone who takes part, and as a contract on Ethereum
+        that can do one step.
+      claims:
+      - or.def.57
+      source_talk:
+        talk: joshua-gutow-fault-proofs-optimism-cannon
+        at: 264
+        who: Joshua Gutow
+    - table:
+        head:
+        - ''
+        - OP Stack
+        - Arbitrum
+        rows:
+        - - Machine
+          - Cannon, a minimal Linux computer
+          - WAVM, a variant of WebAssembly
+        - - Instruction set
+          - 64-bit MIPS
+          - WebAssembly
+        - - Program
+          - '`kona-client`, written in Rust'
+          - Nitro, written in Go
+        - - Final move
+          - '`step()`'
+          - One-step proof
+      claims:
+      - or.def.56
+      - or.def.73
+      - or.def.60
+      - or.def.76
+    - p: >-
+        **What you submit.** The state of the machine is a Merkle tree over its memory, plus registers
+        and threads. The contract gets the hash of the state before the instruction, the few pieces of
+        memory the instruction touches, and Merkle proofs for them. It computes the next hash. A step
+        that attacks starts from the state before the disputed claim and wins if the result differs from
+        that claim. A step that defends starts from the disputed state itself. If that leads to the next
+        state claimed by the other side, the disputed claim was a wrong attack and falls. If its own side
+        claimed the next state, the step wins by showing that the one does not lead to the other.
+      claims:
+      - or.def.45
+      - or.def.56
+    - p: >-
+        **Where the input comes from.** The machine has no network. It asks a *pre-image oracle*: "give
+        me the data with this hash". Anyone can load the answer into a contract, and the hash proves that
+        it is right. That is how the program reads Ethereum blocks, blobs and the old state without trusting
+        whoever supplies them.
+      claims:
+      - or.def.58
+    - p: >-
+        **The awkward case.** Some inputs are too big for one transaction. Those are streamed in over
+        many transactions, together with the intermediate states of the hash function. The stream has
+        its own challenge period, in which anyone can dispute a single round of Keccak. It is a small
+        dispute game inside the big one.
+      claims:
+      - or.def.59
+    - p: >-
+        The three parts, the program, the machine and the game, can be replaced separately. A second program
+        or a second machine can be added without touching the rest.
+      claims:
+      - or.def.57
+      source_talk:
+        talk: joshua-gutow-fault-proofs-optimism-cannon
+        at: 653
+        who: Joshua Gutow
+  - id: bold
+    title: How does Arbitrum's BoLD limit the delay?
+    takeaway: >-
+      The dispute is between histories, not people, so all liars are fought at once and the total time
+      has a ceiling.
+    blocks:
+    - p: >-
+        In a duel, each liar has to be beaten one by one, and each duel can cost a week. BoLD drops the
+        duel. A claim is not tied to an address. It is a Merkle commitment to a history. There is only
+        one correct history, so all honest parties hold the same one and can continue each other's moves.
+      claims:
+      - or.def.61
+    - p: >-
+        **Edges.** A move is an *edge*, a commitment to the stretch between two points in the history.
+        Two edges with the same start and length and a different end are rivals. Either can be bisected
+        into two shorter edges, with a proof that the midpoint belongs to the original commitment.
+      claims:
+      - or.def.39
+      - or.def.61
+    - table:
+        head:
+        - Level
+        - What is compared
+        - Length
+        - Bond on Arbitrum One
+        rows:
+        - - Block
+          - The block hashes between two assertions
+          - 2^26 = 67,108,864
+          - 3,600 WETH with the assertion
+        - - Big step
+          - Machine states inside one block
+          - 2^19 = 524,288
+          - 555 WETH
+        - - Small step
+          - Single instructions inside one big step
+          - 2^23 = 8,388,608
+          - 79 WETH
+        - - One-step proof
+          - One WebAssembly instruction
+          - '1'
+          - None
+      caption: >-
+        Three levels, because one commitment to every instruction of a block would cover about 4.4 trillion
+        hashes. That is too much data.
+      claims:
+      - or.def.62
+      - or.def.63
+      - or.cur.34
+      - or.hist.24
+      calc: >-
+        2^19 × 2^23 = 2^42 = 4,398,046,511,104 instructions for one block. At 32 bytes each, the hashes
+        would take about 141 TB. The 4.35 TB in the documentation does not fit its own numbers.
+    - p: >-
+        **Timers instead of turns.** An edge collects time while no rival contradicts it. It also inherits
+        the *smaller* of its two children's timers. When a top-level edge has collected one challenge
+        period, it is confirmed. A liar can stop the clock of an honest edge only by making a rival move,
+        and has to do so again after every honest answer. When the last instruction is reached, there
+        is nothing left to say.
+      claims:
+      - or.def.64
+      - or.def.65
+    - p: >-
+        In the worst case the documentation counts two periods, for example when the false claim came
+        first and the true one arrived at the last moment. Then the contracts add a pause of 14,400 blocks,
+        two days, which gives the Security Council time to look. Together that is about 14.7 days, plus
+        the moves, missed slots and the time to get into a block. Arbitrum's page on the economics of
+        disputes rounds this to 14.
+      claims:
+      - or.cur.18
+      - or.cur.19
+      - or.cur.64
+      - or.cur.20
+      calc: >-
+        14,400 blocks × 12 seconds = 172,800 seconds = 2 days. (2 × 45,818 + 14,400) × 12 seconds = 1,272,432
+        seconds = 14.7 days.
+    - p: >-
+        **The price.** For every $6.46 an attacker spends, the defenders need $1, at an assumed gas
+        price of 500 gwei. That is what the large deposits buy. Nobody has to own 3,600 WETH alone,
+        since a contract can collect it from many people. These contracts take WETH, which is ETH in the
+        form of a token. Honest deposits come back. Those of the losers go to the DAO's treasury. If
+        most of that money went to the winners, an attacker could fight against themself and win it
+        back.
+      claims:
+      - or.cur.40
+      - or.def.67
+      - or.def.66
+      - or.hist.24
+  - id: base-proofs
+    title: How does Base combine two kinds of proof?
+    takeaway: >-
+      One proof opens a claim and starts a five-day clock. A second of the other kind cuts it to a day.
+    blocks:
+    - p: >-
+        Base left bisection behind on 26 May 2026. A claim now goes to a contract named `AggregateVerifier`
+        and must carry a proof of one of two kinds.
+      claims:
+      - or.hist.11
+      - or.cur.35
+    - table:
+        head:
+        - ''
+        - Enclave (TEE)
+        - Zero-knowledge (ZK)
+        rows:
+        - - What it shows
+          - Protected hardware ran this exact program
+          - The computation is correct
+        - - What you trust
+          - Amazon's certificates, the isolation of its enclaves and the program inside
+          - The mathematics, the program that is proven and the verifier's code
+        - - Technology
+          - AWS Nitro Enclaves
+          - SP1
+        - - Who can use it
+          - Listed proposers with a registered signer
+          - Anyone
+      claims:
+      - or.cur.45
+      - or.cur.44
+      - or.cur.69
+      - or.cur.36
+      - or.cur.56
+    - steps:
+      - t: One proof
+        d: The claim can be resolved 5 days after it was made.
+        claims:
+        - or.cur.35
+        - or.cur.22
+      - t: Both proofs
+        d: >-
+          The deadline moves to one day after the second proof, if that is earlier. Your own withdrawal
+          proof has to be a day old too, counted at the same time.
+        claims:
+        - or.cur.22
+        - or.cur.23
+      - t: A contradiction
+        d: >-
+          A ZK proof of a different result can challenge a claim that rests on an enclave alone. That
+          starts five days in which the challenge itself can still be refuted by another ZK proof. If
+          it is not, the claim falls and the challenger gets the deposit.
+        claims:
+        - or.cur.42
+        - or.cur.67
+        - or.def.87
+      - t: Two proofs of the same kind disagree
+        d: >-
+          That can only mean that this kind is broken. The contract then *nullifies* the verifier, and
+          no game accepts or counts its proofs any more.
+        claims:
+        - or.cur.43
+    - p: >-
+        The last rule is the interesting one. A proof system reports its own failure, and it is switched
+        off without a meeting of a council. Switching it on again takes an upgrade or a new configuration.
+        Its limit is a flaw that nobody has shown onchain yet. Then the wait and the people have to catch
+        it.
+      claims:
+      - or.cur.43
+      - or.cur.68
+      - or.cur.17
+    - p: >-
+        One caution. L2BEAT's record of 14 December 2026 lists operations on the BN254 curve for the SP1
+        verifier contract on Base. The Ethereum Foundation had called that curve insecure on 6 December
+        2026. We could not open Base's own statement about it, so we draw no conclusion here.
+      claims:
+      - or.hist.18
+      - or.cur.52
+  - id: attacks
+    title: How would you attack an optimistic rollup?
+    takeaway: >-
+      You don't break the logic. You exhaust the defender, stall the bridge, block the moves, or wait
+      until no one looks.
+    blocks:
+    - table:
+        head:
+        - Attack
+        - How it works
+        - What stands against it
+        rows:
+        - - Exhaustion
+          - Open so many false claims that the honest side runs out of money
+          - Deposits that cost the attacker more than the defense
+        - - Delay
+          - Lose on purpose, one dispute after the other, and freeze every withdrawal
+          - Fighting all claims at once, or in a tournament
+        - - Censorship
+          - Bribe proposers or control validators, so the defense never arrives
+          - A long period, and in the end a fork of Ethereum
+        - - Sleep
+          - Behave until checking no longer seems worth it
+          - Rewards for checking, and people with money at stake
+        - - Bug
+          - Find a state that the onchain machine computes differently
+          - Several proof systems, delays, a council
+      claims:
+      - or.def.23
+      - or.def.26
+      - or.def.68
+      - or.def.71
+      - or.cur.17
+      - or.cur.21
+    - p: >-
+        **The trade-off.** "One honest party can defend the chain, within a fixed time, with little money."
+        You can't have all of it easily. Fight all false claims at once, and you need capital for all
+        of them. Fight them one by one, and you need little money and a lot of time. In a simple model
+        with one-week duels, an attacker with 800 ETH and a cost of 1 ETH per dispute could buy 800 weeks
+        of delay.
+      source_talk:
+        talk: fraud-proofs-war-by-luca-donno-devcon-sea
+        at: 353
+        who: Luca Donno
+    - table:
+        head:
+        - Design
+        - Idea
+        - What the defender needs
+        - How long
+        rows:
+        - - OP Stack game
+          - Many separate games at once
+          - About 109% of the attacker's funds, by a 2024 estimate
+          - Fixed
+        - - BoLD
+          - All against all, with full history commitments
+          - 1/6.46 of the attacker's spending
+          - About two periods and a two-day pause at most
+        - - Tournaments (PRT, Dave)
+          - Claims eliminate each other in rounds
+          - Little, growing with the logarithm of the attack
+          - 'Dave: 2 to 5 periods'
+      caption: >-
+        The defender's need for capital on the OP Stack comes from [Luca Donno's
+        talk](https://ethereumtv.co/talks/fraud-proofs-war-by-luca-donno-devcon-sea?t=705) of November
+        2024, not from the specification.
+      claims:
+      - or.cur.40
+      - or.cur.64
+      - or.def.69
+      - or.def.70
+      calc: 1 / 6.46 = 15.5%, the 15% named in the talk.
+    - p: >-
+        **The verifier's dilemma.** If a system is safe, nobody cheats. If nobody cheats, checking earns
+        nothing. If nobody checks, cheating pays. Offchain Labs researchers showed that, without outside
+        parties, there is no stable situation in which each validator follows one fixed plan. The best
+        the model reaches is that each one checks some of the time.
+      claims:
+      - or.def.71
+    - p: >-
+        The paper's assumption leaves out outside parties, and those exist. Exchanges, bridges and the
+        issuers of large tokens have reasons of their own to run a node. For them, a false claim on the
+        bridge is their own money.
+  - id: integrate
+    title: What should my application check?
+    takeaway: >-
+      Act on safe or finalized blocks, treat withdrawal delays as variables, and handle proofs that become
+      void.
+    blocks:
+    - table:
+        head:
+        - Block tag
+        - Meaning on the OP Stack
+        - Use it for
+        rows:
+        - - '`latest`'
+          - The sequencer said so. Nodes call it *unsafe*
+          - Showing a result to the user
+        - - '`safe`'
+          - The data is in an Ethereum block
+          - Filling a bridge order, crediting small amounts
+        - - '`finalized`'
+          - Ethereum has finalized that block
+          - Crediting large amounts
+      claims:
+      - or.cur.08
+      - or.cur.07
+      - or.cur.01
+    - code: |
+        // Can this OP Stack withdrawal be finalized now?
+        // Right portal, right network, and then:
+        require(!portal.paused());
+        portal.checkWithdrawal(withdrawalHash, proofSubmitter);   // must not revert
+        // Then simulate the exact finalize call before you send it.
+      caption: >-
+        Ask the deployed portal instead of rebuilding its rules. Pass the address that sent the proof
+        you want to use. Read delays from the chain and never hard-code seven days.
+      claims:
+      - or.cur.73
+      - or.cur.50
+    - p: >-
+        `checkWithdrawal` reverts if the withdrawal was already collected, if that address never proved
+        it, if the proof is not from after the game was created, if the proof is too young, or if the
+        claim is not valid. It also reverts during a pause, because no game counts as valid then. Check
+        the pause separately, so that you know the reason. The answer holds only for that moment. A
+        pause or a struck-out game can change it before your transaction lands.
+      claims:
+      - or.cur.73
+      - or.cur.74
+      - or.cur.14
+      - or.def.82
+    - qa:
+      - q: Can the delay change under a pending withdrawal?
+        a: >-
+          Yes. On an OP Stack chain that has taken Upgrade 22, the owner of its contracts can change the
+          delays within limits, from 1 to 7 days after the proof and from 12 hours to 3.5 days after the
+          game has been decided. A new value counts at once for withdrawals already on their way. The
+          upgrade itself changed no value.
+        claims:
+        - or.cur.16
+        - or.cur.50
+      - q: Can a proven withdrawal become unproven?
+        a: >-
+          Yes. If the game it relied on is lost or struck out, you prove again against another. It also
+          happens in upgrades. On 14 December 2026 the proof of every uncollected withdrawal from OP
+          Mainnet and Unichain became void. The withdrawals themselves were not lost, but those users
+          had to prove again and wait again.
+        claims:
+        - or.cur.49
+        - or.cur.47
+      - q: '`isGameProper` returns true. Is the claim good?'
+        a: >-
+          No. It says only that the game is registered and not struck out, and that nothing is paused.
+          Use `isGameClaimValid`, which also requires the right type, the elapsed delay and a win for
+          the claim. Both the OP Stack's code and Base's documentation warn about this.
+        claims:
+        - or.cur.48
+        - or.def.82
+      - q: What should I watch besides blocks?
+        a: >-
+          The pause. The OP Stack's guide for exchanges and bridges asks you to stop moving assets to
+          and from a chain while its withdrawals are paused. A pause can mean that the team suspects a
+          problem before you can see it.
+        claims:
+        - or.cur.08
+        - or.def.35
+        - or.cur.76
+    - p: >-
+        On Arbitrum, plan for the difference between *data is final*, after minutes, and *the assertion
+        is confirmed*, after days. Only the second releases a withdrawal. A single dispute holds up all
+        pending withdrawals, also those that have nothing to do with it.
+      claims:
+      - or.cur.06
+      - or.cur.21
+      - or.cur.18
+      - or.def.84
+  - id: real-life
+    title: Has any of this been tested for real?
+    takeaway: The dispute games rarely. The brakes, the delays and the councils often.
+    blocks:
+    - p: >-
+        **No fraud proofs at all.** Optimism removed its first proof system on 12 November 2021. The next
+        one came on 10 June 2024. For two and a half years the best-known optimistic rollup had no working
+        fraud proof, and users trusted its operator.
+      claims:
+      - or.hist.05
+      - or.hist.06
+    - p: >-
+        **A bug, two months later.** On 16 August 2024 OP Mainnet switched the new system off as a precaution
+        and went back to approved proposers for 26 days. The case shows why rollups keep such a fallback.
+      claims:
+      - or.hist.07
+    - p: >-
+        **Honest mistakes.** In October 2024 the Kinto network had what L2BEAT lists as the first correctly
+        resolved challenge on a live rollup of the Arbitrum Orbit family. Luca Donno of L2BEAT said in
+        a talk that most disputes seen so far came from nodes with outdated software.
+      claims:
+      - or.hist.09
+      source_talk:
+        talk: fraud-proofs-war-by-luca-donno-devcon-sea
+        at: 1173
+        who: Luca Donno
+    - p: >-
+        **A test with real money.** The same team tried to steal 8 dollars from Fuel V1, a rollup that
+        hardly anyone used, to see whether somebody was still watching. Somebody was. L2BEAT lost its
+        deposit of 0.5 ETH.
+      source_talk:
+        talk: fraud-proofs-war-by-luca-donno-devcon-sea
+        at: 1217
+        who: Luca Donno
+    - p: >-
+        **New proofs, new failures.** On Base an enclave problem stopped claims from 29 to 31 May 2026,
+        three days after the change to the new system. On 9 October claims stalled. They resumed about
+        half an hour after the incident was opened, which stayed open for five and a half hours. From
+        5 to 9 December withdrawals were delayed once more. Base's status page gives no cause for the
+        last two. The notices mention no lost funds.
+      claims:
+      - or.hist.11
+      - or.hist.13
+      - or.hist.16
+      - or.hist.12
+  - id: next
+    title: Where is this going?
+    takeaway: >-
+      Towards several proofs at once. One big step was postponed in December 2026 because of a weakness
+      in a curve.
+    blocks:
+    - p: >-
+        **ZK proofs on demand.** The OP Stack has a new game, type 10. A claim stands unless challenged.
+        A challenge doesn't start a bisection but a deadline. If nobody delivers a ZK proof in time, the
+        challenger wins. The game has two moves instead of dozens.
+      claims:
+      - or.def.72
+    - p: >-
+        OP Mainnet, Unichain and Ink were due to move to it. On 7 December 2026 the move was **postponed
+        until further notice**, one day after the Ethereum Foundation warned that the BN254 curve should
+        be treated as insecure. For now OP Mainnet keeps bisection.
+      claims:
+      - or.cur.57
+      - or.cur.51
+      - or.cur.52
+      - or.cur.32
+    - p: >-
+        **Two out of three.** The proposal is to combine an optimistic, a ZK and an enclave proof. If
+        two agree, the result counts at once. If they disagree, the slow game decides. A single broken
+        system would then no longer be enough to steal.
+      source_talk:
+        talk: trustless-interop-landscape-workshop-faster-canonical-dowman
+        at: 1433
+        who: Paul Dowman
+    - p: >-
+        **Let Ethereum do it.** EIP-8079, *native rollups*, would let Ethereum check a rollup's blocks
+        with the same rules it uses for its own. Then a bug in the proof system would be a bug in Ethereum.
+        It is a draft without a date.
+      claims:
+      - or.cur.53
+    - p: >-
+        **Shorter windows.** The week exists because of censorship, so better protection against censorship
+        would be an argument for a shorter one. The best-known proposal, FOCIL (EIP-7805), has a committee
+        list transactions that a block must include if there is room. The validators who vote on blocks
+        enforce it, so it would not stop a majority of them that censors. Developers declined it on 10
+        December 2026 for the upgrade then called Hegotá. It could be proposed again.
+      claims:
+      - or.def.23
+      - or.def.81
+      - or.cur.54
+limits: >-
+  What we left out: how much money each network holds, which one is cheapest, and the stage of each network,
+  because these change faster than a guide. We describe three networks. Many others run the OP Stack or
+  Arbitrum's software with other settings, so check the values of the one you use. Fees are in our guide
+  to gas.
+start_here:
+- talk: rollups-ultimate-ethereum-scaling-strategy-arbitrum-jakub
+  title: Rollups in 17 minutes, with drawings
+  speaker: Jakub
+  event: Finematics, 2021
+  recorded: '2021-08-01'
+  minutes: 17
+  level: Start with this one
+  why: >-
+    The clearest first look at both kinds of rollup, for people who have never read about them.
+  moments:
+  - at: 171
+    label: What a rollup is
+  - at: 254
+    label: Assume it is right
+  - at: 339
+    label: One honest watcher
+  - at: 425
+    label: Compared with ZK rollups
+  note: >-
+    From 2021. It describes replaying a whole transaction on Ethereum. Today's disputes go down to one
+    instruction.
+- talk: fraud-proofs-war-by-luca-donno-devcon-sea
+  title: Why fraud proofs are harder than they look
+  speaker: Luca Donno
+  event: Devcon 7
+  recorded: '2024-11-13'
+  minutes: 25
+  level: The best overview
+  why: >-
+    Compares the designs by what an attacker can do to them, with small numbers anyone can follow.
+  moments:
+  - at: 131
+    label: Why one honest party isn't enough
+  - at: 353
+    label: 800 weeks of delay
+  - at: 960
+    label: Why seven days
+  - at: 1217
+    label: The attempt to steal 8 dollars
+  note: Recorded before BoLD went live on Arbitrum. The speaker works for L2BEAT.
+- talk: joshua-gutow-fault-proofs-optimism-cannon
+  title: Cannon, the machine behind Optimism's disputes
+  speaker: Joshua Gutow
+  event: EthCC[6]
+  recorded: '2023-07-19'
+  minutes: 18
+  level: For developers
+  why: >-
+    One of its engineers explains the program, the machine and the game, with a bisection played out step
+    by step.
+  moments:
+  - at: 45
+    label: What the dispute is about
+  - at: 264
+    label: Only one instruction
+  - at: 524
+    label: A game played through
+  - at: 653
+    label: Swapping the parts
+  note: >-
+    Recorded a year before the system went live. Cannon was a 32-bit machine then. It is 64-bit and
+    multithreaded now.
+- talk: economic-censorship-games-fraud-proofs-mamageishvili
+  title: What it costs to silence the defender
+  speaker: Akaki Mamageishvili
+  event: EthCC[9]
+  recorded: '2026-03-31'
+  minutes: 21
+  level: Theory
+  why: >-
+    The model behind our calculator, from one of its authors, including the versions with several proposers.
+  moments:
+  - at: 80
+    label: How a dispute works
+  - at: 242
+    label: Why one week
+  - at: 628
+    label: The 12 million dollars
+  - at: 914
+    label: Several proposers
+  note: The speaker works for Offchain Labs, which builds Arbitrum.
+- talk: trustless-interop-landscape-workshop-faster-canonical-dowman
+  title: How to make withdrawals faster safely
+  speaker: Paul Dowman
+  event: Trustless Interop Landscape workshop
+  recorded: '2025-11-19'
+  minutes: 31
+  level: Engineering
+  why: >-
+    Takes the waiting time apart and asks which piece could go, and what would have to replace it.
+  moments:
+  - at: 115
+    label: Why faster is better
+  - at: 407
+    label: Kinds of proof
+  - at: 1069
+    label: Why wait after the proof
+  - at: 1433
+    label: Two out of three
+  note: >-
+    The sound is poor in places. Recorded before the December 2026 warning about the BN254 curve.
+timeline:
+- date: '2018-09-24'
+  text: >-
+    A paper by Mustafa Al-Bassam, Alberto Sonnino and Vitalik Buterin describes fraud proofs for blockchains.
+  claims:
+  - or.hist.04
+- date: '2021-11-12'
+  text: Optimism removes its first fraud proofs and runs without any.
+  claims:
+  - or.hist.05
+- date: '2024-03-14'
+  text: Arbitrum One and OP Mainnet begin to post their data in blobs.
+  claims:
+  - or.hist.15
+  - or.hist.17
+- date: '2024-06-10'
+  text: Fault proofs go live on OP Mainnet.
+  claims:
+  - or.hist.06
+- date: '2024-08-16'
+  text: They are switched off for 26 days because of a bug.
+  claims:
+  - or.hist.07
+- date: '2024-10-30'
+  text: Base gets fault proofs.
+  claims:
+  - or.hist.08
+- date: '2025-02-12'
+  text: Arbitrum's BoLD goes live and opens validation to everyone.
+  claims:
+  - or.hist.10
+  - or.cur.33
+- date: '2026-05-26'
+  text: Base replaces bisection with enclave and ZK proofs.
+  claims:
+  - or.hist.11
+- date: '2026-12-07'
+  text: OP Mainnet's move to ZK disputes is postponed after the BN254 warning.
+  claims:
+  - or.cur.57
+  - or.cur.52
+- date: '2026-12-14'
+  text: OP Mainnet and Unichain move to shared dispute contracts.
+  claims:
+  - or.cur.37
+  - or.cur.49
+- date: '2027-01-11'
+  text: The Lagoon upgrade is scheduled to connect OP Mainnet and Unichain.
+  claims:
+  - or.cur.58
+  upcoming: true
+status:
+- name: Bisection on OP Mainnet
+  what: One accused step, checked on Ethereum
+  status: Live
+  text: Game type 9 is the one accepted for withdrawals.
+  link: https://docs.optimism.io/op-stack/fault-proofs/explainer
+  claims:
+  - or.cur.32
+- name: BoLD on Arbitrum One
+  what: Everyone defends the same history
+  status: Live
+  text: Open to anyone, with no list of approved validators.
+  link: https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction
+  claims:
+  - or.cur.33
+- name: Two kinds of proof on Base
+  what: An enclave proof or a ZK proof
+  status: Live
+  text: One is enough. With both, the wait falls to a day after the second.
+  link: https://docs.base.org/specifications/base-protocol/bridging/withdrawals
+  claims:
+  - or.cur.35
+  - or.cur.22
+- name: ZK dispute game of the OP Stack (type 10)
+  what: A ZK proof, only when challenged
+  status: Postponed
+  text: Written and specified. Not registered on any chain by Upgrade 22, and without a new date.
+  link: https://docs.optimism.io/notices/upgrade-22
+  claims:
+  - or.cur.51
+- name: Native rollups (EIP-8079)
+  what: Ethereum checks rollup blocks itself
+  status: Draft
+  text: In no upgrade today.
+  link: https://eips.ethereum.org/EIPS/eip-8079
+  claims:
+  - or.cur.53
+- name: FOCIL (EIP-7805)
+  what: A say in which transactions go in
+  status: Declined
+  text: Declined on 10 December 2026 for the upgrade then called Hegotá.
+  link: https://eips.ethereum.org/EIPS/eip-7805
+  claims:
+  - or.cur.54
+sources:
+- https://ethereum.org/developers/docs/scaling/optimistic-rollups/
+- https://github.com/ethereum-optimism/specs
+- https://github.com/ethereum-optimism/optimism
+- https://github.com/OffchainLabs/arbitrum-docs
+- https://docs.base.org/specifications/base-protocol/bridging/withdrawals
+- https://github.com/l2beat/l2beat
+- https://arxiv.org/abs/2502.20334
+- https://arxiv.org/abs/2404.10491
+claims:
+  or.cur.01:
+    type: current
+    text: >-
+      On OP Mainnet a transaction is typically in a block within about two seconds and final within
+      about 15 to 30 minutes.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: typically about 15 to 30 minutes after submission on OP Mainnet
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.02:
+    type: current
+    text: >-
+      Soft finality on OP Mainnet typically takes about two seconds and relies on trusting the
+      sequencer.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: typically within about two seconds of submission on OP Mainnet
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.03:
+    type: current
+    text: Challenges never reorganise the transactions of an OP Stack chain.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: OP Stack transactions are not reorganized in response to fault proof challenges.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.04:
+    type: current
+    text: >-
+      On OP Stack chains the seven-day delay affects only withdrawals through the Standard Bridge,
+      not the finality of transactions.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: >-
+        This delay affects only withdrawals through the Standard Bridge and does not impact transaction
+        finality on the OP Stack chain.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.05:
+    type: current
+    text: >-
+      Base's documentation puts inclusion in a block at about 200 ms, inclusion of the batch
+      on Ethereum at about 2 minutes, and finality of that batch at about 20 minutes.
+    source:
+      url: https://docs.base.org/specifications/transactions/transaction-finality
+      passage: >-
+        L2 block inclusion at approximately 200ms, L1 batch inclusion at approximately 2 minutes, and
+        L1 batch finality at approximately 20 minutes.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.06:
+    type: current
+    text: >-
+      Arbitrum's documentation gives under a second for the sequencer's word and about 12 to 15 minutes
+      for finality on Ethereum.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
+      passage: On Ethereum, this takes about 12–15 minutes.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.07:
+    type: current
+    text: >-
+      Until the batch data is on Ethereum, an attacker who holds the compromised batcher key
+      of an OP Stack chain can make a transfer and then remove it from the canonical chain.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/exchanges-and-bridges.mdx
+      passage: >-
+        an attacker holding the compromised batcher key can make a real transfer to you, get paid out,
+        and then remove the transfer from the canonical chain
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.08:
+    type: current
+    text: >-
+      OP Stack documentation advises to wait for a safe block for low values and a finalized one for high
+      values.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/exchanges-and-bridges.mdx
+      passage: >-
+        once the transaction is in a **safe** block, and wait for a **finalized** block for high-value
+        actions
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.09:
+    type: current
+    text: >-
+      OP Stack standard setting: seven days must pass between proving a withdrawal and finalizing
+      it.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: 604,800 seconds (7 days)
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.10:
+    type: current
+    text: >-
+      OP Stack standard setting: after a dispute game resolves, 3.5 days must pass before its result
+      counts as final.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: 302,400 seconds (3.5 days) | 12 hours to 3.5 days
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.11:
+    type: current
+    text: >-
+      OP Stack standard setting: each side of a dispute game has 3.5 days in total on its clock.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: 302,400 seconds (3.5 days) | Maximum total time each side's chess clock may accumulate
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.12:
+    type: current
+    text: A withdrawal on the OP Stack takes three transactions.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/bridging/withdrawal-flow.mdx
+      passage: 'Withdrawals require the user to submit three transactions:'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.13:
+    type: current
+    text: >-
+      On the OP Stack, proving a withdrawal late against a game that is already resolved does
+      not let you finalize at once, because the proof maturity delay runs from your prove
+      transaction.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/bridging/withdrawal-flow.mdx
+      passage: >-
+        Proving late against an already-resolved game does not let you finalize immediately; the proof
+        maturity delay still runs from your prove transaction.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.14:
+    type: current
+    text: >-
+      An OP Stack withdrawal can be finalized only if, among other checks, its proof is old enough,
+      its game was resolved in favor of the proposal and the finality delay has passed since, the
+      game was of the respected type when created and is not blacklisted or retired, and withdrawals
+      are not paused.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/per-chain-withdrawal-delays.mdx
+      passage: >-
+        A withdrawal proven against a dispute game can finalize only when, among other checks, all
+        of these hold:
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.15:
+    type: current
+    text: >-
+      OP Stack chains that use the permissionless fault dispute game are expected to keep a finality
+      delay of 3.5 days, so that the game clock and the finality delay total 7 days.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/per-chain-withdrawal-delays.mdx
+      passage: so that the game clock and the finality delay still total 7 days
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.16:
+    type: current
+    text: >-
+      Once Upgrade 22 has been executed for an OP Stack chain, the chain's L1 ProxyAdmin owner can
+      lower the proof delay to as little as 1 day and the finality delay to as little as 12 hours;
+      the upgrade itself shortens no delay.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/per-chain-withdrawal-delays.mdx
+      passage: >-
+        Only the chain's L1 ProxyAdmin owner can change a delay.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.17:
+    type: current
+    text: >-
+      The withdrawal delays of the OP Stack give monitoring time to notice a problem, such as a
+      contract bug, and the Guardian time to stop an invalid withdrawal.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/per-chain-withdrawal-delays.mdx
+      passage: >-
+        During the delays, monitoring has time to notice the problem and the Guardian has time to
+        pause withdrawals and blacklist or retire the game.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.18:
+    type: current
+    text: >-
+      Arbitrum One: an assertion that nobody challenges is confirmed after a challenge period of 6.4 days.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/inside-arbitrum-nitro.mdx
+      passage: passes and no one challenges the claimed assertion
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.19:
+    type: current
+    text: >-
+      Arbitrum One: after a challenge is resolved, a grace period of 14,400 Ethereum blocks, about
+      48 hours, must pass before the winning assertion can be confirmed.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/arbitrum-bridge/withdrawal-monitoring.mdx
+      passage: >-
+        grace period (14,400 parent chain blocks ≈ 48 hours on Arbitrum One's configuration) before the
+        winner can be confirmed
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.20:
+    type: current
+    text: >-
+      Arbitrum's page on the economics of disputes says a last-second dispute would delay the
+      confirmation of an assertion by up to 14 days.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: >-
+        Because assertions have a seven-day dispute window, and disputes require an additional seven days
+        to resolve, a last-second dispute would
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.21:
+    type: current
+    text: >-
+      Disputes delay all pending withdrawals from Arbitrum One to Ethereum, not just a single
+      claim.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: >-
+        disputes delay _all_ pending withdrawals from Arbitrum One back to Ethereum, not just a single
+        claim
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.22:
+    type: current
+    text: >-
+      On Base, a claim with one proof has a deadline of 5 days. With both proofs, the
+      withdrawal waits until the earlier of that deadline and 1 day after Ethereum accepts the
+      second proof.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/bridging/withdrawals
+      passage: >-
+        earlier of that 5-day deadline and 1 day after the second proof (TEE + ZK) is accepted on Ethereum
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.23:
+    type: current
+    text: >-
+      On Base, 1 day must also pass after a withdrawal is proven. This runs in parallel with
+      the wait for the claim.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/bridging/withdrawals
+      passage: 1 day (86,400 seconds)
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.24:
+    type: current
+    text: >-
+      Base reduced the finalization window of a dispute game with a single proof from 7 days
+      to 5.
+    source:
+      url: https://docs.base.org/upgrades/beryl/reducing-canonical-withdrawal-delay
+      passage: The single-proof dispute game finalization window is reduced from 7 days to 5 days.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.25:
+    type: current
+    text: >-
+      Base's documentation says that third-party bridging services do not shorten the
+      protocol's own finalization window.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/bridging/withdrawals
+      passage: These services do not shorten the protocol's canonical finalization window.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.26:
+    type: current
+    text: >-
+      OP Stack: if the sequencer is down for 30 minutes to 12 hours, a transaction sent through the
+      portal on Ethereum is included once the sequencer resumes or the 12-hour sequencing window
+      expires.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/forced-transaction.mdx
+      passage: >-
+        these transactions will only be included in the L2 chain once the sequencer resumes or the 12-hour
+        sequencing window expires
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.27:
+    type: current
+    text: >-
+      On Base, the sequencing window is 3,600 Ethereum blocks, about 12 hours.
+    source:
+      url: https://docs.base.org/specifications/security/reliability-and-liveness
+      passage: On Base the sequencing window is 3,600 L1 blocks, about 12 hours
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.28:
+    type: current
+    text: >-
+      On Arbitrum One, anyone can force a message that waits in the delayed inbox into the chain
+      once the force-inclusion window of 24 hours has passed.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
+      also:
+      - https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
+      passage: >-
+        After a wait called the force-inclusion window, anyone can move it into the Sequencer Inbox
+        without the sequencer's help.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.29:
+    type: current
+    text: >-
+      The Arbitrum sequencer can delay a transaction but cannot permanently censor it.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
+      passage: the Sequencer can _delay_ a transaction but cannot _permanently_ censor it
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.30:
+    type: current
+    text: >-
+      On Arbitrum, once the force-inclusion window has passed, anyone can force a waiting message
+      into the chain. A withdrawal can be forced too, so users can move funds back without the
+      sequencer.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
+      passage: >-
+        You can force-include a withdrawal, so you can move funds back to the parent chain without the
+        sequencer.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.31:
+    type: current
+    text: >-
+      Arbitrum's Censorship Timeout shortens the wait before a message can be force-included when
+      the sequencer has delayed messages for too long, down to as little as 30 minutes.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/sequencer.mdx
+      also:
+      - https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
+      passage: >-
+        So the shortest possible window is 30 minutes on Arbitrum One and 1 hour on Arbitrum Nova.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.32:
+    type: current
+    text: >-
+      OP Mainnet's respected dispute game type is 9, SUPER_CANNON_KONA.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/notices/upgrade-22.mdx
+      passage: >-
+        `SUPER_CANNON_KONA` (game type `9`) remains the respected game type on OP Mainnet, Unichain, OP
+        Sepolia, and Unichain Sepolia.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.33:
+    type: current
+    text: >-
+      The BoLD dispute protocol enables permissionless validation on Arbitrum One.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/gentle-introduction.mdx
+      passage: is a new dispute protocol for optimistic Rollups that enables permissionless validation
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.34:
+    type: current
+    text: >-
+      Arbitrum's documentation recommends these bonds for Arbitrum One: 3,600 ETH for an assertion,
+      and 555 WETH and 79 WETH for challenges at the big-step and small-step levels.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: 555 **WETH** at the "big-step" level; 79 **WETH** at the "small-step" level
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.35:
+    type: current
+    text: >-
+      On Base, one proof is enough to resolve a claim. With a single proof, the window is 5 days.
+    source:
+      url: https://docs.base.org/upgrades/beryl/reducing-canonical-withdrawal-delay
+      also:
+      - https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/discovered.json
+      passage: >-
+        The single-proof dispute game finalization window is reduced from 7 days to 5 days.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.36:
+    type: current
+    text: >-
+      On Base, the ZK proof path is permissionless.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/zk-prover
+      passage: The ZK path is permissionless
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.37:
+    type: current
+    text: >-
+      On 14 December 2026 OP Mainnet and Unichain moved to shared dispute contracts, where new
+      proposals are super-root claims.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/notices/upgrade-22.mdx
+      also:
+      - https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: >-
+        New proposals are super-root claims on the shared `DisputeGameFactory`.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-11'
+    status: verified
+  or.cur.38:
+    type: current
+    text: "The OP Stack documentation lists 73 as the maximum depth of the claim tree."
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: '| 73 | Maximum depth of the claim tree'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.39:
+    type: current
+    text: >-
+      OP Stack standard setting: if a move would leave less than 3 hours on the clock, the clock is
+      topped up to 3 hours. Two special moves get more.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: >-
+        When a move would leave the responder with less than the clock extension remaining, the
+        clock is topped up so the responder gets at least the extension time.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.40:
+    type: current
+    text: >-
+      Arbitrum's documentation proposes a BoLD resource ratio of 6.46 for Arbitrum One: at an
+      assumed 500 gwei, defenders need $1 for every $6.46 attackers spend.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: >-
+        for every \$6.46 spent by malicious parties attacking, only \$1 is needed to defend it successfully
+        in BoLD
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.42:
+    type: current
+    text: >-
+      On Base, a ZK proof may challenge a proposal that is backed only by an enclave (TEE)
+      proof, by establishing a different root.
+    source:
+      url: https://github.com/base/base/blob/7f94f84563b2/docs/invariants/proofs.md
+      passage: >-
+        A ZK proof may challenge a TEE-only proposal by establishing a different root at that checkpoint.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.43:
+    type: current
+    text: >-
+      On Base, a registered, respected dispute game that is neither blacklisted nor retired
+      may nullify its verifier after establishing conflicting proofs of that type. No game may
+      accept a new proof through a nullified verifier.
+    source:
+      url: https://github.com/base/base/blob/7f94f84563b2/docs/invariants/proofs.md
+      passage: No game may accept a new proof through a nullified verifier
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.44:
+    type: current
+    text: >-
+      On Base, registering a signer for enclave proofs requires authentic evidence that ties
+      the signing key to a non-debug enclave, signed through a certificate chain rooted in the
+      trusted hardware authority.
+    source:
+      url: https://github.com/base/base/blob/7f94f84563b2/docs/invariants/proofs.md
+      passage: >-
+        Signer registration requires authentic evidence binding the proof-signing public key to a non-debug
+        enclave measurement
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.45:
+    type: current
+    text: Base's enclave proofs come from AWS Nitro Enclaves and its ZK proofs from SP1.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/overview
+      passage: produces Nitro Enclave-backed proofs for the common proposal path
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.47:
+    type: current
+    text: >-
+      On Base, a claim that is successfully challenged is marked invalid, and withdrawals that
+      were proven against it must be proven again. Challenging a claim does not reorganise the
+      Base chain.
+    source:
+      url: https://docs.base.org/specifications/transactions/transaction-finality
+      passage: Challenging a claim does not reorg the Base chain.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.48:
+    type: current
+    text: >-
+      On Base, contracts that need to know whether a claim is valid must use
+      `isGameClaimValid()`.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/proof-contracts
+      passage: Consumers that need claim validity must use `isGameClaimValid()`.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.49:
+    type: current
+    text: >-
+      The migration of OP Mainnet and Unichain on 14 December 2026 invalidated every withdrawal
+      proof that had not been finalized.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/notices/upgrade-22.mdx
+      also:
+      - https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: >-
+        invalidates every withdrawal proof that has not been finalized
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.50:
+    type: current
+    text: >-
+      When a withdrawal delay of an OP Stack chain is changed, the new value takes effect
+      immediately for everything already in flight.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/per-chain-withdrawal-delays.mdx
+      passage: A new value takes effect immediately for everything already in flight.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.51:
+    type: current
+    text: >-
+      OP Mainnet's planned move to ZK dispute games is postponed until further notice,
+      following the Ethereum Foundation's BN254 security warning.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/notices/upgrade-22.mdx
+      passage: >-
+        is postponed until further notice, following the Ethereum Foundation's [BN254 security warning]
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-11'
+    status: verified
+  or.cur.52:
+    type: current
+    text: >-
+      On 6 December 2026 the Ethereum Foundation said that BN254 should now be treated as
+      insecure.
+    source:
+      url: https://blog.ethereum.org/2026/12/06/bn254-security-warning
+      passage: >-
+        BN254 should now be treated as insecure, including against classical, non-quantum attackers.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.53:
+    type: current
+    text: >-
+      EIP-8079, which proposes native rollups, is a draft, and Forkcast lists no upgrade for
+      it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8079.md
+      also:
+      - https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8079.json
+      passage: >-
+        Expose the state transition function to the execution layer via a new `EXECUTE` precompile.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.54:
+    type: current
+    text: >-
+      FOCIL (EIP-7805) was declined on 10 December 2026 for Hegotá, which was then planned as one
+      upgrade that combined Heze and Bogotá.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/7805.json
+      also:
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
+      passage: >-
+        [declined FOCIL for Hegotá on December 10, 2026](https://forkcast.org/calls/acdc/193/)
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.56:
+    type: current
+    text: >-
+      On Base, the proposer for enclave (TEE) proofs has to be on an allowlist.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/proof-contracts
+      passage: the proposer is allowlisted in `TEEProverRegistry`
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.57:
+    type: current
+    text: >-
+      On 7 December 2026 Optimism's upgrade notice was updated to say that the move to ZK
+      proofs is postponed.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/notices/upgrade-22.mdx
+      passage: 'Update, December 7, 2026: the move to ZK proofs is postponed.'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.58:
+    type: current
+    text: >-
+      Optimism's upgrade notice schedules the activation of Lagoon for 11 January 2027 at
+      16:00:01 UTC.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/notices/upgrade-22.mdx
+      passage: Lagoon activates **Monday, January 11, 2027, 16:00:01 UTC**
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-11'
+    status: verified
+  or.cur.60:
+    type: current
+    text: >-
+      On OP Mainnet, a multisig shared by the Security Council and the Optimism Foundation can
+      upgrade core OP Stack contracts without upgrade delays.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/faq-sec-model.mdx
+      passage: upgrade core OP Stack smart contracts **without upgrade delays**
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.64:
+    type: current
+    text: >-
+      BoLD resolves disputes within a fixed period of two challenge periods, plus a two-day
+      grace period in which the Security Council can intervene, and a small delta for
+      computation.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/gentle-introduction.mdx
+      passage: >-
+        plus a two-day grace period for the Security Council to intervene if necessary, and a small delta
+        for computation
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.66:
+    type: current
+    text: >-
+      OP Stack standard setting: large inputs have a challenge period of 24 hours.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: 86,400 seconds (24 hours) | Fixed
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.67:
+    type: current
+    text: >-
+      On Base, a challenge with a ZK proof starts a new five-day window, counted from the
+      challenge, in which the challenge can itself be nullified.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/proof-contracts
+      passage: from the challenge so the challenge can itself be nullified
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.68:
+    type: current
+    text: >-
+      On Base, proof verification through a nullified verifier reverts until the system is
+      upgraded or reconfigured.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/proof-contracts
+      passage: >-
+        future proof verification through that verifier reverts until the system is upgraded or reconfigured
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.69:
+    type: current
+    text: >-
+      On Base, the certificates of an enclave must form a path to the pinned AWS Nitro root.
+    source:
+      url: https://docs.base.org/specifications/base-protocol/proofs/proof-contracts
+      passage: path to the pinned AWS Nitro root
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.70:
+    type: current
+    text: >-
+      On OP Mainnet, a preconfirmation from a partial block, called a subblock, typically comes
+      after about 200 milliseconds and relies on trusting the sequencer.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      also:
+      - https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/features/subblocks.mdx
+      passage: >-
+        *Subblocks* (formerly Flashblocks) are partial blocks that an OP Stack sequencer streams
+        while it is still building the full block.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.71:
+    type: current
+    text: >-
+      OP Stack standard setting: after a bond withdrawal is unlocked, 3.5 days must pass before it
+      can be made.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: 302,400 seconds (3.5 days) | 12 hours to 7 days
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.72:
+    type: current
+    text: >-
+      Arbitrum One: the normal upgrade path goes through an onchain vote and then timelocks.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/run-a-node/arbos-releases/arbos61.mdx
+      also:
+      - https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/arbitrum.ts
+      passage: >-
+        followed by the timelock period set out in the ArbitrumDAO Constitution
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.73:
+    type: current
+    text: >-
+      checkWithdrawal reverts for a withdrawal that was already finalized, was never proven by that address,
+      was proven no later than the game was created, is too young, or relies on an invalid claim.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/packages/contracts-bedrock/src/L1/OptimismPortal2.sol
+      passage: function checkWithdrawal(bytes32 _withdrawalHash, address _proofSubmitter) public view
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.74:
+    type: current
+    text: The pause is checked when a withdrawal is finalized.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/packages/contracts-bedrock/src/L1/OptimismPortal2.sol
+      passage: Cannot finalize withdrawal transactions while the system is paused.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.75:
+    type: current
+    text: >-
+      On Arbitrum chains, the chain owner can pause the delayed inbox or limit it to an allowlist,
+      which stops others from starting a forced transaction. Messages already in the inbox can still
+      be forced in.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
+      passage: >-
+        The chain owner can pause the Inbox, and every send function reverts while it is paused.
+    as_of: '2027-01-02'
+    checked: '2027-01-02'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.76:
+    type: current
+    text: >-
+      The OP Stack's guide for exchanges and bridges says to stop moving assets to and from a chain
+      while its withdrawals are paused.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/exchanges-and-bridges.mdx
+      passage: >-
+        **Stop moving assets to and from the chain.**
+    as_of: '2027-01-02'
+    checked: '2027-01-02'
+    next_review: '2027-01-26'
+    status: verified
+  or.cur.77:
+    type: current
+    text: >-
+      Arbitrum's sequencer is centralized today. A decentralized model is part of its long-term
+      vision.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/sequencer.mdx
+      passage: >-
+        long-term vision includes transitioning from a centralized Sequencer to a decentralized,
+        fair sequencing model
+    as_of: '2027-01-02'
+    checked: '2027-01-02'
+    next_review: '2027-01-26'
+    status: verified
+  or.def.01:
+    type: definition
+    text: Optimistic rollups run transactions outside Ethereum and post the transaction data to it.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        Optimistic rollups execute transactions outside of Ethereum, but post transaction data to Mainnet
+        as `calldata` or in [blobs](/roadmap/danksharding/).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.02:
+    type: definition
+    text: >-
+      Optimistic rollup operators bundle many transactions into one batch, which spreads the fixed
+      costs across them.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        This approach enables spreading fixed costs across multiple transactions in each batch, reducing
+        fees for end-users.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.03:
+    type: definition
+    text: >-
+      Optimistic rollups are called optimistic because they assume offchain transactions are valid
+      and publish no proofs of validity for their batches.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        because they assume offchain transactions are valid and don't publish proofs of validity for transaction
+        batches posted onchain
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.04:
+    type: definition
+    text: >-
+      After a rollup batch is submitted on Ethereum, there is a challenge period in which
+      anyone can challenge the results of a transaction by computing a fraud proof.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        there's a time window (called a challenge period) during which anyone can challenge the results
+        of a rollup transaction by computing a [fraud proof]
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.05:
+    type: definition
+    text: >-
+      Anyone can use the transaction data that an optimistic rollup posts on Ethereum to
+      execute the rollup's state and verify its state transitions.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        anyone can use this information—anchored on Ethereum’s base layer—to execute the rollup’s state
+        and verify the correctness of state transitions
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.06:
+    type: definition
+    text: >-
+      The validity of an optimistic rollup relies on one honest node that posts valid assertions or
+      disputes invalid ones.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        The honest node can advance the chain correctly by either posting valid assertions or
+        disputing invalid assertions.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.07:
+    type: definition
+    text: >-
+      If an optimistic rollup's operator goes offline, another node can use the data on
+      Ethereum to reproduce the rollup's last state and continue block production.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        another node can use available data to reproduce the rollup’s last state and continue block production
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.08:
+    type: definition
+    text: ethereum.org describes the withdrawal wait as roughly seven days.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: they must wait until the challenge period—lasting roughly seven days—elapses
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.09:
+    type: definition
+    text: >-
+      For a fee, a liquidity provider can take over a user's pending withdrawal from an
+      optimistic rollup and pay the user on Ethereum.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        A liquidity provider assumes ownership of a pending L2 withdrawal and pays the user on L1 (in
+        exchange for a fee).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.10:
+    type: definition
+    text: >-
+      Users of an optimistic rollup can submit transactions on Ethereum instead of to the
+      sequencer, which then has to include them within a certain time limit.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        Users can also submit their transactions on L1 instead of to the sequencer, in which case the
+        sequencer has to include the transaction within a certain time limit
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.11:
+    type: definition
+    text: >-
+      Deposits lock assets in a bridge contract on Ethereum and create the same amount on the rollup.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        The bridge contract will relay the transaction to L2, where an equivalent amount of assets is
+        minted and sent to the user’s chosen address on the optimistic rollup.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.12:
+    type: definition
+    text: >-
+      In multi-round interactive proving, the disputed assertion is divided into halves until
+      both parties dispute a single step of execution, which a contract on Ethereum then
+      evaluates.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: continues until both parties are disputing an assertion about a _single_ step of execution
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.13:
+    type: definition
+    text: >-
+      Single-round interactive proving schemes replay the disputed transaction on Ethereum to
+      detect invalid assertions.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        Single-round interactive proving schemes replay disputed transactions on L1 to detect invalid
+        assertions.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.14:
+    type: definition
+    text: >-
+      Zero-knowledge rollups, unlike optimistic rollups, publish cryptographic proofs of
+      validity for transactions.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        This separates optimistic rollups from [zero-knowledge rollups](/developers/docs/scaling/zk-rollups)
+        that publish cryptographic [proofs of validity]
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.15:
+    type: definition
+    text: >-
+      In multi-round interactive proving, a side that misses its deadline loses the challenge.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: >-
+        Failure to act before the deadline expires causes the defaulting party to forfeit the challenge.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.16:
+    type: definition
+    text: >-
+      The blobs that optimistic rollups post to Ethereum are pruned from its history after
+      about 18 days.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
+      passage: are pruned from history after ~18 days
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.17:
+    type: definition
+    text: >-
+      In a ZK rollup, withdrawals are executed once the contract on Ethereum has verified the
+      validity proof that covers them, though some ZK rollups add a short delay.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/zk-rollups/index.md
+      passage: exit transactions are executed once the ZK-rollup contract verifies the validity proof
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.18:
+    type: definition
+    text: >-
+      On an OP Stack chain the sequencer puts transactions into blocks, and the chain's batcher
+      publishes the data of those blocks to Ethereum.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: The chain's batcher publishes the block's data to Ethereum
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.19:
+    type: definition
+    text: >-
+      On the OP Stack, a dispute game is created on Ethereum when op-proposer proposes an output
+      root.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/bridging/withdrawal-flow.mdx
+      passage: Output root proposed,<br/>dispute game created
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.20:
+    type: definition
+    text: >-
+      In the OP Stack, op-challenger monitors dispute games, defends valid output root
+      proposals and challenges invalid ones.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/challenger.mdx
+      passage: challenges invalid output root proposals
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.21:
+    type: definition
+    text: >-
+      By default, all Arbitrum nodes act as validators that monitor the chain and flag invalid
+      assertions. Proposers are the ones that post assertions.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: >-
+        By default, all Arbitrum nodes act as validators, monitoring the chain to verify assertions posted
+        to the parent chain and flagging any invalid assertions.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.22:
+    type: definition
+    text: Only one proposer is needed for Arbitrum to make progress.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: Only one proposer is needed for chain progress
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.23:
+    type: definition
+    text: >-
+      According to a paper on dispute games, major optimistic rollups set the challenge period
+      at about a week mainly to guard against strong censorship.
+    source:
+      url: https://arxiv.org/abs/2502.20334
+      passage: >-
+        mainly to guard against strong censorship that undermines Ethereum's own crypto-economic security
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.24:
+    type: definition
+    text: >-
+      The BoLD paper calls for conservative estimates of how long an attacker could censor, on the
+      order of about a week.
+    source:
+      url: https://arxiv.org/html/2404.10491v1
+      passage: >-
+        are called for — on the order of about a week.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.25:
+    type: definition
+    text: >-
+      According to the BoLD paper, the moves of a dispute without censorship typically take on the
+      order of several hours.
+    source:
+      url: https://arxiv.org/html/2404.10491v1
+      passage: >-
+        on the order of several hours
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.26:
+    type: definition
+    text: >-
+      In a bribery model with $10 billion at stake, 60 moves and 50,000 blocks, the defender needs a
+      budget of at least about $12 million.
+    source:
+      url: https://arxiv.org/html/2502.20334v1
+      passage: >-
+        In the case of Arbitrum, that would amount to around
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.27:
+    type: definition
+    text: The maximum number of transactions an honest party needs in a BoLD challenge is around 60.
+    source:
+      url: https://arxiv.org/html/2502.20334v1
+      passage: >-
+        The maximum number of transactions that an honest party needs to post in a BoLD challenge is
+        around
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.28:
+    type: definition
+    text: >-
+      Arbitrum's documentation says the dispute period is seven days because that is seen as the
+      longest an adversary could delay Ethereum before social intervention.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: >-
+        it is seen as the maximum period of time an adversary could delay Ethereum before social intervention
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.29:
+    type: definition
+    text: >-
+      For Stage 0, L2BEAT requires that at least 5 external actors can submit fraud proofs.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/frontend/src/content/pages/stages.md
+      passage: The fraud proof system must allow a minimum of 5 external actors to perform this task.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.30:
+    type: definition
+    text: >-
+      L2BEAT Stage 1: apart from bugs, the only way to block a withdrawal indefinitely or push an
+      invalid one is to compromise at least 75% of the Security Council.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/frontend/src/content/pages/stages.md
+      passage: is by compromising ≥75% of the Security Council
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.31:
+    type: definition
+    text: >-
+      For Stage 1, L2BEAT allows upgrades initiated by entities outside the Security Council
+      if they provide an exit window of at least 7 days.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/frontend/src/content/pages/stages.md
+      passage: >-
+        Upgrades initiated by entities outside of the Security Council are allowed if they provide at
+        least a 7 days exit window.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.32:
+    type: definition
+    text: >-
+      L2BEAT Stage 2: anyone can submit fraud proofs, users get at least 30 days to exit before
+      unwanted upgrades, except fixes for bugs detected onchain, and the Security Council may act
+      only on errors detected onchain.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/frontend/src/content/pages/stages.md
+      passage: >-
+        Users should be provided with at least 30 days to exit the system in case of unwanted upgrades,
+        including upgrades initiated by a DAO.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.33:
+    type: definition
+    text: >-
+      L2BEAT says that its Stages framework only discusses the maturity of a rollup in terms
+      of decentralization, not security.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/frontend/src/content/pages/stages.md
+      passage: >-
+        the Stages Framework only discusses the maturity of a rollup in terms of decentralization, and
+        not in terms of security
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.34:
+    type: definition
+    text: >-
+      The Guardian of an OP Stack chain can pause withdrawals, blacklist a dispute game and change
+      the accepted game type.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/fp-security.mdx
+      also:
+      - https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/pause.mdx
+      passage: >-
+        The `Guardian` can "blacklist" specific `FaultDisputeGame` contracts that resolve
+        incorrectly.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.35:
+    type: definition
+    text: >-
+      While the withdrawals of an OP Stack chain are paused, the chain keeps producing blocks
+      and deposits are not affected. The Guardian cannot target a pause at specific users,
+      contracts or transactions.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/pause.mdx
+      passage: The Guardian cannot target a pause to specific users, smart contracts, or transactions.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.36:
+    type: definition
+    text: Arbitrum AnyTrust chains keep their data with a committee instead of on Ethereum.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
+      passage: >-
+        batch data is instead kept offchain by a <Term id="data-availability-committee-dac">Data Availability
+        Committee (DAC)</Term>
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.37:
+    type: definition
+    text: >-
+      An OP Stack output root commits to the state root, the withdrawal storage root and the latest block
+      hash.
+    source:
+      url: https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/protocol/proposals.md
+      passage: payload = state_root || withdrawal_storage_root || latest_block_hash
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.38:
+    type: definition
+    text: >-
+      In the OP Stack, a super root commits to the combined state of all chains in a
+      dependency set at a given timestamp.
+    source:
+      url: https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/interop/superroot.md
+      passage: >-
+        combined verified state of all chains in a [dependency set](./dependency-set.md) at a given timestamp
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.39:
+    type: definition
+    text: >-
+      An Arbitrum assertion contains the claimed block hash and a history commitment that
+      combines hashes of the chain's state after every block the assertion covers.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: combining hashes of the chain's intermediate state after every block the assertion covers.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.40:
+    type: definition
+    text: >-
+      An Arbitrum assertion covers at most 2^26 blocks since the previous assertion.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: a single assertion supports at most 2^26 Arbitrum blocks since the previous assertion
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.41:
+    type: definition
+    text: >-
+      The canonical chain of an OP Stack network is whatever its nodes derive from the batch
+      data posted to Ethereum.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/exchanges-and-bridges.mdx
+      passage: >-
+        The canonical chain is whatever OP Stack nodes [derive](https://specs.optimism.io/protocol/derivation.html)
+        from the batch data that the chain's batcher posts to L1.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.42:
+    type: definition
+    text: >-
+      OP Stack standard settings: the game has a maximum depth of 73. At depth 30 it switches from
+      bisecting output roots to bisecting one block's execution trace.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: >-
+        Depth at which the game switches from bisecting output roots to bisecting a single block's execution
+        trace
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.43:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, an attack on the claim at position n is a claim at
+      position 2n, which commits to half of that claim's trace.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: The attack position relative to a node can be calculated by multiplying its gindex by 2.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.44:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, defending is the logical move against a claim when
+      you agree with both it and its parent.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: The logical move against a claim when you agree with both it and its parent.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.45:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, the only way to dispute a claim at the maximum
+      depth is to step.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: the only way to dispute such claims is to **step**
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.46:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, a claim is countered if at least one of its
+      children is uncountered. A subgame can be resolved only after all of its children have
+      been.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: >-
+        In order for a claim to be considered countered, only one of its children must be uncountered.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.47:
+    type: definition
+    text: >-
+      In the OP Stack's super root dispute game, the transition from the super root at one
+      timestamp to the next is divided into 128 steps.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/super-fault-dispute-game.md
+      passage: >-
+        transition from the super root at one timestamp to the super root at the next timestamp into 128
+        steps
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.48:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, the generalized index of a position is 2 to the
+      power of its depth, plus its index at that depth.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: The **gindex** of a position $n$ can be calculated as $2^{d(n)} + idx(n)$
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.49:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, a claim inherits the clock of its grandparent
+      claim.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: A claim inherits the clock of its grandparent claim in the DAG (and so on).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.50:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, a clock with less than one clock extension left is set
+      to two extensions if its next claim would be the root of the execution trace bisection.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: exactly `CLOCK_EXTENSION * 2` seconds are allocated for the potential grandchild
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.51:
+    type: definition
+    text: >-
+      Bonds in the OP Stack's fault dispute game are gas amounts priced at an assumed 200 gwei. They
+      start at 400,000 gas and grow 1.09493 times per level, to 300 million at depth 73.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/bond-incentives.md
+      passage: gas_charged = 400_000 * (1.09493 ** position.depth)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.52:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, the bond of a wrong claim normally goes to the leftmost
+      claimant that countered it. If the game was blacklisted or retired, every bond goes back to
+      its depositor.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/bond-incentives.md
+      also:
+      - https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: >-
+        An improper game enters refund mode and returns every bond to its original depositor.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.53:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, the bond of a claim countered at the maximum depth goes
+      to the account that successfully called `step`.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/bond-incentives.md
+      passage: the bond is instead distributed to the account that successfully called `step`
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.54:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, the honest challenger must always counter
+      freeloader claims for the incentives to hold.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: >-
+        the honest challenger must always counter freeloader claims for incentive compatibility to be
+        preserved
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.55:
+    type: definition
+    text: >-
+      In the OP Stack's standard fault dispute game, the bonds from depth 1 to depth 73 add up to
+      roughly 691 ETH, for both sides together.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: gives roughly 691 ETH in total bonds
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.56:
+    type: definition
+    text: >-
+      In the OP Stack, the Cannon virtual machine emulates a minimal Linux-based system on
+      64-bit MIPS, and each step executes a single instruction.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/cannon-fault-proof-vm.md
+      passage: >-
+        The MTCannon FPVM emulates a minimal uniprocessor Linux-based system running on big-endian 64-bit
+        MIPS64 architecture.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.57:
+    type: definition
+    text: >-
+      An OP Stack fault proof has three components, a program, a virtual machine and a dispute
+      game, and each may have different implementations.
+    source:
+      url: https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/index.md
+      passage: >-
+        Each of these 3 components may have different implementations, which can be combined into different
+        proof stacks
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.58:
+    type: definition
+    text: >-
+      In an OP Stack fault proof, the program gets its input data from the VM through the pre-image
+      oracle. The only other channel is optional hints, which do nothing onchain.
+    source:
+      url: https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/index.md
+      passage: >-
+        The pre-image oracle is the only form of communication between the [Program] (in the Client role)
+        and the [VM] (in the Server role).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.59:
+    type: definition
+    text: >-
+      In the OP Stack's fault dispute game, a preimage that is too large to submit in a single
+      block has to be streamed in over multiple transactions, and it gets its own challenge
+      period.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: >-
+        preimage is too large to be submitted through calldata in a single block, challengers must resort
+        to the streaming option
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.60:
+    type: definition
+    text: Arbitrum's one-step proof runs a single step of WebAssembly in a contract.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: >-
+        this mini-VM is built to handle "one-step proofs" consisting of a single step of WebAssembly
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.61:
+    type: definition
+    text: >-
+      A claim in BoLD is not attached to a particular address but to a commitment to the
+      chain's history, so honest parties can play as a single team.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: >-
+        Claims in BoLD are not attached to a particular address or validator but instead to Merkle commitments
+        of an Arbitrum chain's history.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.62:
+    type: definition
+    text: 'BoLD plays on three levels: up to 2^26 blocks, then 2^19 big steps, then 2^23 small steps.'
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: 2^19` **BigSteps**, each representing `2^23` steps of WASM execution
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.63:
+    type: definition
+    text: >-
+      BoLD plays its bisection game at several levels because one history commitment over every
+      execution step of a block would take too much space.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: each history commitment would require 4.35TB worth of hashes
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.64:
+    type: definition
+    text: >-
+      In BoLD, an edge that no rival edge contests has a timer that ticks up. The timer stops
+      when a rival edge is created.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: >-
+        if no rival edge contests it, that edge gets a timer that ticks up called its **unrivaled timer**
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.65:
+    type: definition
+    text: >-
+      In BoLD, an edge's inherited timer is its own unrivaled time plus the smallest inherited timer
+      of its children. A top-level edge can be confirmed once that reaches one challenge period.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: >-
+        the sum of its unrivaled timer + the minimum inherited timer of an edge's children (recursive
+        definition)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.66:
+    type: definition
+    text: >-
+      When a BoLD challenge on Arbitrum One is complete, the bonds of an honest party are refunded
+      and confiscated bonds are sent to the ArbitrumDAO treasury. Giving most of them to honest
+      parties could encourage griefing attacks through self-challenges.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: >-
+        Once a challenge is complete, all bonds for an honest party are automatically refunded
+        in-protocol, while all confiscated bonds are sent to the ArbitrumDAO treasury.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.67:
+    type: definition
+    text: >-
+      With BoLD's bonding pools, a group of honest parties can pool funds in a contract that
+      posts an assertion without needing to trust each other.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-economics-of-disputes.mdx
+      passage: any group of honest parties can pool funds into a simple
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.68:
+    type: definition
+    text: >-
+      The BoLD paper describes an attack on Arbitrum's earlier protocol that achieves a delay
+      of roughly 2N challenge periods at a cost of N top-level stakes.
+    source:
+      url: https://arxiv.org/html/2404.10491v1
+      passage: >-
+        Because of the possibility of this delay attack, the deployed Arbitrum Classic protocol has
+        limited participation in the protocol to a permissioned set of parties.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.69:
+    type: definition
+    text: >-
+      With permissionless refereed tournaments, a single honest competitor can win a dispute
+      with effort that is only logarithmic in the number of dishonest competitors.
+    source:
+      url: https://arxiv.org/abs/2212.12439
+      passage: only logarithmic on the number of dishonest competitors
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.70:
+    type: definition
+    text: >-
+      The paper on Dave, a fraud-proof algorithm, says an entire dispute completes in 2 to 5
+      challenge periods.
+    source:
+      url: https://arxiv.org/abs/2411.05463
+      passage: the entire dispute completes in 2--5 challenge periods
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.71:
+    type: definition
+    text: >-
+      A 2023 paper on incentives for rollup validators shows that its game without outside parties
+      has no pure-strategy Nash equilibrium, and studies a mixed equilibrium instead.
+    source:
+      url: https://arxiv.org/abs/2308.02880
+      passage: >-
+        We show that no pure strategy Nash equilibrium of the game without outside parties exists by
+        a simple argument.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.72:
+    type: definition
+    text: >-
+      In the OP Stack's ZK dispute game, a challenge starts a deadline for a proof. If it expires
+      without a valid proof, the challenger wins.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/zk/game-mechanics.md
+      passage: Calling `challenge()` resets the deadline to `block.timestamp + maxProveDuration`.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.73:
+    type: definition
+    text: >-
+      In the OP Stack, the kona-client program that Cannon runs is compiled to a 64-bit MIPS
+      binary.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/cannon.mdx
+      passage: compiled to a big-endian 64-bit MIPS (MIPS64) ELF binary
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.74:
+    type: definition
+    text: The sequencer of an OP Stack chain is a single operator.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: It relies on a single Sequencer, operated by the chain operator.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.75:
+    type: definition
+    text: >-
+      The OP Stack lets users play fault dispute games without permission, unless the chain uses the
+      permissioned game, which only specific roles can play.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/fp-security.mdx
+      passage: offers users the ability to permissionlessly play "fault dispute games"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.76:
+    type: definition
+    text: >-
+      Arbitrum Nitro uses a modified version of WebAssembly called WAVM.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/inside-arbitrum-nitro.mdx
+      passage: Nitro uses a modified version of WASM, which we call WAVM.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.77:
+    type: definition
+    text: >-
+      OP Stack: for the move before a machine step, the clock extension also includes the challenge
+      period for large inputs.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: '`clockExtension + challengePeriodSeconds` for the move before a VM step'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.78:
+    type: definition
+    text: >-
+      A pause on an OP Stack chain expires automatically about three months after it is
+      triggered. The Guardian can extend it.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/security/pause.mdx
+      passage: >-
+        A pause expires automatically 7,884,000 seconds (about three months) after it is triggered.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.79:
+    type: definition
+    text: >-
+      New standard OP Stack chains are deployed with the permissioned dispute game as their
+      initial game type.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: deploys new standard chains with the permissioned game (type `1`) as the initial game type
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.80:
+    type: definition
+    text: >-
+      Bonds in the OP Stack's fault dispute game are paid out only after the game is resolved
+      and finalized and the unlock delay has passed.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/fault-proofs/reference.mdx
+      passage: >-
+        paid out only after the game resolves and is finalized, and after the `DelayedWETH` unlock delay
+        passes
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.81:
+    type: definition
+    text: >-
+      Under FOCIL, attesters do not build on an execution payload that leaves out listed
+      transactions which could still have been added.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7805.md
+      passage: >-
+        accepting an execution payload that may lack some IL transactions if the payload is full (by
+        gas or by size) or none of the missing IL transactions can be appended
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.82:
+    type: definition
+    text: >-
+      In the OP Stack's AnchorStateRegistry, `isGameProper` checks that a game is registered, is not
+      blacklisted or retired, and that the system is not paused. It does not show that the root
+      claim is valid. `isGameClaimValid` also requires a proper game, so it returns false during a
+      pause.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/packages/contracts-bedrock/src/dispute/AnchorStateRegistry.sol
+      passage: >-
+        // Must not be paused, temporarily causes game to be considered improper.
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.83:
+    type: definition
+    text: >-
+      When a withdrawal through the OP Stack's Standard Bridge starts, the tokens are burned on the
+      rollup, and the hash of the withdrawal is stored in the `L2ToL1MessagePasser` contract.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/bridging/withdrawal-flow.mdx
+      also:
+      - https://github.com/ethereum-optimism/optimism/blob/107f14f685e7/docs/public-docs/op-stack/transactions/transaction-finality.mdx
+      passage: >-
+        This function calculates the hash of the raw withdrawal fields.
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.84:
+    type: definition
+    text: >-
+      On Arbitrum, withdrawals to Ethereum can be executed only after the assertion that covers
+      their batch is confirmed.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/finality.mdx
+      passage: >-
+        Only then can L2→L1 withdrawals execute
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.85:
+    type: definition
+    text: >-
+      An Arbitrum assertion records the number of messages in the sequencer inbox at the time it is
+      created.
+    source:
+      url: >-
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/bold/bold-technical-deep-dive.mdx
+      passage: >-
+        inbox at the time the assertion is created.
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.86:
+    type: definition
+    text: >-
+      The OP Stack's fault dispute game gives its program the hash of the Ethereum head at the time
+      of the proposal.
+    source:
+      url: >-
+        https://github.com/ethereum-optimism/specs/blob/a372bef1a8be/specs/fault-proof/stage-one/fault-dispute-game.md
+      passage: >-
+        Parent L1 head hash at the time of the proposal
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.def.87:
+    type: definition
+    text: >-
+      In Base's AggregateVerifier contract, the bond of a successfully challenged claim goes to the
+      address that submitted the ZK proof of the challenge.
+    source:
+      url: >-
+        https://github.com/base/contracts/blob/0e291ff2d6af1e72d68cc8e4d048cf5e499790ec/src/L1/proofs/AggregateVerifier.sol
+      passage: >-
+        // If the game is challenged, reward the challenger.
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.01:
+    type: history
+    text: >-
+      L2BEAT records that on 21 April 2026 an emergency action by Arbitrum's Security Council
+      recovered about 30,766 ETH from the KelpDAO exploiter.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/arbitrum.ts
+      passage: Security Council emergency action recovers ~30,766 ETH from KelpDAO exploiter on Arbitrum.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.02:
+    type: history
+    text: >-
+      L2BEAT records that on 30 October 2026 an emergency action by Arbitrum's Security
+      Council froze funds held by the Binance exploiter.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/arbitrum.ts
+      passage: >-
+        Security Council emergency action freezes ~74.6M ARB and ~8,426 ETH held by the Binance exploiter.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.03:
+    type: history
+    text: >-
+      L2BEAT records that on 31 October 2026 the Security Council and the Foundation moved
+      44.2 million OP out of the Binance exploiter's address via a temporary upgrade.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: >-
+        Security Council and Foundation move 44.2M OP out of the exploiter address via a temporary upgrade.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.04:
+    type: history
+    text: >-
+      On 24 September 2018 Mustafa Al-Bassam, Alberto Sonnino and Vitalik Buterin submitted a paper
+      on fraud and data availability proofs for blockchains.
+    source:
+      url: https://arxiv.org/abs/1809.09044
+      passage: Fraud and data availability proofs are key to enabling on-chain scaling of blockchains
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.05:
+    type: history
+    text: >-
+      L2BEAT records that on 12 November 2021 Optimism's network upgrade to OVM 2.0 removed
+      the fraud proof system.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: Network upgrade to OVM 2.0 and removal of fraud-proof system.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.06:
+    type: history
+    text: >-
+      L2BEAT records that OP Mainnet introduced fraud proofs on 10 June 2024.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: OP Mainnet introduces fraud proofs and updates permissions.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.07:
+    type: history
+    text: >-
+      L2BEAT records that on 16 August 2024 OP Mainnet preventively disabled its fraud proof
+      system for 26 days because of a bug.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: OP Mainnet preventively disables the fraud proof system due to a bug for 26 days.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.08:
+    type: history
+    text: >-
+      L2BEAT records that on 30 October 2024 Base upgraded to the OP Stack's fault proofs.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/base.ts
+      passage: Base upgrades to OP stack fault proofs for state proving.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.09:
+    type: history
+    text: >-
+      L2BEAT records that the first correctly resolved fault proof challenge of a mainnet
+      Orbit stack rollup, on Kinto, took place on 31 October 2024.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/kinto/kinto.ts
+      passage: The first correctly resolved fault proof challenge of a mainnet Orbit stack rollup.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.10:
+    type: history
+    text: >-
+      On 12 February 2025 BoLD, the dispute protocol of Arbitrum, was deployed on Ethereum mainnet.
+    source:
+      url: https://arxiv.org/html/2502.20334v1
+      passage: >-
+        the new dispute resolution protocol for Arbitrum, which has been deployed on Ethereum
+        mainnet on February 12th, 2025
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.11:
+    type: history
+    text: >-
+      L2BEAT records that on 26 May 2026 Base activated a multiproof system that combines TEE
+      attestations and SP1 ZK proofs.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/base.ts
+      passage: Base activates the multiproof system combining TEE attestations and SP1 ZK proofs.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.12:
+    type: history
+    text: '5 to 9 December 2026: withdrawals from Base to Ethereum were delayed.'
+    source:
+      url: https://status.base.org/incidents/314ld3l8pm1w
+      passage: Withdrawals from Base Mainnet to Ethereum L1 are currently delayed.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.13:
+    type: history
+    text: '29 to 31 May 2026: an enclave problem halted claims on Base.'
+    source:
+      url: https://status.base.org/incidents/lj9f7jhbb2ys
+      passage: Base Mainnet withdrawals are delayed due to a TEE enclave issue that halted proposals.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.15:
+    type: history
+    text: >-
+      L2BEAT records that Arbitrum started publishing data to blobs on 14 March 2024.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/arbitrum.ts
+      passage: Arbitrum starts publishing data to blobs.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.16:
+    type: history
+    text: >-
+      9 October 2026: claims on Base stalled; the incident opened at 13:48, claims resumed by 14:21 and
+      it closed at 19:15 UTC.
+    source:
+      url: https://status.base.org/incidents/3sryt3zgjxxk
+      passage: We've identified the issue and proposals have resumed.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.17:
+    type: history
+    text: >-
+      L2BEAT records that OP Mainnet started publishing data to blobs on 14 March 2024.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/optimism.ts
+      passage: OP Mainnet starts publishing data to blobs.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.18:
+    type: history
+    text: >-
+      On 14 December 2026 L2BEAT's record of Base listed BN254 precompiles for the SP1Verifier
+      contract.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/discovered.json
+      passage: '"$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.19:
+    type: history
+    text: On 14 December 2026 the bond for a claim on Base was 0.05 ETH.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/discovered.json
+      passage: '"initBondGame621": "50000000000000000"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.20:
+    type: history
+    text: >-
+      On 14 December 2026 the L2Timelock contract on Arbitrum delayed constitutional proposals of
+      the Arbitrum DAO by 8 days.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/discovered.json
+      passage: >-
+        Delays constitutional AIPs from the CoreGovernor by 8d.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.21:
+    type: history
+    text: >-
+      On 14 December 2026 the minimum delay of Arbitrum's L1Timelock contract on Ethereum was 3
+      days.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/discovered.json
+      passage: >-
+        A timelock with access control. The current minimum delay is 3d.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.22:
+    type: history
+    text: >-
+      L2BEAT says that emergency upgrades by Arbitrum's Security Council have no timelock and
+      no exit window.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/arbitrum.ts
+      passage: no timelock, no exit window
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.23:
+    type: history
+    text: >-
+      L2BEAT says that on Base there is no window for users to exit in case of an unwanted
+      upgrade, because the contracts are instantly upgradable.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/base/base.ts
+      passage: >-
+        There is no window for users to exit in case of an unwanted upgrade since contracts are instantly
+        upgradable.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.24:
+    type: history
+    text: >-
+      On 14 December 2026 Arbitrum One's contracts took their stakes in WETH: 3,600 for an
+      assertion, and 555 and 79 for challenges at the deeper levels.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/arbitrum/discovered.json
+      passage: >-
+        "baseStake": "3600000000000000000000"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.25:
+    type: history
+    text: >-
+      On 14 December 2026 L2BEAT recorded these settings for OP Mainnet: 7 days after a withdrawal
+      is proven, 3.5 days after a game resolves, a clock of 3.5 days with an extension of 3 hours,
+      and a delay of 3.5 days for bond withdrawals.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/discovered.json
+      passage: >-
+        "proofMaturityDelaySeconds": 604800
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  or.hist.26:
+    type: history
+    text: >-
+      On 14 December 2026 L2BEAT recorded that OP Mainnet accepted dispute game type 9, a
+      permissionless game that anyone who posts the bond can challenge. The bond to create such a
+      game was 0.08 ETH.
+    source:
+      url: >-
+        https://github.com/l2beat/l2beat/blob/71e3f13e7b32/packages/config/src/projects/optimism/discovered.json
+      passage: >-
+        "initBondGame9": "80000000000000000"
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
