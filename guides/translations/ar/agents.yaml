@@ -1,0 +1,182 @@
+# Translation of guides/agents.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: agents
+language: ar
+reviewed: '2027-01-01'
+strings:
+  - en: Onchain Agents
+    ar: الوكلاء على السلسلة
+  - en: How AI agents use a wallet, and how to stay in control
+    ar: كيف يستخدم وكلاء الذكاء الاصطناعي محفظة، وكيف تبقى متحكمًا
+  - en: 'Onchain AI Agents Explained: Wallets, Limits, x402, ERC-8004'
+    ar: 'وكلاء الذكاء الاصطناعي على السلسلة: المحافظ وx402 وERC-8004'
+  - en: >-
+      What an onchain AI agent is, how it pays, what can go wrong and how to limit it, down to the
+      exact rules of x402, ERC-8004 and smart account permissions.
+    ar: >-
+      ما هو وكيل الذكاء الاصطناعي على السلسلة، وكيف يدفع، وما الذي قد يسوء وكيف تحدّ منه، وصولًا إلى
+      القواعد الدقيقة في x402 وERC-8004 وصلاحيات الحسابات الذكية.
+  - en: >-
+      An onchain agent is an AI program that can use a wallet. You give it a task in plain words,
+      and it can pay, trade or sign on its own while it works. That is useful, and it brings a new
+      kind of risk: the program reads things written by strangers, and what it reads can change what
+      it does.
+    ar: >-
+      الوكيل على السلسلة برنامج ذكاء اصطناعي يستطيع استخدام محفظة. تعطيه مهمة بكلمات عادية، فيمكنه
+      أن يدفع أو يتداول أو يوقّع وحده أثناء عمله. هذا مفيد، ويجلب نوعًا جديدًا من المخاطر: يقرأ
+      البرنامج أشياء كتبها غرباء، وما يقرؤه قد يغيّر ما يفعله.
+  - en: >-
+      One idea runs through this guide. You can't be sure that an agent will never be fooled, so
+      what protects your money is what the wallet refuses to do. We start with that, and end with
+      the exact contracts, signatures and attacks behind it.
+    ar: >-
+      فكرة واحدة تمر عبر هذا الدليل كله. لا يمكنك أن تكون واثقًا من أن الوكيل لن يُخدع أبدًا، ولذلك
+      فإن ما يحمي مالك هو ما ترفض المحفظة فعله. نبدأ من هنا، وننتهي بالعقود والتواقيع والهجمات
+      الدقيقة وراء ذلك.
+  - en: Why an agent must not approve itself
+    ar: لماذا يجب ألا يمنح الوكيل نفسه الموافقة
+  - en: Nine minutes, one clear problem and one clear answer. The best first step after the basics.
+    ar: تسع دقائق، ومشكلة واضحة واحدة، وجواب واضح واحد. أفضل خطوة أولى بعد الأساسيات.
+  - en: A wallet with a spending cap
+    ar: محفظة بسقف إنفاق
+  - en: How the cap can be lifted
+    ar: كيف يمكن رفع السقف
+  - en: Something an agent can't have
+    ar: شيء لا يمكن للوكيل أن يملكه
+  - en: >-
+      The "nine out of ten agents" result comes from an earlier version of the paper. The version of
+      2 December 2026 reports different experiments.
+    ar: >-
+      نتيجة «تسعة من كل عشرة وكلاء» تأتي من نسخة سابقة من الورقة. وتعرض نسخة 2 ديسمبر 2026 تجارب
+      مختلفة.
+  - en: Do agents need crypto at all?
+    ar: هل يحتاج الوكلاء إلى العملات المشفرة أصلًا؟
+  - en: An investor explains a change of mind. A useful counterweight to the enthusiasm.
+    ar: مستثمر يشرح تغيّر رأيه. توازن مفيد أمام الحماس.
+  - en: The wrong prediction
+    ar: التوقع الخاطئ
+  - en: Agents and x402
+    ar: الوكلاء وx402
+  - en: Why agents use cards
+    ar: لماذا يستخدم الوكلاء البطاقات
+  - en: Where agents help with crypto
+    ar: أين يفيد الوكلاء في العملات المشفرة
+  - en: >-
+      The figures are the speaker's own. The talk also expects agents to end phishing and hacks,
+      which the research in this guide does not support so far.
+    ar: >-
+      الأرقام هي أرقام المتحدث. وتتوقع المحاضرة أيضًا أن يُنهي الوكلاء التصيد والاختراقات، وهو ما لا
+      تدعمه الأبحاث في هذا الدليل حتى الآن.
+  - en: x402, by the person who started it
+    ar: x402، من الشخص الذي بدأه
+  - en: The idea, the layers and a live payment from the command line.
+    ar: الفكرة والطبقات ودفعة حية من سطر الأوامر.
+  - en: What x402 is
+    ar: ما هو x402
+  - en: Like the sticker on a cash register
+    ar: مثل الملصق على صندوق الدفع
+  - en: A live payment
+    ar: دفعة حية
+  - en: >-
+      Recorded in February 2026, on a day we could not confirm. The project has since adopted a technical charter, and several schemes in this guide are newer.
+    ar: >-
+      سُجّل في فبراير 2026، في يوم لم نتمكن من تأكيده. اعتمد المشروع منذ ذلك الحين ميثاقًا تقنيًا، وعدة مخططات في هذا الدليل أحدث من التسجيل.
+  - en: A passport and reviews for agents
+    ar: جواز سفر وتقييمات للوكلاء
+  - en: One of the authors of ERC-8004 answers critical questions, fake reviews included.
+    ar: أحد مؤلفي ERC-8004 يجيب عن أسئلة ناقدة، منها التقييمات المزيفة.
+  - en: The three registries
+    ar: السجلات الثلاثة
+  - en: Who is behind the passport?
+    ar: من يقف وراء جواز السفر؟
+  - en: Fake reviewers
+    ar: مقيّمون مزيفون
+  - en: >-
+      The validation registry was expected within weeks. At the end of December 2026 it still had no
+      listed address.
+    ar: كان سجل التحقق متوقعًا خلال أسابيع. وفي نهاية ديسمبر 2026 لم يكن له عنوان مدرج بعد.
+  - en: Anatomy of a $7.5 million mistake
+    ar: تشريح خطأ بقيمة 7.5 ملايين دولار
+  - en: Follows one attack step by step and draws rules from it that also apply to agents.
+    ar: يتتبع هجومًا واحدًا خطوة بخطوة ويستخلص منه قواعد تنطبق على الوكلاء أيضًا.
+  - en: How the trap was built
+    ar: كيف نُصب الفخ
+  - en: The keys were never stolen
+    ar: لم تُسرق المفاتيح قط
+  - en: Simulate, deny by default
+    ar: حاكِ أولًا، وارفض افتراضيًا
+  - en: Limits outside the script
+    ar: حدود خارج البرنامج النصي
+  - en: >-
+      The bot is not known to use AI, as the speaker says. The second half presents a product of the
+      speaker's company.
+    ar: >-
+      لا يُعرف أن الروبوت يستخدم الذكاء الاصطناعي، كما يقول المتحدث. ويعرض النصف الثاني منتجًا لشركة
+      المتحدث.
+  - en: First version of x402's basic payment scheme.
+    ar: أول نسخة من مخطط الدفع الأساسي في x402.
+  - en: Pectra lets ordinary accounts use contract code (EIP-7702), and with it limited keys.
+    ar: تتيح ترقية Pectra للحسابات العادية استخدام شيفرة العقود (EIP-7702)، ومعها مفاتيح محدودة.
+  - en: ERC-8004, the register for agents, is proposed.
+    ar: اقتُرح ERC-8004، سجل الوكلاء.
+  - en: Version 2 of the x402 specification.
+    ar: الإصدار 2 من مواصفات x402.
+  - en: The first two ERC-8004 registries start on Ethereum. BSC and Base follow days later.
+    ar: ينطلق أول سجلين من ERC-8004 على إيثيريوم. وتتبعه BSC وBase بعد أيام.
+  - en: ERC-8183, escrow for agent jobs, is proposed.
+    ar: اقتُرح ERC-8183، وهو ضمان معلّق لمهام الوكلاء.
+  - en: A trading bot loses about $7.5 million without a stolen key.
+    ar: يخسر روبوت تداول نحو 7.5 ملايين دولار دون سرقة أي مفتاح.
+  - en: ERC-8478 proposes to check that a payment goes to the right agent.
+    ar: يقترح ERC-8478 التحقق من أن الدفعة تذهب إلى الوكيل الصحيح.
+  - en: Accounts that can enforce a limit
+    ar: حسابات تستطيع فرض حدّ
+  - en: Live
+    ar: مفعّل
+  - en: Both work on Ethereum today. The permission standards below build on contract accounts.
+    ar: كلاهما يعمل على إيثيريوم اليوم. ومعايير الصلاحيات أدناه مبنية على حسابات العقود.
+  - en: Paying for a web request
+    ar: الدفع مقابل طلب ويب
+  - en: In use
+    ar: قيد الاستخدام
+  - en: Version 2 is the current specification. New schemes and extensions keep being added.
+    ar: الإصدار 2 هو المواصفات الحالية. ولا تزال مخططات وإضافات جديدة تُضاف.
+  - en: A public list of agents and reviews
+    ar: قائمة عامة بالوكلاء والتقييمات
+  - en: Deployed, draft text
+    ar: منشور، والنص مسودة
+  - en: Contracts are on Ethereum and other networks. The standard itself is still a draft.
+    ar: العقود موجودة على إيثيريوم وشبكات أخرى. أما المعيار نفسه فلا يزال مسودة.
+  - en: Independent checks of the work
+    ar: فحوص مستقلة للعمل
+  - en: Not deployed
+    ar: غير منشور
+  - en: No address is listed, and the text is being revised.
+    ar: لا عنوان مدرجًا، والنص قيد التعديل.
+  - en: Asking a wallet for a limited permission
+    ar: طلب صلاحية محدودة من محفظة
+  - en: Draft
+    ar: مسودة
+  - en: Usable where a wallet supports them. Details may change.
+    ar: يمكن استخدامها حيث تدعمها المحفظة. قد تتغير التفاصيل.
+  - en: A payment someone else submits
+    ar: دفعة يقدّمها إلى الشبكة شخص آخر
+  - en: In use, draft text
+    ar: قيد الاستخدام، والنص مسودة
+  - en: The default payment method of x402 on EVM chains, although the document was never finalised.
+    ar: طريقة الدفع الافتراضية في x402 على سلاسل EVM، رغم أن الوثيقة لم تصبح نهائية قط.
+  - en: Holding money until the work is judged
+    ar: حجز المال حتى يُقيَّم العمل
+  - en: Proposals from 2026.
+    ar: مقترحات من 2026.
+  - en: Rules written for agent wallets
+    ar: قواعد كُتبت لمحافظ الوكلاء
+  - en: Final text
+    ar: نص نهائي
+  - en: Final means that the document is frozen. It does not mean that wallets use it.
+    ar: نهائي يعني أن الوثيقة مجمّدة. ولا يعني أن المحافظ تستخدمها.
+  - en: Buying through a shopping agent
+    ar: الشراء عبر وكيل تسوّق
+  - en: Version 0.2
+    ar: الإصدار 0.2
+  - en: A protocol for shopping agents that covers more than crypto payments.
+    ar: بروتوكول لوكلاء التسوّق يغطي أكثر من مدفوعات العملات المشفرة.

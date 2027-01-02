@@ -1,0 +1,189 @@
+# Translation of guides/agents.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: agents
+language: hi
+reviewed: '2027-01-01'
+strings:
+  - en: Onchain Agents
+    hi: ऑनचेन एजेंट
+  - en: How AI agents use a wallet, and how to stay in control
+    hi: AI एजेंट वॉलेट कैसे इस्तेमाल करते हैं, और नियंत्रण अपने हाथ में कैसे रखें
+  - en: 'Onchain AI Agents Explained: Wallets, Limits, x402, ERC-8004'
+    hi: 'ऑनचेन AI एजेंट: वॉलेट, सीमाएँ, x402 और ERC-8004'
+  - en: >-
+      What an onchain AI agent is, how it pays, what can go wrong and how to limit it, down to the
+      exact rules of x402, ERC-8004 and smart account permissions.
+    hi: >-
+      ऑनचेन AI एजेंट क्या है, भुगतान कैसे करता है, क्या गड़बड़ हो सकती है और उसे सीमित कैसे करें,
+      x402, ERC-8004 और स्मार्ट अकाउंट अनुमतियों के सटीक नियमों तक।
+  - en: >-
+      An onchain agent is an AI program that can use a wallet. You give it a task in plain words,
+      and it can pay, trade or sign on its own while it works. That is useful, and it brings a new
+      kind of risk: the program reads things written by strangers, and what it reads can change what
+      it does.
+    hi: >-
+      ऑनचेन एजेंट एक AI प्रोग्राम है जो वॉलेट इस्तेमाल कर सकता है। आप उसे सामान्य शब्दों में काम
+      देते हैं, और वह काम करते हुए अपने-आप भुगतान, ट्रेड या साइन कर सकता है। यह उपयोगी है, और एक नई
+      तरह का जोखिम लाता है: प्रोग्राम अजनबियों की लिखी चीज़ें पढ़ता है, और जो वह पढ़ता है उससे उसका
+      काम बदल सकता है।
+  - en: >-
+      One idea runs through this guide. You can't be sure that an agent will never be fooled, so
+      what protects your money is what the wallet refuses to do. We start with that, and end with
+      the exact contracts, signatures and attacks behind it.
+    hi: >-
+      इस गाइड में एक ही विचार शुरू से अंत तक चलता है। आप कभी पक्का नहीं कह सकते कि एजेंट धोखा नहीं
+      खाएगा, इसलिए आपके पैसे की रक्षा इस बात से होती है कि वॉलेट क्या करने से इनकार करता है। हम वहीं
+      से शुरू करते हैं और इसके पीछे के सटीक कॉन्ट्रैक्ट, सिग्नेचर और हमलों पर ख़त्म करते हैं।
+  - en: Why an agent must not approve itself
+    hi: एजेंट को खुद को मंज़ूरी क्यों नहीं देनी चाहिए
+  - en: Nine minutes, one clear problem and one clear answer. The best first step after the basics.
+    hi: नौ मिनट, एक साफ़ समस्या और एक साफ़ जवाब। बुनियादी बातों के बाद सबसे अच्छा पहला कदम।
+  - en: A wallet with a spending cap
+    hi: खर्च की सीमा वाला वॉलेट
+  - en: How the cap can be lifted
+    hi: सीमा कैसे हटाई जा सकती है
+  - en: Something an agent can't have
+    hi: कुछ ऐसा जो एजेंट के पास नहीं हो सकता
+  - en: >-
+      The "nine out of ten agents" result comes from an earlier version of the paper. The version of
+      2 December 2026 reports different experiments.
+    hi: >-
+      “दस में से नौ एजेंट” वाला नतीजा पेपर के पुराने संस्करण से है। 2 दिसंबर 2026 का संस्करण दूसरे
+      प्रयोग बताता है।
+  - en: Do agents need crypto at all?
+    hi: क्या एजेंटों को क्रिप्टो चाहिए भी?
+  - en: An investor explains a change of mind. A useful counterweight to the enthusiasm.
+    hi: एक निवेशक अपनी राय बदलने की वजह बताते हैं। उत्साह को संतुलित करने वाली उपयोगी बात।
+  - en: The wrong prediction
+    hi: गलत निकला अनुमान
+  - en: Agents and x402
+    hi: एजेंट और x402
+  - en: Why agents use cards
+    hi: एजेंट कार्ड क्यों इस्तेमाल करते हैं
+  - en: Where agents help with crypto
+    hi: क्रिप्टो में एजेंट कहाँ मदद करते हैं
+  - en: >-
+      The figures are the speaker's own. The talk also expects agents to end phishing and hacks,
+      which the research in this guide does not support so far.
+    hi: >-
+      आँकड़े वक्ता के अपने हैं। टॉक में यह उम्मीद भी है कि एजेंट फ़िशिंग और हैक ख़त्म कर देंगे,
+      जिसका इस गाइड की रिसर्च अब तक समर्थन नहीं करती।
+  - en: x402, by the person who started it
+    hi: x402, उसे शुरू करने वाले से
+  - en: The idea, the layers and a live payment from the command line.
+    hi: विचार, परतें और कमांड लाइन से एक लाइव भुगतान।
+  - en: What x402 is
+    hi: x402 क्या है
+  - en: Like the sticker on a cash register
+    hi: कैश रजिस्टर पर लगे स्टिकर की तरह
+  - en: A live payment
+    hi: एक लाइव भुगतान
+  - en: >-
+      Recorded in February 2026, on a day we could not confirm. The project has since adopted a technical charter, and several schemes in this guide are newer.
+    hi: >-
+      फ़रवरी 2026 की रिकॉर्डिंग, जिसका सही दिन हम पक्का नहीं कर सके। तब से प्रोजेक्ट एक तकनीकी चार्टर अपना चुका है, और इस गाइड की कई स्कीमें उससे नई हैं।
+  - en: A passport and reviews for agents
+    hi: एजेंटों के लिए पासपोर्ट और समीक्षाएँ
+  - en: One of the authors of ERC-8004 answers critical questions, fake reviews included.
+    hi: ERC-8004 के लेखकों में से एक कड़े सवालों के जवाब देते हैं, नकली समीक्षाओं समेत।
+  - en: The three registries
+    hi: तीन रजिस्ट्री
+  - en: Who is behind the passport?
+    hi: पासपोर्ट के पीछे कौन है?
+  - en: Fake reviewers
+    hi: नकली समीक्षक
+  - en: >-
+      The validation registry was expected within weeks. At the end of December 2026 it still had no
+      listed address.
+    hi: >-
+      वैलिडेशन रजिस्ट्री के कुछ हफ़्तों में आने की उम्मीद थी। दिसंबर 2026 के अंत तक उसका कोई
+      सूचीबद्ध पता नहीं था।
+  - en: Anatomy of a $7.5 million mistake
+    hi: 7.5 मिलियन डॉलर की गलती की पड़ताल
+  - en: Follows one attack step by step and draws rules from it that also apply to agents.
+    hi: एक हमले को कदम-दर-कदम देखता है और उससे ऐसे नियम निकालता है जो एजेंटों पर भी लागू होते हैं।
+  - en: How the trap was built
+    hi: जाल कैसे बिछाया गया
+  - en: The keys were never stolen
+    hi: कुंजियाँ कभी चोरी नहीं हुईं
+  - en: Simulate, deny by default
+    hi: पहले सिमुलेट करें, डिफ़ॉल्ट रूप से मना करें
+  - en: Limits outside the script
+    hi: स्क्रिप्ट के बाहर की सीमाएँ
+  - en: >-
+      The bot is not known to use AI, as the speaker says. The second half presents a product of the
+      speaker's company.
+    hi: >-
+      जैसा वक्ता कहते हैं, यह पता नहीं है कि बॉट AI इस्तेमाल करता है। दूसरे आधे हिस्से में वक्ता की
+      कंपनी का प्रोडक्ट दिखाया गया है।
+  - en: First version of x402's basic payment scheme.
+    hi: x402 की बुनियादी भुगतान स्कीम का पहला संस्करण।
+  - en: Pectra lets ordinary accounts use contract code (EIP-7702), and with it limited keys.
+    hi: >-
+      Pectra से सामान्य अकाउंट कॉन्ट्रैक्ट कोड (EIP-7702) इस्तेमाल कर सकते हैं, और उसके साथ सीमित
+      कुंजियाँ भी।
+  - en: ERC-8004, the register for agents, is proposed.
+    hi: एजेंटों की रजिस्ट्री ERC-8004 का प्रस्ताव रखा गया।
+  - en: Version 2 of the x402 specification.
+    hi: x402 स्पेसिफ़िकेशन का संस्करण 2।
+  - en: The first two ERC-8004 registries start on Ethereum. BSC and Base follow days later.
+    hi: ERC-8004 की पहली दो रजिस्ट्री Ethereum पर शुरू होती हैं। कुछ दिन बाद BSC और Base पर भी।
+  - en: ERC-8183, escrow for agent jobs, is proposed.
+    hi: एजेंटों के काम के लिए एस्क्रो, ERC-8183 का प्रस्ताव रखा गया।
+  - en: A trading bot loses about $7.5 million without a stolen key.
+    hi: एक ट्रेडिंग बॉट बिना कोई कुंजी चोरी हुए करीब 7.5 मिलियन डॉलर गँवा देता है।
+  - en: ERC-8478 proposes to check that a payment goes to the right agent.
+    hi: ERC-8478 यह जाँचने का प्रस्ताव रखता है कि भुगतान सही एजेंट को जाए।
+  - en: Accounts that can enforce a limit
+    hi: ऐसे अकाउंट जो सीमा लागू कर सकते हैं
+  - en: Live
+    hi: लाइव
+  - en: Both work on Ethereum today. The permission standards below build on contract accounts.
+    hi: दोनों आज Ethereum पर काम करते हैं। नीचे दिए अनुमति के मानक कॉन्ट्रैक्ट अकाउंट पर बने हैं।
+  - en: Paying for a web request
+    hi: वेब रिक्वेस्ट के लिए भुगतान
+  - en: In use
+    hi: इस्तेमाल में
+  - en: Version 2 is the current specification. New schemes and extensions keep being added.
+    hi: संस्करण 2 मौजूदा स्पेसिफ़िकेशन है। नई स्कीमें और एक्सटेंशन जुड़ते रहते हैं।
+  - en: A public list of agents and reviews
+    hi: एजेंटों और समीक्षाओं की सार्वजनिक सूची
+  - en: Deployed, draft text
+    hi: डिप्लॉय किया गया, टेक्स्ट ड्राफ़्ट
+  - en: Contracts are on Ethereum and other networks. The standard itself is still a draft.
+    hi: कॉन्ट्रैक्ट Ethereum और दूसरे नेटवर्क पर हैं। मानक खुद अब भी ड्राफ़्ट है।
+  - en: Independent checks of the work
+    hi: काम की स्वतंत्र जाँच
+  - en: Not deployed
+    hi: डिप्लॉय नहीं हुआ
+  - en: No address is listed, and the text is being revised.
+    hi: कोई पता सूचीबद्ध नहीं है, और टेक्स्ट में बदलाव हो रहा है।
+  - en: Asking a wallet for a limited permission
+    hi: वॉलेट से सीमित अनुमति माँगना
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: Usable where a wallet supports them. Details may change.
+    hi: जहाँ वॉलेट इनका समर्थन करे वहाँ इस्तेमाल हो सकता है। बारीकियाँ बदल सकती हैं।
+  - en: A payment someone else submits
+    hi: ऐसा भुगतान जिसे कोई और सबमिट करता है
+  - en: In use, draft text
+    hi: इस्तेमाल में, टेक्स्ट ड्राफ़्ट
+  - en: The default payment method of x402 on EVM chains, although the document was never finalised.
+    hi: EVM चेनों पर x402 का डिफ़ॉल्ट भुगतान तरीका, हालाँकि दस्तावेज़ कभी अंतिम नहीं किया गया।
+  - en: Holding money until the work is judged
+    hi: काम परखे जाने तक पैसा रोके रखना
+  - en: Proposals from 2026.
+    hi: 2026 के प्रस्ताव।
+  - en: Rules written for agent wallets
+    hi: एजेंट वॉलेट के लिए लिखे गए नियम
+  - en: Final text
+    hi: अंतिम टेक्स्ट
+  - en: Final means that the document is frozen. It does not mean that wallets use it.
+    hi: >-
+      अंतिम का मतलब है कि दस्तावेज़ अब बदलेगा नहीं। इसका मतलब यह नहीं कि वॉलेट इसे इस्तेमाल करते
+      हैं।
+  - en: Buying through a shopping agent
+    hi: शॉपिंग एजेंट के ज़रिए ख़रीदारी
+  - en: Version 0.2
+    hi: संस्करण 0.2
+  - en: A protocol for shopping agents that covers more than crypto payments.
+    hi: शॉपिंग एजेंटों के लिए एक प्रोटोकॉल जो सिर्फ़ क्रिप्टो भुगतान तक सीमित नहीं है।

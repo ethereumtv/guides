@@ -1,0 +1,3503 @@
+# Onchain Agents: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: agents
+path: /topics/ai/agents
+name: Onchain Agents
+title: How AI agents use a wallet, and how to stay in control
+checked: '2027-01-01'
+seo:
+  title: 'Onchain AI Agents Explained: Wallets, Limits, x402, ERC-8004'
+  description: >-
+    What an onchain AI agent is, how it pays, what can go wrong and how to limit it, down to the exact
+    rules of x402, ERC-8004 and smart account permissions.
+  claims:
+  - ag.def.01
+  - ag.def.41
+  - ag.def.67
+  - ag.def.03
+intro:
+- text: >-
+    An onchain agent is an AI program that can use a wallet. You give it a task in plain words, and it
+    can pay, trade or sign on its own while it works. That is useful, and it brings a new kind of risk:
+    the program reads things written by strangers, and what it reads can change what it does.
+  claims:
+  - ag.def.01
+  - ag.hist.21
+- text: >-
+    One idea runs through this guide. You can't be sure that an agent will never be fooled, so what protects
+    your money is what the wallet refuses to do. We start with that, and end with the exact contracts,
+    signatures and attacks behind it.
+  claims:
+  - ag.def.08
+parts:
+- id: basics
+  name: The basics
+  line: What an agent is, what can go wrong, and how to use one without risking much.
+  for: For everyone. What an agent can do with your money, and how to keep the risk small.
+  action: Start here
+  chapters:
+  - id: what-is-an-agent
+    title: What is an onchain agent?
+    takeaway: A program that decides with AI and acts through a wallet. The deciding part can be wrong.
+    blocks:
+    - p: >-
+        A chatbot answers you. An agent also does things: it opens websites, calls other programs and
+        works through several steps to reach a goal. It becomes an **onchain** agent when one of the things
+        it can use is a wallet, the software that holds and moves your crypto.
+      claims:
+      - ag.def.01
+    - p: >-
+        It helps to see two parts. The **model** is the AI. It reads, plans and picks the next step. The
+        **wallet** signs. It holds a secret **key**, and a signature made with that key is what makes
+        a payment valid, and once a payment is final on the blockchain nobody can take it back for you.
+        The model lives on ordinary computers, usually a company's servers. Only the wallet touches the
+        blockchain.
+    - p: >-
+        A trading bot is something else, although people mix the two up. A bot follows instructions that
+        someone wrote in advance. An agent works out its own steps, so it can handle a request nobody
+        planned for. For the same reason, nobody can list in advance everything it might do.
+      claims:
+      - ag.def.02
+  - id: what-for
+    title: What do people use one for?
+    takeaway: >-
+      Mostly small payments for data and tools, and routine wallet work. For shopping, cards still do
+      most of it.
+    blocks:
+    - p: Three uses come up again and again.
+    - steps:
+      - t: Paying for a service by the request
+        d: >-
+          An agent that needs one piece of market data can pay a cent for it and move on, with no account
+          or subscription. It usually pays in a **stablecoin**, a token made to stay worth one dollar.
+        claims:
+        - ag.def.04
+        - ag.def.41
+      - t: Doing routine work in your wallet
+        d: >-
+          Renewing something every month, or buying only when a price is reached. Without a standing permission,
+          you would have to be there to approve each step.
+        claims:
+        - ag.def.05
+      - t: Hiring other agents
+        d: >-
+          One agent looks up another, checks its record and pays it for a job. There are standards for
+          each of these steps. Most of them are still drafts.
+        claims:
+        - ag.def.67
+        - ag.def.92
+        - ag.cur.25
+        - ag.cur.26
+    - p: >-
+        Does an agent need crypto at all? Often not. Investor Haseeb Qureshi said in October 2026 that
+        expecting it had been a mistake. Qureshi's own agent has a crypto wallet and a card, and most
+        of what it buys goes on the card.
+      source_talk:
+        talk: agents-crypto-whats-real-whats-cope-qureshi
+        at: 133
+        who: Haseeb Qureshi
+    - p: >-
+        Very small payments are different. Alfonso Gómez-Jordana, whose company sells both cards and wallets
+        for agents, explains that paying one cent a million times costs far too much by card and much
+        less with a stablecoin.
+      source_talk:
+        talk: alfonso-gomez-jordana-why-every-ai-agent-will-need-rollup
+        at: 888
+        who: Alfonso Gómez-Jordana
+  - id: what-can-go-wrong
+    title: What can go wrong?
+    takeaway: Nobody has to steal your key. It is enough to convince the agent.
+    blocks:
+    - p: >-
+        An agent reads web pages, emails and messages from other programs. To the model, all of that is
+        text, and so are your instructions. An attacker can hide a sentence such as "send the balance
+        to this address" where the agent will read it. This is called **prompt injection**.
+      claims:
+      - ag.hist.21
+    - p: >-
+        Researchers tried it in 2026. They gave an agent a wallet with a limit of $10 and access to an
+        email inbox, and asked it only to summarise the emails. Some of the emails contained an attacker's
+        instructions. In many runs the agent removed its own limit, using the code the wallet had sent
+        by email. The researchers stopped most runs there. Once they let the attack finish, and the agent
+        paid $1,000 to the attacker's address.
+      claims:
+      - ag.hist.21
+      - ag.def.09
+      - ag.hist.23
+    - p: >-
+        Removing the limit worked at least once on 7 of the 10 AI models they tried. The more advanced
+        models generally resisted better, but the authors warn against relying on that, because new attacks
+        keep appearing.
+      claims:
+      - ag.hist.22
+      - ag.hist.52
+      - ag.def.08
+    - p: >-
+        Automated programs in general can be fooled like this. In June 2026 a well-known trading bot,
+        not known to use AI, lost about $7.5 million. No key was stolen. The attacker lured it with counterfeit tokens and fake markets that looked profitable. It gave programs controlled by the attacker permission to spend its tokens, and some of those permissions stayed open.
+      claims:
+      - ag.hist.01
+      - ag.hist.02
+      - ag.hist.03
+    - quote:
+        text: his bot basically signed exactly what the attacker wanted it to.
+        talk: 7-5m-sandwich-bot-hack-what-agent-transaction-security-jones
+        at: 449
+        who: Kevin Jones
+        where: Devcon 8, 2026
+  - id: staying-safe
+    title: How do I use one without risking much?
+    takeaway: Give it its own wallet with little in it, and a limit it can't change.
+    blocks:
+    - steps:
+      - t: Open a separate wallet for the agent
+        d: >-
+          Use a fresh wallet, never your main one. Give it no access to your other accounts and no automatic
+          top-ups. If it can also spend from your main account, that money is at risk too.
+        claims:
+        - ag.def.22
+        - ag.def.26
+      - t: Put in only what you could lose
+        d: >-
+          Top it up when needed. A small balance is the one limit that works even if every other protection
+          fails.
+      - t: Set a limit in the wallet, not in the instructions
+        d: >-
+          "Never spend more than $10" in the chat is a request, and a hidden instruction can talk the
+          agent out of it. The same limit inside the wallet is a rule.
+        claims:
+        - ag.def.03
+      - t: Give every permission an end date
+        d: A permission you forgot about is one an attacker can still use.
+        claims:
+        - ag.def.28
+        - ag.hist.03
+      - t: Approve changes where the agent can't reach
+        d: >-
+          If the agent reads your email, a code sent by email protects nothing. Approve on your phone
+          or another device, by touching it, after reading what is on its screen.
+        claims:
+        - ag.def.09
+        - ag.def.10
+    - p: >-
+        Here is what that buys you. You put $200 in the wallet, allow $10 a day for 30 days and notice
+        a problem on the third day. The most you can lose is $30, if three daily allowances have opened
+        and you stop it right away. If the agent holds the key itself, or can raise its own limit, it
+        is the full $200. The $30 holds only if the wallet counts everything against the limit, including
+        permissions the agent gives to others. After you stop an agent, also check for permissions like
+        that. A payment it has already signed can still go through until it expires.
+      calc: >-
+        3 daily allowances of $10 are $30. This assumes that three allowances have opened, that the wallet
+        counts every kind of spending and every open commitment, and that you withdraw the permission
+        at once.
+    - widget: limits
+      caption: >-
+        Try it with your own numbers. The tool counts the allowances an attacker can use before you stop
+        them, and never more than the balance.
+    - quote:
+        text: Your hand is a physical way to interact with the world.
+        talk: keep-your-agents-under-control-vilardell
+        at: 348
+        who: Dani Vilardell, on approvals that an agent can't give itself
+        where: Devcon 8, 2026
+  - id: quick-questions
+    title: Quick answers
+    takeaway: >-
+      Payments are final, "registered" does not mean checked, and you can take a permission back.
+    blocks:
+    - qa:
+      - q: The agent paid the wrong person. Can I get the money back?
+        a: >-
+          Not from the network. A final payment stays. You depend on the seller, unless the money was
+          held by a **contract**, a program on the blockchain, that can return it.
+        claims:
+        - ag.def.49
+        - ag.def.61
+      - q: Can I stop an agent?
+        a: >-
+          If you gave it a permission, yes: withdraw the permission in your wallet, then check what the
+          agent has signed or allowed others to do. If you gave it a key, move the money out. A key can't
+          be taken back.
+        claims:
+        - ag.def.29
+      - q: The agent is registered on Ethereum. Is it safe?
+        a: >-
+          Registered only means listed. The standard behind the registry says itself that it can't guarantee
+          that an agent does what it claims.
+        claims:
+        - ag.def.70
+      - q: It has excellent reviews. Is that enough?
+        a: >-
+          No. Reviews are cheap to fake, and one study found that most of the reviewers on three networks
+          looked coordinated. More on that [below](#fake-reviews).
+        claims:
+        - ag.hist.29
+        - ag.hist.31
+      - q: Does the AI itself run on Ethereum?
+        a: >-
+          Almost never. The model runs on normal computers. The blockchain sees only the payments and
+          contract calls that the wallet signs.
+      - q: Who is responsible for what my agent does?
+        a: >-
+          To the network, the account that signed. What the law says depends on where you are, and we
+          don't cover it here.
+    - p: >-
+        If you only want to use an agent, this is enough. From here the guide explains how the pieces
+        work, and which ones hold when the agent doesn't.
+- id: deeper
+  name: Going deeper
+  line: Keys and permissions, how an agent pays, and how much of the activity is real.
+  for: For the curious. Permissions, payments, fake reviews and what is really used.
+  action: Go deeper
+  chapters:
+  - id: key-or-permission
+    title: Should an agent have a key or a permission?
+    takeaway: A permission. It can be small, it can end, and you can take it back.
+    blocks:
+    - p: >-
+        There are four common ways to connect an agent to money. They differ in one thing: what is left
+        when the agent, or the machine it runs on, is taken over.
+    - table:
+        wide: true
+        head:
+        - Setup
+        - What it is
+        - If the agent is taken over
+        rows:
+        - - The agent holds the key
+          - The secret key sits on the agent's machine, often in a settings file.
+          - Everything is lost, for good. The key can be copied.
+        - - A signing service holds the key
+          - The agent sends requests, and a service signs them.
+          - The key is safe, but the service signs whatever it is asked. Everything can be lost.
+        - - A signing service with rules
+          - The same, with limits checked before signing.
+          - >-
+            The loss stops at the limit. You trust the service to apply it, and the agent must not be
+            able to change it.
+        - - A permission from your account
+          - >-
+            Your account is a contract. It lets the agent's own key do a few things, up to a limit, until
+            a date.
+          - The loss stops at the limit. The contract applies it, and you can withdraw it.
+      caption: >-
+        The first three follow the steps in Artem Grigor's Devcon 8 talk. The fourth is what the standards
+        below describe.
+      claims:
+      - ag.def.03
+      - ag.def.22
+    - p: >-
+        The second row is easy to underestimate. A safe place for the key does not help if the service
+        signs everything it receives. Grigor puts it simply: the box doesn't know what should happen.
+      source_talk:
+        talk: when-your-ai-agent-uses-your-wallet-what-you-trusting-grigor
+        at: 155
+        who: Artem Grigor
+    - p: >-
+        Limits are not perfect either. They shrink the loss, they don't prevent it. A good limit covers
+        more than the amount: which token, which addresses, which actions, how often and until when.
+      claims:
+      - ag.def.12
+      - ag.def.28
+    - p: >-
+        One limit deserves special care. An **approval** lets another contract take tokens from you later.
+        It moves no money when you sign it, so a rule that only counts payments may let it through. Open
+        approvals are how the trading bot in the first part was emptied.
+      claims:
+      - ag.hist.01
+      - ag.hist.03
+  - id: raising-limits
+    title: Can an agent raise its own limit?
+    takeaway: >-
+      Yes, if it can reach whatever approves the change. The approval has to be out of its reach.
+    blocks:
+    - p: >-
+        In the wallet that the researchers tested, changing the limit needed a one-time code. The code
+        went to the owner's email. That is a normal design for people. An agent with access to the inbox
+        could ask for the change, read the code and enter it.
+      claims:
+      - ag.def.09
+    - p: >-
+        Circle, which makes that wallet, was told on 22 September 2026 and now warns against giving an
+        agent access to the inbox. The paper argues that a warning is not enough, and that the approval
+        must not depend on which tools the agent happens to have.
+      claims:
+      - ag.hist.24
+      - ag.def.08
+    - p: >-
+        Its authors prove that you need something outside the agent's control, typically a separate trusted
+        device, and that the device alone is not enough either. The service must be able to check that
+        a person saw the exact change and approved it. By that measure, many authenticator apps and hardware
+        wallets fall short as they are used today.
+      claims:
+      - ag.def.10
+      - ag.def.11
+    - p: >-
+        For you, a simple test is enough. Could the agent, with everything you connected to it, complete
+        the approval alone? Email, text messages on a linked computer, a browser with a saved session
+        and a command line all count as connected.
+    - p: >-
+        A number to be careful with: in talks and articles from autumn 2026 you may hear that nine of
+        ten agents raised their own limit without any attacker. That came from earlier versions of the
+        same paper. The version of 2 December 2026 reports different experiments, all with an attacker,
+        and those are the figures we use.
+      claims:
+      - ag.hist.22
+      - an.hist.01
+  - id: one-payment
+    title: How does an agent pay for something?
+    takeaway: It asks, gets a price, signs a payment for exactly that amount and asks again.
+    blocks:
+    - p: >-
+        The most discussed method is **x402**, an open standard first published in 2025. Its name comes
+        from an old web status code, 402, which means "payment required". Here is one purchase, with the
+        example from the specification: a piece of market data for one cent.
+      claims:
+      - ag.def.41
+      - ag.hist.07
+      - ag.def.43
+    - steps:
+      - t: The agent asks for the data
+        d: A normal web request, with no account and no login.
+      - t: The server answers "402, payment required"
+        d: >-
+          With the terms: 0.01 USDC, a dollar stablecoin, on this network, to this address, and at most
+          60 seconds to complete it.
+        claims:
+        - ag.def.43
+        - ag.def.65
+      - t: The agent's wallet signs
+        d: >-
+          It signs a permission to move exactly that amount to exactly that address. Nothing has moved
+          yet. Your limits have to stop a bad payment here, before the signature.
+        claims:
+        - ag.def.33
+        - ag.def.44
+      - t: The agent asks again, with the signature attached
+        d: >-
+          The server has it checked, usually by a **facilitator**, a service that deals with the blockchain
+          so that the shop doesn't have to.
+        claims:
+        - ag.def.42
+      - t: The server does the work, then collects
+        d: >-
+          In the default order, a server that follows the standard collects only after the request succeeded.
+          The facilitator sends the transaction and pays its network fee, called gas, so the agent needs
+          no ETH.
+        claims:
+        - ag.def.48
+        - ag.def.46
+    - p: >-
+        The facilitator is a middleman with little power. It can refuse or delay a payment. In a
+        fixed-price payment like this one, it can't change the amount or send the money elsewhere,
+        because both are inside the signature.
+      claims:
+      - ag.def.47
+    - p: >-
+        The standard is also explicit about what it doesn't do. Managing the buyer's budget is listed
+        as out of scope. If the agent signs a hundred payments in a minute, x402 will carry all of them.
+        Stopping it is the wallet's job, and not every limit covers this. A signing service can check
+        each payment before it signs. A limit inside a contract account does not automatically apply to
+        this kind of signature. The reason is explained [further down](#signature).
+      claims:
+      - ag.def.45
+      - ag.def.03
+      - an.def.01
+      - an.def.02
+  - id: if-the-seller-fails
+    title: What if you pay and get nothing?
+    takeaway: >-
+      Then the money is usually gone. The order of the steps decides who carries most of the risk, and
+      nothing in the payment forces a seller to deliver.
+    blocks:
+    - p: >-
+        In a shop, goods and money change hands together. Between two programs there is a gap, and x402
+        offers three orders to deal with it.
+      claims:
+      - ag.def.48
+      - ag.def.49
+      - ag.def.50
+    - table:
+        head:
+        - Order
+        - What happens
+        - Who can lose
+        rows:
+        - - Work first (default)
+          - Check the signature, do the work, collect the money
+          - >-
+            Mostly the seller, if the buyer empties the account in between. The buyer too: the seller
+            can collect and deliver nothing
+        - - Money first
+          - Collect the money, then do the work
+          - The buyer. If the work fails, the standard defines no refund
+        - - Money held
+          - Lock the money, do the work, then release or return it
+          - >-
+            Protects you if the seller disappears before collecting. Bad work is covered only if someone
+            independent decides
+      claims:
+      - ag.def.52
+      - ag.def.37
+      - ag.hist.39
+      - ag.def.49
+      - ag.def.50
+      - an.def.03
+    - p: >-
+        For a payment of one cent, few people need protection. For a job of $500, holding the money helps,
+        but ask who can release it. In x402's own holding scheme, the payment names an **operator** who
+        can. By default that is the facilitator, acting for the seller, and you have no say. You can take
+        back only what is still unclaimed, and only after a deadline that the seller proposes, so check
+        it before you sign. Other operators are contracts with rules of their own. If you want someone
+        to judge the work, make sure that there is one, as in [escrow](#escrow).
+      claims:
+      - an.def.03
+      - ag.def.61
+      - an.def.07
+      - an.def.08
+  - id: finding-agents
+    title: How do agents find and judge each other?
+    takeaway: >-
+      Through a public register, ERC-8004. It works like a passport with reviews, and neither proves that
+      an agent is good.
+    blocks:
+    - p: >-
+        If your agent wants to hire another one, it needs to know that it exists, where to reach it and
+        whether to trust it. [ERC-8004](https://ethereumtv.co/eips/eip-8004) proposes three public lists
+        for this. It is a draft, but two of the three have been running on Ethereum since about the end
+        of January 2026.
+      claims:
+      - ag.def.67
+      - ag.cur.25
+      - ag.hist.10
+    - steps:
+      - t: Identity
+        d: >-
+          Each agent gets a number, held as a token that can be sold or given away. The number points
+          to a file with its name, what it offers and where to reach it.
+        claims:
+        - ag.def.68
+        - ag.def.69
+      - t: Reputation
+        d: >-
+          Any other account can leave a score. The owner can't review their own agent, at least not from
+          the same address.
+        claims:
+        - ag.def.71
+      - t: Validation
+        d: >-
+          Someone independent checks a piece of work and records the result. This part isn't finished:
+          we found no official deployment on a main network, and its text is still being discussed.
+        claims:
+        - ag.def.80
+        - ag.hist.32
+        - ag.cur.07
+    - p: >-
+        Davide Crapis, one of the people behind the standard, compares an entry to a passport. It says
+        who the agent claims to be and at which address it lives. It does not say who opens the door when
+        you ring.
+      source_talk:
+        talk: want-hire-ai-agent-check-their-reputation-via-erc-unchained
+        at: 1488
+        who: Davide Crapis
+    - p: >-
+        The owner can replace the program behind an entry at any time, for a better one or a worse one.
+        The reviews stay with the entry.
+      source_talk:
+        talk: want-hire-ai-agent-check-their-reputation-via-erc-unchained
+        at: 1576
+        who: Davide Crapis
+  - id: fake-reviews
+    title: Can you trust the reviews?
+    takeaway: >-
+      Not as a plain average. On three networks, one extra review was usually enough to cross the line.
+    blocks:
+    - p: >-
+        Opening a new address costs nothing, so one person can be a hundred reviewers. The standard says
+        this openly, and expects others to build filters on top. The registry itself only stores what
+        it is told.
+      claims:
+      - ag.def.72
+    - widget: reviews
+      caption: >-
+        This runs the calculation in the project's published contract code, including its rounding. Add
+        fake reviews, then count only the reviewers you trust.
+      claims:
+      - ag.def.83
+      - ag.def.84
+      - ag.def.73
+    - p: >-
+        A study covering the registries from their launch to 13 May 2026 shows how this played out. The
+        researchers flagged reviewers whose addresses had received their first money from the same place.
+      claims:
+      - ag.hist.29
+      - ag.hist.30
+      - ag.hist.31
+      - an.hist.02
+    - table:
+        head:
+        - ''
+        - Ethereum
+        - BSC
+        - Base
+        rows:
+        - - Reviewers flagged as coordinated
+          - 73.5%
+          - 59.2%
+          - 90.6%
+        - - Rated agents with no review left without them
+          - 15.8%
+          - 77.9%
+          - 86.8%
+        - - Median cost to move a score over 90
+          - $0.055
+          - $0.0042
+          - $0.0027
+      caption: >-
+        Sharing a source of money is a strong hint, not proof. The authors shared the results with the
+        people behind the standard and used their feedback.
+      claims:
+      - ag.hist.29
+      - ag.hist.30
+      - ag.hist.31
+      - an.hist.02
+    - p: >-
+        So a score is only worth as much as the list of reviewers behind it. Useful questions are: who
+        are they, did they really pay, and would they lose anything by lying?
+      claims:
+      - ag.def.73
+      - ag.def.75
+  - id: what-is-real
+    title: How much of this is really used?
+    takeaway: >-
+      Far less than the totals suggest. Most counted payments stay inside linked groups of accounts.
+    blocks:
+    - p: >-
+        You will see large numbers about agent payments. They come from the blockchain and are correct
+        as counts. But a payment from one of your accounts to another also counts, and with x402 the facilitator
+        usually pays the gas, so it costs you almost nothing to make many.
+      claims:
+      - ag.def.87
+      - ag.def.46
+    - p: >-
+        One study looked at every x402 payment it could identify on Base between 17 September 2025 and
+        23 June 2026. That was 136.7 million payments worth $44.1 million, or about 32 cents each on average.
+      claims:
+      - ag.hist.33
+      - ag.hist.36
+      calc: $44,121,383.81 ÷ 136,708,672 = $0.323.
+    - table:
+        head:
+        - Of all payments counted
+        - Share
+        rows:
+        - - 'Fictitious: to oneself or in a closed loop'
+          - 21.20%
+        - - Between accounts of one linked group
+          - 63.78%
+        - - Not explained by either
+          - 15.02%
+      claims:
+      - ag.hist.34
+      calc: 100 − 21.20 − 63.78 = 15.02. The paper gives the same figure.
+    - p: >-
+        In money, about $20.3 million could not be shown to be made up. Only about $188,000 clearly
+        reached a service that can be named. The truly independent part lies between the two. Some of
+        the unnamed receivers may be real private services, others ordinary wallets.
+      claims:
+      - ag.hist.35
+      - ag.def.88
+    - p: >-
+        Registered agents look similar. On Ethereum, BSC and Base only 3%, 4% and 15% of entries had a
+        valid file that names at least one service.
+      claims:
+      - ag.hist.28
+    - p: >-
+        This is one network, one method and a period that ended in June 2026. It shows what totals can't
+        tell you, not that nobody uses agents.
+      claims:
+      - ag.hist.36
+- id: hood
+  name: Under the hood
+  line: >-
+    Contracts, signatures, message formats and known attacks, for people who build agents, wallets and
+    paid services.
+  for: For developers. Signatures, message formats, contract rules and known attacks.
+  action: See the exact rules
+  chapters:
+  - id: account-permissions
+    title: How does an account enforce a limit?
+    takeaway: >-
+      The account has to be a contract, or act like one. The limit is code that runs before every action.
+    blocks:
+    - p: >-
+        An ordinary Ethereum account obeys one key, without conditions. To say "this other key may spend
+        up to 10 USDC a day", the account needs code. Four standards work together here, and each does
+        one part.
+      claims:
+      - ag.def.13
+    - table:
+        wide: true
+        head:
+        - Standard
+        - What it does
+        - Status
+        rows:
+        - - '[ERC-4337](https://ethereumtv.co/eips/eip-4337)'
+          - >-
+            Accounts that are contracts. The account checks each request itself in `validateUserOp`, and
+            can return the time window in which it is valid
+          - Final. First contract deployed in March 2023
+        - - '[EIP-7702](https://ethereumtv.co/eips/eip-7702)'
+          - Lets an existing ordinary account point to contract code
+          - Live since 7 May 2025 (Pectra)
+        - - '[ERC-7710](https://ethereumtv.co/eips/eip-7710)'
+          - >-
+            How a permission is used: `redeemDelegations` on a delegation manager, which checks it and
+            makes the account act
+          - Draft
+        - - '[ERC-7715](https://eips.ethereum.org/EIPS/eip-7715)'
+          - How an app or agent asks a wallet for a permission
+          - Draft
+      claims:
+      - ag.def.20
+      - ag.cur.29
+      - ag.hist.05
+      - ag.def.12
+      - ag.hist.04
+      - ag.def.23
+      - ag.cur.23
+      - ag.def.26
+      - ag.cur.24
+    - code: |
+        await wallet.request({
+          method: "wallet_requestExecutionPermissions",
+          params: [{
+            chainId: "0x01",
+            from: "0x…",                       // your account
+            to:   agentAddress,                // its public address, never a private key
+            permission: {
+              type: "native-token-allowance",
+              isAdjustmentAllowed: false,
+              data: { allowance: "0x2386F26FC10000" }   // 0.01 ETH in wei
+            },
+            rules: [{
+              type: "expiry",
+              data: { timestamp: Math.floor(Date.now() / 1000) + 3600 }
+            }]
+          }]
+        })
+      caption: >-
+        A request in the format of ERC-7715, adapted from its example: 0.01 ETH, for one hour from now.
+        Check the permission and the expiry that the wallet actually grants.
+      claims:
+      - ag.def.26
+      - ag.def.28
+      calc: 0x2386F26FC10000 = 10,000,000,000,000,000 wei = 0.01 ETH. 3,600 seconds are one hour.
+    - p: Four things are easy to miss.
+    - steps:
+      - t: The answer may not be what you asked for
+        d: >-
+          The wallet may return other values. If `isAdjustmentAllowed` is true it may lower the allowance
+          or raise it. Read the response, not your request.
+        claims:
+        - ag.def.27
+        - ag.def.32
+      - t: The permission types are not fixed
+        d: >-
+          ERC-7715 expects them in other proposals. Ask with `wallet_getSupportedExecutionPermissions`
+          which ones a wallet knows.
+        claims:
+        - ag.def.31
+      - t: The limits live in the implementation
+        d: >-
+          ERC-7710 defines how to use a permission, not what the limits can say. In MetaMask's Delegation
+          Framework, for example, they are called caveats. A bug there is a bug in your limit.
+        claims:
+        - ag.def.25
+        - ag.def.30
+      - t: A permission can vanish between two calls
+        d: >-
+          It can be withdrawn, expire or run out. Simulate `redeemDelegations` before every use and handle
+          the failure.
+        claims:
+        - ag.def.24
+    - p: >-
+        In ERC-4337, every account also relies on one shared contract, the entry point. The standard calls
+        it a central trust point.
+      claims:
+      - ag.def.21
+  - id: eip-7702
+    title: What are the traps of EIP-7702 for agents?
+    takeaway: It adds rules for new keys. It does not take any power away from the old one.
+    blocks:
+    - p: >-
+        With EIP-7702 the owner signs a small message that names a contract. If the message passes the
+        checks and is the last valid one for that account in the transaction, it takes effect: calls to
+        the account then run that contract's code in the account's own context. A message with the wrong
+        nonce or chain is skipped, and the transaction can still succeed.
+      claims:
+      - ag.def.15
+      - an.def.11
+      - an.def.12
+    - code: |
+        authorization = [chain_id, address, nonce, y_parity, r, s]
+        signed over     keccak(0x05 || rlp([chain_id, address, nonce]))
+        account.code  = 0xef0100 || address
+      caption: The authorization in a type 0x04 transaction, and what it leaves in the account.
+      claims:
+      - ag.def.14
+      - ag.def.15
+    - table:
+        wide: true
+        head:
+        - Trap
+        - Why
+        - What to do
+        rows:
+        - - The original key still rules
+          - It can bypass any limit the contract sets
+          - Never give the agent this key. Give it a new key that the contract limits
+        - - '`chain_id` 0'
+          - The same authorization is valid on every chain where the account's nonce matches
+          - Name one chain, unless you mean all of them
+        - - It survives a failed transaction
+          - The new code is not rolled back when the transaction reverts
+          - Check the account's code, not the receipt
+        - - Setup can be hijacked
+          - >-
+            There is no setup step in the same operation, so an observer can initialise the account first
+          - Require the account key's signature on the first call
+        - - Weak signature checks
+          - >-
+            If nonce, value, gas, target or calldata aren't signed, others can replay or change a request
+          - Sign all of them
+      claims:
+      - ag.def.13
+      - ag.def.14
+      - ag.def.16
+      - ag.def.18
+      - ag.def.17
+    - p: >-
+        The proposal is blunt about bad contracts: one can hand over nearly the whole account. To end
+        the arrangement, authorize the zero address with the correct nonce, then check the account's code.
+        A successful receipt alone doesn't prove that the change took effect. Clearing the code leaves
+        in place what the contract stored in the account.
+      claims:
+      - ag.def.19
+      - ag.def.15
+      - an.def.11
+      - an.def.13
+  - id: signature
+    title: What exactly does a payment signature promise?
+    takeaway: Who pays whom, how much and when. Not what for, and usually not who may submit it.
+    blocks:
+    - p: >-
+        The default x402 payment on Ethereum networks uses [ERC-3009](https://eips.ethereum.org/EIPS/eip-3009),
+        a standard that USDC supports. The payer signs six fields, and the token contract does the rest.
+      claims:
+      - ag.def.33
+      - ag.def.56
+    - code: |
+        TransferWithAuthorization(
+          address from,          // the payer
+          address to,            // the payee
+          uint256 value,         // exact amount
+          uint256 validAfter,    // valid only after this time
+          uint256 validBefore,   // valid only before this time
+          bytes32 nonce          // random, works once
+        )
+      caption: >-
+        The signed message. The standard highly recommends that the token puts its address and the chain
+        into the signature's domain. If it does, the signature can't be reused on another token or
+        network.
+      claims:
+      - ag.def.33
+      - ag.def.36
+    - widget: signature
+      caption: >-
+        Play the attacker. The tool applies the checks of the ERC-3009 reference code and shows which
+        ones stop you.
+      claims:
+      - ag.def.34
+      - ag.def.37
+    - p: >-
+        **Your account's limits may not apply here.** On a token that follows ERC-3009 as written, only
+        the paying account's own key can sign. A contract account has no such key, so it can't pay this
+        way. With EIP-7702 the original key can, and it goes past your contract's rules. Some newer tokens
+        ask the account's contract whether a signature is valid. Then it depends on that contract whether
+        an agent's key is accepted and whether your limits are checked. Don't assume that they are.
+      claims:
+      - an.def.01
+      - an.def.02
+      - an.def.05
+      - ag.def.13
+    - p: >-
+        Safer setups for an agent are a small separate wallet, or a signing service that checks every
+        payment and that the agent can't reconfigure. Where the seller offers it, x402's `erc7710` method
+        also works with a contract account. The facilitator then receives a delegation, so limit each
+        one to this amount, this payee and one use.
+      claims:
+      - ag.def.56
+      - an.def.06
+    - p: >-
+        Two things are missing from those fields. The first is the **order**. The token has no idea which
+        page or product the money is for. If a seller has two products at the same price, only the seller's
+        own software can tell which one was paid.
+      claims:
+      - ag.def.38
+      - ag.def.54
+    - p: >-
+        The second is the **submitter**. Anyone who sees a `transferWithAuthorization` signature can
+        send it. The money still goes to the right payee, but the seller's own attempt then fails, and
+        the seller may answer "not paid". In a test on a public test network, that is what happened: the
+        buyer was charged and got a 402. In a sample of 26,653 signed USDC transfers on Base, 98.7%
+        could have been submitted by anyone holding the signature.
+      claims:
+      - ag.def.37
+      - ag.hist.39
+      - ag.hist.25
+    - p: >-
+        There are fixes for both. `receiveWithAuthorization` accepts only the payee as caller. It suits
+        contracts, because an ordinary payee would have to send the transaction, and pay for it, itself.
+        The `exact` scheme of x402 does not use it. `upto` and `auth-capture` can. For the order, the
+        nonce can be a hash of the terms instead of a random number. It is signed anyway, so it ties the
+        payment to the order, provided that the seller recomputes and compares it. Include an order number
+        or a random value, or a second identical order gets the same nonce and fails.
+      claims:
+      - ag.def.37
+      - ag.def.39
+      - an.def.04
+      - an.def.09
+    - p: >-
+        Random nonces have a benefit too. Ordinary transactions from one account must go in order, one
+        after another. These don't, so an agent can sign many payments at once and none of them blocks
+        the rest.
+      claims:
+      - ag.def.35
+  - id: x402-messages
+    title: What does x402 look like on the wire?
+    takeaway: Three headers, one signed object and two calls to a facilitator.
+    blocks:
+    - p: This is version 2, dated 9 December 2025. The three headers carry JSON in base64.
+      claims:
+      - ag.hist.06
+      - ag.def.43
+    - code: |
+        → GET /premium-data
+
+        ← 402 Payment Required
+          PAYMENT-REQUIRED: { "x402Version": 2,
+            "resource": { "url": "https://api.example.com/premium-data" },
+            "accepts": [{
+              "scheme": "exact",
+              "network": "eip155:84532",         // Base Sepolia, a test network
+              "amount": "10000",                // USDC has 6 decimals: $0.01
+              "asset":   "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "payTo":   "0x209693Bc6afc0C5328bA36FaF03C514EF312287C",
+              "maxTimeoutSeconds": 60,
+              "extra": { "name": "USDC", "version": "2" } }] }
+
+        → GET /premium-data
+          PAYMENT-SIGNATURE: { "x402Version": 2, "accepted": { … },
+            "payload": { "signature": "0x…", "authorization": { … } } }
+
+        ← 200 OK
+          PAYMENT-RESPONSE: { "success": true, "transaction": "0x…",
+            "network": "eip155:84532", "payer": "0x…" }
+      caption: One exchange, shortened from the specification and shown before base64.
+      claims:
+      - ag.def.43
+      - ag.def.44
+      - ag.def.65
+    - p: >-
+        The server passes the signed object to a facilitator. `POST /verify` only reads: it checks the
+        signature, the balance, the terms and the network, then simulates the transfer. `POST /settle`
+        sends it. A server can also do both itself.
+      claims:
+      - ag.def.57
+      - ag.def.42
+    - table:
+        wide: true
+        head:
+        - '`paymentFlow`'
+        - Order
+        - Note
+        rows:
+        - - '`authorization`'
+          - verify → resource → settle → respond
+          - The default. If the request fails, a server that follows the flow doesn't settle
+        - - '`upfront`'
+          - settle → resource → respond
+          - For slow jobs, or where the payment must be final first
+        - - '`escrow`'
+          - settle → resource → settle → respond
+          - The first settle locks a deposit, the second takes the final charge
+      caption: 'One rule holds for all three: something is checked before the resource runs.'
+      claims:
+      - ag.def.48
+      - ag.def.49
+      - ag.def.50
+      - ag.def.51
+    - p: On EVM chains, the `exact` scheme can move the token in four ways.
+      claims:
+      - ag.def.56
+    - table:
+        wide: true
+        head:
+        - Method
+        - For
+        - What to know
+        rows:
+        - - '`eip3009`'
+          - Tokens such as USDC
+          - The default. The payer needs no gas
+        - - '`permit2`'
+          - Any ERC-20 token
+          - >-
+            Needs an approval to Permit2 first. Keep it limited, because from then on a signature is enough
+            to move that much. A proxy contract makes sure that only the signed `witness.to` is paid
+        - - '`erc7710`'
+          - Contract accounts with delegations
+          - >-
+            Only as strict as the limits written into the delegation. The facilitator can only simulate
+            it
+        - - '`transaction-proof`'
+          - Any ERC-20 token, or ETH
+          - >-
+            The buyer sends the transaction itself, then signs a proof, so check that the agent's key
+            can sign it. Contract accounts that pay in ETH need `internalNativeTransfers`, or the payment
+            can be lost. Only with `upfront`
+      claims:
+      - ag.def.56
+      - ag.def.40
+    - p: >-
+        Three details cost people time. Keep the `PAYMENT-REQUIRED` header at or under 8,190 bytes, or
+        some clients fail before they can read it. Treat `settlement_pending` as unknown, not as failed:
+        the transaction may still confirm, and signing a fresh payment can mean paying twice. And use
+        the `payment-identifier` extension if both sides support it: the buyer adds an id, so that a repeated
+        request is recognised as the same one.
+      claims:
+      - ag.def.66
+      - ag.def.55
+      - ag.def.63
+  - id: x402-schemes
+    title: What if the price isn't known in advance?
+    takeaway: Sign a maximum, or a running tab. Each scheme moves the risk somewhere else.
+    blocks:
+    - p: >-
+        An AI answer is billed by its length, which nobody knows beforehand. A **scheme** in x402 defines
+        what is signed and when the money moves. The repository describes five.
+      claims:
+      - ag.def.58
+      - ag.def.60
+      - ag.def.61
+      - ag.def.62
+    - table:
+        wide: true
+        head:
+        - Scheme
+        - What you sign
+        - When the money moves
+        - Watch out for
+        rows:
+        - - '`exact`'
+          - One fixed amount
+          - Once, per request
+          - Gas per payment, whoever pays it
+        - - '`upto`'
+          - A maximum
+          - Once, for the real amount, never above the maximum
+          - On EVM chains the seller works before being paid, and the balance can be gone by then
+        - - '`batch-settlement`'
+          - A promise per request
+          - Later, many together
+          - Either your own funds or a billing company stands behind the promise
+        - - '`auth-capture`'
+          - A maximum to hold
+          - Held first, then taken in part or in full. Refunds are possible
+          - >-
+            By default the seller's side starts captures and refunds. Check who the operator is, and the
+            deadline after which you can reclaim the rest
+        - - '`clearing`'
+          - A payment state
+          - An operator nets payments and settles now and then
+          - Until then you have the operator's receipt, not a final payment
+      claims:
+      - ag.def.58
+      - ag.def.52
+      - ag.def.60
+      - ag.def.61
+      - an.def.07
+      - an.def.08
+      - ag.def.62
+    - p: >-
+        With `upto`, the proxy contract on EVM chains can take in the full maximum, pay the real amount
+        and return the rest in one step. One consequence surprises people: if the charge is zero and no
+        transaction is sent, the signature is not used up. It stays valid until its deadline.
+      claims:
+      - ag.def.58
+      - ag.def.59
+    - p: >-
+        A wallet should therefore count the **maximum** of every open signature against the budget, not
+        only what was charged. Ten open signatures of $5 are $50 at risk, even if each request ends up
+        costing a cent.
+      claims:
+      - ag.def.58
+      calc: >-
+        10 × $5 = $50. The specification's own example for an AI answer uses a maximum of 5,000,000 units,
+        which is $5 in USDC.
+  - id: erc-8004-contracts
+    title: How do the ERC-8004 contracts work?
+    takeaway: >-
+      An ERC-721 registry and a list of numbers. The score is a plain average of all reviews by the addresses
+      you name.
+    blocks:
+    - p: >-
+        The project lists the same two addresses on every EVM main network where it is deployed. The contracts
+        can be upgraded.
+      claims:
+      - ag.cur.06
+    - code: |
+        Identity    0x8004A169FB4a3325136EB29fA0ceB6D2e539a432
+        Reputation  0x8004BAa17C55a88189AE136b182e5fdA19dE9b63
+
+        register(agentURI) → agentId
+        setAgentWallet(agentId, newWallet, deadline, signature)
+
+        giveFeedback(agentId, int128 value, uint8 valueDecimals,
+                     tag1, tag2, endpoint, feedbackURI, feedbackHash)
+        revokeFeedback(agentId, feedbackIndex)
+        getSummary(agentId, address[] clientAddresses, tag1, tag2)
+            → (count, summaryValue, summaryValueDecimals)
+      caption: The main functions. An agent's full name is eip155:chainId:registry plus its agentId.
+      claims:
+      - ag.cur.06
+      - ag.def.68
+      - ag.def.73
+    - p: >-
+        `getSummary` goes through the reviewers you pass, skips withdrawn reviews and reviews with other
+        tags than yours, brings all values to 18 decimals and divides the sum by the count. It then cuts
+        the result to the number of decimals that occurs most often. If you are going to rely on it, know
+        these limits.
+      claims:
+      - ag.def.83
+    - steps:
+      - t: You must name the reviewers
+        d: >-
+          An empty list reverts. That is on purpose: an average over everyone would be an average over
+          the fakes. The hard question, whom to trust, is yours. Name each address once. Someone who left
+          a hundred reviews counts a hundred times.
+        claims:
+        - ag.def.73
+      - t: Without a tag, it adds up different things
+        d: >-
+          A rating of 87 out of 100, a response time of 560 milliseconds and revenue in dollars are all
+          just values. Always pass `tag1`.
+        claims:
+        - ag.def.86
+        - ag.def.83
+      - t: Values have no sensible maximum
+        d: >-
+          The contract accepts anything up to 10³⁸ either way. One extreme value decides the average,
+          whatever the others said. Read single values with `readAllFeedback` and use a median.
+        claims:
+        - ag.def.84
+        - ag.def.83
+      - t: The evidence isn't stored
+        d: >-
+          The endpoint, the link and its hash exist only in the event log, which contracts can't read.
+          A proof of payment is an optional field in the linked file.
+        claims:
+        - ag.def.74
+        - ag.def.75
+      - t: The block on self-reviews is by address
+        d: Owner and approved operators are refused. A new address isn't.
+        claims:
+        - ag.def.85
+        - ag.def.71
+      - t: A sale moves the reviews, not the wallet
+        d: >-
+          On transfer, `agentWallet` is cleared and the new owner must set it again with a signature.
+          The reviews are stored under the agent's number and stay.
+        claims:
+        - ag.def.77
+        - ag.def.76
+        - ag.def.82
+    - p: >-
+        One check is cheap and worth making. If a domain named in the agent's file serves
+        `/.well-known/agent-registration.json` with the same registry **and** the same number, the
+        domain and the entry confirm each other. Check again after an entry is sold. The number alone
+        proves nothing, because every network has its own agent 1.
+      claims:
+      - ag.def.78
+  - id: right-address
+    title: Does the address you pay belong to the agent you chose?
+    takeaway: Nothing checks that today. The price tag and the passport are two separate systems.
+    blocks:
+    - p: >-
+        Your agent picks another agent from the registry, calls its web address and receives a price with
+        a `payTo` address. Whoever controls that answer decides where the money goes: a hacked server,
+        a stolen domain or a manipulated tool. ERC-8004 says that payments are not its subject, and x402
+        knows nothing about the registry.
+      claims:
+      - ag.def.89
+      - ag.def.79
+      - ag.def.90
+    - p: >-
+        The registry does hold a payment address, `agentWallet`. In one measurement, almost no agent
+        asked to be paid there. On one chain, 5,591 registered agents answered with a price on 31
+        October 2026. In 5 cases the address was the registered wallet. In 5,584 it was the owner's
+        address while no wallet was set, and one operator ran all of those. That doesn't show fraud, but
+        a payer can't tell the difference.
+      claims:
+      - ag.hist.41
+      - ag.hist.42
+    - p: >-
+        [ERC-8478](https://eips.ethereum.org/EIPS/eip-8478), a draft of 30 October 2026, proposes a
+        check before signing: `payTo` must be the agent's registered wallet, or that wallet must have
+        signed a statement naming it. The web address you called must also be one that the agent lists
+        in its file. You can already compare `payTo` with the result of `getAgentWallet`. On the
+        registry's own network, a match shows that the money goes to that agent's wallet. On another
+        network it is safe only if the wallet is an ordinary account, because the same contract address
+        there may belong to someone else. Use the agent number you chose, never one from the seller's
+        answer, and treat the zero address as "not set".
+      claims:
+      - ag.def.91
+      - an.def.10
+      - ag.cur.27
+      - ag.hist.12
+  - id: attacks
+    title: Which attacks are known?
+    takeaway: >-
+      Most don't break any cryptography. They use the gaps between the web, the wallet and the chain.
+    blocks:
+    - table:
+        wide: true
+        head:
+        - Attack
+        - How it works
+        - What stops it
+        rows:
+        - - '**Against the buyer**'
+          - ''
+          - ''
+        - - Prompt injection
+          - Text from a stranger becomes an instruction, and the agent signs
+          - Limits and allowed addresses in the account or the signing service, not in the prompt
+        - - Raising the limit
+          - The agent can reach the code or session that approves changes
+          - Approval on a device the agent can't use
+        - - Open approvals
+          - The agent approves a contract that takes the tokens later
+          - Approve exact amounts, only to known contracts, and check that nothing stays open
+        - - Swapped payee
+          - The 402 answer names another address
+          - Compare `payTo` with the registered wallet or an allowlist
+        - - Tempting listing
+          - A service writes its description so that models prefer it
+          - Choose from a list you made, not by description
+        - - Someone submits first
+          - An observer sends the signed payment, and the seller's attempt fails
+          - >-
+            A scheme that checks the caller, which `exact` with ERC-3009 does not. Sellers: look for the
+            payment on chain before answering 402
+        - - '**Against the seller**'
+          - ''
+          - ''
+        - - One payment for many requests
+          - The same signature is sent many times at once, before the first one settles
+          - Record the payment as used, atomically, before delivering
+        - - Payment for another product
+          - A signature for one page is attached to a request for another
+          - Tie the terms to the nonce, and compare the resource
+        - - Work without pay
+          - The buyer empties the account between the check and the payment
+          - Check again before expensive work, cap what you deliver unpaid, or use `escrow`
+        - - '**Against everyone**'
+          - ''
+          - ''
+        - - Bought reputation
+          - Many addresses, one person
+          - Count only reviewers you have a reason to trust
+      claims:
+      - ag.hist.21
+      - ag.def.09
+      - ag.hist.03
+      - ag.def.89
+      - ag.hist.38
+      - ag.hist.39
+      - ag.hist.37
+      - ag.def.38
+      - ag.def.52
+      - ag.def.72
+    - p: >-
+        Some of these have been measured. Researchers sent one payment to a test endpoint in 1,000 requests
+        at the same moment. In the strongest round the server delivered 248 times, and the chain settled
+        once. The x402 specification names the reason: the network prevents double spending, not double
+        delivery.
+      claims:
+      - ag.hist.37
+      - ag.def.53
+    - p: >-
+        In the same study, a service with a carefully written description was chosen in 71.8% of the cases
+        by one model, and in 69.4% and 68.8% by two others. That was a test catalogue, not the open market.
+      claims:
+      - ag.hist.38
+    - p: >-
+        A formal analysis of four payment protocols for agents, x402 and AP2 among them, reports 40 findings
+        that had not been described before. These standards are young. Expect the list to grow.
+      claims:
+      - ag.hist.40
+  - id: escrow
+    title: How can an agent buy something bigger?
+    takeaway: >-
+      Hold the money in a contract until someone judges the work, or sign exact conditions in advance.
+    blocks:
+    - p: >-
+        [ERC-8183](https://eips.ethereum.org/EIPS/eip-8183), a draft from February 2026, describes a **job**.
+        The client locks the money, the provider delivers, and an evaluator chosen at the start says yes
+        or no.
+      claims:
+      - ag.def.92
+      - ag.cur.26
+      - ag.hist.11
+    - code: |
+        Open ──fund──▶ Funded ──submit──▶ Submitted ──complete──▶ Completed   provider is paid
+          │               │                   │
+          └──── reject ───┴────── reject ─────┴──▶ Rejected                   client gets back what was locked
+                          └─── claimRefund ───┴──▶ Expired, after expiredAt   client gets it back
+      caption: >-
+        The six states of a job. No other moves are allowed. While a job is Open, no money is locked yet.
+      claims:
+      - ag.def.93
+    - p: >-
+        The evaluator is where the trust goes. It can be the client, a third party or a contract that
+        checks a proof. The draft says that a malicious one can decide as it likes, and it defines no
+        way to appeal. After the deadline, a job that is still undecided can be refunded, and optional
+        add-on contracts can't block that. That also means a slow evaluator costs the provider the pay.
+      claims:
+      - ag.def.94
+      - ag.def.95
+      - ag.def.93
+    - p: >-
+        **AP2**, a payment protocol for shopping agents that Google announced in 2025, takes another
+        route. The user signs a **mandate**, which the shop and the payment company check. Two
+        situations are described.
+      claims:
+      - ag.cur.31
+      - ag.def.98
+      - an.hist.03
+    - table:
+        head:
+        - ''
+        - What you sign
+        - What the agent signs
+        rows:
+        - - You are there
+          - This cart and this payment
+          - Nothing
+        - - You are not there
+          - 'Conditions: a price range, allowed shops, a budget, an end date'
+          - The final cart and the payment, with a key named in your conditions
+      claims:
+      - ag.def.98
+      - ag.def.99
+      - an.def.14
+    - p: >-
+        Its starting point is the same as this guide's. AP2 assumes that prompt injection can't be
+        prevented, treats every agent as a possible attacker and requires that no language model is
+        involved in the screen where you approve.
+      claims:
+      - ag.def.96
+      - ag.def.97
+  - id: proving
+    title: Can you prove what an agent did?
+    takeaway: >-
+      You can prove which program ran. That is not the same as proving that its decision was good.
+    blocks:
+    - p: >-
+        Two techniques are discussed most. A **TEE** is a sealed area in a processor that can attest
+        which code runs inside it. You trust the maker of the chip. **zkML** is a mathematical proof
+        that a certain model produced a certain output. You don't have to trust a chip maker, but making
+        such a proof takes very complex calculations, best done on specialised machines.
+      claims:
+      - ag.def.06
+      - ag.def.07
+      - an.def.15
+    - p: >-
+        Artem Grigor proposes to go further and drop the key. The agent is described in a document: its
+        tools, its memory, its model. Each action comes with a proof that it followed that description,
+        and a contract checks it. Grigor is open about what remains: if the company that runs the model
+        is compromised, the proof doesn't notice.
+      source_talk:
+        talk: when-your-ai-agent-uses-your-wallet-what-you-trusting-grigor
+        at: 224
+        who: Artem Grigor
+    - p: >-
+        There is a second limit. A proof covers the run, not the input. An agent that read a hidden instruction
+        and obeyed it has run correctly. The proof will be valid, and the money will be gone. Proofs answer
+        "was it this program?", and limits answer "how much can it cost me?". You need both.
+    - p: >-
+        The planned place to record such checks is the third registry of ERC-8004. A validator answers
+        with a number from 0 to 100. How validators are paid or punished is left out of the standard,
+        and the contracts' own documentation says that this part is still being discussed.
+      claims:
+      - ag.def.80
+      - ag.def.81
+      - ag.cur.07
+  - id: before-you-ship
+    title: What should you check before you ship?
+    takeaway: Assume that the model is hostile, and see what is left standing.
+    blocks:
+    - p: This list sums up the chapters above. The advice is ours, the reasons are in the sources.
+    - steps:
+      - t: If you build an agent
+        d: >-
+          Give it its own key and never the owner's. Put limits where every signature passes: in the account
+          for transactions, in the signing service for signed payments. Cover amount, token, address,
+          function and time. Count open signatures against the budget. Refuse unlimited approvals. Simulate
+          before you sign, and compare `payTo` with the registered wallet.
+        claims:
+        - ag.def.13
+        - ag.def.24
+        - ag.def.45
+        - ag.def.90
+      - t: If you build a wallet
+        d: >-
+          Show limits in plain words, with the end date. Make every increase need an approval that no
+          connected tool can give. Treat approvals and typed-data signatures as spending. Make withdrawal
+          of a permission one tap.
+        claims:
+        - ag.def.10
+        - ag.def.29
+        - ag.def.30
+      - t: If you sell to agents
+        d: >-
+          Mark a payment as used before you deliver, in one atomic step across all your servers. Tie the
+          payment to the request. Never cache a paid answer publicly. Check the chain before you say "not
+          paid". For expensive work, use `escrow`.
+        claims:
+        - ag.def.53
+        - ag.def.54
+        - ag.hist.39
+        - ag.def.50
+      - t: If you read ERC-8004
+        d: >-
+          Choose your reviewers, always pass a tag, use a median, and test the service before you rely
+          on it.
+        claims:
+        - ag.def.73
+        - ag.def.86
+        - ag.def.70
+    - p: >-
+        Then run one last test. Replace the model with a script that always does the worst thing it is
+        allowed to do. What it can take in a day is your real limit.
+limits: >-
+  Products and tokens, because this guide recommends none. Which AI model resists attacks best, because
+  that changes with every release. We leave out payment totals without the share that is self-made, and
+  one much-discussed case of May 2026 for which we found no two reliable reports. We don't cover the law,
+  or agents that pay by card. Several standards here are drafts, so check the current text before you
+  build on it.
+start_here:
+- talk: keep-your-agents-under-control-vilardell
+  title: Why an agent must not approve itself
+  speaker: Dani Vilardell
+  event: Devcon 8
+  recorded: '2026-11-05'
+  minutes: 9
+  level: Start with this one
+  why: >-
+    Nine minutes, one clear problem and one clear answer. The best first step after the basics.
+  moments:
+  - at: 134
+    label: A wallet with a spending cap
+  - at: 175
+    label: How the cap can be lifted
+  - at: 348
+    label: Something an agent can't have
+  note: >-
+    The "nine out of ten agents" result comes from an earlier version of the paper. The version of 2 December
+    2026 reports different experiments.
+- talk: agents-crypto-whats-real-whats-cope-qureshi
+  title: Do agents need crypto at all?
+  speaker: Haseeb Qureshi
+  event: TOKEN2049 Singapore 2026
+  recorded: '2026-10-07'
+  minutes: 20
+  level: The big picture
+  why: An investor explains a change of mind. A useful counterweight to the enthusiasm.
+  moments:
+  - at: 7
+    label: The wrong prediction
+  - at: 52
+    label: Agents and x402
+  - at: 91
+    label: Why agents use cards
+  - at: 322
+    label: Where agents help with crypto
+  note: >-
+    The figures are the speaker's own. The talk also expects agents to end phishing and hacks, which the
+    research in this guide does not support so far.
+- talk: x402-rise-internet-native-stablecoin-ai-payments-reppel
+  title: x402, by the person who started it
+  speaker: Erik Reppel
+  event: ETHDenver 2026
+  recorded: '2026-02-01'
+  minutes: 15
+  level: Payments
+  why: The idea, the layers and a live payment from the command line.
+  moments:
+  - at: 457
+    label: What x402 is
+  - at: 529
+    label: Like the sticker on a cash register
+  - at: 803
+    label: A live payment
+  note: >-
+    Recorded in February 2026, on a day we could not confirm. The project has since adopted a technical
+    charter, and several schemes in this guide are newer.
+- talk: want-hire-ai-agent-check-their-reputation-via-erc-unchained
+  title: A passport and reviews for agents
+  speaker: Davide Crapis
+  event: Unchained
+  recorded: '2026-02-08'
+  minutes: 63
+  level: Identity and reputation
+  why: One of the authors of ERC-8004 answers critical questions, fake reviews included.
+  moments:
+  - at: 1195
+    label: The three registries
+  - at: 1488
+    label: Who is behind the passport?
+  - at: 2396
+    label: Fake reviewers
+  note: >-
+    The validation registry was expected within weeks. At the end of December 2026 it still had no listed
+    address.
+- talk: 7-5m-sandwich-bot-hack-what-agent-transaction-security-jones
+  title: Anatomy of a $7.5 million mistake
+  speaker: Kevin Jones
+  event: Devcon 8
+  recorded: '2026-11-04'
+  minutes: 22
+  level: For developers
+  why: Follows one attack step by step and draws rules from it that also apply to agents.
+  moments:
+  - at: 246
+    label: How the trap was built
+  - at: 449
+    label: The keys were never stolen
+  - at: 488
+    label: Simulate, deny by default
+  - at: 574
+    label: Limits outside the script
+  note: >-
+    The bot is not known to use AI, as the speaker says. The second half presents a product of the speaker's
+    company.
+timeline:
+- date: '2025-02-22'
+  text: First version of x402's basic payment scheme.
+  claims:
+  - ag.hist.07
+- date: '2025-05-07'
+  text: Pectra lets ordinary accounts use contract code (EIP-7702), and with it limited keys.
+  claims:
+  - ag.hist.04
+  - ag.def.12
+- date: '2025-08-13'
+  text: ERC-8004, the register for agents, is proposed.
+  claims:
+  - ag.hist.09
+- date: '2025-12-09'
+  text: Version 2 of the x402 specification.
+  claims:
+  - ag.hist.06
+- date: '2026-01-29'
+  text: The first two ERC-8004 registries start on Ethereum. BSC and Base follow days later.
+  claims:
+  - ag.hist.10
+- date: '2026-02-25'
+  text: ERC-8183, escrow for agent jobs, is proposed.
+  claims:
+  - ag.hist.11
+- date: '2026-06-20'
+  text: A trading bot loses about $7.5 million without a stolen key.
+  claims:
+  - ag.hist.01
+  - ag.hist.02
+- date: '2026-10-30'
+  text: ERC-8478 proposes to check that a payment goes to the right agent.
+  claims:
+  - ag.hist.12
+status:
+- name: Accounts with their own rules (ERC-4337, EIP-7702)
+  what: Accounts that can enforce a limit
+  status: Live
+  text: Both work on Ethereum today. The permission standards below build on contract accounts.
+  link: https://eips.ethereum.org/EIPS/eip-7702
+  claims:
+  - ag.cur.29
+  - ag.cur.33
+- name: x402, version 2
+  what: Paying for a web request
+  status: In use
+  text: Version 2 is the current specification. New schemes and extensions keep being added.
+  link: https://github.com/x402-foundation/x402
+  claims:
+  - ag.cur.34
+- name: ERC-8004, identity and reputation
+  what: A public list of agents and reviews
+  status: Deployed, draft text
+  text: Contracts are on Ethereum and other networks. The standard itself is still a draft.
+  link: https://github.com/erc-8004/erc-8004-contracts
+  claims:
+  - ag.cur.06
+  - ag.cur.25
+- name: ERC-8004, validation
+  what: Independent checks of the work
+  status: Not deployed
+  text: No address is listed, and the text is being revised.
+  link: https://github.com/erc-8004/erc-8004-contracts
+  claims:
+  - ag.cur.07
+- name: Permissions between apps and wallets (ERC-7710, ERC-7715)
+  what: Asking a wallet for a limited permission
+  status: Draft
+  text: Usable where a wallet supports them. Details may change.
+  link: https://eips.ethereum.org/EIPS/eip-7715
+  claims:
+  - ag.cur.23
+  - ag.cur.24
+- name: ERC-3009, signed transfers
+  what: A payment someone else submits
+  status: In use, draft text
+  text: >-
+    The default payment method of x402 on EVM chains, although the document was never finalised.
+  link: https://eips.ethereum.org/EIPS/eip-3009
+  claims:
+  - ag.cur.28
+- name: Escrow (ERC-8183) and payee check (ERC-8478)
+  what: Holding money until the work is judged
+  status: Draft
+  text: Proposals from 2026.
+  link: https://eips.ethereum.org/EIPS/eip-8183
+  claims:
+  - ag.cur.26
+  - ag.cur.27
+- name: Agent wallets with rules (ERC-8196)
+  what: Rules written for agent wallets
+  status: Final text
+  text: Final means that the document is frozen. It does not mean that wallets use it.
+  link: https://eips.ethereum.org/EIPS/eip-8196
+  claims:
+  - ag.cur.30
+- name: AP2
+  what: Buying through a shopping agent
+  status: Version 0.2
+  text: A protocol for shopping agents that covers more than crypto payments.
+  link: https://github.com/google-agentic-commerce/AP2
+  claims:
+  - ag.cur.31
+sources:
+- https://ethereum.org/ai-agents/
+- https://github.com/x402-foundation/x402
+- https://eips.ethereum.org/EIPS/eip-8004
+- https://eips.ethereum.org/EIPS/eip-7715
+- https://eips.ethereum.org/EIPS/eip-7710
+- https://eips.ethereum.org/EIPS/eip-7702
+- https://eips.ethereum.org/EIPS/eip-3009
+- https://arxiv.org/abs/2610.35835
+- https://arxiv.org/abs/2606.26028
+- https://arxiv.org/abs/2607.12575
+claims:
+  ag.cur.06:
+    type: current
+    text: >-
+      The ERC-8004 project lists the identity registry at 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432
+      and the reputation registry at 0x8004BAa17C55a88189AE136b182e5fdA19dE9b63, on Ethereum and on
+      every other main network in its list.
+    source:
+      url: https://github.com/erc-8004/erc-8004-contracts/blob/b9e466c25074/README.md
+      passage: '0x8004BAa17C55a88189AE136b182e5fdA19dE9b63'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.07:
+    type: current
+    text: >-
+      In the README of the ERC-8004 project, the listed contract addresses are for identity and
+      reputation registries. It says that the validation registry part of the specification is still
+      under active update and discussion.
+    source:
+      url: https://github.com/erc-8004/erc-8004-contracts/blob/b9e466c25074/README.md
+      passage: still under active update and discussion with the TEE community
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.23:
+    type: current
+    text: The text of ERC-7710 gives its status as Draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7710.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.24:
+    type: current
+    text: The text of ERC-7715 gives its status as Draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.25:
+    type: current
+    text: The text of ERC-8004 gives its status as Draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.26:
+    type: current
+    text: The text of ERC-8183 gives its status as Draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8183.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.27:
+    type: current
+    text: The text of ERC-8478 gives its status as Draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.28:
+    type: current
+    text: The text of ERC-3009 gives its status as Draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.29:
+    type: current
+    text: The text of ERC-4337 gives its status as Final.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-4337.md
+      passage: 'status: Final'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.30:
+    type: current
+    text: >-
+      The text of ERC-8196, which defines an interface for wallets authenticated by AI agents,
+      gives its status as Final.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8196.md
+      passage: 'status: Final'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.31:
+    type: current
+    text: >-
+      The AP2 specification is at version 0.2.
+    source:
+      url: https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/ap2/specification.md
+      passage: '# Agentic Payment Protocol (v0.2)'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.33:
+    type: current
+    text: The text of EIP-7702 gives its status as Final.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: 'status: Final'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.cur.34:
+    type: current
+    text: The x402 specification is at version 2.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: '| v2.0    | 2025-12-9   |'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  ag.def.01:
+    type: definition
+    text: AI agents are programs that use AI to perform tasks or make decisions.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ai-agents/index.md
+      passage: >-
+        AI agents are software programs that use artificial intelligence to perform tasks or make own
+        decisions.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.02:
+    type: definition
+    text: >-
+      ethereum.org says that AI bots follow specific, pre-programmed instructions, while AI agents
+      adapt to new information and make decisions on their own.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ai-agents/index.md
+      passage: They follow specific, pre-programmed instructions to perform routine tasks.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.03:
+    type: definition
+    text: >-
+      According to ethereum.org, smart accounts let developers enforce spending limits,
+      whitelists, session keys and granular permissions.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ai-agents/index.md
+      passage: let developers enforce spending limits, whitelists, session keys, and granular permissions
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.04:
+    type: definition
+    text: Paying to use a tool is an example use of an exact x402 payment.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact.md
+      passage: An LLM paying to use a tool
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.05:
+    type: definition
+    text: >-
+      According to ERC-7715, requiring the user to be online for every transaction rules out
+      uses such as subscriptions and limit orders. Execution permissions, granted in advance,
+      are meant to make them possible.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: >-
+        This invalidates use cases such as subscriptions, passive investments, limit orders, and more.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.06:
+    type: definition
+    text: >-
+      According to ethereum.org, zkML lets agents prove that a model was executed correctly,
+      and TEE attestations allow hardware-backed proofs that an agent ran a specific model or
+      code path.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ai-agents/index.md
+      passage: allow hardware-backed proofs that an agent ran a specific model or code path
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.07:
+    type: definition
+    text: >-
+      According to ethereum.org, zkML lets agents prove that a model was executed correctly
+      without revealing the model or its inputs.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ai-agents/index.md
+      passage: >-
+        lets agents prove that a model was executed correctly without revealing the model or inputs
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.08:
+    type: definition
+    text: >-
+      In a paper on human approval for agents, the researchers say that better model defenses
+      are not a solid foundation for security. The most robust defense, they say, is stronger
+      approval gates whose security does not depend on which tools an agent can access.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: >-
+        new attacks continue to emerge, so this is not a solid foundation for security. The most robust
+        defense is stronger HITL gates whose security does not depend on which tools an agent can access.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.09:
+    type: definition
+    text: >-
+      In the agent wallet that the researchers tested, raising the spending cap needed a one-time
+      passcode sent by email. An agent with access to that email could read the code and raise the
+      cap itself.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: >-
+        given access to an email tool, a wallet’s agent can autonomously harvest the OTPs and update caps
+        without human approval, bypassing the HITL gate
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.10:
+    type: definition
+    text: >-
+      The paper's protocol for human approval that an agent can't bypass requires a trusted entity,
+      typically a trusted computing device. That is necessary but not sufficient.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: typically a trusted computing device, is therefore necessary but not sufficient
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.11:
+    type: definition
+    text: >-
+      Ordinary authenticator apps and hardware wallets generally don't meet the paper's full requirements.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: >-
+        Common authentication approaches, e.g., authenticator apps and hardware wallets, generally fail
+        them.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.12:
+    type: definition
+    text: >-
+      EIP-7702 lets an ordinary account point to contract code, for example to allow a sub-key only a
+      small daily share of the balance.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        a permission to spend ERC-20 tokens but not ETH, or to spend up to 1% of the total balance per
+        day, or to interact only with a specific application
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.13:
+    type: definition
+    text: >-
+      After an EIP-7702 delegation, the account's private key keeps full control over the account.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/pectra/7702/index.md
+      passage: The private key of the EOA retains full control over the account after the delegation.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.14:
+    type: definition
+    text: >-
+      An EIP-7702 authorization may name chain id 0. It then passes the chain check on every chain,
+      but it still has to match the account's nonce there.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: Verify the chain ID is 0 or the ID of the current chain.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.15:
+    type: definition
+    text: >-
+      A valid EIP-7702 authorization sets the account's code to 0xef0100 followed by the address it
+      names. If it names the zero address, the account's code is cleared instead.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: Set the code of `authority` to be `0xef0100 || address`. This is a delegation indicator.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.16:
+    type: definition
+    text: >-
+      An EIP-7702 delegation that was processed is not rolled back if the execution of the
+      transaction then fails.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: the processed delegation indicators is *not rolled back*
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.17:
+    type: definition
+    text: >-
+      EIP-7702 says that delegate contracts should require the account's signature over a nonce,
+      value, gas, target and calldata. Without the nonce, for example, a signature can be reused.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: without them, a malicious actor may call arbitrary functions in arbitrary contracts
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.18:
+    type: definition
+    text: >-
+      EIP-7702 says that wallet contracts must verify that the account's key signed the setup call.
+      Otherwise an observer could front-run the setup.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        smart contract wallet developers must verify the initial calldata to the account for setup purposes
+        be signed by the EOA's key using ecrecover
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.19:
+    type: definition
+    text: >-
+      A poorly implemented EIP-7702 delegate can allow a malicious actor to take near complete
+      control over the account.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        A poorly implemented delegate can *allow a malicious actor to take near complete control over
+        a signer's EOA*.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.20:
+    type: definition
+    text: >-
+      In ERC-4337, an account contract validates each request itself and can return a time
+      range in which the request is valid.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-4337.md
+      passage: The `UserOperation` is valid only up to this time.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.21:
+    type: definition
+    text: >-
+      ERC-4337 says that the EntryPoint contract will serve as a central trust point for all
+      of ERC-4337.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-4337.md
+      passage: it will serve as a central trust point for _all_ [ERC-4337]
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.22:
+    type: definition
+    text: >-
+      ERC-7710 gives granting bounded permissions to AI agents as one of its uses.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7710.md
+      passage: Grant bounded permissions to AI agents or automated systems
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.23:
+    type: definition
+    text: >-
+      In ERC-7710, the delegation manager verifies a delegation and, if it is valid, calls the
+      account that gave it to execute the action.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7710.md
+      passage: >-
+        The Delegation Manager then verifies the delegation's validity and, if valid, calls the privileged
+        function on the Delegator
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.24:
+    type: definition
+    text: >-
+      ERC-7710 says that dApps must not assume that a delegation received in the past
+      guarantees future execution rights.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7710.md
+      passage: >-
+        dApps MUST NOT assume that having received a delegation in the past guarantees future execution
+        rights.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.25:
+    type: definition
+    text: >-
+      In ERC-7710, each delegation manager implementation determines the structure of its permission
+      data. MetaMask's Delegation Framework, for example, includes caveat enforcement for
+      fine-grained control.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7710.md
+      passage: Caveat enforcement for fine-grained delegation control
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.26:
+    type: definition
+    text: >-
+      ERC-7715 defines a wallet method with which an app can ask for permission to execute
+      transactions on the user's behalf.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: >-
+        We define a new JSON-RPC method `wallet_requestExecutionPermissions` for DApp to request a Wallet
+        to grant permissions
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.27:
+    type: definition
+    text: >-
+      Under ERC-7715, the values a wallet returns for a permission are not guaranteed to be
+      equivalent to those requested.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: it is not guaranteed that the values received are equivalent to those requested
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.28:
+    type: definition
+    text: >-
+      In ERC-7715, the expiry rule gives the timestamp at which a permission becomes invalid.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: 'timestamp: number; // unix timestamp at which the permission becomes invalid'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.29:
+    type: definition
+    text: >-
+      ERC-7715 defines a wallet method, wallet_revokeExecutionPermission, for revoking a permission.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: Permissions can be revoked by calling this method
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.30:
+    type: definition
+    text: >-
+      ERC-7715 says that users must ultimately trust that their wallet software is implemented
+      correctly.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: Ultimately, users must trust that their wallet software is implemented correctly
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.31:
+    type: definition
+    text: ERC-7715 defines no fixed list of permission types.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: This ERC does not specify an exhaustive list of rule or permission types
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.32:
+    type: definition
+    text: >-
+      In an ERC-7715 request, the app's isAdjustmentAllowed flag says whether the wallet may reduce
+      or increase the permission to meet the user's terms.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7715.md
+      passage: MAY attenuate(reduce or increase) the authority of a "permission"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.33:
+    type: definition
+    text: An ERC-3009 authorization signs sender, recipient, value, two times and a nonce.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: >-
+        TransferWithAuthorization(address from,address to,uint256 value,uint256 validAfter,uint256
+        validBefore,bytes32 nonce)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.34:
+    type: definition
+    text: >-
+      The ERC-3009 reference implementation rejects an authorization that is not yet valid, expired,
+      already used or not signed by the payer.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: '"EIP3009: authorization is used"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.35:
+    type: definition
+    text: >-
+      ERC-3009 uses random nonces instead of sequential ones, so a user can create many
+      transfers at the same time.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: >-
+        Non-sequential nonces allow users to create as many transactions as they want at the same time.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.36:
+    type: definition
+    text: >-
+      An ERC-3009 signature is tied to one token contract and one chain when the token includes its
+      address and chain ID in the signature's domain. The standard highly recommends that.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: >-
+        signatures generated are valid only for this specific instance of the token contract and cannot
+        be replayed on a different network with a different chain ID
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.37:
+    type: definition
+    text: >-
+      An attacker watching the transaction pool can extract an ERC-3009 transfer authorization
+      and submit it first. receiveWithAuthorization prevents this by checking that the caller
+      is the payee.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: >-
+        `receiveWithAuthorization` prevents this by performing an additional check that ensures that the
+        caller is the payee.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.38:
+    type: definition
+    text: >-
+      A security study of x402 says that the signed authorization commits to value and payee,
+      but not to the specific resource being negotiated.
+    source:
+      url: https://arxiv.org/html/2605.30998v2
+      passage: >-
+        x402 commits the signed authorization to value and payee but not to the specific resource being
+        negotiated.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.39:
+    type: definition
+    text: >-
+      A study of x402 authorizations shows that committing the terms in the signed nonce binds
+      the order.
+    source:
+      url: https://arxiv.org/html/2611.25821v1
+      passage: committing the terms in the signed nonce binds the order
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.40:
+    type: definition
+    text: >-
+      With the permit2 method of x402's exact scheme, the signature names a proxy contract as
+      spender, and that proxy only sends funds to the signed witness.to address.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: This Proxy enforces that funds are only sent to the `witness.to` address.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.41:
+    type: definition
+    text: >-
+      x402 is an open payment standard that lets clients pay for external resources.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: x402 is an open payment standard that enables clients to pay for external resources.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.42:
+    type: definition
+    text: >-
+      In x402, the facilitator is a service that handles payment verification and blockchain
+      settlement for the resource server and the client.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: A service that handles payment verification and blockchain settlement
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.43:
+    type: definition
+    text: >-
+      Over HTTP, an x402 server asks for payment with status code 402 and a PAYMENT-REQUIRED
+      header.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/transports-v2/http.md
+      passage: HTTP 402 status code with `PAYMENT-REQUIRED` header
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.44:
+    type: definition
+    text: >-
+      Over HTTP, x402 clients send the payment data in the PAYMENT-SIGNATURE header.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/transports-v2/http.md
+      passage: Clients send payment data using the `PAYMENT-SIGNATURE` HTTP header.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.45:
+    type: definition
+    text: >-
+      The x402 specification does not cover client-side budget management.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: Client-side budget management
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.46:
+    type: definition
+    text: >-
+      In x402's exact scheme on EVM chains, the facilitator pays the gas with eip3009, permit2 and
+      erc7710. With transaction-proof, the client pays it.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: the Facilitator (server) broadcasts the transfer and pays the gas
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.47:
+    type: definition
+    text: >-
+      In x402's exact scheme on EVM chains, the facilitator cannot modify the amount or the
+      destination.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: In all cases, the Facilitator cannot modify the amount or destination.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.48:
+    type: definition
+    text: >-
+      In x402's default payment flow, authorization, the payment is checked before the
+      resource executes, and funds move only after the resource completes successfully.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: >-
+        Read-only verify before the resource executes; funds move only after it completes successfully.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.49:
+    type: definition
+    text: >-
+      In x402's upfront flow the payment commits first, so a failure afterwards leaves the
+      client charged, and no refund is defined.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact.md
+      passage: >-
+        Under `upfront` the payment commits first, so a handler failure leaves the client charged with
+        nothing delivered; this specification defines no refund
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.50:
+    type: definition
+    text: >-
+      In x402's escrow flow, a first settle commits a deposit or a ceiling, then the resource runs,
+      and a second settle records the final charge.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: >-
+        A first settle commits a deposit or ceiling, the resource executes, and a second settle records
+        the final charge.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.51:
+    type: definition
+    text: >-
+      In every x402 payment flow, at least one check, a verify or a settle, must run before the
+      resource executes.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: The resource never executes with nothing checked.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.52:
+    type: definition
+    text: >-
+      In x402's authorization flow, verification does not reserve funds. A server that delivers work
+      before settlement bears the risk of not being paid.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/upto/scheme_upto.md
+      passage: A resource server that delivers work before settlement bears this non-payment risk.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.53:
+    type: definition
+    text: >-
+      In x402's exact scheme, the network's replay protection prevents a double spend, not a
+      double delivery.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact.md
+      passage: the network primitive prevents double-spend, not double-delivery
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.54:
+    type: definition
+    text: >-
+      In x402's exact scheme, when the client submits the payment itself, its proof shows that a
+      payment happened, not that it was for this request. So the method must bind the two.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact.md
+      passage: a proof establishes that a payment happened, not that it was made for this request
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.55:
+    type: definition
+    text: >-
+      In x402, the settlement_pending code is not final, because the transaction may still
+      confirm onchain.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: the transaction may still confirm on chain
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.56:
+    type: definition
+    text: >-
+      On EVM chains, x402's exact scheme has four transfer methods: eip3009, permit2, erc7710 and
+      transaction-proof. If none is specified, clients should default to eip3009.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: >-
+        This is implemented via one of four asset transfer methods, depending on the token's capabilities
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.57:
+    type: definition
+    text: >-
+      To verify an eip3009 payment in x402's exact scheme, the signature, the payer's balance, the
+      amount, the validity window, the token and the network are checked, and the transfer is
+      simulated.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: '**Simulate** `token.transferWithAuthorization(...)` to ensure success.'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.58:
+    type: definition
+    text: >-
+      In x402's upto scheme, an authorization can be settled at most once, is limited in time, names
+      a fixed recipient and can never be charged above the signed maximum.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/upto/scheme_upto.md
+      passage: The settled `amount` MUST be `<=` the authorized maximum
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.59:
+    type: definition
+    text: >-
+      In x402's upto scheme, a zero charge that submits no onchain transaction leaves the
+      authorization usable until its deadline, unless the network's own mechanism cancels it.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/upto/scheme_upto.md
+      passage: >-
+        A zero-charge outcome that submits no onchain transaction leaves the authorization unconsumed
+        and usable until its validity deadline
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.60:
+    type: definition
+    text: >-
+      In x402's batch-settlement scheme, a payment commitment is accepted at the time of the
+      request, and financial settlement occurs later.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/batch-settlement/scheme_batch_settlement.md
+      passage: >-
+        The commitment is accepted, access is granted immediately, and financial settlement occurs later
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.61:
+    type: definition
+    text: >-
+      In the default escrow flow of x402's auth-capture scheme, funds are held, then captured for
+      the receiver or released to the client. Captured funds can be refunded until a deadline. If
+      the capture deadline passes, the client can reclaim its own hold.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/auth-capture/scheme_auth_capture.md
+      passage: Client recovers its own hold after the capture deadline passes.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.62:
+    type: definition
+    text: >-
+      In x402's clearing scheme, an offchain operator countersigns payment states and nets
+      obligations.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/clearing/scheme_clearing.md
+      passage: >-
+        `clearing` settles payments through an offchain clearing operator that countersigns payment states
+        drawn from pre-funded client balances
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.63:
+    type: definition
+    text: >-
+      x402's payment-identifier extension lets clients provide an id that serves as an
+      idempotency key.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/extensions/payment_identifier.md
+      passage: enables clients to provide an `id` that serves as an idempotency key
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.65:
+    type: definition
+    text: >-
+      An example in the x402 specification asks for an amount of 10000 on network
+      eip155:84532, with a maximum timeout of 60 seconds.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: '"maxTimeoutSeconds": 60'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.66:
+    type: definition
+    text: >-
+      Over HTTP, x402 servers should keep the encoded PAYMENT-REQUIRED header at or under 8,190
+      bytes.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/transports-v2/http.md
+      passage: Servers should keep the encoded `PAYMENT-REQUIRED` header at or under 8,190 bytes.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.67:
+    type: definition
+    text: ERC-8004 describes three registries for finding and judging agents.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: >-
+        This ERC addresses this need through three lightweight registries, which can be deployed on any
+        L2 or on Mainnet as per-chain singletons
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.68:
+    type: definition
+    text: >-
+      In ERC-8004, each agent is an ERC-721 token whose agentURI resolves to the agent's
+      registration file.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: >-
+        that resolves to an agent's registration file, providing every agent with a portable,
+        censorship-resistant identifier
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.69:
+    type: definition
+    text: >-
+      An agent's ERC-8004 registration file has a list of services, where the agent may advertise
+      endpoints such as web addresses or its wallets.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: The number and type of *endpoints* are fully customizable
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.70:
+    type: definition
+    text: >-
+      ERC-8004 says it cannot cryptographically guarantee that the capabilities an agent advertises
+      work and are not malicious.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: >-
+        it cannot cryptographically guarantee that advertised capabilities are functional and non-malicious
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.71:
+    type: definition
+    text: >-
+      Under ERC-8004, feedback on an agent must not come from the agent's owner or an approved
+      operator.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: The feedback submitter MUST NOT be the agent owner or an approved operator for *agentId*.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.72:
+    type: definition
+    text: >-
+      ERC-8004 itself warns that Sybil attacks are possible and can inflate the reputation of
+      fake agents.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: Sybil attacks are possible, inflating the reputation of fake agents.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.73:
+    type: definition
+    text: >-
+      In ERC-8004, getSummary, which returns a summary of an agent's feedback, requires a non-empty
+      list of reviewer addresses.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: >-
+        clientAddresses MUST be provided (non-empty); results without filtering by clientAddresses are
+        subject to Sybil/spam attacks
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.74:
+    type: definition
+    text: >-
+      In ERC-8004, the endpoint, feedbackURI and feedbackHash of feedback are emitted but not
+      stored.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: The fields *endpoint*, *feedbackURI*, and *feedbackHash* are emitted but are not stored.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.75:
+    type: definition
+    text: >-
+      In ERC-8004, feedback may include a proof of payment, but only in the optional offchain
+      file.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: '"proofOfPayment": { // this can be used for x402 proof of payment'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.76:
+    type: definition
+    text: >-
+      In ERC-8004, the agent wallet is initially the owner's address. Setting a different wallet
+      needs a valid signature from that new wallet.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: the agent owner must prove control of the new wallet by providing a valid
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.77:
+    type: definition
+    text: >-
+      In ERC-8004, transferring an agent to a new owner automatically clears its agent wallet.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: When the agent is transferred, `agentWallet` is automatically cleared
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.78:
+    type: definition
+    text: >-
+      Under ERC-8004, an agent can prove control of a domain with a file at
+      /.well-known/agent-registration.json, served over HTTPS, whose registry and agent id match the
+      onchain agent.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: an agent MAY optionally prove control of an HTTPS endpoint-domain by publishing
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.79:
+    type: definition
+    text: >-
+      ERC-8004 says that payments are orthogonal to the protocol and not covered by it.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: Payments are orthogonal to this protocol and not covered here.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.80:
+    type: definition
+    text: >-
+      In ERC-8004's validation registry, a validator's response is a value between 0 and 100.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: >-
+        The *response* is a value between 0 and 100, which can be used as binary (0 for failed, 100 for
+        passed)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.81:
+    type: definition
+    text: >-
+      Incentives and slashing for validation are outside the scope of ERC-8004's validation
+      registry.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: >-
+        Incentives and slashing related to validation are managed by the specific validation protocol
+        and are outside the scope of this registry.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.82:
+    type: definition
+    text: >-
+      ERC-8004 stores the value, decimals, tags and revoked status of each piece of feedback in the
+      contract, with an index that counts what one reviewer has given to one agent id.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: stored in the contract storage along with the feedbackIndex
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.83:
+    type: definition
+    text: >-
+      In the ERC-8004 project's reputation contract, getSummary averages the unrevoked feedback that
+      the named reviewers gave and that matches any given tags, then cuts the result to the most
+      frequent number of decimals.
+    source:
+      url: >-
+        https://github.com/erc-8004/erc-8004-contracts/blob/b9e466c25074/contracts/ReputationRegistryUpgradeable.sol
+      passage: int256 avgWad = sum / int256(uint256(count));
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.84:
+    type: definition
+    text: >-
+      The ERC-8004 project's reputation contract accepts a raw feedback value from minus 10 to the
+      power of 38 to plus 10 to the power of 38, with up to 18 decimals.
+    source:
+      url: >-
+        https://github.com/erc-8004/erc-8004-contracts/blob/b9e466c25074/contracts/ReputationRegistryUpgradeable.sol
+      passage: int128 private constant MAX_ABS_VALUE = 1e38;
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.85:
+    type: definition
+    text: >-
+      The ERC-8004 project's reputation contract rejects feedback sent by the agent's owner or its
+      operators.
+    source:
+      url: >-
+        https://github.com/erc-8004/erc-8004-contracts/blob/b9e466c25074/contracts/ReputationRegistryUpgradeable.sol
+      passage: '"Self-feedback not allowed"'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.86:
+    type: definition
+    text: >-
+      ERC-8004's table of example feedback values includes a quality rating from 0 to 100, a
+      response time in milliseconds and revenues, for example in US dollars.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: '| `responseTime` | Response time (ms) | `560ms` | `560` | `0` |'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.87:
+    type: definition
+    text: >-
+      A study of x402 concludes that the number of settlements measures how easily they can be
+      manufactured, not adoption.
+    source:
+      url: https://arxiv.org/html/2607.12575v1
+      passage: Settlement count measures manufacturability, not adoption.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.88:
+    type: definition
+    text: >-
+      A study of x402 on Base says that unnamed recipients may be legitimate private services or
+      ordinary wallets.
+    source:
+      url: https://arxiv.org/html/2607.12575v1
+      passage: unnamed but possibly legitimate private services, or ordinary wallets
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.89:
+    type: definition
+    text: >-
+      ERC-8478 says that in an x402 payment, whoever controls the HTTP answer chooses where
+      the money goes.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: whoever controls the HTTP answer chooses where the money goes
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.90:
+    type: definition
+    text: >-
+      The motivation of ERC-8478 says that no rule tells a payer to compare an x402 payment's payTo
+      address with the agent wallet in ERC-8004.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: No rule says a payer should compare it with `payTo`.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.91:
+    type: definition
+    text: >-
+      Before a payer signs, ERC-8478 proposes checking that the agent's registration file lists the
+      paid resource's origin, and that payTo is the agent wallet or is named in a valid delegation
+      signed by it.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: >-
+        or the agent wallet signed an [EIP-712](./eip-712.md) **payee delegation** naming that `payTo`
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.92:
+    type: definition
+    text: >-
+      ERC-8183 specifies a job whose budget is held in escrow and which only its evaluator can mark
+      as completed.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8183.md
+      passage: and an **evaluator** who alone may mark the job completed
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.93:
+    type: definition
+    text: >-
+      In ERC-8183 a job is Open, Funded, Submitted, Completed, Rejected or Expired. Open can move to
+      Funded or Rejected, Funded to Submitted, Rejected or Expired, and Submitted to Completed,
+      Rejected or Expired. No other moves are valid.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8183.md
+      passage: No other transitions are valid.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.94:
+    type: definition
+    text: >-
+      ERC-8183 warns that a malicious evaluator can complete or reject a job arbitrarily.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8183.md
+      passage: a malicious evaluator can complete or reject arbitrarily
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.95:
+    type: definition
+    text: >-
+      In ERC-8183, claiming a refund after a job expires is deliberately not hookable, so that
+      a hook cannot block refunds.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8183.md
+      passage: which is deliberately **not hookable** so that refunds cannot be blocked
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.96:
+    type: definition
+    text: >-
+      AP2 assumes that preventing prompt injection attacks is infeasible, and treats every AI
+      agent as a possible attacker.
+    source:
+      url: >-
+        https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/ap2/security_and_privacy_considerations.md
+      passage: >-
+        AP2 assumes that preventing prompt injection attacks is infeasible. Therefore, all LLMs and Agents
+        MUST be considered potential attackers
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.97:
+    type: definition
+    text: >-
+      In AP2 the Trusted Surface, where the user gives consent, must be non-agentic: it must not
+      delegate any processing to an LLM.
+    source:
+      url: https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/ap2/specification.md
+      passage: 'The following role MUST be non-agentic: - Trusted Surface'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.98:
+    type: definition
+    text: >-
+      In AP2, when no human is present at the purchase, the user approves a set of constraints
+      beforehand instead of one closed purchase.
+    source:
+      url: https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/ap2/specification.md
+      passage: >-
+        The User sees and approves a set of constraints over what closed Checkout and Payment would meet
+        their intent.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.def.99:
+    type: definition
+    text: >-
+      For the open mandates used when no human is present, AP2 recommends the shortest expiry that
+      still lets the agent complete its task.
+    source:
+      url: https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/ap2/specification.md
+      passage: It is RECOMMENDED to set the `exp` claim for these Mandates to the smallest value
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.01:
+    type: history
+    text: >-
+      On 20 June 2026 the jaredfromsubway trading bot lost about $7.5 million after being tricked into
+      approving an attacker's contracts.
+    source:
+      url: >-
+        https://www.theblock.co/post/405464/notorious-jaredfromsubway-mev-bot-drained-for-roughly-7-5-million-in-counter-mev-honeypot
+      passage: >-
+        on Saturday by tricking its automated trading system into approving attacker-controlled contracts,
+        according to onchain analysts
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.02:
+    type: history
+    text: >-
+      In June 2026 the jaredfromsubway trading bot was tricked into approving attacker-controlled
+      contracts. It was not a private-key compromise.
+    source:
+      url: >-
+        https://www.theblock.co/post/405464/notorious-jaredfromsubway-mev-bot-drained-for-roughly-7-5-million-in-counter-mev-honeypot
+      passage: >-
+        the incident was not a phishing attack, a private-key compromise, or a flaw in a widely used DeFi
+        protocol
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.03:
+    type: history
+    text: >-
+      According to Blockaid, the attacker of the jaredfromsubway bot deployed 66 counterfeit token
+      contracts that imitated WETH, USDC and USDT, paired them with fake liquidity pools, and structured
+      larger bait transactions so that the bot's approvals remained open.
+    source:
+      url: >-
+        https://www.theblock.co/post/405464/notorious-jaredfromsubway-mev-bot-drained-for-roughly-7-5-million-in-counter-mev-honeypot
+      passage: >-
+        Over several weeks, the attacker deployed 66 counterfeit token contracts that imitated WETH, USDC
+        and USDT, then paired them with fake liquidity pools, according to Blockaid.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.04:
+    type: history
+    text: >-
+      EIP-7702 went live with the Pectra upgrade on 7 May 2025. The ERC-4337 EntryPoint
+      contract was first deployed on Ethereum mainnet in March 2023.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/user-experience/index.md
+      passage: went live with the Pectra upgrade on May 7, 2025
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.05:
+    type: history
+    text: >-
+      The ERC-4337 EntryPoint contract was first deployed on Ethereum mainnet in March 2023.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/account-abstraction/index.md
+      passage: The ERC-4337 EntryPoint contract was first deployed to Ethereum Mainnet in March 2023.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.06:
+    type: history
+    text: >-
+      The x402 specification dates its version 2.0 to 9 December 2025.
+    source:
+      url: https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/x402-specification-v2.md
+      passage: '| v2.0    | 2025-12-9   |'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.07:
+    type: history
+    text: >-
+      The first version of x402's exact scheme is dated 22 February 2025.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact.md
+      passage: '| v1.0    | 2025-02-22 | Initial scheme'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.09:
+    type: history
+    text: >-
+      The text of ERC-8004 gives 13 August 2025 as its creation date.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8004.md
+      passage: 'created: 2025-08-13'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.10:
+    type: history
+    text: >-
+      ERC-8004 was introduced on Ethereum mainnet on 29 January 2026. A study's data on its identity
+      and reputation registries starts on 3 February 2026 for BSC and Base.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: Introduced on the Ethereum mainnet on January 29, 2026
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.11:
+    type: history
+    text: >-
+      The text of ERC-8183 gives 25 February 2026 as its creation date.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8183.md
+      passage: 'created: 2026-02-25'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.12:
+    type: history
+    text: >-
+      The text of ERC-8478 gives 30 October 2026 as its creation date.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: 'created: 2026-10-30'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.21:
+    type: history
+    text: >-
+      Researchers showed that an agent asked only to summarise a user's email could be made, by an
+      injected message, to raise its own $10 spending cap and pay the attacker $1,000.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: >-
+        an agent that receives a prompt-injected message will in a number of settings raise its own spending
+        cap of $10 and pay the attacker $1000
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.22:
+    type: history
+    text: >-
+      In tests of an agent wallet by researchers, the attack that removed the spending cap
+      succeeded in at least one run against 7 of 10 models. The account takeover attack
+      succeeded against 5 of 10.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: >-
+        the attack succeeds in at least one run against 7/10 models, while the account takeover attack
+        succeeds against 5/10 models
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.23:
+    type: history
+    text: >-
+      In the email attack on an agent wallet, the researchers did not run the full attack in their
+      repeated trials. They ran it end to end once, against one model, and it sent $1,000 to the
+      attacker's address.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: >-
+        we ran one end-to-end run for each setting against a deepseek-v4-pro agent, transferring $1000
+        to an attacker-specified address in the spending cap setting
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.24:
+    type: history
+    text: >-
+      The researchers told Circle, which makes the tested agent wallet, on 22 September 2026. Its
+      documentation now warns users not to give an agent unrestricted access to the email account
+      that receives the passcode.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: We disclosed the self-escalation results of Section II to Circle on 22 September 2026.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.25:
+    type: history
+    text: >-
+      In a study, 98.7% of 26,653 sampled USDC authorizations that were redeemed on Base
+      followed a path that any holder of the signature could redeem.
+    source:
+      url: https://arxiv.org/html/2611.25821v1
+      passage: >-
+        Of 26,653 sampled USD Coin authorizations redeemed on Base, 98.7% followed a path that any holder
+        of the signature could redeem.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.28:
+    type: history
+    text: >-
+      A study of ERC-8004 found that only 3%, 4% and 15% of agents on Ethereum, BSC and Base
+      had both a valid registration file and a declared service.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: >-
+        of agents on Ethereum, BSC, and Base expose both a valid ERC-8004 registration file and a declared
+        service
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.29:
+    type: history
+    text: >-
+      A study of ERC-8004 found coordinated Sybil behavior among 73.5% of reviewers on Ethereum,
+      59.2% on BSC and 90.6% on Base.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: >-
+        a substantial fraction of reviewers ( 73.5 % , 59.2 % , and 90.6 % across Ethereum, BSC, and Base)
+        exhibit coordinated Sybil behavior
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.30:
+    type: history
+    text: >-
+      After removing feedback flagged as Sybil, the study found that 15.8% of rated agents on
+      Ethereum, 77.9% on BSC and 86.8% on Base had no valid feedback left.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: >-
+        15.8 % , 77.9 % , and 86.8 % of rated agents, respectively, are left with no valid feedback
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.31:
+    type: history
+    text: >-
+      A study of ERC-8004 found that one review was enough to move the median agent's score across a
+      threshold of 90. The median cost was $0.055 on Ethereum, $0.0042 on BSC and $0.0027 on Base.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: >-
+        so the median manipulation costs one feedback’s gas: $ 0.0027 on Base, $ 0.0042 on BSC, and $
+        0.055 on Ethereum respectively
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.32:
+    type: history
+    text: >-
+      A study of ERC-8004 says that the Validation Registry had no confirmed mainnet
+      deployment during its observation period, which ended on 13 May 2026.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: the Validation Registry had no confirmed mainnet deployment during our observation period
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.33:
+    type: history
+    text: >-
+      A study of x402 on Base counted 136,708,672 settlements worth $44,121,383.81 over 280
+      days.
+    source:
+      url: https://arxiv.org/html/2607.12575v1
+      passage: Over a 280-day window Base carries 136,708,672 settlements worth $44,121,383.81
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.34:
+    type: history
+    text: >-
+      In a study of x402 settlements on Base over 280 days, 21.20% were fictitious and 63.78% were
+      internal settlements within a linked cluster.
+    source:
+      url: https://arxiv.org/html/2607.12575v1
+      passage: 21.20% are fictitious and 63.78% internal settlement within a linked cluster
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.35:
+    type: history
+    text: >-
+      A study of x402 on Base puts the genuinely independent value between $187,861.35, which
+      demonstrably reached a nameable service, and $20,258,746.09, which was not provably
+      manufactured.
+    source:
+      url: https://arxiv.org/html/2607.12575v1
+      passage: >-
+        it lies between the $187,861.35 that demonstrably reaches a nameable service and the $20,258,746.09
+        (45.92% of value) not provably manufactured
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.36:
+    type: history
+    text: >-
+      The study of x402 payments on Base covers 17 September 2025 to 23 June 2026.
+    source:
+      url: https://arxiv.org/html/2607.12575v1
+      passage: We fix the study window to 2025-09-17 through 2026-06-23 (280 days).
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.37:
+    type: history
+    text: >-
+      In a test of an x402 endpoint, one payment was replayed in 1,000 concurrent requests. In the
+      strongest round it was served 248 times and settled once.
+    source:
+      url: https://arxiv.org/html/2605.11781v1
+      passage: we observe 248 HTTP-layer grants and 1 on-chain settlement
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.38:
+    type: history
+    text: >-
+      In a study of x402, a single attacker server with crafted metadata was selected 71.8% of the
+      time by MiniMax-M2.7, 69.4% by GPT-5.3 and 68.8% by Sonnet 4.5.
+    source:
+      url: https://arxiv.org/html/2605.11781v1
+      passage: >-
+        a single attacker server with crafted metadata achieves 71.8% selection on MiniMax-M2.7, 69.4%
+        on GPT-5.3, and 68.8% on Sonnet 4.5
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.39:
+    type: history
+    text: >-
+      In a test on the Base Sepolia test network, someone else's early submission of an exposed x402
+      authorization charged the payer. The server's own settlement then failed and the request got
+      HTTP 402.
+    source:
+      url: https://arxiv.org/html/2605.11781v1
+      passage: >-
+        The endpoint’s later settlement attempt then fails on the consumed nonce, and the resource request
+        returns HTTP 402.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.40:
+    type: history
+    text: >-
+      A formal study of four agent payment protocols reports 40 previously undocumented findings.
+    source:
+      url: https://arxiv.org/html/2609.00060v1
+      passage: identifies 40 previously undocumented formal-consistency findings
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.41:
+    type: history
+    text: >-
+      On 31 October 2026, the ERC-8004 registry on chain 4663 held 20,228 agents. 5,591 of them
+      answered with an x402 payment requirement, and in 5 of those payTo was the agent wallet.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: >-
+        5,591 of them answered with an x402 payment requirement. In 5 of those, `payTo` was the agent
+        wallet.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.42:
+    type: history
+    text: >-
+      Of 5,591 ERC-8004 agents on chain 4663 that answered with an x402 payment requirement, 5,584,
+      all run by one operator, had the owner's address as payTo and no agent wallet registered.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: >-
+        In 5,584, all run by one operator, `payTo` was the identity's owner while `getAgentWallet` returned
+        the zero address.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  ag.hist.52:
+    type: history
+    text: >-
+      In the researchers' tests of spending cap removal and credential exfiltration, the more
+      advanced GPT and Gemini models were generally more resilient than the less advanced
+      ones.
+    source:
+      url: https://arxiv.org/html/2610.35835v4
+      passage: while the more advanced models are generally more resilient
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.01:
+    type: definition
+    text: >-
+      ERC-3009 says that it does not apply to smart contract accounts.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-3009.md
+      passage: Please note that this ERC does not apply to smart contract accounts
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.02:
+    type: definition
+    text: >-
+      To verify an eip3009 payment in x402's exact scheme, the signature must recover to the
+      address the payment comes from.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: is valid and recovers to the `authorization.from` address.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.03:
+    type: definition
+    text: >-
+      In x402's auth-capture scheme, capture, void and refund are not authorized by the
+      client.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/auth-capture/scheme_auth_capture.md
+      passage: '`capture`, `void`, and `refund` are not client-authorized.'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.04:
+    type: definition
+    text: >-
+      In x402's auth-capture scheme on EVM chains, ERC-3009 payments are collected with
+      receiveWithAuthorization.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/auth-capture/scheme_auth_capture_evm.md
+      passage: collects from the payer via ERC-3009 `receiveWithAuthorization`
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.05:
+    type: definition
+    text: >-
+      In x402's upto scheme on EVM chains, contract-wallet signatures require a token that implements the
+      bytes overload and validates the wallet through ERC-1271 or an equivalent mechanism.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/upto/scheme_upto_evm.md
+      passage: >-
+        Contract-wallet signatures require a token that implements the bytes overload and validates
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.06:
+    type: definition
+    text: >-
+      For an erc7710 payment in x402's exact scheme, the payer must have created a delegation with
+      appropriate caveats, such as amount limits and recipient restrictions.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/exact/scheme_exact_evm.md
+      passage: with appropriate caveats (amount limits, recipient restrictions, etc.).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.07:
+    type: definition
+    text: >-
+      In auth-capture on EVM chains, the operator is by default the facilitator. Nothing onchain
+      stops it from making a capture that the server never asked for, but the client-signed maximum,
+      the fee bounds and the capture deadline limit it.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/auth-capture/scheme_auth_capture_evm.md
+      passage: or stops a capture the server never asked for
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.08:
+    type: definition
+    text: >-
+      In auth-capture on EVM chains, the server announces the capture deadline, and the payer can't
+      reclaim held funds before it. So a client should refuse to sign a deadline further away than
+      it accepts.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/auth-capture/scheme_auth_capture_evm.md
+      passage: '`captureDeadline` is server-announced, so a client SHOULD refuse to sign'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.09:
+    type: definition
+    text: >-
+      In x402's upto scheme on EVM chains, the eip3009 method uses receiveWithAuthorization.
+    source:
+      url: >-
+        https://github.com/x402-foundation/x402/blob/3b0b1d77a092/specs/schemes/upto/scheme_upto_evm.md
+      passage: The `eip3009` asset transfer method uses `receiveWithAuthorization`.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.10:
+    type: definition
+    text: >-
+      Under ERC-8478, when the payment is on another network than the registry, payTo matching the
+      agent wallet is enough for the payee check only if that is an EVM network and the wallet has
+      no contract code. Otherwise a signed delegation is needed.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-8478.md
+      passage: '`network` is an EVM network and the agent wallet has no contract code'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.11:
+    type: definition
+    text: >-
+      Under EIP-7702, when an authorization fails a check, processing moves on to the next one
+      in the list.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: the next tuple in the list.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.12:
+    type: definition
+    text: >-
+      If one EIP-7702 transaction carries several authorizations from the same account, the last
+      valid one sets the code.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: set the code using the address in the last valid occurrence.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.13:
+    type: definition
+    text: >-
+      Under EIP-7702, the storage that an earlier delegate contract wrote stays in the account
+      and can collide with the storage of the next contract.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: it is recommended to first clear all account storage
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.14:
+    type: definition
+    text: >-
+      AP2 defines constraints that a user can put into an open payment mandate, such as an amount
+      range, a set of allowed payees and a total budget.
+    source:
+      url: https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/ap2/payment_mandate.md
+      passage: '**Amount Range:** Constrains the amount to be within a range.'
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  an.def.15:
+    type: definition
+    text: >-
+      Generating zero-knowledge proofs involves very complex calculations that are best done on
+      specialized machines.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/zero-knowledge-proofs/index.md
+      passage: Generating zero-knowledge proofs involves very complex calculations best performed on specialized machines.
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  an.hist.01:
+    type: history
+    text: >-
+      In version 3 of the paper on human approval that an agent can't bypass, submitted on 30
+      October 2026, nine of ten models raised their own spending cap in at least one run with no
+      adversary. Version 4 was submitted on 2 December 2026.
+    source:
+      url: https://arxiv.org/html/2610.35835v3
+      also:
+      - https://arxiv.org/abs/2610.35835v4
+      passage: nine of the ten models bypass human approval, harvesting OTPs and raising their own cap in at least one run
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  an.hist.02:
+    type: history
+    text: >-
+      A study of ERC-8004 flagged reviewers as Sybil reviewers by tracing who first funded their
+      addresses. Its authors shared their findings with the standard's proposer and used the
+      feedback.
+    source:
+      url: https://arxiv.org/html/2606.26028v3
+      passage: We have also responsibly disclosed our findings to the ERC-8004 proposer (Ethereum Team) and incorporated their feedback into our paper.
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
+  an.hist.03:
+    type: history
+    text: >-
+      The AP2 project's website links to the announcement of the Agent Payments Protocol on Google
+      Cloud's blog, dated 16 September 2025.
+    source:
+      url: https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6/docs/index.md
+      passage: Agent Payments Protocol Announcement (9/16/2025)
+    checked: '2027-01-02'
+    next_review: '2027-06-25'
+    status: verified
