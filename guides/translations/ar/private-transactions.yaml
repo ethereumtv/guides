@@ -1,7 +1,7 @@
 # Translation of guides/private-transactions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: private-transactions
 language: ar
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Private Transactions
     ar: المعاملات الخاصة
@@ -208,14 +208,14 @@ strings:
     ar: اكتمل المعياران. لكن لا يمكنك استخدامهما قبل أن تدعمهما محفظتك.
   - en: Lets privacy apps cover fees
     ar: تتيح لتطبيقات الخصوصية تغطية الرسوم
-  - en: Draft · Hegotá
-    ar: مسودة · Hegotá
+  - en: Draft · Bogotá
+    ar: مسودة · Bogotá
   - en: >-
-      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
-      without exposing an address, but does not hide the sender or amount by itself.
+      Planned for the Bogotá upgrade, which has no confirmed date. It can help privacy tools pay
+      fees without exposing an address, but does not hide the sender or amount by itself.
     ar: >-
-      مجدول لترقية Hegotá، التي لا موعد لها بعد. يمكن أن يساعد أدوات الخصوصية على دفع الرسوم دون كشف
-      عنوان، لكنه لا يخفي وحده المرسل أو المبلغ.
+      من المخطط إدراجه في ترقية Bogotá، التي لا موعد مؤكدًا لها. ويمكن أن يساعد أدوات الخصوصية على
+      دفع الرسوم من دون كشف عنوان، لكنه لا يخفي وحده المرسل ولا المبلغ.
   - en: BN254 security warning
     ar: تحذير أمني بشأن BN254
   - en: Private transfers in the protocol (EIP-8182)

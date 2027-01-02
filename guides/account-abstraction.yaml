@@ -3,7 +3,7 @@ topic: account-abstraction
 path: /topics/protocol/account-abstraction
 name: Account abstraction
 title: How account abstraction works on Ethereum
-checked: '2026-12-21'
+checked: '2027-01-01'
 seo:
   title: "Account Abstraction: ERC-4337 and EIP-7702 Explained"
   description: "How Ethereum accounts can set their own approval rules in smart contract code, with ERC-4337 and EIP-7702 (live since May 2025), plus dated talks."
@@ -116,7 +116,7 @@ timeline:
       - aa.hist.02
   - date: null
     upcoming: true
-    text: EIP-8141 is scheduled for Hegotá, which has no mainnet date
+    text: EIP-8141 is planned for the Bogotá upgrade, which has no confirmed date
     claims:
       - aa.cur.03
 status:
@@ -136,7 +136,7 @@ status:
       - aa.cur.02
   - name: EIP-8141
     what: Frame transactions
-    status: Draft · Hegotá
+    status: Draft · Bogotá
     text: Scheduled for a future upgrade with no mainnet date. Not live.
     link: https://eips.ethereum.org/EIPS/eip-8141
     claims:
@@ -249,14 +249,20 @@ claims:
   aa.cur.03:
     type: current
     text: >-
-      As of 21 December 2026, EIP-8141 (Frame Transaction) is a Draft scheduled for inclusion in
-      Hegotá, an upgrade with no announced mainnet date; it is not live.
+      As of 1 January 2027, frame transactions (EIP-8141, a Draft) are planned for Bogotá,
+      an upgrade with no confirmed mainnet date. They were first planned for Hegotá, a
+      single upgrade that core developers split into several on 29 December 2026.
     source:
-      url: https://github.com/ethereum/EIPs/blob/9d3f95051244/EIPS/eip-8081.md
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
+      also:
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md
       passage: >-
-        EIP-8081 EIPs Scheduled for Inclusion: EIP-8141; eip-8141 status: Draft; Forkcast hegota
-        status Planning, activationDate 2027, tagline "Frame Tx sole headliner"
-    as_of: '2026-12-21'
-    checked: '2026-12-21'
-    next_review: '2027-01-20'
+        "**Bogotá**: brings [frame transactions](#frame-transactions) and related account
+        changes to the execution layer." / "That is not a confirmed date." / "It now
+        describes the original plan, not an upcoming network activation." / "On December
+        29, 2026, core developers [agreed to separate validator key registration from
+        frame transactions]" / "status: Draft"
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
     status: verified

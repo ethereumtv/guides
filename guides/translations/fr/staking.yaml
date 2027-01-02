@@ -1,7 +1,7 @@
 # Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: staking
 language: fr
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Staking & Validators
     fr: Staking et validateurs
@@ -31,6 +31,18 @@ strings:
       contradictory messages, removes the validator, and costs more when many are slashed around the
       same time.
     fr: "Les validateurs sont payés en ETH pour voter à temps et proposer des blocs. Plus il y a d’ETH staké au total, plus il se crée de nouveaux ETH, mais moins chaque validateur gagne. Un validateur hors ligne manque des récompenses et paie de petites pénalités. Le slashing, c’est autre chose\_: il punit la signature de messages contradictoires, exclut le validateur et coûte plus cher quand beaucoup d’autres le subissent à peu près au même moment."
+  - en: >-
+      One rule changes for a while. From 7 January 2027, validators are not slashed for
+      contradictory votes, so undoing a final block could cost an attacker less than it does above.
+      The pause is a precaution against forged signatures and lasts until a later upgrade called
+      Izar. Anyone running a node or a validator needs to update before it starts.
+    fr: >-
+      Une règle change pour un temps. À partir du 7 janvier 2027, les validateurs ne subissent plus
+      de slashing pour des votes contradictoires, si bien qu’annuler un bloc définitif pourrait
+      coûter moins cher à un attaquant que ce qui est indiqué plus haut. Cette pause est une
+      précaution contre les signatures falsifiées et dure jusqu’à une mise à niveau ultérieure
+      appelée Izar. Toute personne qui exploite un nœud ou un validateur doit faire la mise à jour
+      avant le début de cette pause.
   - en: >-
       There are several ways to stake. At home you run the machine and hold every key. A staking
       service runs the validator for you. A pool combines smaller amounts and often gives you a
@@ -191,25 +203,27 @@ strings:
       ils peuvent se regrouper en validateurs plus gros.
   - en: Choose when a compounding validator pays out
     fr: Choisir quand un validateur à capitalisation verse ses gains
-  - en: Draft
-    fr: Brouillon
+  - en: Declined
+    fr: Refusé
   - en: >-
       Would let a compounding validator set the balance above which rewards are paid out
-      automatically. Considered for the Hegotá upgrade, which has no date yet.
+      automatically. Core developers declined it on 17 December 2026 for the upgrade they were
+      planning. It remains a draft.
     fr: >-
       Permettrait à un validateur à capitalisation de fixer le solde au-delà duquel les récompenses
-      sont versées automatiquement. À l’étude pour la mise à niveau Hegotá, qui n’a pas encore de
-      date.
+      sont versées automatiquement. Les développeurs principaux l’ont refusée le 17 décembre 2026
+      pour la mise à niveau qu’ils préparaient. Elle reste un brouillon.
   - en: Registering new keys before the signatures change
     fr: Enregistrer de nouvelles clés avant le changement de signatures
-  - en: Draft · Hegotá
-    fr: Brouillon · Hegotá
+  - en: Draft · Heze
+    fr: Brouillon · Heze
   - en: >-
-      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
-      ahead of a future change of signatures.
+      Planned for the Heze upgrade, which has no date yet. Lets a validator's withdrawal address
+      register quantum-safe key material ahead of a future change of signatures.
     fr: >-
-      Programmée pour Hegotá. Permet à l’adresse de retrait d’un validateur d’enregistrer des clés
-      résistantes au quantique en prévision d’un futur changement de signatures.
+      Prévue pour la mise à niveau Heze, qui n’a pas encore de date. Permet à l’adresse de retrait
+      d’un validateur d’enregistrer des clés résistantes au quantique en prévision d’un futur
+      changement de signatures.
   - en: EthStaker at Devconnect Istanbul 2023
     fr: EthStaker, à Devconnect Istanbul 2023
   - en: Pause on attester slashings (EIP-8560)
