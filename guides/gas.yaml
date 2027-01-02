@@ -1488,7 +1488,7 @@ claims:
   ga.cur.09:
     type: current
     text: >-
-      EIP-8037 sets a cost of 1,530 gas per byte of new state, targeting an average state growth of
+      EIP-8037 proposes a cost of 1,530 gas per byte of new state, targeting an average state growth of
       120 GiB per year at a reference block gas limit of 150 million. It counts 64 bytes for a new
       storage slot, 120 for a new account, and every byte of new contract code.
     source:
@@ -1512,7 +1512,7 @@ claims:
     status: verified
   ga.cur.11:
     type: current
-    text: "EIP-8038 sets new prices for state access and writes, such as 3,000 gas for a cold account access and 10,000 for a storage write."
+    text: "EIP-8038, a proposal in Last Call, would change the prices of state access and writes on activation, for example to 3,000 gas for a cold account access and 10,000 for a storage write."
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8038.md
       passage: >-
