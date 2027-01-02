@@ -29,6 +29,9 @@ export function requiredStrings(g) {
     ...(g.start_here ?? []).flatMap(t => [t.title, t.why, ...(t.moments ?? []).map(m => m.label), t.note]),
     ...(g.timeline ?? []).map(t => t.text),
     ...(g.status ?? []).flatMap(s => [s.what, s.status, s.text]),
+    // A full guide: its three parts, which the topic page links to. Its chapters are in chapters.mjs.
+    ...(g.parts ?? g.levels ?? []).flatMap(p => [p.name, p.line, p.for, p.action]),
+    g.limits,
   ])
 }
 
@@ -77,14 +80,19 @@ export function localizeGuide(g, table, previous = null) {
   const guideName = tr(g.name) ?? previous?.name
   const title = tr(g.title) ?? previous?.title
   if (!guideName || !title) return null
-  // The chapters of a full guide are in English only for now, so a translated page has no boxes that lead there.
   const { seo, levels, ...rest } = g
+  // The boxes that lead to the chapters, once all of them are translated.
+  const boxes = levels?.map(l => {
+    const old = previous?.levels?.find(x => x.id === l.id)
+    return { ...l, name: tr(l.name) ?? old?.name, for: tr(l.for) ?? old?.for, action: tr(l.action) ?? old?.action }
+  })
   const seoTitle = seo && (tr(seo.title) ?? previous?.seo?.title)
   const seoDescription = seo && (tr(seo.description) ?? previous?.seo?.description)
   return {
     ...rest,
     name: guideName,
     title,
+    ...(boxes?.every(l => l.name && l.for && l.action) ? { levels: boxes } : {}),
     ...(seoTitle && seoDescription ? { seo: { ...seo, title: seoTitle, description: seoDescription } } : {}),
     intro: keepRows(g.intro, previous?.intro, {
       text: p => p.text,
@@ -275,14 +283,23 @@ export function writeTranslation(language, topic, { reviewed, strings }) {
   )
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'translations.mjs')) {
-  const picked = process.argv.slice(2)
+async function main(picked) {
   if (picked[0] === '--waiting') {
-    const report = waitingReport(waiting(loadGuides(), loadTranslations()))
+    // Imported here because chapters.mjs is built on this file.
+    const { loadChapters, waitingChapters } = await import('./chapters.mjs')
+    const report = waitingReport([
+      ...waiting(loadGuides(), loadTranslations()),
+      ...waitingChapters(loadGuides(), loadChapters()),
+    ])
     if (report) console.log(report)
-    process.exit(0)
+    return
   }
   const unknown = picked.filter(l => !LANGUAGES.includes(l))
   if (unknown.length) { console.error(`Unknown language: ${unknown.join(', ')}. Use ${LANGUAGES.join(', ')}.`); process.exit(1) }
   sync(picked.length ? picked : LANGUAGES)
+}
+
+// Not awaited at the top level: chapters.mjs imports this file, and each would wait for the other.
+if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'translations.mjs')) {
+  main(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1) })
 }

@@ -64,8 +64,11 @@ test('mistakes in a chapter are named', () => {
   assert.match(problems(two)[0], /3 parts/)
 })
 
-test('a translated page has no boxes, since the chapters are in English', () => {
+test('a translated page has its boxes once every one of them is translated', () => {
   const short = shortGuide(guide())
-  const table = tableOf({ language: 'fr', strings: requiredStrings(short).map(en => ({ en, fr: `fr ${en}` })) })
-  assert.equal(localizeGuide(short, table).levels, undefined)
+  const strings = requiredStrings(guide()).map(en => ({ en, fr: `fr ${en}` }))
+  const fr = localizeGuide(short, tableOf({ language: 'fr', strings }))
+  assert.deepEqual(fr.levels.map(l => [l.id, l.name, l.chapters]), [['basics', 'fr basics', 1], ['deeper', 'fr deeper', 1], ['hood', 'fr hood', 2]])
+  const less = strings.filter(s => s.en !== 'deeper')
+  assert.equal(localizeGuide(short, tableOf({ language: 'fr', strings: less })).levels, undefined)
 })

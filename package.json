@@ -7,6 +7,8 @@
     "validate": "node scripts/validate.mjs",
     "verify": "node scripts/verify.mjs",
     "translations": "node scripts/translations.mjs",
+    "chapters": "node scripts/chapters.mjs",
+    "coverage": "node scripts/coverage.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
   "engines": {
