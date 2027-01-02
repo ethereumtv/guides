@@ -1779,9 +1779,14 @@ claims:
     status: verified
   co.cur.24:
     type: current
-    text: "According to EIP-8558, if all core seats hold 2,048 ETH, two conflicting finalized checkpoints make at least about 4.2 million ETH slashable, less what entered or left the core between them."
+    text: >-
+      According to EIP-8558, if all core seats hold MAX_EFFECTIVE_BALANCE_ELECTRA, which is
+      2,048 ETH, two conflicting finalized checkpoints make at least about 4.2 million ETH
+      slashable, less what entered or left the core between them.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md
+      also:
+        - https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md
       passage: two conflicting finalized checkpoints make at least about 4.2 million ETH slashable
     as_of: '2027-01-01'
     checked: '2027-01-01'
@@ -1814,9 +1819,10 @@ claims:
   co.cur.27:
     type: current
     text: >-
-      In Gloas, the index field of an attestation signals the payload status of the block voted for.
-      1 means that the payload is present and 0 that it is not. It is always 0 for a block of the
-      same slot. In Electra, the field had to be 0.
+      In the Gloas validator guide, the index field of an attestation signals the payload
+      status of the block voted for. 1 signals that the payload is present and 0 that it is
+      not. A validator that votes for a block of the same slot should always set it to 0. In
+      Electra, the field had to be 0.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/validator.md
       also:
@@ -1974,9 +1980,8 @@ claims:
   co.def.03:
     type: definition
     text: >-
-      Proof of work and proof of stake protect against Sybil attacks, in which one party
-      pretends to be many, by making users spend a lot of energy or put up a lot of
-      collateral.
+      Proof of work and proof of stake protect against Sybil attacks by making users spend a
+      lot of energy or put up a lot of collateral.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md
@@ -1989,8 +1994,8 @@ claims:
   co.def.04:
     type: definition
     text: >-
-      Validators stake ETH, check and vote on blocks, and can lose some or all of it for proposing several
-      blocks or sending conflicting votes.
+      Validators stake ETH, check and vote on blocks, and can lose some or all of it for
+      proposing multiple blocks when they ought to send one, or for sending conflicting votes.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md
@@ -2374,8 +2379,10 @@ claims:
   co.def.33:
     type: definition
     text: >-
-      In every epoch, a validator's inactivity score rises by 4 if it has no timely target vote and
-      falls by 1 if it has one. Outside a leak it also falls by 16. It never goes below zero.
+      In Altair's inactivity update, which skips the genesis epoch, an eligible validator's
+      inactivity score falls by 1 if the validator is unslashed and had a timely target vote
+      in the previous epoch. Otherwise it rises by 4. Outside a leak it then also falls by up
+      to 16. It never goes below zero.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/altair/beacon-chain.md
@@ -2388,8 +2395,9 @@ claims:
   co.def.34:
     type: definition
     text: >-
-      In every epoch, a validator without a timely target vote pays an inactivity penalty of its
-      effective balance times its inactivity score, divided by 4 times 16,777,216.
+      Since Bellatrix, an eligible validator without an unslashed timely target vote in the
+      previous epoch pays an inactivity penalty of its effective balance times its inactivity
+      score, divided by 4 times 16,777,216 and rounded down.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/beacon-chain.md
@@ -2470,7 +2478,9 @@ claims:
     status: verified
   co.def.40:
     type: definition
-    text: The confirmed block is what the consensus client passes on as the safe block.
+    text: >-
+      The Bellatrix fast confirmation specification gives the execution engine the hash of the
+      payload in the most recent confirmed block as the hash of a safe block.
     source:
       url: >-
         https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/fast-confirmation.md
