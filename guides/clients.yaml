@@ -118,8 +118,8 @@ parts:
         - cl.def.18
         q: Does it earn money?
       - a: >-
-          Not without a validator. If you switch it off, it catches up when it comes back. The longer
-          it was away, the longer that takes.
+          Not without a validator, but keep it on as much as you can. If you switch it off, it catches
+          up when it comes back. The longer it was away, the longer that takes.
         claims:
         - cl.def.19
         q: Does it have to stay on all the time?
@@ -2756,12 +2756,12 @@ claims:
     status: verified
   cl.def.19:
     type: definition
-    text: "A node doesn't have to be online all the time, except for a consensus layer validator node, but it should be online as much as possible."
+    text: "A node doesn't have to be online all the time, but it should be kept online as much as possible to stay in sync with the network."
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/nodes-and-clients/run-a-node/index.md
       passage: >-
-        Your node doesn't have to be online all the time, but you should keep it online as much as possible
+        Your node doesn't have to be online all the time, but you should keep it online as much as possible to keep it in sync with the network.
     checked: '2027-01-01'
     next_review: '2027-06-25'
     status: verified
