@@ -970,7 +970,7 @@ parts:
     - p: >-
         These are not only theory. In autumn 2026 the security firm ChainSecurity found projects that
         would become vulnerable, and the Hoodi test was postponed while they were studied. In late
-        November the developers decided to go ahead without changing the rules. The Ethereum Foundation
+        November the developers decided to go ahead with EIP-8037 without changing it. The Ethereum Foundation
         advises checking any contract with fixed gas amounts, `transfer` or `send`, logic that branches
         on `gasleft()`, or transactions signed in advance.
       claims:
@@ -1562,9 +1562,9 @@ claims:
   ga.cur.15:
     type: current
     text: >-
-      On call ACDC #192 on 26 November 2026, developers decided to ship Glamsterdam with EIP-8037 as
-      it is, without a change to the specification. They set the upgrade of the Hoodi test network
-      for 15 December 2026.
+      On call ACDC #192 on 26 November 2026, execution-layer developers decided that Glamsterdam
+      ships with EIP-8037 as it is, with no specification change to that proposal. The upgrade of the
+      Hoodi test network was set for 15 December 2026.
     source:
       url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acdc/2026-11-26_192/tldr.json
       passage: >-
