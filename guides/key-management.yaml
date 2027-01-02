@@ -808,7 +808,8 @@ parts:
       - kn.def.08
     - p: >-
         What helped were dice. Coldcard lets you mix your own dice rolls into the phrase. The maker says
-        that 50 or more independent, private rolls gave at least 128 bits on their own.
+        that on the affected firmware, 50 or more independent, private rolls added this way gave at least
+        128 bits on their own.
       claims:
       - km.hist.06
       calc: 'One roll of a fair die is log₂(6) = 2.585 bits. 50 rolls: 129 bits.'
@@ -1533,7 +1534,7 @@ claims:
   km.cur.04:
     type: current
     text: >-
-      The Ethereum Foundation says that no publicly known quantum computer can break
+      The FAQ on pq.ethereum.org says that no publicly known quantum computer can break
       Ethereum's cryptography.
     source:
       url: https://pq.ethereum.org/faq/
@@ -1688,9 +1689,9 @@ claims:
   km.cur.19:
     type: current
     text: >-
-      The FAQ of the Ethereum Foundation's post-quantum site says that specialist post-quantum
-      setups carry their own risks, such as being locked out of your own account, and are not
-      a recommended path for most users yet.
+      The FAQ on pq.ethereum.org says that specialist post-quantum setups carry their own
+      risks, such as being locked out of your own account, and are not a recommended path for
+      most users yet.
     source:
       url: https://pq.ethereum.org/faq/
       passage: >-
@@ -1703,13 +1704,13 @@ claims:
   km.cur.20:
     type: current
     text: >-
-      The Ethereum Foundation's post-quantum site advises custodians to map which of their
-      keys are exposed and long-lived.
+      The site pq.ethereum.org advises custodians to map which of their keys are exposed and
+      long-lived.
     source:
       url: https://pq.ethereum.org/for-you/
       passage: Map which of your keys are exposed and long-lived.
-    as_of: '2026-12-27'
-    checked: '2026-12-27'
+    as_of: '2026-12-29'
+    checked: '2027-01-02'
     next_review: '2027-01-26'
     status: verified
   km.cur.21:
@@ -1721,8 +1722,8 @@ claims:
       url: https://pq.ethereum.org/for-you/
       passage: >-
         The 15 December community call asked wallet teams to wait until the shared standard is final.
-    as_of: '2026-12-27'
-    checked: '2026-12-27'
+    as_of: '2026-12-29'
+    checked: '2027-01-02'
     next_review: '2027-01-26'
     status: verified
   km.cur.22:
@@ -2869,7 +2870,10 @@ claims:
     status: verified
   km.def.63:
     type: definition
-    text: 'The BIP-39 checksum misses some errors: with 24 words, 1 in 256.'
+    text: >-
+      A BIP-39 phrase has a checksum of 4 bits with 12 words and 8 bits with 24 words. The
+      BIP-39 document says that the checksum gives only modest odds of catching random errors,
+      as 1 in 256 will be missed.
     source:
       url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
       passage: >-
@@ -3221,9 +3225,9 @@ claims:
   km.def.93:
     type: definition
     text: >-
-      The Security Alliance's example runbook for a compromised key says to confirm with the key
-      holder directly, list what the key controls, revoke and rotate fast, and assess the damage
-      before declaring the environment clean.
+      The Security Alliance's example runbook for a compromised key says to confirm with the
+      key holder directly, list what the key controls, revoke and rotate fast, and assess the
+      blast radius before declaring the environment clean.
     source:
       url: >-
         https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/incident-management/incident-response-template/runbooks/key-compromise.mdx
@@ -3271,8 +3275,9 @@ claims:
   km.def.97:
     type: definition
     text: >-
-      SLIP-39's digest lets someone one share short cut the secret's entropy by 32 bits, but only by
-      searching all possible values of the secret.
+      With SLIP-39's digest, an attacker who knows one share value fewer than the threshold
+      can reduce the entropy of the secret by 32 bits, but only by searching all possible
+      values of the secret.
     source:
       url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0039.md
       passage: >-
@@ -3372,8 +3377,9 @@ claims:
   km.hist.06:
     type: history
     text: >-
-      For Coldcard seeds, 50 to 98 independent, private dice rolls contributed at least 128 bits of
-      entropy on their own.
+      According to Coinkite, for Coldcard seeds made on affected firmware with dice rolls
+      added, 50 to 98 independent, private rolls contributed at least 128 bits of entropy on
+      their own.
     source:
       url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
       passage: >-
