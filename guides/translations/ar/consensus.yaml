@@ -1,0 +1,176 @@
+# Translation of guides/consensus.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: consensus
+language: ar
+reviewed: '2027-01-01'
+strings:
+  - en: Consensus
+    ar: الإجماع
+  - en: How Ethereum agrees on one chain
+    ar: كيف يتفق إيثيريوم على سلسلة واحدة
+  - en: Ethereum Consensus Explained, From Basics to Fork Choice
+    ar: شرح الإجماع في إيثيريوم، من الأساسيات إلى اختيار التفرع
+  - en: >-
+      How Ethereum's validators agree on one chain: slots, votes, finality, slashing, fast
+      confirmation and the exact fork choice rules, with sources.
+    ar: >-
+      كيف يتفق مدققو إيثيريوم على سلسلة واحدة: الخانات والأصوات والنهائية والاقتطاع والتأكيد السريع
+      وقواعد اختيار التفرع بدقة، مع المصادر.
+  - en: >-
+      Thousands of computers keep a copy of Ethereum. No one is in charge of them, some are slow and
+      a few may lie. Consensus is how they still end up with the same list of transactions, in the
+      same order.
+    ar: >-
+      تحتفظ آلاف الحواسيب بنسخة من إيثيريوم. لا أحد يديرها، وبعضها بطيء، وقلّة منها قد تكذب. الإجماع
+      هو ما يجعلها تنتهي رغم ذلك إلى قائمة المعاملات نفسها بالترتيب نفسه.
+  - en: >-
+      Ethereum does it with votes. People lock up ETH, their computers take turns voting on new
+      blocks, and anyone caught voting both ways can lose that ETH (this penalty is [about to be
+      paused](#cost-of-attack)). This guide starts with what happens every 12 seconds and goes all
+      the way down to the rules that node software runs.
+    ar: >-
+      يفعل إيثيريوم ذلك بالأصوات. يقفل أشخاص عملات ETH، وتتناوب حواسيبهم على التصويت للكتل الجديدة،
+      ومن يُضبط وهو يصوّت في الاتجاهين قد يخسر تلك العملات (هذه العقوبة [على وشك أن
+      تُعلَّق](#cost-of-attack)). يبدأ هذا الدليل بما يحدث كل 12 ثانية، ويصل إلى القواعد التي تنفذها
+      برامج العُقد.
+  - en: Why Ethereum's consensus works the way it does
+    ar: لماذا يعمل الإجماع في إيثيريوم بهذه الطريقة
+  - en: One of the researchers behind the protocol explains its goals without any formulas.
+    ar: أحد الباحثين الذين يقفون وراء البروتوكول يشرح أهدافه دون أي معادلات.
+  - en: A chain that never halts
+    ar: سلسلة لا تتوقف أبدًا
+  - en: Why you can't have everything
+    ar: لماذا لا يمكن الحصول على كل شيء
+  - en: The two systems inside
+    ar: النظامان في الداخل
+  - en: What happens to those who stay away
+    ar: ما الذي يحدث لمن يغيبون
+  - en: The one-minute finality mentioned here is a research goal.
+    ar: النهائية خلال دقيقة واحدة المذكورة هنا هدف بحثي.
+  - en: What happens inside a slot
+    ar: ما الذي يحدث داخل الخانة (slot)
+  - en: Shows the 4-second deadline, the fork choice and why some proposers publish late on purpose.
+    ar: يعرض مهلة 4 ثوانٍ واختيار التفرع (fork choice)، ولماذا يتأخر بعض المقترحين في النشر عمدًا.
+  - en: The timetable of a slot
+    ar: الجدول الزمني للخانة
+  - en: The fork choice in one minute
+    ar: اختيار التفرع في دقيقة
+  - en: Why publishing late can pay
+    ar: لماذا قد يكون النشر المتأخر مربحًا
+  - en: Proposer boost
+    ar: تعزيز المقترح (proposer boost)
+  - en: >-
+      Recorded in 2023. Each slot had about 15,000 voters then. From Glamsterdam the deadline moves
+      to 3 seconds.
+    ar: سُجّل في 2023. كان في كل خانة حينها نحو 15,000 مصوّت. ومع Glamsterdam تصبح المهلة 3 ثوانٍ.
+  - en: How long can Ethereum live without finality?
+    ar: كم يمكن لإيثيريوم أن يعيش دون نهائية؟
+  - en: >-
+      A client developer plays through the worst case step by step, from one bug to a month without
+      finality.
+    ar: مطوّر برنامج عميل يستعرض أسوأ الحالات خطوة بخطوة، من خطأ برمجي واحد إلى شهر دون نهائية.
+  - en: How a bug splits the chain
+    ar: كيف يقسم خطأ برمجي السلسلة
+  - en: What happened in 2023
+    ar: ما الذي حدث في 2023
+  - en: How one failure causes the next
+    ar: كيف يسبب عطل العطلَ التالي
+  - en: 'The worst case: 32 days'
+    ar: 'أسوأ الحالات: 32 يومًا'
+  - en: Recorded before the Holešky test network went two weeks without finality in 2025.
+    ar: سُجّل قبل أن تمضي شبكة الاختبار Holešky أسبوعين دون نهائية في 2025.
+  - en: Sure after seconds instead of minutes
+    ar: اليقين خلال ثوانٍ بدل دقائق
+  - en: What fast confirmation promises, what it assumes and how to turn it on, in seven minutes.
+    ar: ما الذي يعد به التأكيد السريع، وما الذي يفترضه، وكيف تفعّله، في سبع دقائق.
+  - en: The two assumptions
+    ar: الافتراضان
+  - en: A year of blocks replayed
+    ar: إعادة تشغيل سنة من الكتل
+  - en: Why counting blocks isn't enough
+    ar: لماذا لا يكفي عدّ الكتل
+  - en: How to use it
+    ar: كيف تستخدمه
+  - en: The speaker works at Ethlabs, one of the teams that developed the rule.
+    ar: يعمل المتحدث في Ethlabs، أحد الفرق التي طوّرت هذه القاعدة.
+  - en: The road to faster finality
+    ar: الطريق إلى نهائية أسرع
+  - en: The clearest explanation of what holds today's design back and how to take it apart.
+    ar: أوضح شرح لما يعيق التصميم الحالي ولكيفية تفكيكه.
+  - en: What is wrong with Gasper
+    ar: ما عيب Gasper
+  - en: Why finality is slow
+    ar: لماذا النهائية بطيئة
+  - en: The problem with big signatures
+    ar: مشكلة التواقيع الكبيرة
+  - en: What the new protocol looks like
+    ar: كيف يبدو البروتوكول الجديد
+  - en: >-
+      Recorded seven weeks before PQ Orbit was chosen as the next step. This design is a longer-term
+      plan now.
+    ar: سُجّل قبل سبعة أسابيع من اختيار PQ Orbit خطوةً تالية. أصبح هذا التصميم الآن خطة أبعد مدى.
+  - en: Lamport, Shostak and Pease publish the Byzantine Generals Problem.
+    ar: ينشر Lamport وShostak وPease مسألة الجنرالات البيزنطيين.
+  - en: >-
+      Vitalik Buterin and Virgil Griffith publish Casper FFG, a finality system meant to sit on top
+      of proof of work.
+    ar: >-
+      ينشر Vitalik Buterin وVirgil Griffith نظام Casper FFG، وهو نظام نهائية صُمم ليوضع فوق إثبات
+      العمل.
+  - en: Gasper, which combines Casper FFG with LMD-GHOST, is published.
+    ar: نُشر Gasper الذي يجمع بين Casper FFG وLMD-GHOST.
+  - en: The Beacon Chain starts. Validators practise consensus next to the proof-of-work chain.
+    ar: تنطلق Beacon Chain. يتدرب المدققون على الإجماع إلى جانب سلسلة إثبات العمل.
+  - en: The Merge. Ethereum drops proof of work.
+    ar: The Merge. يتخلى إيثيريوم عن إثبات العمل.
+  - en: Finality stalls twice, for 4 and 9 epochs.
+    ar: تتعثر النهائية مرتين، لمدة 4 حقب (epochs) ثم 9 حقب.
+  - en: >-
+      Pectra raises the largest effective balance from 32 to 2,048 ETH, so one validator can carry
+      more weight.
+    ar: ترفع ترقية Pectra أكبر رصيد فعلي من 32 إلى 2,048 ETH، فيمكن لمدقق واحد أن يحمل وزنًا أكبر.
+  - en: Fusaka fixes the list of proposers one epoch ahead.
+    ar: تثبّت ترقية Fusaka قائمة المقترحين قبل حقبة كاملة.
+  - en: PQ Orbit is scheduled as the main change of Izar.
+    ar: أُدرج PQ Orbit في الجدول بوصفه التغيير الرئيسي في Izar.
+  - en: Slashing for conflicting votes is paused.
+    ar: يُعلَّق الاقتطاع (slashing) بسبب الأصوات المتناقضة.
+  - en: Glamsterdam is scheduled, with separate votes for blocks and payloads.
+    ar: ترقية Glamsterdam مجدولة، مع أصوات منفصلة للكتل والحمولات.
+  - en: No automatic penalty for conflicting votes
+    ar: لا عقوبة تلقائية على الأصوات المتناقضة
+  - en: Scheduled
+    ar: مجدول
+  - en: >-
+      From 7 January 2027, 06:27 UTC, until Izar. The proposal is in its last call for comments
+      until 6 January.
+    ar: من 7 يناير 2027، الساعة 06:27 UTC، حتى Izar. المقترح في آخر جولة للتعليقات حتى 6 يناير.
+  - en: Blocks and transactions arrive separately
+    ar: الكتل والمعاملات تصل منفصلة
+  - en: Part of Glamsterdam, 26 January 2027, 14:40 UTC.
+    ar: جزء من Glamsterdam، في 26 يناير 2027، الساعة 14:40 UTC.
+  - en: No more blocks lost to slashed proposers
+    ar: لا كتل ضائعة بعد الآن بسبب مقترحين جرى الاقتطاع منهم
+  - en: Also part of Glamsterdam.
+    ar: جزء من Glamsterdam أيضًا.
+  - en: Signatures that resist quantum computers
+    ar: تواقيع تقاوم الحواسيب الكمومية
+  - en: Draft, chosen for Izar
+    ar: مسودة، اختيرت لترقية Izar
+  - en: Scheduled on 22 December 2026. The text is a draft, sizes may change and Izar has no date.
+    ar: أُدرج في الجدول في 22 ديسمبر 2026. النص مسودة، وقد تتغير الأحجام، ولا موعد لترقية Izar.
+  - en: Faster finality
+    ar: نهائية أسرع
+  - en: Research
+    ar: قيد البحث
+  - en: Tracked by Forkcast, in no upgrade.
+    ar: يتابعه Forkcast، وليس في أي ترقية.
+  - en: Shorter slots
+    ar: خانات أقصر
+  - en: Declined
+    ar: مرفوض
+  - en: Declined on 12 November 2026 for the upgrade then called Hegotá.
+    ar: رُفض في 12 نوفمبر 2026 للترقية التي كانت تسمى حينها Hegotá.
+  - en: A say in which transactions go in
+    ar: رأي في المعاملات التي تُدرج
+  - en: Declined on 10 December 2026 for the upgrade then called Hegotá.
+    ar: رُفض في 10 ديسمبر 2026 للترقية التي كانت تسمى حينها Hegotá.

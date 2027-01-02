@@ -1,0 +1,191 @@
+# Translation of guides/consensus.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: consensus
+language: hi
+reviewed: '2027-01-01'
+strings:
+  - en: Consensus
+    hi: कंसेंसस (सहमति)
+  - en: How Ethereum agrees on one chain
+    hi: Ethereum एक ही चेन पर कैसे सहमत होता है
+  - en: Ethereum Consensus Explained, From Basics to Fork Choice
+    hi: 'Ethereum कंसेंसस: बुनियादी बातों से फ़ोर्क चॉइस तक'
+  - en: >-
+      How Ethereum's validators agree on one chain: slots, votes, finality, slashing, fast
+      confirmation and the exact fork choice rules, with sources.
+    hi: >-
+      Ethereum के वैलिडेटर एक ही चेन पर कैसे सहमत होते हैं: स्लॉट, वोट, फ़ाइनैलिटी, स्लैशिंग, तेज़
+      पुष्टि और फ़ोर्क चॉइस के सटीक नियम, स्रोतों के साथ।
+  - en: >-
+      Thousands of computers keep a copy of Ethereum. No one is in charge of them, some are slow and
+      a few may lie. Consensus is how they still end up with the same list of transactions, in the
+      same order.
+    hi: >-
+      हज़ारों कंप्यूटर Ethereum की एक कॉपी रखते हैं। कोई उनका मुखिया नहीं है, कुछ धीमे हैं और कुछ
+      झूठ भी बोल सकते हैं। कंसेंसस वह तरीका है जिससे फिर भी सबके पास ट्रांज़ैक्शन की एक ही सूची, एक
+      ही क्रम में पहुँचती है।
+  - en: >-
+      Ethereum does it with votes. People lock up ETH, their computers take turns voting on new
+      blocks, and anyone caught voting both ways can lose that ETH (this penalty is [about to be
+      paused](#cost-of-attack)). This guide starts with what happens every 12 seconds and goes all
+      the way down to the rules that node software runs.
+    hi: >-
+      Ethereum यह काम वोटों से करता है। लोग ETH लॉक करते हैं, उनके कंप्यूटर बारी-बारी से नए ब्लॉकों
+      पर वोट देते हैं, और जो दोनों तरफ़ वोट देता पकड़ा जाए वह अपना ETH खो सकता है (यह सज़ा [जल्द ही
+      रोकी जाने वाली है](#cost-of-attack))। यह गाइड हर 12 सेकंड में होने वाली घटनाओं से शुरू होती है
+      और उन नियमों तक जाती है जिन्हें नोड का सॉफ़्टवेयर चलाता है।
+  - en: Why Ethereum's consensus works the way it does
+    hi: Ethereum का कंसेंसस इस तरह क्यों काम करता है
+  - en: One of the researchers behind the protocol explains its goals without any formulas.
+    hi: प्रोटोकॉल के पीछे के शोधकर्ताओं में से एक बिना किसी सूत्र के इसके लक्ष्य समझाते हैं।
+  - en: A chain that never halts
+    hi: ऐसी चेन जो कभी नहीं रुकती
+  - en: Why you can't have everything
+    hi: सब कुछ एक साथ क्यों नहीं मिल सकता
+  - en: The two systems inside
+    hi: अंदर के दो सिस्टम
+  - en: What happens to those who stay away
+    hi: जो दूर रहते हैं उनका क्या होता है
+  - en: The one-minute finality mentioned here is a research goal.
+    hi: यहाँ बताई गई एक मिनट की फ़ाइनैलिटी एक रिसर्च लक्ष्य है।
+  - en: What happens inside a slot
+    hi: एक स्लॉट के अंदर क्या होता है
+  - en: Shows the 4-second deadline, the fork choice and why some proposers publish late on purpose.
+    hi: >-
+      4 सेकंड की समय-सीमा, फ़ोर्क चॉइस, और कुछ प्रपोज़र जानबूझकर देर से ब्लॉक क्यों प्रकाशित करते
+      हैं।
+  - en: The timetable of a slot
+    hi: एक स्लॉट की समय-सारणी
+  - en: The fork choice in one minute
+    hi: एक मिनट में फ़ोर्क चॉइस
+  - en: Why publishing late can pay
+    hi: देर से प्रकाशित करना फ़ायदेमंद क्यों हो सकता है
+  - en: Proposer boost
+    hi: प्रपोज़र को बढ़त (proposer boost)
+  - en: >-
+      Recorded in 2023. Each slot had about 15,000 voters then. From Glamsterdam the deadline moves
+      to 3 seconds.
+    hi: >-
+      2023 की रिकॉर्डिंग। तब हर स्लॉट में लगभग 15,000 वोटर थे। Glamsterdam से समय-सीमा 3 सेकंड हो
+      जाएगी।
+  - en: How long can Ethereum live without finality?
+    hi: फ़ाइनैलिटी के बिना Ethereum कितने समय तक चल सकता है?
+  - en: >-
+      A client developer plays through the worst case step by step, from one bug to a month without
+      finality.
+    hi: >-
+      क्लाइंट बनाने वाले एक डेवलपर सबसे बुरी स्थिति को कदम-दर-कदम समझाते हैं, एक बग से लेकर बिना
+      फ़ाइनैलिटी के एक महीने तक।
+  - en: How a bug splits the chain
+    hi: एक बग चेन को कैसे बाँटता है
+  - en: What happened in 2023
+    hi: 2023 में क्या हुआ
+  - en: How one failure causes the next
+    hi: एक गड़बड़ी अगली को कैसे जन्म देती है
+  - en: 'The worst case: 32 days'
+    hi: 'सबसे बुरी स्थिति: 32 दिन'
+  - en: Recorded before the Holešky test network went two weeks without finality in 2025.
+    hi: यह रिकॉर्डिंग 2025 में Holešky टेस्ट नेटवर्क के दो हफ़्ते बिना फ़ाइनैलिटी रहने से पहले की है।
+  - en: Sure after seconds instead of minutes
+    hi: मिनटों की जगह सेकंडों में भरोसा
+  - en: What fast confirmation promises, what it assumes and how to turn it on, in seven minutes.
+    hi: तेज़ पुष्टि क्या वादा करती है, क्या मानकर चलती है और इसे कैसे चालू करें, सात मिनट में।
+  - en: The two assumptions
+    hi: दो मान्यताएँ
+  - en: A year of blocks replayed
+    hi: एक साल के ब्लॉक दोबारा चलाकर देखे गए
+  - en: Why counting blocks isn't enough
+    hi: ब्लॉक गिनना काफ़ी क्यों नहीं है
+  - en: How to use it
+    hi: इसका इस्तेमाल कैसे करें
+  - en: The speaker works at Ethlabs, one of the teams that developed the rule.
+    hi: वक्ता Ethlabs में काम करते हैं, जो इस नियम को बनाने वाली टीमों में से एक है।
+  - en: The road to faster finality
+    hi: तेज़ फ़ाइनैलिटी की राह
+  - en: The clearest explanation of what holds today's design back and how to take it apart.
+    hi: >-
+      आज के डिज़ाइन को क्या रोक रहा है और उसे अलग-अलग हिस्सों में कैसे बाँटा जाए, इसकी सबसे साफ़
+      व्याख्या।
+  - en: What is wrong with Gasper
+    hi: Gasper में क्या गड़बड़ है
+  - en: Why finality is slow
+    hi: फ़ाइनैलिटी धीमी क्यों है
+  - en: The problem with big signatures
+    hi: बड़े सिग्नेचर की समस्या
+  - en: What the new protocol looks like
+    hi: नया प्रोटोकॉल कैसा दिखता है
+  - en: >-
+      Recorded seven weeks before PQ Orbit was chosen as the next step. This design is a longer-term
+      plan now.
+    hi: >-
+      यह रिकॉर्डिंग PQ Orbit को अगला कदम चुने जाने से सात हफ़्ते पहले की है। यह डिज़ाइन अब ज़्यादा
+      लंबी अवधि की योजना है।
+  - en: Lamport, Shostak and Pease publish the Byzantine Generals Problem.
+    hi: Lamport, Shostak और Pease ने बाइज़ेंटाइन जनरल समस्या प्रकाशित की।
+  - en: >-
+      Vitalik Buterin and Virgil Griffith publish Casper FFG, a finality system meant to sit on top
+      of proof of work.
+    hi: >-
+      Vitalik Buterin और Virgil Griffith ने Casper FFG प्रकाशित किया, एक फ़ाइनैलिटी सिस्टम जिसे
+      प्रूफ़-ऑफ़-वर्क के ऊपर लगाने के लिए बनाया गया था।
+  - en: Gasper, which combines Casper FFG with LMD-GHOST, is published.
+    hi: Gasper प्रकाशित हुआ, जो Casper FFG और LMD-GHOST को जोड़ता है।
+  - en: The Beacon Chain starts. Validators practise consensus next to the proof-of-work chain.
+    hi: Beacon Chain शुरू हुई। वैलिडेटर प्रूफ़-ऑफ़-वर्क चेन के साथ-साथ कंसेंसस का अभ्यास करते हैं।
+  - en: The Merge. Ethereum drops proof of work.
+    hi: The Merge। Ethereum ने प्रूफ़-ऑफ़-वर्क छोड़ दिया।
+  - en: Finality stalls twice, for 4 and 9 epochs.
+    hi: फ़ाइनैलिटी दो बार रुकी, 4 और 9 एपॉक के लिए।
+  - en: >-
+      Pectra raises the largest effective balance from 32 to 2,048 ETH, so one validator can carry
+      more weight.
+    hi: >-
+      Pectra ने अधिकतम प्रभावी बैलेंस 32 से बढ़ाकर 2,048 ETH कर दिया, इसलिए एक वैलिडेटर का वज़न
+      ज़्यादा हो सकता है।
+  - en: Fusaka fixes the list of proposers one epoch ahead.
+    hi: Fusaka प्रपोज़रों की सूची एक एपॉक पहले तय कर देता है।
+  - en: PQ Orbit is scheduled as the main change of Izar.
+    hi: PQ Orbit को Izar के मुख्य बदलाव के रूप में शेड्यूल किया गया।
+  - en: Slashing for conflicting votes is paused.
+    hi: परस्पर विरोधी वोटों के लिए स्लैशिंग रोकी जाती है।
+  - en: Glamsterdam is scheduled, with separate votes for blocks and payloads.
+    hi: Glamsterdam शेड्यूल में है, जिसमें ब्लॉक और पेलोड के लिए अलग-अलग वोट होंगे।
+  - en: No automatic penalty for conflicting votes
+    hi: परस्पर विरोधी वोटों पर अपने-आप लगने वाली सज़ा नहीं
+  - en: Scheduled
+    hi: शेड्यूल में
+  - en: >-
+      From 7 January 2027, 06:27 UTC, until Izar. The proposal is in its last call for comments
+      until 6 January.
+    hi: 7 जनवरी 2027, 06:27 UTC से Izar तक। प्रस्ताव पर टिप्पणियों का आख़िरी दौर 6 जनवरी तक है।
+  - en: Blocks and transactions arrive separately
+    hi: ब्लॉक और ट्रांज़ैक्शन अलग-अलग पहुँचते हैं
+  - en: Part of Glamsterdam, 26 January 2027, 14:40 UTC.
+    hi: Glamsterdam का हिस्सा, 26 जनवरी 2027, 14:40 UTC।
+  - en: No more blocks lost to slashed proposers
+    hi: स्लैश हुए प्रपोज़रों की वजह से अब ब्लॉक नहीं छूटेंगे
+  - en: Also part of Glamsterdam.
+    hi: यह भी Glamsterdam का हिस्सा है।
+  - en: Signatures that resist quantum computers
+    hi: क्वांटम कंप्यूटरों के सामने टिकने वाले सिग्नेचर
+  - en: Draft, chosen for Izar
+    hi: ड्राफ़्ट, Izar के लिए चुना गया
+  - en: Scheduled on 22 December 2026. The text is a draft, sizes may change and Izar has no date.
+    hi: >-
+      22 दिसंबर 2026 को शेड्यूल किया गया। टेक्स्ट ड्राफ़्ट है, आकार बदल सकते हैं और Izar की कोई
+      तारीख नहीं है।
+  - en: Faster finality
+    hi: तेज़ फ़ाइनैलिटी
+  - en: Research
+    hi: रिसर्च
+  - en: Tracked by Forkcast, in no upgrade.
+    hi: Forkcast इस पर नज़र रखता है, यह किसी अपग्रेड में नहीं है।
+  - en: Shorter slots
+    hi: छोटे स्लॉट
+  - en: Declined
+    hi: अस्वीकृत
+  - en: Declined on 12 November 2026 for the upgrade then called Hegotá.
+    hi: 12 नवंबर 2026 को उस अपग्रेड के लिए अस्वीकार हुआ जिसका नाम तब Hegotá था।
+  - en: A say in which transactions go in
+    hi: कौन से ट्रांज़ैक्शन शामिल हों, इसमें आवाज़
+  - en: Declined on 10 December 2026 for the upgrade then called Hegotá.
+    hi: 10 दिसंबर 2026 को उस अपग्रेड के लिए अस्वीकार हुआ जिसका नाम तब Hegotá था।
