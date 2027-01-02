@@ -7590,7 +7590,16 @@
     }
   ],
   "review": {
-    "claims": {},
+    "claims": {
+      "km.def.22": {
+        "fails": 1,
+        "last_failed": "2027-01-02T15:14:57Z",
+        "commit": "65a429d77d8e87ee617506c30287fde708273305",
+        "reason": "quote not found in source: \"People who have just lost money are often contacted by fake \"recovery experts\" who promise to get funds back for a fee. Some pose as police or government agencies, or send you to fake crime-reporting websites. No one can reverse a blockchain transaction.\"",
+        "text": "No one can reverse a blockchain transaction. People who have just lost money are often contacted by fake recovery experts who promise to get funds back for a fee.",
+        "hidden": false
+      }
+    },
     "log": [
       {
         "at": "2027-01-02T11:34:19Z",
@@ -7627,6 +7636,16 @@
         "kind": "reworded-after-fail",
         "before": "Ethereum's execution specification for BPO2 sets 3,000 gas for the ECRECOVER precompile, 6,900 for P256VERIFY and 50,000 for the point evaluation of a blob. The pairing check costs 45,000 plus 34,000 per pairing.",
         "after": "In Ethereum's execution specification for BPO2, the precompiles cost 3,000 gas for ECRECOVER, 6,900 for P256VERIFY and 50,000 for the point evaluation. The pairing check costs 45,000 plus 34,000 per pairing."
+      },
+      {
+        "at": "2027-01-02T15:14:57Z",
+        "commit": "65a429d77d8e87ee617506c30287fde708273305",
+        "id": "km.def.22",
+        "kind": "claim-failed",
+        "fails": 1,
+        "published": false,
+        "hidden": false,
+        "reason": "quote not found in source: \"People who have just lost money are often contacted by fake \"recovery experts\" who promise to get funds back for a fee. Some pose as police or government agencies, or send you to fake crime-reporting websites. No one can reverse a blockchain transaction.\""
       }
     ]
   }
