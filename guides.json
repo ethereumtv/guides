@@ -6235,7 +6235,16 @@
     }
   ],
   "review": {
-    "claims": {},
+    "claims": {
+      "ga.cur.32": {
+        "fails": 1,
+        "last_failed": "2027-01-02T13:20:02Z",
+        "commit": "e3100a549bf55c604584618e2dba664c85a558f5",
+        "reason": "The sources support every number. But the BPO2 spec only names a constant PRECOMPILE_POINT_EVALUATION, and no source says the point evaluation is \"of a blob.\"",
+        "text": "Ethereum's execution specification for BPO2 sets 3,000 gas for the ECRECOVER precompile, 6,900 for P256VERIFY and 50,000 for the point evaluation of a blob. The pairing check costs 45,000 plus 34,000 per pairing.",
+        "hidden": false
+      }
+    },
     "log": [
       {
         "at": "2027-01-02T11:34:19Z",
@@ -6254,6 +6263,16 @@
         "kind": "reworded-after-fail",
         "before": "A node doesn't have to be online all the time, except for a consensus layer validator node, but it should be online as much as possible.",
         "after": "A node doesn't have to be online all the time, but it should be kept online as much as possible to stay in sync with the network."
+      },
+      {
+        "at": "2027-01-02T13:20:02Z",
+        "commit": "e3100a549bf55c604584618e2dba664c85a558f5",
+        "id": "ga.cur.32",
+        "kind": "claim-failed",
+        "fails": 1,
+        "published": false,
+        "hidden": false,
+        "reason": "The sources support every number. But the BPO2 spec only names a constant PRECOMPILE_POINT_EVALUATION, and no source says the point evaluation is \"of a blob.\""
       }
     ]
   }
