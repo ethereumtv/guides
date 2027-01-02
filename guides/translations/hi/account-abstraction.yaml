@@ -1,7 +1,7 @@
 # Translation of guides/account-abstraction.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: account-abstraction
 language: hi
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Account abstraction
     hi: अकाउंट एब्स्ट्रैक्शन
@@ -115,8 +115,8 @@ strings:
     hi: Pectra अपग्रेड के साथ EIP-7702 मेननेट पर लाइव हुआ
   - en: Fusaka adds a P-256 precompile, the curve passkeys use
     hi: Fusaka से P-256 प्रीकंपाइल जुड़ा; पासकी इसी कर्व का इस्तेमाल करती हैं
-  - en: EIP-8141 is scheduled for Hegotá, which has no mainnet date
-    hi: EIP-8141 Hegotá के लिए शेड्यूल में है, जिसकी मेननेट तारीख तय नहीं है
+  - en: EIP-8141 is planned for the Bogotá upgrade, which has no confirmed date
+    hi: EIP-8141 की योजना Bogotá अपग्रेड के लिए है, जिसकी कोई तारीख पक्की नहीं हुई है
   - en: Smart accounts without protocol changes
     hi: प्रोटोकॉल बदले बिना स्मार्ट अकाउंट
   - en: Final
@@ -131,7 +131,7 @@ strings:
     hi: इसकी जगह EIP-8141 ने ली।
   - en: Frame transactions
     hi: फ़्रेम ट्रांज़ैक्शन
-  - en: Draft · Hegotá
-    hi: ड्राफ़्ट · Hegotá
+  - en: Draft · Bogotá
+    hi: ड्राफ़्ट · Bogotá
   - en: Scheduled for a future upgrade with no mainnet date. Not live.
     hi: आने वाले एक अपग्रेड के लिए शेड्यूल में है; मेननेट की तारीख तय नहीं। लाइव नहीं है।

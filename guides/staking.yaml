@@ -3,7 +3,7 @@ topic: staking
 path: /topics/protocol/staking
 name: Staking & Validators
 title: How staking works on Ethereum
-checked: '2026-12-27'
+checked: '2027-01-01'
 seo:
   title: "Ethereum Staking Explained: Validators, Rewards, Risks"
   description: "How Ethereum staking works: what validators do, how rewards and slashing work, the ways to stake and how withdrawals work, with dated talks and sources."
@@ -35,6 +35,15 @@ intro:
       - st.def.06
       - st.def.07
       - st.def.08
+  - text: >-
+      One rule changes for a while. From 7 January 2027, validators are not slashed for contradictory
+      votes, so undoing a final block could cost an attacker less than it does above. The pause is a
+      precaution against forged signatures and lasts until a later upgrade called Izar. Anyone
+      running a node or a validator needs to update before it starts.
+    claims:
+      - st.cur.01
+      - st.cur.02
+      - st.cur.08
   - text: >-
       There are several ways to stake. At home you run the machine and hold every key. A staking
       service runs the validator for you. A pool combines smaller amounts and often gives you a
@@ -226,19 +235,20 @@ status:
       - st.cur.04
   - name: Custom sweep threshold (EIP-8148)
     what: Choose when a compounding validator pays out
-    status: Draft
+    status: Declined
     text: >-
       Would let a compounding validator set the balance above which rewards are paid out
-      automatically. Considered for the Hegotá upgrade, which has no date yet.
+      automatically. Core developers declined it on 17 December 2026 for the upgrade they were
+      planning. It remains a draft.
     link: https://eips.ethereum.org/EIPS/eip-8148
     claims:
       - st.cur.05
   - name: Post-quantum validator keys (EIP-8483)
     what: Registering new keys before the signatures change
-    status: Draft · Hegotá
+    status: Draft · Heze
     text: >-
-      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
-      ahead of a future change of signatures.
+      Planned for the Heze upgrade, which has no date yet. Lets a validator's withdrawal address
+      register quantum-safe key material ahead of a future change of signatures.
     link: https://eips.ethereum.org/EIPS/eip-8483
     claims:
       - st.cur.07
@@ -627,21 +637,20 @@ claims:
   st.cur.05:
     type: current
     text: >-
-      As of 27 December 2026, EIP-8148 is a Draft and is listed as considered for inclusion in the
-      Hegotá upgrade, whose mainnet activation date is blank. It would let validators with
-      compounding credentials set the balance above which rewards are swept to their withdrawal
-      address. Dmitry Gusakov is one of its authors.
+      As of 1 January 2027, EIP-8148 is a Draft. Core developers declined it on 17 December
+      2026 for the Hegotá upgrade. It would let validators with compounding credentials set
+      the balance above which rewards are swept to their withdrawal address. Dmitry Gusakov
+      is one of its authors.
     source:
-      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8148.md
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
       also:
-        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8148.md
       passage: >-
-        "author: Dmitry Gusakov (@dgusakov)" / "status: Draft" / "This mechanism allows validators
-        to specify above which balance they want their rewards to be swept to their withdrawal
-        address" / "### Considered for Inclusion" / "* [EIP-8148](./eip-8148.md): Custom sweep
-        threshold for validators."
-    as_of: '2026-12-27'
-    checked: '2026-12-27'
+        "core developers scheduled EIP-7851, EIP-8151 and EIP-8163 and declined most other
+        candidates, including the validator sweep-threshold proposal (EIP-8148)" /
+        "author: Dmitry Gusakov (@dgusakov)" / "status: Draft"
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
     next_review: '2027-01-26'
     status: verified
   st.cur.06:
@@ -661,18 +670,36 @@ claims:
   st.cur.07:
     type: current
     text: >-
-      As of 27 December 2026, EIP-8483 is a Draft scheduled for inclusion in the Hegotá upgrade. It
-      lets the execution address in a validator's withdrawal credentials commit post-quantum key
-      material for that validator.
+      As of 1 January 2027, EIP-8483 is a Draft planned for the Heze upgrade and its
+      execution-layer companion, with no mainnet date set. It lets the execution address in
+      a validator's withdrawal credentials commit post-quantum key material for that
+      validator.
     source:
-      url: https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8081.md
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
       also:
-        - https://github.com/ethereum/EIPs/blob/7107043e2215/EIPS/eip-8483.md
+        - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8483.md
       passage: >-
-        "### EIPs Scheduled for Inclusion" / "* [EIP-8483](./eip-8483.md): Post-Quantum Material
-        Registration" / "status: Draft" / "with which the execution address in a validator's
-        withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator"
-    as_of: '2026-12-27'
-    checked: '2026-12-27'
+        "lets validators and block builders [register post-quantum keys](#heze)." / "No
+        Mainnet date is set" / "status: Draft" / "with which the execution address in a
+        validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ)
+        material for that validator"
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  st.cur.08:
+    type: current
+    text: >-
+      Node operators and validators need to update their clients before 7 January 2027, when
+      a temporary pause on attester slashings takes effect on mainnet.
+    source:
+      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md
+      passage: >-
+        "A temporary pause on attester slashings
+        ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)) takes effect on Mainnet at
+        06:27:35 UTC." / "Node operators and validators need to [update their
+        clients](/staking/#validator-notice) before then."
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
     next_review: '2027-01-26'
     status: verified

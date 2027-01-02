@@ -1,7 +1,7 @@
 # Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: post-quantum
 language: ar
-reviewed: '2026-12-27'
+reviewed: '2027-01-01'
 strings:
   - en: Post-quantum
     ar: ما بعد الكم
@@ -170,26 +170,40 @@ strings:
     ar: إنشاء EIP-8141، معاملات الإطارات
   - en: EIP-8483, post-quantum key registration for validators, is created
     ar: إنشاء EIP-8483، تسجيل مفاتيح ما بعد الكم للمدققين
-  - en: Network upgrade that opens the way to quantum-safe accounts
-    ar: ترقية للشبكة تمهّد لحسابات آمنة من الحوسبة الكمومية
-  - en: In development
-    ar: قيد التطوير
+  - en: Validators register quantum-safe keys
+    ar: يسجّل المدققون مفاتيح آمنة من الحوسبة الكمومية
+  - en: Planned · no date
+    ar: مخطط له · بلا موعد
   - en: >-
-      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
-      mainnet date.
+      The first step after Glamsterdam. Registering a key prepares for the switch but does not
+      change how anyone signs.
+    ar: الخطوة الأولى بعد Glamsterdam. تسجيل المفتاح يمهّد للتحوّل، لكنه لا يغيّر طريقة توقيع أي أحد.
+  - en: Validators switch to quantum-safe signatures
+    ar: ينتقل المدققون إلى توقيعات آمنة من الحوسبة الكمومية
+  - en: >-
+      Uses an interim design called PQ Orbit (EIP-8558), which is still a draft. Signatures are not
+      combined into one proof yet, so fewer validators vote at a time.
     ar: >-
-      من المقرر أن تجلب معاملات الإطارات (frame transactions) وتسجيل مفاتيح ما بعد الكم. ولا موعد
-      مؤكدًا لها على الشبكة الرئيسية.
+      تستخدم هذه الترقية تصميمًا مؤقتًا اسمه PQ Orbit ‏(EIP-8558)، وما زال مسودة. ولا تُدمج
+      التوقيعات في إثبات واحد بعد، لذا يصوّت عدد أقل من المدققين في كل مرة.
+  - en: Accounts can opt in to quantum-safe signatures
+    ar: يمكن للحسابات أن تختار توقيعات آمنة من الحوسبة الكمومية
+  - en: >-
+      Brings frame transactions (EIP-8141). Accounts are not moved automatically, and wallets must
+      add support first.
+    ar: >-
+      تضيف هذه الترقية معاملات الإطارات (EIP-8141). ولا تُنقل الحسابات تلقائيًا، وعلى المحافظ أن
+      تضيف الدعم أولًا.
   - en: The network-wide target
     ar: الهدف على مستوى الشبكة كلها
   - en: Target
     ar: هدف
   - en: >-
-      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
-      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
+      Ethlabs has set a target of the first half of 2027 for Ethereum's post-quantum transition. It
+      is a target for the network, not a guarantee and not a deadline for wallet users.
     ar: >-
-      حتى ديسمبر 2026، تستهدف خطة إيثيريوم لما بعد الكم النصف الأول من 2027 للوصول إلى طبقة أساسية
-      لما بعد الكم. وهو هدف للشبكة، لا موعد نهائي لمستخدمي المحافظ.
+      حددت Ethlabs النصف الأول من 2027 هدفًا لانتقال إيثيريوم إلى ما بعد الكم. وهو هدف للشبكة، لا
+      ضمانة ولا موعد نهائي لمستخدمي المحافظ.
   - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
     ar: Ansgar Dietrichs،‏ Derek Chiang،‏ Toni Wahrstätter وآخرون
   - en: Post-quantum base layer
