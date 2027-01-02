@@ -1,0 +1,193 @@
+# Translation of guides/gas.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: gas
+language: hi
+reviewed: '2027-01-01'
+strings:
+  - en: Gas & Fees
+    hi: Gas और फ़ीस
+  - en: How gas and fees work on Ethereum
+    hi: Ethereum पर gas और फ़ीस कैसे काम करते हैं
+  - en: Ethereum Gas Fees Explained, From Basics to Opcodes
+    hi: 'Ethereum की gas फ़ीस: बुनियादी बातों से opcodes तक'
+  - en: >-
+      What gas is, how the base fee moves, why transactions fail, what rollups pay and how the EVM
+      charges for every step, with formulas, dates and sources.
+    hi: >-
+      Gas क्या है, बेस फ़ीस कैसे बदलती है, ट्रांज़ैक्शन फ़ेल क्यों होते हैं, rollup क्या चुकाते हैं
+      और EVM हर कदम की कीमत कैसे लेता है।
+  - en: >-
+      Every action on Ethereum uses some of the network's capacity: sending ETH, swapping tokens,
+      launching a contract. Gas is the unit that measures how much. The fee you pay is the gas your
+      transaction used, multiplied by the price of gas at that moment.
+    hi: >-
+      Ethereum पर हर काम नेटवर्क की कुछ क्षमता इस्तेमाल करता है: ETH भेजना, टोकन स्वैप करना,
+      कॉन्ट्रैक्ट लॉन्च करना। कितनी क्षमता लगी, यह gas नाम की इकाई से मापा जाता है। आपकी फ़ीस यानी
+      आपके ट्रांज़ैक्शन में लगा gas, गुणा उस समय gas की कीमत।
+  - en: >-
+      That price has two parts. The base fee is set by the protocol, moves with demand and is
+      destroyed. The tip is optional and goes to the address named in the block, which belongs to
+      the validator or to the builder who assembled the block. This guide starts there and goes all
+      the way down to what each storage write costs inside the EVM, Ethereum's virtual machine.
+    hi: >-
+      इस कीमत के दो हिस्से हैं। बेस फ़ीस प्रोटोकॉल तय करता है, वह माँग के साथ बदलती है और नष्ट कर दी
+      जाती है। टिप वैकल्पिक है और ब्लॉक में लिखे पते पर जाती है, जो वैलिडेटर का या ब्लॉक तैयार करने
+      वाले बिल्डर का होता है। यह गाइड यहीं से शुरू होकर वहाँ तक जाती है कि EVM, यानी Ethereum की
+      वर्चुअल मशीन, के अंदर हर स्टोरेज राइट की कीमत क्या है।
+  - en: The fee system, explained before it launched
+    hi: फ़ीस सिस्टम, लॉन्च से पहले समझाया गया
+  - en: >-
+      A calm walk through the base fee, the tip and the burn, with the common misunderstandings at
+      the end.
+    hi: बेस फ़ीस, टिप और बर्न को इत्मीनान से समझाने वाली टॉक, आख़िर में आम ग़लतफ़हमियों के साथ।
+  - en: Three goals of the change
+    hi: बदलाव के तीन लक्ष्य
+  - en: How fast the price can climb
+    hi: कीमत कितनी तेज़ी से चढ़ सकती है
+  - en: Why the fee is burned
+    hi: फ़ीस बर्न क्यों की जाती है
+  - en: What it does not do
+    hi: यह बदलाव क्या नहीं करता
+  - en: >-
+      Recorded ten months before launch. "Miners" are validators today, and the block sizes
+      mentioned are old.
+    hi: >-
+      यह रिकॉर्डिंग लॉन्च से दस महीने पहले की है। "माइनर" की जगह आज वैलिडेटर हैं, और बताए गए ब्लॉक
+      साइज़ पुराने हैं।
+  - en: The attacks that taught Ethereum to price gas
+    hi: वे हमले जिन्होंने Ethereum को gas की कीमत तय करना सिखाया
+  - en: >-
+      Told by someone who was woken at 3 in the morning to fix it. The best way to see why gas
+      prices matter.
+    hi: >-
+      यह कहानी उस व्यक्ति की ज़ुबानी है जिसे समस्या ठीक करने के लिए रात 3 बजे जगाया गया था। Gas की
+      कीमतें क्यों मायने रखती हैं, यह समझने का सबसे अच्छा तरीका।
+  - en: Opcodes in two minutes
+    hi: दो मिनट में opcodes
+  - en: The first attack
+    hi: पहला हमला
+  - en: Cutting the gas limit
+    hi: Gas लिमिट घटाना
+  - en: 19 million empty accounts
+    hi: 19 मिलियन खाली अकाउंट
+  - en: >-
+      The speaker calls the instruction EXTCODEHASH. That one did not exist in 2016. The repair,
+      EIP-150, lists EXTCODESIZE.
+    hi: >-
+      वक्ता इस इंस्ट्रक्शन को EXTCODEHASH कहते हैं। वह 2016 में था ही नहीं। इसे ठीक करने वाले
+      EIP-150 में EXTCODESIZE लिखा है।
+  - en: Why the design works, by the economist who proved it
+    hi: यह डिज़ाइन क्यों काम करता है, इसे साबित करने वाले अर्थशास्त्री से
+  - en: Builds the fee system up from the problems it has to solve. No formulas needed.
+    hi: >-
+      यह टॉक फ़ीस सिस्टम को उन समस्याओं से शुरू करके समझाती है जिन्हें उसे हल करना है। फ़ॉर्मूलों की
+      ज़रूरत नहीं।
+  - en: Why blockchains are harder
+    hi: ब्लॉकचेन में यह ज़्यादा मुश्किल क्यों है
+  - en: A posted price instead of a bid
+    hi: बोली की जगह पहले से बताई गई कीमत
+  - en: Why the fee can't go to the producer
+    hi: फ़ीस ब्लॉक बनाने वाले को क्यों नहीं मिल सकती
+  - en: What the tip is for
+    hi: टिप किसलिए है
+  - en: Recorded before the Merge, when miners still produced blocks about every 13 seconds.
+    hi: यह रिकॉर्डिंग The Merge से पहले की है, जब माइनर लगभग हर 13 सेकंड में ब्लॉक बनाते थे।
+  - en: How the gas limit got to 60 million
+    hi: Gas लिमिट 60 मिलियन तक कैसे पहुँची
+  - en: >-
+      What had to be fixed before blocks could grow, and why running transactions in parallel comes
+      next.
+    hi: >-
+      ब्लॉक बड़े करने से पहले क्या ठीक करना पड़ा, और अगला कदम ट्रांज़ैक्शन को समानांतर चलाना क्यों
+      है।
+  - en: When a big block split a testnet
+    hi: जब एक बड़े ब्लॉक ने टेस्टनेट को बाँट दिया
+  - en: From 30 to 36 million
+    hi: 30 से 36 मिलियन तक
+  - en: From 36 to 60 million
+    hi: 36 से 60 मिलियन तक
+  - en: What stops parallel execution
+    hi: समानांतर एक्ज़ीक्यूशन को क्या रोकता है
+  - en: The speaker is a co-author of the access list proposal presented here.
+    hi: वक्ता यहाँ पेश किए गए एक्सेस लिस्ट प्रस्ताव के सह-लेखक हैं।
+  - en: Out of gas, still running
+    hi: Gas ख़त्म, फिर भी चालू
+  - en: >-
+      Shows with small examples how Glamsterdam's two kinds of gas can break checks that are safe
+      today.
+    hi: >-
+      यह टॉक छोटे उदाहरणों से दिखाती है कि Glamsterdam के दो तरह के gas उन जाँचों को कैसे तोड़ सकते
+      हैं जो आज सुरक्षित हैं।
+  - en: The 63/64 rule
+    hi: 63/64 का नियम
+  - en: The reservoir
+    hi: रिज़र्वॉयर
+  - en: A failure that isn't final
+    hi: ऐसी विफलता जो अंतिम नहीं है
+  - en: Gas that goes up
+    hi: Gas जो बढ़ जाता है
+  - en: What to check
+    hi: क्या जाँचें
+  - en: >-
+      The speaker works for ChainSecurity, which found the problem. In late November the developers
+      kept the rules as they were.
+    hi: >-
+      वक्ता ChainSecurity में काम करते हैं, जिसने यह समस्या खोजी। नवंबर के अंत में डेवलपरों ने नियम
+      वैसे ही रखे।
+  - en: Ethereum launches with a block gas limit of 5000.
+    hi: Ethereum 5,000 gas प्रति ब्लॉक की लिमिट के साथ लॉन्च होता है।
+  - en: Tangerine Whistle raises the price of reading state after the Shanghai attacks.
+    hi: शंघाई हमलों के बाद Tangerine Whistle स्टेट पढ़ने की कीमत बढ़ाता है।
+  - en: Berlin introduces cold and warm access prices.
+    hi: Berlin कोल्ड और वॉर्म एक्सेस की अलग कीमतें लाता है।
+  - en: London brings the base fee, the tip and the burn (EIP-1559).
+    hi: London बेस फ़ीस, टिप और बर्न लाता है (EIP-1559)।
+  - en: Dencun gives rollups blobs with their own price.
+    hi: Dencun rollup को ब्लॉब देता है, जिनकी अपनी कीमत होती है।
+  - en: Pectra adds a minimum price for transactions that are mostly data.
+    hi: Pectra उन ट्रांज़ैक्शन के लिए न्यूनतम कीमत जोड़ता है जिनमें ज़्यादातर डेटा होता है।
+  - en: >-
+      Fusaka caps a transaction at 16,777,216 gas, limits how far the blob price can fall and sets
+      the default limit to 60 million.
+    hi: >-
+      Fusaka एक ट्रांज़ैक्शन को 1,67,77,216 gas तक सीमित करता है, ब्लॉब की कीमत कितनी गिर सकती है
+      इसकी हद बाँधता है और डिफ़ॉल्ट लिमिट 60 मिलियन करता है।
+  - en: Blob capacity rises to 14 per block on average and 21 at most.
+    hi: ब्लॉब क्षमता बढ़कर औसतन 14 और अधिकतम 21 प्रति ब्लॉक हो जाती है।
+  - en: Glamsterdam is scheduled, with new prices for permanent data.
+    hi: Glamsterdam शेड्यूल में है, स्थायी डेटा की नई कीमतों के साथ।
+  - en: New prices for permanent data
+    hi: स्थायी डेटा की नई कीमतें
+  - en: Scheduled
+    hi: शेड्यूल में
+  - en: >-
+      Set for 26 January 2027, 14:40 UTC, in the mainnet configuration of the consensus
+      specification. Running on Sepolia since 6 October and on Hoodi since 15 December 2026. The
+      upgrade's own document had no mainnet date yet when we checked.
+    hi: >-
+      कंसेंसस स्पेसिफ़िकेशन के मेननेट कॉन्फ़िगरेशन में 26 जनवरी 2027, 14:40 UTC तय है। Sepolia पर 6
+      अक्टूबर से और Hoodi पर 15 दिसंबर 2026 से चल रहा है। जब हमने जाँचा, तब अपग्रेड के अपने
+      दस्तावेज़ में मेननेट की कोई तारीख नहीं थी।
+  - en: More room in every block
+    hi: हर ब्लॉक में ज़्यादा जगह
+  - en: >-
+      Recommended by the mainnet configuration of the consensus specification from the same moment.
+      Each validator can still choose another value.
+    hi: >-
+      कंसेंसस स्पेसिफ़िकेशन का मेननेट कॉन्फ़िगरेशन उसी समय से इसकी सिफ़ारिश करता है। हर वैलिडेटर फिर भी
+      दूसरा मान चुन सकता है।
+  - en: A base fee for each kind of work
+    hi: हर तरह के काम के लिए अलग बेस फ़ीस
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: Withdrawn from Glamsterdam on 29 October 2025. In no upgrade today.
+    hi: 29 अक्टूबर 2025 को Glamsterdam से वापस लिया गया। आज किसी अपग्रेड में नहीं है।
+  - en: No more gas back for emptying a slot
+    hi: स्लॉट खाली करने पर gas वापस नहीं
+  - en: Declined
+    hi: अस्वीकृत
+  - en: >-
+      Declined on 17 December 2026 for the upgrade then called Hegotá, which has since been split
+      up.
+    hi: >-
+      17 दिसंबर 2026 को उस अपग्रेड के लिए अस्वीकृत, जिसे तब Hegotá कहा जाता था और जो अब बाँट दिया
+      गया है।
