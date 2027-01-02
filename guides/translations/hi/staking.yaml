@@ -1,7 +1,7 @@
 # Translation of guides/staking.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: staking
 language: hi
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Staking & Validators
     hi: Staking और वैलिडेटर
@@ -47,16 +47,6 @@ strings:
       होती है। ऑफ़लाइन हो जाने वाला वैलिडेटर रिवॉर्ड से चूकता है और छोटे जुर्माने भरता है। स्लैशिंग
       अलग चीज़ है: यह परस्पर विरोधी मैसेज साइन करने की सज़ा है। इसमें वैलिडेटर को हटा दिया जाता है,
       और एक ही समय के आसपास कई वैलिडेटर स्लैश हों, तो नुकसान ज़्यादा होता है।
-  - en: >-
-      One rule changes for a while. From 7 January 2027, validators are not slashed for
-      contradictory votes, so undoing a final block could cost an attacker less than it does above.
-      The pause is a precaution against forged signatures and lasts until a later upgrade called
-      Izar. Anyone running a node or a validator needs to update before it starts.
-    hi: >-
-      एक नियम कुछ समय के लिए बदल रहा है। 7 जनवरी 2027 से परस्पर विरोधी वोट के लिए वैलिडेटर स्लैश
-      नहीं होंगे, इसलिए फ़ाइनल ब्लॉक को पलटने में हमलावर को ऊपर बताए गए से कम खर्च आ सकता है। यह रोक
-      जाली सिग्नेचर से बचने की सावधानी है और Izar नाम के एक बाद के अपग्रेड तक चलेगी। नोड या वैलिडेटर
-      चलाने वाले हर व्यक्ति को इसके शुरू होने से पहले अपडेट करना होगा।
   - en: >-
       There are several ways to stake. At home you run the machine and hold every key. A staking
       service runs the validator for you. A pool combines smaller amounts and often gives you a
@@ -234,27 +224,24 @@ strings:
       निकलने की रफ़्तार करीब चार गुना हो जाती है, और मिलकर बड़े वैलिडेटर बनने की रफ़्तार दोगुनी।
   - en: Choose when a compounding validator pays out
     hi: कंपाउंडिंग वैलिडेटर कब भुगतान करे, यह चुनना
-  - en: Declined
-    hi: अस्वीकृत
+  - en: Draft
+    hi: ड्राफ़्ट
   - en: >-
       Would let a compounding validator set the balance above which rewards are paid out
-      automatically. Core developers declined it on 17 December 2026 for the upgrade they were
-      planning. It remains a draft.
+      automatically. Considered for the Hegotá upgrade, which has no date yet.
     hi: >-
       लागू होने पर कंपाउंडिंग वैलिडेटर वह बैलेंस तय कर सकेगा जिससे ऊपर के रिवॉर्ड अपने-आप निकालकर दे
-      दिए जाएँ। कोर डेवलपर ने 17 दिसंबर 2026 को इसे उस अपग्रेड के लिए अस्वीकार कर दिया जिसकी वे
-      योजना बना रहे थे। यह अब भी ड्राफ़्ट है।
+      दिए जाएँ। इस पर Hegotá अपग्रेड के लिए विचार हो रहा है, जिसकी अभी कोई तारीख नहीं है।
   - en: Registering new keys before the signatures change
     hi: सिग्नेचर बदलने से पहले नई साइनिंग-की रजिस्टर करना
-  - en: Draft · Heze
-    hi: ड्राफ़्ट · Heze
+  - en: Draft · Hegotá
+    hi: ड्राफ़्ट · Hegotá
   - en: >-
-      Planned for the Heze upgrade, which has no date yet. Lets a validator's withdrawal address
-      register quantum-safe key material ahead of a future change of signatures.
+      Scheduled for Hegotá. Lets a validator's withdrawal address register quantum-safe key material
+      ahead of a future change of signatures.
     hi: >-
-      इसकी योजना Heze अपग्रेड के लिए है, जिसकी अभी कोई तारीख नहीं है। सिग्नेचर में आगे होने वाले
-      बदलाव से पहले ही, इससे वैलिडेटर का विदड्रॉल एड्रेस क्वांटम-सुरक्षित-की का डेटा रजिस्टर कर सकता
-      है।
+      Hegotá के लिए शेड्यूल में है। सिग्नेचर में आगे होने वाले बदलाव से पहले ही, इससे वैलिडेटर का
+      विदड्रॉल एड्रेस क्वांटम-सुरक्षित-की का डेटा रजिस्टर कर सकता है।
   - en: EthStaker at Devconnect Istanbul 2023
     hi: EthStaker, Devconnect Istanbul 2023
   - en: Pause on attester slashings (EIP-8560)

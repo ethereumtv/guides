@@ -1,7 +1,7 @@
 # Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: post-quantum
 language: es
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Post-quantum
     es: Seguridad poscuántica
@@ -180,43 +180,27 @@ strings:
     es: Se crea EIP-8141, transacciones por marcos
   - en: EIP-8483, post-quantum key registration for validators, is created
     es: Se crea EIP-8483, el registro de claves poscuánticas para validadores
-  - en: Validators register quantum-safe keys
-    es: Los validadores registran claves resistentes a la computación cuántica
-  - en: Planned · no date
-    es: Previsto · sin fecha
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    es: Actualización que abre la puerta a cuentas seguras ante ataques cuánticos
+  - en: In development
+    es: En desarrollo
   - en: >-
-      The first step after Glamsterdam. Registering a key prepares for the switch but does not
-      change how anyone signs.
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
     es: >-
-      El primer paso después de Glamsterdam. Registrar una clave prepara el cambio, pero no modifica
-      la forma de firmar de nadie.
-  - en: Validators switch to quantum-safe signatures
-    es: Los validadores pasan a firmas resistentes a la computación cuántica
-  - en: >-
-      Uses an interim design called PQ Orbit (EIP-8558), which is still a draft. Signatures are not
-      combined into one proof yet, so fewer validators vote at a time.
-    es: >-
-      Usa un diseño provisional llamado PQ Orbit (EIP-8558), que sigue siendo un borrador. Las
-      firmas todavía no se combinan en una sola prueba, así que votan menos validadores a la vez.
-  - en: Accounts can opt in to quantum-safe signatures
-    es: Las cuentas pueden optar por firmas resistentes a la computación cuántica
-  - en: >-
-      Brings frame transactions (EIP-8141). Accounts are not moved automatically, and wallets must
-      add support first.
-    es: >-
-      Trae las transacciones por marcos (EIP-8141). Las cuentas no se migran automáticamente, y
-      antes las billeteras deben añadir compatibilidad.
+      Está programada para traer las transacciones por marcos (frame transactions) y el registro de
+      claves poscuánticas. Sin fecha confirmada en la red principal.
   - en: The network-wide target
     es: El objetivo para toda la red
   - en: Target
     es: Objetivo
   - en: >-
-      Ethlabs has set a target of the first half of 2027 for Ethereum's post-quantum transition. It
-      is a target for the network, not a guarantee and not a deadline for wallet users.
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
     es: >-
-      Ethlabs ha fijado como objetivo el primer semestre de 2027 para la transición poscuántica de
-      Ethereum. Es un objetivo para la red, no una garantía ni una fecha límite para quienes usan
-      billeteras.
+      A fecha de diciembre de 2026, el plan poscuántico de Ethereum se propone tener una capa base
+      poscuántica en el primer semestre de 2027. Es un objetivo para la red, no una fecha límite
+      para quienes usan billeteras.
   - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
     es: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter y más
   - en: Post-quantum base layer

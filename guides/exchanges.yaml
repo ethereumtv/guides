@@ -3,7 +3,7 @@ topic: exchanges
 path: /topics/defi/exchanges
 name: Exchanges & AMMs
 title: How decentralized exchanges work
-checked: '2027-01-01'
+checked: '2026-12-23'
 seo:
   title: "How Uniswap Works: Liquidity Pools, AMMs and MEV"
   description: "How Uniswap prices trades with liquidity pools, what liquidity providers earn and risk, and how its design changed, with dated DEX talks to watch."
@@ -26,10 +26,9 @@ intro:
     claims:
       - ex.def.03
   - text: >-
-      On Uniswap, anyone can supply the tokens in a pool. Swap fees go to these liquidity providers,
-      except for a share the protocol can keep for itself. The catch is that when prices move, a
-      liquidity provider can end up worse off than if they had simply held the tokens, which is
-      known as impermanent loss.
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
     claims:
       - ex.def.04
       - ex.def.05
@@ -182,21 +181,15 @@ claims:
     type: definition
     text: >-
       Anyone can become a liquidity provider on Uniswap by depositing token pairs into a pool,
-      and swap fees accrue to liquidity providers. When a protocol fee is enabled, a share goes to
-      the protocol: in v2 and v3 it is taken from the liquidity providers' fee, and in v4 the swapper
-      pays it on top.
+      and swap fees accrue to liquidity providers.
     source:
       url: https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/how-uniswap-works.mdx
-      also:
-        - https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/get-started/concepts/fees.mdx
       passage: >-
         "Anyone can become a liquidity provider (LP) by depositing token pairs into a pool." /
-        "These fees accrue to LPs, and protocol fees may apply when enabled" / "In v2 and v3, the
-        protocol fee is taken from the LP fee. In v4, the protocol fee is additive to what the
-        swapper pays."
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-06-29'
+        "These fees accrue to LPs"
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-06-21'
     status: verified
   ex.def.05:
     type: definition

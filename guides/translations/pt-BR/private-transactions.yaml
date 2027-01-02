@@ -1,7 +1,7 @@
 # Translation of guides/private-transactions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: private-transactions
 language: pt-BR
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Private Transactions
     pt-BR: Transações privadas
@@ -222,14 +222,14 @@ strings:
       possa usá-los.
   - en: Lets privacy apps cover fees
     pt-BR: Para que aplicativos de privacidade cubram taxas
-  - en: Draft · Bogotá
-    pt-BR: Rascunho · Bogotá
+  - en: Draft · Hegotá
+    pt-BR: Rascunho · Hegotá
   - en: >-
-      Planned for the Bogotá upgrade, which has no confirmed date. It can help privacy tools pay
-      fees without exposing an address, but does not hide the sender or amount by itself.
+      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      without exposing an address, but does not hide the sender or amount by itself.
     pt-BR: >-
-      Prevista para a atualização Bogotá, que não tem data confirmada. Pode ajudar ferramentas de
-      privacidade a pagar taxas sem expor um endereço, mas sozinha não oculta nem o remetente nem o
+      Programada para a atualização Hegotá, que ainda não tem data. Pode ajudar ferramentas de
+      privacidade a pagar taxas sem expor um endereço, mas, por si só, não oculta o remetente nem o
       valor.
   - en: BN254 security warning
     pt-BR: 'Alerta de segurança: BN254'

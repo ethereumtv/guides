@@ -1,7 +1,7 @@
 # Translation of guides/private-transactions.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: private-transactions
 language: hi
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Private Transactions
     hi: प्राइवेट ट्रांज़ैक्शन
@@ -219,15 +219,15 @@ strings:
       सपोर्ट करे।
   - en: Lets privacy apps cover fees
     hi: प्राइवेसी ऐप को फ़ीस भरने देता है
-  - en: Draft · Bogotá
-    hi: ड्राफ़्ट · Bogotá
+  - en: Draft · Hegotá
+    hi: ड्राफ़्ट · Hegotá
   - en: >-
-      Planned for the Bogotá upgrade, which has no confirmed date. It can help privacy tools pay
-      fees without exposing an address, but does not hide the sender or amount by itself.
+      Scheduled for the Hegotá upgrade, which has no date yet. It can help privacy tools pay fees
+      without exposing an address, but does not hide the sender or amount by itself.
     hi: >-
-      इसकी योजना Bogotá अपग्रेड के लिए है, जिसकी कोई तारीख पक्की नहीं हुई है। इससे प्राइवेसी टूल
-      किसी एड्रेस को उजागर किए बिना फ़ीस चुका सकते हैं, लेकिन यह अपने-आप में न भेजने वाले को छिपाता
-      है, न रकम को।
+      Hegotá अपग्रेड के लिए शेड्यूल में है, जिसकी अभी कोई तारीख नहीं है। यह एड्रेस ज़ाहिर किए बिना
+      फ़ीस चुकाने में प्राइवेसी टूल की मदद कर सकता है, लेकिन अपने-आप में भेजने वाले या रकम को नहीं
+      छिपाता।
   - en: BN254 security warning
     hi: BN254 पर सुरक्षा चेतावनी
   - en: Private transfers in the protocol (EIP-8182)

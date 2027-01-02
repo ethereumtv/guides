@@ -1,7 +1,7 @@
 # Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: post-quantum
 language: pt-BR
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Post-quantum
     pt-BR: Segurança pós-quântica
@@ -178,42 +178,27 @@ strings:
     pt-BR: A EIP-8141, transações em quadros (frames), é criada
   - en: EIP-8483, post-quantum key registration for validators, is created
     pt-BR: A EIP-8483, registro de chaves pós-quânticas para validadores, é criada
-  - en: Validators register quantum-safe keys
-    pt-BR: Os validadores registram chaves resistentes a computadores quânticos
-  - en: Planned · no date
-    pt-BR: Previsto · sem data
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    pt-BR: Atualização da rede que abre caminho para contas resistentes a ataques quânticos
+  - en: In development
+    pt-BR: Em desenvolvimento
   - en: >-
-      The first step after Glamsterdam. Registering a key prepares for the switch but does not
-      change how anyone signs.
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
     pt-BR: >-
-      O primeiro passo depois da Glamsterdam. Registrar uma chave prepara a mudança, mas não altera
-      a forma de assinar de ninguém.
-  - en: Validators switch to quantum-safe signatures
-    pt-BR: Os validadores passam a usar assinaturas resistentes a computadores quânticos
-  - en: >-
-      Uses an interim design called PQ Orbit (EIP-8558), which is still a draft. Signatures are not
-      combined into one proof yet, so fewer validators vote at a time.
-    pt-BR: >-
-      Usa um design provisório chamado PQ Orbit (EIP-8558), que ainda é um rascunho. As assinaturas
-      ainda não são combinadas em uma única prova, então menos validadores votam por vez.
-  - en: Accounts can opt in to quantum-safe signatures
-    pt-BR: As contas podem optar por assinaturas resistentes a computadores quânticos
-  - en: >-
-      Brings frame transactions (EIP-8141). Accounts are not moved automatically, and wallets must
-      add support first.
-    pt-BR: >-
-      Traz as transações em quadros (EIP-8141). As contas não são migradas automaticamente, e antes
-      as carteiras precisam oferecer suporte.
+      Está programada para trazer as transações em quadros e o registro de chaves pós-quânticas. Não
+      tem data confirmada para a rede principal.
   - en: The network-wide target
     pt-BR: A meta para toda a rede
   - en: Target
     pt-BR: Meta
   - en: >-
-      Ethlabs has set a target of the first half of 2027 for Ethereum's post-quantum transition. It
-      is a target for the network, not a guarantee and not a deadline for wallet users.
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
     pt-BR: >-
-      A Ethlabs definiu como meta o primeiro semestre de 2027 para a transição pós-quântica do
-      Ethereum. É uma meta para a rede, não uma garantia nem um prazo para quem usa carteiras.
+      Em dezembro de 2026, o plano pós-quântico do Ethereum tem como meta uma camada base
+      pós-quântica no primeiro semestre de 2027. É uma meta para a rede, não um prazo para quem usa
+      carteiras.
   - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
     pt-BR: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter e outras pessoas
   - en: Post-quantum base layer

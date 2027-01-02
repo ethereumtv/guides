@@ -1,7 +1,7 @@
 # Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: post-quantum
 language: fr
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Post-quantum
     fr: Post-quantique
@@ -155,44 +155,25 @@ strings:
     fr: Création de l’EIP-8141, les transactions à cadres (frame transactions)
   - en: EIP-8483, post-quantum key registration for validators, is created
     fr: Création de l’EIP-8483, l’enregistrement de clés post-quantiques pour les validateurs
-  - en: Validators register quantum-safe keys
-    fr: Les validateurs enregistrent des clés résistantes au quantique
-  - en: Planned · no date
-    fr: Prévu · sans date
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    fr: Mise à niveau du réseau qui ouvre la voie à des comptes résistants au quantique
+  - en: In development
+    fr: En développement
   - en: >-
-      The first step after Glamsterdam. Registering a key prepares for the switch but does not
-      change how anyone signs.
-    fr: >-
-      La première étape après Glamsterdam. Enregistrer une clé prépare le changement, mais ne
-      modifie la façon de signer de personne.
-  - en: Validators switch to quantum-safe signatures
-    fr: Les validateurs passent à des signatures résistantes au quantique
-  - en: >-
-      Uses an interim design called PQ Orbit (EIP-8558), which is still a draft. Signatures are not
-      combined into one proof yet, so fewer validators vote at a time.
-    fr: >-
-      Utilise une conception provisoire appelée PQ Orbit (EIP-8558), encore à l’état de brouillon.
-      Les signatures ne sont pas encore combinées en une seule preuve, donc moins de validateurs
-      votent à la fois.
-  - en: Accounts can opt in to quantum-safe signatures
-    fr: Les comptes peuvent adopter des signatures résistantes au quantique
-  - en: >-
-      Brings frame transactions (EIP-8141). Accounts are not moved automatically, and wallets must
-      add support first.
-    fr: >-
-      Apporte les transactions à cadres (EIP-8141). Les comptes ne sont pas migrés automatiquement,
-      et les portefeuilles doivent d’abord prendre en charge ces transactions.
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
+    fr: "Au programme\_: les transactions à cadres et l’enregistrement de clés post-quantiques. Aucune date confirmée sur le réseau principal."
   - en: The network-wide target
     fr: L’objectif pour tout le réseau
   - en: Target
     fr: Objectif
   - en: >-
-      Ethlabs has set a target of the first half of 2027 for Ethereum's post-quantum transition. It
-      is a target for the network, not a guarantee and not a deadline for wallet users.
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
     fr: >-
-      Ethlabs a fixé au premier semestre 2027 l’objectif de la transition post-quantique d’Ethereum.
-      C’est un objectif pour le réseau, pas une garantie ni une date limite pour les utilisateurs de
-      portefeuilles.
+      En décembre 2026, le plan post-quantique d’Ethereum vise une couche de base post-quantique au
+      premier semestre 2027. C’est un objectif pour le réseau, pas une date limite pour les
+      utilisateurs de portefeuilles.
   - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
     fr: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter et d’autres
   - en: Post-quantum base layer

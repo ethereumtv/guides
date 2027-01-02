@@ -1,7 +1,7 @@
 # Translation of guides/account-abstraction.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: account-abstraction
 language: pt-BR
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Account abstraction
     pt-BR: Abstração de contas
@@ -115,8 +115,8 @@ strings:
     pt-BR: A EIP-7702 entra em vigor na rede principal com a atualização Pectra
   - en: Fusaka adds a P-256 precompile, the curve passkeys use
     pt-BR: A Fusaka adiciona um pré-compilado da P-256, a curva das passkeys
-  - en: EIP-8141 is planned for the Bogotá upgrade, which has no confirmed date
-    pt-BR: A EIP-8141 está prevista para a atualização Bogotá, que não tem data confirmada
+  - en: EIP-8141 is scheduled for Hegotá, which has no mainnet date
+    pt-BR: A EIP-8141 está programada para a Hegotá, que não tem data para a rede principal
   - en: Smart accounts without protocol changes
     pt-BR: Contas inteligentes sem mudanças no protocolo
   - en: Final
@@ -133,7 +133,7 @@ strings:
     pt-BR: Substituída pela EIP-8141.
   - en: Frame transactions
     pt-BR: Transações em quadros (frames)
-  - en: Draft · Bogotá
-    pt-BR: Rascunho · Bogotá
+  - en: Draft · Hegotá
+    pt-BR: Rascunho · Hegotá
   - en: Scheduled for a future upgrade with no mainnet date. Not live.
     pt-BR: Programada para uma atualização futura, sem data para a rede principal. Não está em vigor.

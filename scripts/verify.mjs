@@ -8,10 +8,6 @@
 //   node scripts/verify.mjs --due [days]           claims whose review date falls within N days (default 7)
 //   node scripts/verify.mjs --all
 //   node scripts/verify.mjs aa.cur.01 l1.def.02    named claims
-//
-// On a pull request, EARLIER_REPORT and EARLIER_SHA name the report and commit of an earlier run.
-// Claims that passed there and have not changed are not asked again (carry.mjs).
-//
 // Runs the check through the Claude Code CLI (`claude -p`), signed in with
 // CLAUDE_CODE_OAUTH_TOKEN, so it counts against a Claude subscription rather
 // than pay-as-you-go API billing. The model gets no tools: it only reads the
@@ -21,7 +17,6 @@ import fs from 'node:fs'
 import * as yaml from 'js-yaml'
 import os from 'node:os'
 import { z } from 'zod'
-import { carried } from './carry.mjs'
 import { loadGuides, rawUrl, addDays } from './lib.mjs'
 
 const MODEL = process.env.VERIFY_MODEL || 'claude-opus-5-5'
@@ -32,14 +27,11 @@ const all = loadGuides().flatMap(({ file, doc }) =>
   Object.entries(doc.claims).map(([id, c]) => ({ id, file, claim: c })))
 const checkable = all.filter(x => x.claim.status !== 'held')
 
-function claimsAt(ref, file) {
-  try { return yaml.load(execFileSync('git', ['show', `${ref}:${file}`], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }))?.claims ?? {} } catch { return {} }
-}
-
 function changedSince(base) {
   const changed = []
   for (const { file, doc } of loadGuides()) {
-    const before = claimsAt(base, file)
+    let before = {}
+    try { before = yaml.load(execFileSync('git', ['show', `${base}:${file}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))?.claims ?? {} } catch {}
     for (const [id, c] of Object.entries(doc.claims)) {
       const old = before[id]
       if (!old || old.text !== c.text || JSON.stringify(old.source) !== JSON.stringify(c.source)) changed.push(id)
@@ -103,23 +95,8 @@ function ask(user) {
   if (!v.success) throw new Error('no usable verdict')
   return v.data
 }
-
-function earlierPasses() {
-  const { EARLIER_REPORT, EARLIER_SHA } = process.env
-  if (!EARLIER_SHA || !EARLIER_REPORT || !fs.existsSync(EARLIER_REPORT)) return new Map()
-  const files = new Map()
-  const before = (file, id) => {
-    if (!files.has(file)) files.set(file, claimsAt(EARLIER_SHA, file))
-    return files.get(file)[id]
-  }
-  return carried(JSON.parse(fs.readFileSync(EARLIER_REPORT, 'utf8')), before, pick, today)
-}
-const kept = earlierPasses()
-if (kept.size) console.log(`${kept.size} of ${pick.length} claims passed in an earlier run and have not changed.`)
-
 const results = []
 for (const { id, file, claim } of pick) {
-  if (kept.has(id)) { results.push(kept.get(id)); continue }
   const urls = [claim.source.url, ...(claim.source.also ?? [])]
   let r
   try {
@@ -136,13 +113,12 @@ for (const { id, file, claim } of pick) {
   } catch (e) {
     r = { id, file, text: claim.text, pass: false, verdict: 'error', reason: String(e.message || e) }
   }
-  r.checked = today
   results.push(r)
   console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${id}  ${r.pass ? '' : r.reason}`)
 }
 
 const lines = [`| Claim | Result | Detail |`, `|---|---|---|`,
-  ...results.map(r => `| ${r.id} | ${r.pass ? (r.carried ? `pass on ${r.checked}` : 'pass') : 'fail'} | ${(r.pass ? r.quotes.map(q => `“${q}”`).join(' ') : `${r.reason}${r.suggested_text ? ` Suggested: ${r.suggested_text}` : ''}`).replace(/\|/g, '\\|').replace(/\n/g, ' ')} |`)]
+  ...results.map(r => `| ${r.id} | ${r.pass ? 'pass' : 'fail'} | ${(r.pass ? r.quotes.map(q => `“${q}”`).join(' ') : `${r.reason}${r.suggested_text ? ` Suggested: ${r.suggested_text}` : ''}`).replace(/\|/g, '\\|').replace(/\n/g, ' ')} |`)]
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Source check\n\n${lines.join('\n')}\n`)
 fs.writeFileSync('verify-report.json', JSON.stringify({ date: today, results }, null, 1))
 const failed = results.filter(r => !r.pass).length

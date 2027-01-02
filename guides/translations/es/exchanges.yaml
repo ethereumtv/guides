@@ -1,7 +1,7 @@
 # Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: exchanges
 language: es
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Exchanges & AMMs
     es: Exchanges y AMM
@@ -38,16 +38,14 @@ strings:
       mientras que las grandes en relación con el tamaño del pool mueven más el precio. En v3 y v4,
       la fórmula se aplica dentro del rango de precios que elige cada proveedor de liquidez.
   - en: >-
-      On Uniswap, anyone can supply the tokens in a pool. Swap fees go to these liquidity providers,
-      except for a share the protocol can keep for itself. The catch is that when prices move, a
-      liquidity provider can end up worse off than if they had simply held the tokens, which is
-      known as impermanent loss.
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
     es: >-
-      En Uniswap, cualquiera puede aportar los tokens de un pool. Las comisiones de los intercambios
-      van a estos proveedores de liquidez, salvo una parte que el protocolo puede quedarse. La
-      contrapartida es que, cuando los precios se mueven, un proveedor de liquidez puede acabar peor
-      que si se hubiera limitado a conservar los tokens; es lo que se conoce como pérdida
-      impermanente.
+      En Uniswap, cualquiera puede aportar los tokens de un pool, y las comisiones de los
+      intercambios van a los proveedores de liquidez. La contrapartida es que, cuando los precios se
+      mueven, un proveedor de liquidez puede acabar peor que si se hubiera limitado a conservar los
+      tokens; es lo que se conoce como pérdida impermanente.
   - en: >-
       Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
       in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate

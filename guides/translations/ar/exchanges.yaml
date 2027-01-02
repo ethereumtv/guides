@@ -1,7 +1,7 @@
 # Translation of guides/exchanges.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: exchanges
 language: ar
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Exchanges & AMMs
     ar: منصات التداول وصنّاع السوق الآليون
@@ -37,15 +37,13 @@ strings:
       الكبيرة قياسًا إلى حجم المجمع فتحرّك السعر أكثر. وفي v3 كما في v4 تُطبَّق الصيغة داخل نطاق
       السعر الذي يختاره كل مزوّد سيولة.
   - en: >-
-      On Uniswap, anyone can supply the tokens in a pool. Swap fees go to these liquidity providers,
-      except for a share the protocol can keep for itself. The catch is that when prices move, a
-      liquidity provider can end up worse off than if they had simply held the tokens, which is
-      known as impermanent loss.
+      On Uniswap, anyone can supply the tokens in a pool, and swap fees go to liquidity providers.
+      The catch is that when prices move, a liquidity provider can end up worse off than if they had
+      simply held the tokens, which is known as impermanent loss.
     ar: >-
-      يمكن لأي شخص على Uniswap أن يزوّد المجمع بالرموز. وتذهب رسوم المبادلة إلى مزوّدي السيولة
-      هؤلاء، باستثناء حصة يمكن للبروتوكول أن يحتفظ بها لنفسه. لكن حين تتحرك الأسعار، قد ينتهي الأمر
-      بمزوّد السيولة في وضع أسوأ مما لو احتفظ بالرموز فحسب، وهذا ما يُعرف بالخسارة غير الدائمة
-      (impermanent loss).
+      يمكن لأي شخص على Uniswap أن يزوّد المجمع بالرموز، وتذهب رسوم المبادلة إلى مزوّدي السيولة. لكن
+      حين تتحرك الأسعار، قد ينتهي الأمر بمزوّد السيولة في وضع أسوأ مما لو احتفظ بالرموز فحسب، وهذا
+      ما يُعرف بالخسارة غير الدائمة (impermanent loss).
   - en: >-
       Uniswap's design has kept evolving. Uniswap v3 let liquidity providers concentrate their funds
       in a price range they choose, and Uniswap v4 kept that model while adding hooks: separate

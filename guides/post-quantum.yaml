@@ -3,7 +3,7 @@ topic: post-quantum
 path: /topics/security/post-quantum
 name: Post-quantum
 title: How Ethereum is preparing for quantum computers
-checked: '2027-01-01'
+checked: '2026-12-23'
 seo:
   title: "Is Ethereum Quantum Resistant? Ethereum's Post-Quantum Plan"
   description: "What quantum computers could break in Ethereum, how accounts, validators and layer 2s will move to hash-based cryptography, and dated talks on the plan."
@@ -155,39 +155,21 @@ timeline:
     claims:
       - pq.hist.02
 status:
-  - name: Heze
-    what: Validators register quantum-safe keys
-    status: Planned · no date
+  - name: Hegotá
+    what: Network upgrade that opens the way to quantum-safe accounts
+    status: In development
     text: >-
-      The first step after Glamsterdam. Registering a key prepares for the switch but does not
-      change how anyone signs.
-    link: https://forkcast.org/upgrade/heze/
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
+    link: https://forkcast.org/upgrade/hegota/
     claims:
       - pq.cur.02
-  - name: Izar
-    what: Validators switch to quantum-safe signatures
-    status: Planned · no date
-    text: >-
-      Uses an interim design called PQ Orbit (EIP-8558), which is still a draft. Signatures are not
-      combined into one proof yet, so fewer validators vote at a time.
-    link: https://forkcast.org/upgrade/izar/
-    claims:
-      - pq.cur.03
-  - name: Bogotá
-    what: Accounts can opt in to quantum-safe signatures
-    status: Planned · no date
-    text: >-
-      Brings frame transactions (EIP-8141). Accounts are not moved automatically, and wallets must
-      add support first.
-    link: https://forkcast.org/upgrade/bogota/
-    claims:
-      - pq.cur.04
   - name: Post-quantum base layer
     what: The network-wide target
     status: Target
     text: >-
-      Ethlabs has set a target of the first half of 2027 for Ethereum's post-quantum transition. It
-      is a target for the network, not a guarantee and not a deadline for wallet users.
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
     link: https://pq.ethereum.org/plan/
     claims:
       - pq.cur.01
@@ -343,71 +325,31 @@ claims:
   pq.cur.01:
     type: current
     text: >-
-      As of 1 January 2027, the first half of 2027 is the target that Ethlabs has set for
-      Ethereum's post-quantum transition. It is not a guarantee, and it is not a deadline
-      for wallet users.
+      As of December 2026, the target in Ethereum's post-quantum plan is the first half of 2027 for
+      a post-quantum Ethereum base layer. This is a target for the network, not a deadline for
+      wallet users.
     source:
-      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/security/quantum-resistance/index.md
       passage: >-
-        "It is the [target that Ethlabs has set](https://pq.ethereum.org/plan/) for
-        Ethereum's post-quantum transition. It is not a guarantee that every part of the
-        network will be quantum-resistant by then, and it is not a deadline for wallet
-        users."
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-01-26'
+        "As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/)
+        is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the
+        network, not a deadline for wallet users."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
     status: verified
   pq.cur.02:
     type: current
     text: >-
-      As of 1 January 2027, validators and block builders are planned to be able to register
-      quantum-resistant keys (EIP-8483) in Heze and its execution-layer companion. This
-      prepares for the switch but does not change how anyone signs. No mainnet date is
-      confirmed.
+      As of December 2026, frame transactions (EIP-8141) are the main feature scheduled for the
+      Hegotá upgrade, along with post-quantum key registration (EIP-8483), and Hegotá does not have
+      a confirmed mainnet activation date.
     source:
-      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md
+      url: https://github.com/ethereum/ethereum-org-website/blob/65cc68ca4d50/public/content/roadmap/hegota/index.md
       passage: >-
-        "Validators and block builders can register quantum-resistant keys, known as
-        leanXMSS keys ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). This prepares
-        for the switch, but does not change how anyone signs." / "The upgrades after
-        Glamsterdam do not have confirmed dates."
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-01-26'
-    status: verified
-  pq.cur.03:
-    type: current
-    text: >-
-      As of 1 January 2027, validators are planned to switch to quantum-resistant signatures
-      in Izar, which has no confirmed date. Core developers scheduled PQ Orbit (EIP-8558),
-      an interim design that is still a draft. Its signatures are not combined into a single
-      proof, so only the largest validators and a rotating sample of the rest vote in each
-      epoch.
-    source:
-      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md
-      passage: >-
-        "Validators switch to quantum-resistant signatures." / "is an interim design, and
-        it is still a draft." / "Validators sign with hash-based leanXMSS signatures,
-        which are not combined into a single proof. To keep blocks manageable, only the
-        largest validators and a rotating sample of the rest vote in each" / "The upgrades
-        after Glamsterdam do not have confirmed dates."
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-01-26'
-    status: verified
-  pq.cur.04:
-    type: current
-    text: >-
-      As of 1 January 2027, frame transactions (EIP-8141) are planned for Bogotá, which has
-      no confirmed date. They let accounts opt in to quantum-resistant signatures. Accounts
-      are not moved automatically, and wallets must add support first.
-    source:
-      url: https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/quantum-resistance/index.md
-      passage: >-
-        "let accounts opt in to quantum-resistant signatures. Accounts are not moved
-        automatically, and wallets must add support first." / "but it is not a confirmed
-        date."
-    as_of: '2027-01-01'
-    checked: '2027-01-01'
-    next_review: '2027-01-26'
+        "Frame transactions are the main feature scheduled for the upgrade." / "Post-quantum key
+        registration (EIP-8483)" / "Hegotá does not have a confirmed mainnet activation date."
+    as_of: '2026-12-23'
+    checked: '2026-12-23'
+    next_review: '2027-01-22'
     status: verified

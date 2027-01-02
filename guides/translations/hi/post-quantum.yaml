@@ -1,7 +1,7 @@
 # Translation of guides/post-quantum.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
 topic: post-quantum
 language: hi
-reviewed: '2027-01-01'
+reviewed: '2026-12-27'
 strings:
   - en: Post-quantum
     hi: पोस्ट-क्वांटम
@@ -174,42 +174,27 @@ strings:
     hi: EIP-8141, यानी फ़्रेम ट्रांज़ैक्शन, बनाया गया
   - en: EIP-8483, post-quantum key registration for validators, is created
     hi: EIP-8483, यानी वैलिडेटर के लिए पोस्ट-क्वांटम-की रजिस्ट्रेशन, बनाया गया
-  - en: Validators register quantum-safe keys
-    hi: वैलिडेटर क्वांटम-सुरक्षित-की रजिस्टर करेंगे
-  - en: Planned · no date
-    hi: योजना में · तारीख तय नहीं
+  - en: Network upgrade that opens the way to quantum-safe accounts
+    hi: क्वांटम-सुरक्षित अकाउंट का रास्ता खोलने वाला नेटवर्क अपग्रेड
+  - en: In development
+    hi: काम जारी
   - en: >-
-      The first step after Glamsterdam. Registering a key prepares for the switch but does not
-      change how anyone signs.
+      Scheduled to bring frame transactions and post-quantum key registration. It has no confirmed
+      mainnet date.
     hi: >-
-      Glamsterdam के बाद का पहला कदम। क्वांटम-सुरक्षित-की रजिस्टर करना बदलाव की तैयारी है, लेकिन
-      इससे किसी के भी साइन करने का तरीका नहीं बदलता।
-  - en: Validators switch to quantum-safe signatures
-    hi: वैलिडेटर क्वांटम-सुरक्षित सिग्नेचर अपनाएँगे
-  - en: >-
-      Uses an interim design called PQ Orbit (EIP-8558), which is still a draft. Signatures are not
-      combined into one proof yet, so fewer validators vote at a time.
-    hi: >-
-      इसमें PQ Orbit (EIP-8558) नाम का एक अंतरिम डिज़ाइन इस्तेमाल होता है, जो अभी ड्राफ़्ट है।
-      सिग्नेचर अभी एक ही प्रूफ़ में नहीं जोड़े जाते, इसलिए एक बार में कम वैलिडेटर वोट देते हैं।
-  - en: Accounts can opt in to quantum-safe signatures
-    hi: अकाउंट चाहें तो क्वांटम-सुरक्षित सिग्नेचर अपना सकेंगे
-  - en: >-
-      Brings frame transactions (EIP-8141). Accounts are not moved automatically, and wallets must
-      add support first.
-    hi: >-
-      इसमें फ़्रेम ट्रांज़ैक्शन (EIP-8141) आएँगे। अकाउंट अपने-आप नहीं बदले जाएँगे, और पहले वॉलेट को
-      इसका सपोर्ट जोड़ना होगा।
+      इसमें फ़्रेम ट्रांज़ैक्शन और पोस्ट-क्वांटम-की रजिस्ट्रेशन का आना शेड्यूल में है। मेननेट की कोई
+      तारीख पक्की नहीं हुई है।
   - en: The network-wide target
     hi: पूरे नेटवर्क का लक्ष्य
   - en: Target
     hi: लक्ष्य
   - en: >-
-      Ethlabs has set a target of the first half of 2027 for Ethereum's post-quantum transition. It
-      is a target for the network, not a guarantee and not a deadline for wallet users.
+      As of December 2026, Ethereum's post-quantum plan targets the first half of 2027 for a
+      post-quantum base layer. It is a target for the network, not a deadline for wallet users.
     hi: >-
-      Ethlabs ने Ethereum के पोस्ट-क्वांटम बदलाव के लिए 2027 की पहली छमाही का लक्ष्य रखा है। यह
-      नेटवर्क का लक्ष्य है, कोई गारंटी नहीं, और वॉलेट यूज़र के लिए आखिरी तारीख भी नहीं।
+      दिसंबर 2026 की स्थिति के मुताबिक, Ethereum की पोस्ट-क्वांटम योजना में बेस लेयर को
+      पोस्ट-क्वांटम बनाने का लक्ष्य 2027 की पहली छमाही है। यह नेटवर्क का लक्ष्य है, वॉलेट यूज़र के
+      लिए आखिरी तारीख नहीं।
   - en: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter and others
     hi: Ansgar Dietrichs, Derek Chiang, Toni Wahrstätter और अन्य
   - en: Post-quantum base layer
