@@ -1775,9 +1775,9 @@ claims:
   ga.cur.32:
     type: current
     text: >-
-      Ethereum's execution specification for BPO2 sets 3,000 gas for the ECRECOVER precompile, 6,900
-      for P256VERIFY and 50,000 for the point evaluation of a blob. The pairing check costs 45,000
-      plus 34,000 per pairing.
+      In Ethereum's execution specification for BPO2, the precompiles cost 3,000 gas for
+      ECRECOVER, 6,900 for P256VERIFY and 50,000 for the point evaluation. The pairing check
+      costs 45,000 plus 34,000 per pairing.
     source:
       url: https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
       also:

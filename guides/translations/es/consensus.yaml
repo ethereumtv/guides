@@ -1,0 +1,195 @@
+# Translation of guides/consensus.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: consensus
+language: es
+reviewed: '2027-01-01'
+strings:
+  - en: Consensus
+    es: Consenso
+  - en: How Ethereum agrees on one chain
+    es: Cómo se pone de acuerdo Ethereum en una sola cadena
+  - en: Ethereum Consensus Explained, From Basics to Fork Choice
+    es: Consenso de Ethereum, hasta la elección de bifurcación
+  - en: >-
+      How Ethereum's validators agree on one chain: slots, votes, finality, slashing, fast
+      confirmation and the exact fork choice rules, with sources.
+    es: >-
+      Cómo acuerdan una sola cadena los validadores: slots, votos, finalidad, slashing, confirmación
+      rápida y las reglas de la elección de bifurcación.
+  - en: >-
+      Thousands of computers keep a copy of Ethereum. No one is in charge of them, some are slow and
+      a few may lie. Consensus is how they still end up with the same list of transactions, in the
+      same order.
+    es: >-
+      Miles de computadoras guardan una copia de Ethereum. Nadie las dirige, algunas son lentas y
+      unas pocas pueden mentir. El consenso es lo que hace que, aun así, terminen con la misma lista
+      de transacciones, en el mismo orden.
+  - en: >-
+      Ethereum does it with votes. People lock up ETH, their computers take turns voting on new
+      blocks, and anyone caught voting both ways can lose that ETH (this penalty is [about to be
+      paused](#cost-of-attack)). This guide starts with what happens every 12 seconds and goes all
+      the way down to the rules that node software runs.
+    es: >-
+      Ethereum lo consigue con votos. Hay personas que bloquean ETH, sus computadoras se turnan para
+      votar los bloques nuevos, y quien sea sorprendido votando en ambos sentidos puede perder ese
+      ETH (esta penalización está [a punto de suspenderse](#cost-of-attack)). Esta guía empieza por
+      lo que ocurre cada 12 segundos y llega hasta las reglas que ejecuta el software de los nodos.
+  - en: Why Ethereum's consensus works the way it does
+    es: Por qué el consenso de Ethereum funciona así
+  - en: One of the researchers behind the protocol explains its goals without any formulas.
+    es: >-
+      Una de las personas del equipo de investigación que creó el protocolo explica sus objetivos
+      sin ninguna fórmula.
+  - en: A chain that never halts
+    es: Una cadena que nunca se detiene
+  - en: Why you can't have everything
+    es: Por qué no se puede tener todo
+  - en: The two systems inside
+    es: Los dos sistemas que hay dentro
+  - en: What happens to those who stay away
+    es: Qué les pasa a quienes se ausentan
+  - en: The one-minute finality mentioned here is a research goal.
+    es: La finalidad en un minuto que se menciona aquí es un objetivo de investigación.
+  - en: What happens inside a slot
+    es: Qué ocurre dentro de un slot
+  - en: Shows the 4-second deadline, the fork choice and why some proposers publish late on purpose.
+    es: >-
+      Muestra el límite de 4 segundos, la elección de bifurcación y por qué algunos proponentes
+      publican tarde a propósito.
+  - en: The timetable of a slot
+    es: El horario de un slot
+  - en: The fork choice in one minute
+    es: La elección de bifurcación en un minuto
+  - en: Why publishing late can pay
+    es: Por qué publicar tarde puede salir a cuenta
+  - en: Proposer boost
+    es: El refuerzo al proponente (proposer boost)
+  - en: >-
+      Recorded in 2023. Each slot had about 15,000 voters then. From Glamsterdam the deadline moves
+      to 3 seconds.
+    es: >-
+      Grabado en 2023. Cada slot tenía entonces unos 15 000 votantes. A partir de Glamsterdam, el
+      límite pasa a 3 segundos.
+  - en: How long can Ethereum live without finality?
+    es: ¿Cuánto tiempo puede vivir Ethereum sin finalidad?
+  - en: >-
+      A client developer plays through the worst case step by step, from one bug to a month without
+      finality.
+    es: >-
+      Una persona que desarrolla un cliente recorre el peor caso paso a paso, desde un solo fallo
+      hasta un mes sin finalidad.
+  - en: How a bug splits the chain
+    es: Cómo un fallo divide la cadena
+  - en: What happened in 2023
+    es: Qué pasó en 2023
+  - en: How one failure causes the next
+    es: Cómo un fallo provoca el siguiente
+  - en: 'The worst case: 32 days'
+    es: 'El peor caso: 32 días'
+  - en: Recorded before the Holešky test network went two weeks without finality in 2025.
+    es: Grabado antes de que la red de pruebas Holešky pasara dos semanas sin finalidad en 2025.
+  - en: Sure after seconds instead of minutes
+    es: Certeza en segundos en lugar de minutos
+  - en: What fast confirmation promises, what it assumes and how to turn it on, in seven minutes.
+    es: Qué promete la confirmación rápida, qué supone y cómo activarla, en siete minutos.
+  - en: The two assumptions
+    es: Los dos supuestos
+  - en: A year of blocks replayed
+    es: Un año de bloques, reproducido de nuevo
+  - en: Why counting blocks isn't enough
+    es: Por qué no basta con contar bloques
+  - en: How to use it
+    es: Cómo usarla
+  - en: The speaker works at Ethlabs, one of the teams that developed the rule.
+    es: Quien habla trabaja en Ethlabs, uno de los equipos que desarrollaron la regla.
+  - en: The road to faster finality
+    es: El camino hacia una finalidad más rápida
+  - en: The clearest explanation of what holds today's design back and how to take it apart.
+    es: La explicación más clara de qué frena el diseño actual y cómo desmontarlo por partes.
+  - en: What is wrong with Gasper
+    es: Qué falla en Gasper
+  - en: Why finality is slow
+    es: Por qué la finalidad es lenta
+  - en: The problem with big signatures
+    es: El problema de las firmas grandes
+  - en: What the new protocol looks like
+    es: Cómo es el nuevo protocolo
+  - en: >-
+      Recorded seven weeks before PQ Orbit was chosen as the next step. This design is a longer-term
+      plan now.
+    es: >-
+      Grabado siete semanas antes de que se eligiera PQ Orbit como siguiente paso. Este diseño es
+      ahora un plan a más largo plazo.
+  - en: Lamport, Shostak and Pease publish the Byzantine Generals Problem.
+    es: Lamport, Shostak y Pease publican el problema de los generales bizantinos.
+  - en: >-
+      Vitalik Buterin and Virgil Griffith publish Casper FFG, a finality system meant to sit on top
+      of proof of work.
+    es: >-
+      Vitalik Buterin y Virgil Griffith publican Casper FFG, un sistema de finalidad pensado para
+      colocarse encima de la prueba de trabajo.
+  - en: Gasper, which combines Casper FFG with LMD-GHOST, is published.
+    es: Se publica Gasper, que combina Casper FFG con LMD-GHOST.
+  - en: The Beacon Chain starts. Validators practise consensus next to the proof-of-work chain.
+    es: >-
+      Arranca la Beacon Chain. Los validadores practican el consenso junto a la cadena de prueba de
+      trabajo.
+  - en: The Merge. Ethereum drops proof of work.
+    es: The Merge. Ethereum abandona la prueba de trabajo.
+  - en: Finality stalls twice, for 4 and 9 epochs.
+    es: La finalidad se detiene dos veces, durante 4 y 9 épocas.
+  - en: >-
+      Pectra raises the largest effective balance from 32 to 2,048 ETH, so one validator can carry
+      more weight.
+    es: >-
+      Pectra eleva el saldo efectivo máximo de 32 a 2048 ETH, de modo que un solo validador puede
+      tener más peso.
+  - en: Fusaka fixes the list of proposers one epoch ahead.
+    es: Fusaka fija la lista de proponentes con una época de antelación.
+  - en: PQ Orbit is scheduled as the main change of Izar.
+    es: PQ Orbit queda programado como el cambio principal de Izar.
+  - en: Slashing for conflicting votes is paused.
+    es: Se suspende el slashing por votos contradictorios.
+  - en: Glamsterdam is scheduled, with separate votes for blocks and payloads.
+    es: Está programada Glamsterdam, con votos separados para los bloques y las cargas útiles.
+  - en: No automatic penalty for conflicting votes
+    es: Sin penalización automática por votos contradictorios
+  - en: Scheduled
+    es: Programada
+  - en: >-
+      From 7 January 2027, 06:27 UTC, until Izar. The proposal is in its last call for comments
+      until 6 January.
+    es: >-
+      Desde el 7 de enero de 2027, 06:27 UTC, hasta Izar. La propuesta está en la última ronda de
+      comentarios hasta el 6 de enero.
+  - en: Blocks and transactions arrive separately
+    es: Los bloques y las transacciones llegan por separado
+  - en: Part of Glamsterdam, 26 January 2027, 14:40 UTC.
+    es: Forma parte de Glamsterdam, el 26 de enero de 2027 a las 14:40 UTC.
+  - en: No more blocks lost to slashed proposers
+    es: No más bloques perdidos por proponentes que han sufrido slashing
+  - en: Also part of Glamsterdam.
+    es: También forma parte de Glamsterdam.
+  - en: Signatures that resist quantum computers
+    es: Firmas que resisten a las computadoras cuánticas
+  - en: Draft, chosen for Izar
+    es: Borrador, elegido para Izar
+  - en: Scheduled on 22 December 2026. The text is a draft, sizes may change and Izar has no date.
+    es: >-
+      Programado el 22 de diciembre de 2026. El texto es un borrador, los tamaños pueden cambiar e
+      Izar no tiene fecha.
+  - en: Faster finality
+    es: Finalidad más rápida
+  - en: Research
+    es: Investigación
+  - en: Tracked by Forkcast, in no upgrade.
+    es: Forkcast le hace seguimiento; no está en ninguna actualización.
+  - en: Shorter slots
+    es: Slots más cortos
+  - en: Declined
+    es: Rechazada
+  - en: Declined on 12 November 2026 for the upgrade then called Hegotá.
+    es: Rechazada el 12 de noviembre de 2026 para la actualización que entonces se llamaba Hegotá.
+  - en: A say in which transactions go in
+    es: Voz sobre qué transacciones entran
+  - en: Declined on 10 December 2026 for the upgrade then called Hegotá.
+    es: Rechazada el 10 de diciembre de 2026 para la actualización que entonces se llamaba Hegotá.
