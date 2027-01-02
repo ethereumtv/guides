@@ -1424,8 +1424,8 @@ claims:
   ga.cur.03:
     type: current
     text: >-
-      When the caller sets no maximum fee, Geth's Go library for contract calls uses the tip plus
-      twice the base fee.
+      When Geth's Go contract-binding library builds a dynamic-fee (EIP-1559) transaction and no fee
+      cap is set, it uses the tip plus twice the base fee of the latest block header as the fee cap.
     source:
       url: https://github.com/ethereum/go-ethereum/blob/e3f0d39a9353/accounts/abi/bind/v2/base.go
       passage: >-
@@ -2166,12 +2166,14 @@ claims:
   ga.def.34:
     type: definition
     text: >-
-      EIP-150 takes the gas that remains in the calling contract after the cost of the call and of
-      memory expansion. If a call asks for more than all but one 64th of that amount, it gets all but
-      one 64th of it, where the 64th held back is rounded down.
+      In Ethereum's execution specification for BPO2, the gas passed on by a message call is limited.
+      From the gas left in the current frame, the memory cost and the extra gas are subtracted, and
+      one 64th of the result, rounded down, is held back. The call gets the smaller of the gas it
+      asked for and what remains.
     source:
-      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-150.md
-      passage: call with all but one 64th of the maximum allowed amount of gas
+      url: https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py
+      passage: >-
+        gas = min(gas, max_message_call_gas(gas_left - memory_cost - extra_gas))
     checked: '2027-01-01'
     next_review: '2027-06-25'
     status: verified
