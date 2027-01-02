@@ -1,0 +1,174 @@
+# Translation of guides/key-management.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: key-management
+language: pt-BR
+reviewed: '2027-01-01'
+strings:
+  - en: Key Management
+    pt-BR: Gestão de chaves
+  - en: How to keep your Ethereum keys safe
+    pt-BR: Como manter suas chaves do Ethereum seguras
+  - en: Ethereum Key Management, From Seed Phrases to Multisig
+    pt-BR: 'Chaves do Ethereum: da frase de recuperação ao multisig'
+  - en: >-
+      How keys and recovery phrases work, how to back them up, when to use several keys, and how
+      signing really goes wrong, down to ECDSA nonces and Safe internals.
+    pt-BR: >-
+      Como funcionam as chaves e as frases de recuperação, como fazer backup, quando usar várias
+      chaves e como a assinatura dá errado de verdade.
+  - en: >-
+      On Ethereum you never hold coins. You hold a key, and whoever has the key can move everything
+      it controls. Nobody can reverse that, and nobody can give you a new key if you lose yours.
+    pt-BR: >-
+      No Ethereum você nunca guarda moedas. Você guarda uma chave, e quem tem a chave pode mover
+      tudo o que ela controla. Ninguém pode reverter isso, e ninguém pode lhe dar uma chave nova se
+      você perder a sua.
+  - en: >-
+      So every way of managing keys has to answer two questions. What if I lose it? And what if
+      someone else gets it? Most advice helps with one and makes the other a little worse. This
+      guide starts with a piece of paper and ends inside the contracts and the mathematics, and asks
+      those two questions all the way down.
+    pt-BR: >-
+      Por isso, toda forma de gerir chaves precisa responder a duas perguntas. E se eu a perder? E
+      se outra pessoa a conseguir? A maioria dos conselhos ajuda em uma e piora um pouco a outra.
+      Este guia começa com uma folha de papel e termina dentro dos contratos e da matemática,
+      fazendo essas duas perguntas o tempo todo.
+  - en: What a hardware wallet does and doesn't do
+    pt-BR: O que uma carteira de hardware faz e não faz
+  - en: >-
+      A tour of the threats, from fake emails to a thief at the door, by one of the people who built
+      the Ledger wallet.
+    pt-BR: >-
+      Um passeio pelas ameaças, de e-mails falsos a um ladrão na porta, por uma das pessoas que
+      construíram a carteira Ledger.
+  - en: What a hardware wallet is
+    pt-BR: O que é uma carteira de hardware
+  - en: Phishing for your words
+    pt-BR: Phishing das suas palavras
+  - en: Swapped addresses
+    pt-BR: Endereços trocados
+  - en: When someone forces you
+    pt-BR: Quando alguém força você
+  - en: Signing what you can read
+    pt-BR: Assinar o que você consegue ler
+  - en: Recorded a year before the tampered devices of 2026. The speaker used to work at Ledger.
+    pt-BR: Gravado um ano antes dos aparelhos adulterados de 2026. Quem fala já trabalhou na Ledger.
+  - en: When recovery is the way in
+    pt-BR: Quando a recuperação é a porta de entrada
+  - en: Three real break-ins through recovery, and what thresholds and delays would have changed.
+    pt-BR: >-
+      Três invasões reais por meio da recuperação, e o que limiares e prazos de espera teriam
+      mudado.
+  - en: Not too hard and not too easy
+    pt-BR: Nem difícil demais, nem fácil demais
+  - en: The help desk
+    pt-BR: O suporte técnico
+  - en: A guardian is taken over
+    pt-BR: Um guardião é dominado
+  - en: Thresholds and delays
+    pt-BR: Limiares e prazos de espera
+  - en: The speaker works at Turnkey, which sells wallet infrastructure.
+    pt-BR: Quem fala trabalha na Turnkey, que vende infraestrutura de carteiras.
+  - en: Where a passkey really lives
+    pt-BR: Onde uma chave de acesso (passkey) realmente fica
+  - en: Explains why synced passkeys and device passkeys are different things under one name.
+    pt-BR: >-
+      Explica por que as passkeys sincronizadas e as passkeys de dispositivo são coisas diferentes
+      com o mesmo nome.
+  - en: Where the key is stored
+    pt-BR: Onde a chave fica guardada
+  - en: Passkeys that sync
+    pt-BR: Passkeys que se sincronizam
+  - en: What malware can and can't do
+    pt-BR: O que um malware pode e não pode fazer
+  - en: Less power for synced keys
+    pt-BR: Menos poder para chaves sincronizadas
+  - en: Recorded before Ethereum had its own check for passkey signatures (December 2025).
+    pt-BR: >-
+      Gravado antes de o Ethereum ter sua própria verificação de assinaturas de passkeys (dezembro
+      de 2025).
+  - en: From words to addresses, step by step
+    pt-BR: Das palavras aos endereços, passo a passo
+  - en: The full derivation at a pace you can follow, including the weakness of extended public keys.
+    pt-BR: >-
+      A derivação completa em um ritmo que dá para acompanhar, incluindo a fraqueza das chaves
+      públicas estendidas.
+  - en: BIP-32
+    pt-BR: BIP-32
+  - en: The leak from child to parent
+    pt-BR: O vazamento da chave filha para a chave mãe
+  - en: BIP-39
+    pt-BR: BIP-39
+  - en: Paths
+    pt-BR: Caminhos
+  - en: The whole chain
+    pt-BR: A corrente inteira
+  - en: The speaker sometimes says HMAC-SHA256. The standard uses HMAC-SHA512.
+    pt-BR: Na palestra se diz às vezes HMAC-SHA256. O padrão usa HMAC-SHA512.
+  - en: Assume the key is already stolen
+    pt-BR: Suponha que a chave já foi roubada
+  - en: Eight minutes on rules that still hold when attackers have enough keys to sign.
+    pt-BR: >-
+      Oito minutos sobre regras que continuam de pé quando os atacantes têm chaves suficientes para
+      assinar.
+  - en: Start from the worst case
+    pt-BR: Partir do pior caso
+  - en: Rules after the signatures
+    pt-BR: Regras depois das assinaturas
+  - en: The whole threshold is gone
+    pt-BR: O limiar inteiro se foi
+  - en: The deadlock and the exit
+    pt-BR: O impasse e a saída
+  - en: The speaker works at Safe, whose contracts are the example.
+    pt-BR: Quem fala trabalha na Safe, cujos contratos são o exemplo.
+  - en: BIP-32 describes how one seed can produce a tree of keys.
+    pt-BR: O BIP-32 descreve como uma única semente pode gerar uma árvore de chaves.
+  - en: BIP-39 describes how random bits become words, and how the words become a seed.
+    pt-BR: O BIP-39 descreve como bits aleatórios viram palavras, e como as palavras viram uma semente.
+  - en: Spurious Dragon puts the chain ID into signatures (EIP-155).
+    pt-BR: O Spurious Dragon coloca o identificador da cadeia nas assinaturas (EIP-155).
+  - en: SLIP-39 proposes shares instead of one phrase.
+    pt-BR: O SLIP-39 propõe partes em vez de uma única frase.
+  - en: Bybit's signers approve a transaction they can't read. About 1.5 billion dollars are stolen.
+    pt-BR: >-
+      Os signatários da Bybit aprovam uma transação que não conseguem ler. Cerca de 1,5 bilhão de
+      dólares é roubado.
+  - en: Pectra lets ordinary accounts run contract code (EIP-7702).
+    pt-BR: A Pectra permite que contas comuns executem código de contratos (EIP-7702).
+  - en: Fusaka adds a check for passkey signatures (EIP-7951).
+    pt-BR: A Fusaka adiciona uma verificação de assinaturas de passkeys (EIP-7951).
+  - en: Weak randomness in Coldcard phrases is exploited.
+    pt-BR: A aleatoriedade fraca em frases da Coldcard é explorada.
+  - en: Two proposals that retire old account keys are scheduled, now for the Bogotá upgrade.
+    pt-BR: >-
+      Duas propostas que aposentam chaves antigas de contas são programadas, agora para a
+      atualização Bogotá.
+  - en: Passkeys can sign for smart accounts
+    pt-BR: Passkeys podem assinar por contas inteligentes
+  - en: Live
+    pt-BR: Em vigor
+  - en: On Ethereum since 3 December 2025.
+    pt-BR: No Ethereum desde 3 de dezembro de 2025.
+  - en: Ordinary accounts can run contract code
+    pt-BR: Contas comuns podem executar código de contratos
+  - en: Since 7 May 2025. The original key keeps full control.
+    pt-BR: Desde 7 de maio de 2025. A chave original mantém o controle total.
+  - en: Accounts choose how they sign
+    pt-BR: As contas escolhem como assinam
+  - en: Scheduled
+    pt-BR: Programada
+  - en: For the Bogotá upgrade. No confirmed date.
+    pt-BR: Para a atualização Bogotá. Sem data confirmada.
+  - en: Old keys can be switched off
+    pt-BR: Chaves antigas podem ser desligadas
+  - en: For the Bogotá upgrade, since 17 December 2026. No confirmed date.
+    pt-BR: Para a atualização Bogotá, desde 17 de dezembro de 2026. Sem data confirmada.
+  - en: Wallets show what you sign
+    pt-BR: As carteiras mostram o que você assina
+  - en: Draft
+    pt-BR: Rascunho
+  - en: Wallets are starting to adopt clear signing. The proposed standard is not final.
+    pt-BR: As carteiras começam a adotar a assinatura legível. O padrão proposto não é final.
+  - en: One way to recover an account
+    pt-BR: Uma mesma forma de recuperar uma conta
+  - en: Two proposals for the same need. Neither is final.
+    pt-BR: Duas propostas para a mesma necessidade. Nenhuma é final.

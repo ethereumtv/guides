@@ -1,0 +1,176 @@
+# Translation of guides/key-management.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: key-management
+language: fr
+reviewed: '2027-01-01'
+strings:
+  - en: Key Management
+    fr: Gestion des clés
+  - en: How to keep your Ethereum keys safe
+    fr: Comment garder vos clés Ethereum en sécurité
+  - en: Ethereum Key Management, From Seed Phrases to Multisig
+    fr: "Clés Ethereum\_: de la phrase de récupération au multisig"
+  - en: >-
+      How keys and recovery phrases work, how to back them up, when to use several keys, and how
+      signing really goes wrong, down to ECDSA nonces and Safe internals.
+    fr: >-
+      Comment marchent clés et phrases de récupération, comment les sauvegarder, quand utiliser
+      plusieurs clés et comment la signature tourne mal.
+  - en: >-
+      On Ethereum you never hold coins. You hold a key, and whoever has the key can move everything
+      it controls. Nobody can reverse that, and nobody can give you a new key if you lose yours.
+    fr: >-
+      Sur Ethereum, vous ne détenez jamais de pièces. Vous détenez une clé, et quiconque a la clé
+      peut déplacer tout ce qu’elle contrôle. Personne ne peut annuler cela, et personne ne peut
+      vous donner une nouvelle clé si vous perdez la vôtre.
+  - en: >-
+      So every way of managing keys has to answer two questions. What if I lose it? And what if
+      someone else gets it? Most advice helps with one and makes the other a little worse. This
+      guide starts with a piece of paper and ends inside the contracts and the mathematics, and asks
+      those two questions all the way down.
+    fr: "Toute façon de gérer des clés doit donc répondre à deux questions. Et si je la perds\_? Et si quelqu’un d’autre l’obtient\_? La plupart des conseils aident pour l’une et aggravent un peu l’autre. Ce guide part d’une feuille de papier et finit au cœur des contrats et des mathématiques, en posant ces deux questions tout du long."
+  - en: What a hardware wallet does and doesn't do
+    fr: Ce qu’un portefeuille matériel fait et ne fait pas
+  - en: >-
+      A tour of the threats, from fake emails to a thief at the door, by one of the people who built
+      the Ledger wallet.
+    fr: >-
+      Un tour des menaces, des faux e-mails au voleur à la porte, par l’une des personnes qui ont
+      construit le portefeuille Ledger.
+  - en: What a hardware wallet is
+    fr: Ce qu’est un portefeuille matériel
+  - en: Phishing for your words
+    fr: L’hameçonnage de vos mots
+  - en: Swapped addresses
+    fr: Les adresses échangées
+  - en: When someone forces you
+    fr: Quand quelqu’un vous force
+  - en: Signing what you can read
+    fr: Signer ce que vous pouvez lire
+  - en: Recorded a year before the tampered devices of 2026. The speaker used to work at Ledger.
+    fr: >-
+      Enregistré un an avant les appareils trafiqués de 2026. L’intervenant travaillait auparavant
+      chez Ledger.
+  - en: When recovery is the way in
+    fr: Quand la récupération sert de porte d’entrée
+  - en: Three real break-ins through recovery, and what thresholds and delays would have changed.
+    fr: >-
+      Trois intrusions réelles passées par la récupération, et ce que des seuils et des délais
+      auraient changé.
+  - en: Not too hard and not too easy
+    fr: Ni trop dur ni trop facile
+  - en: The help desk
+    fr: Le service d’assistance
+  - en: A guardian is taken over
+    fr: Un gardien est compromis
+  - en: Thresholds and delays
+    fr: Seuils et délais
+  - en: The speaker works at Turnkey, which sells wallet infrastructure.
+    fr: L’intervenant travaille chez Turnkey, qui vend de l’infrastructure de portefeuille.
+  - en: Where a passkey really lives
+    fr: Où vit vraiment une clé d’accès (passkey)
+  - en: Explains why synced passkeys and device passkeys are different things under one name.
+    fr: >-
+      Explique pourquoi les clés d’accès synchronisées et celles liées à un appareil sont des choses
+      différentes sous un même nom.
+  - en: Where the key is stored
+    fr: Où la clé est stockée
+  - en: Passkeys that sync
+    fr: Les clés d’accès qui se synchronisent
+  - en: What malware can and can't do
+    fr: Ce qu’un logiciel malveillant peut et ne peut pas faire
+  - en: Less power for synced keys
+    fr: Moins de pouvoir pour les clés synchronisées
+  - en: Recorded before Ethereum had its own check for passkey signatures (December 2025).
+    fr: >-
+      Enregistré avant qu’Ethereum n’ait sa propre vérification des signatures de clés d’accès
+      (décembre 2025).
+  - en: From words to addresses, step by step
+    fr: Des mots aux adresses, étape par étape
+  - en: The full derivation at a pace you can follow, including the weakness of extended public keys.
+    fr: >-
+      La dérivation complète à un rythme que vous pouvez suivre, y compris la faiblesse des clés
+      publiques étendues.
+  - en: BIP-32
+    fr: BIP-32
+  - en: The leak from child to parent
+    fr: La fuite de l’enfant vers le parent
+  - en: BIP-39
+    fr: BIP-39
+  - en: Paths
+    fr: Les chemins
+  - en: The whole chain
+    fr: La chaîne complète
+  - en: The speaker sometimes says HMAC-SHA256. The standard uses HMAC-SHA512.
+    fr: L’intervenant dit parfois HMAC-SHA256. La norme utilise HMAC-SHA512.
+  - en: Assume the key is already stolen
+    fr: Supposez que la clé est déjà volée
+  - en: Eight minutes on rules that still hold when attackers have enough keys to sign.
+    fr: >-
+      Huit minutes sur des règles qui tiennent encore quand les attaquants ont assez de clés pour
+      signer.
+  - en: Start from the worst case
+    fr: Partir du pire cas
+  - en: Rules after the signatures
+    fr: Des règles après les signatures
+  - en: The whole threshold is gone
+    fr: Le seuil entier est perdu
+  - en: The deadlock and the exit
+    fr: Le blocage et la sortie
+  - en: The speaker works at Safe, whose contracts are the example.
+    fr: L’intervenant travaille chez Safe, dont les contrats servent d’exemple.
+  - en: BIP-32 describes how one seed can produce a tree of keys.
+    fr: BIP-32 décrit comment une seule graine peut produire un arbre de clés.
+  - en: BIP-39 describes how random bits become words, and how the words become a seed.
+    fr: >-
+      BIP-39 décrit comment des bits aléatoires deviennent des mots, et comment les mots deviennent
+      une graine.
+  - en: Spurious Dragon puts the chain ID into signatures (EIP-155).
+    fr: Spurious Dragon inscrit l’identifiant de chaîne dans les signatures (EIP-155).
+  - en: SLIP-39 proposes shares instead of one phrase.
+    fr: SLIP-39 propose des parts au lieu d’une seule phrase.
+  - en: Bybit's signers approve a transaction they can't read. About 1.5 billion dollars are stolen.
+    fr: >-
+      Les signataires de Bybit approuvent une transaction qu’ils ne peuvent pas lire. Environ 1,5
+      milliard de dollars sont volés.
+  - en: Pectra lets ordinary accounts run contract code (EIP-7702).
+    fr: Pectra permet aux comptes ordinaires d’exécuter le code d’un contrat (EIP-7702).
+  - en: Fusaka adds a check for passkey signatures (EIP-7951).
+    fr: Fusaka ajoute une vérification des signatures de clés d’accès (EIP-7951).
+  - en: Weak randomness in Coldcard phrases is exploited.
+    fr: Un aléa trop faible dans des phrases Coldcard est exploité.
+  - en: Two proposals that retire old account keys are scheduled, now for the Bogotá upgrade.
+    fr: >-
+      Deux propositions qui retirent les anciennes clés de compte sont programmées, désormais pour
+      la mise à niveau Bogotá.
+  - en: Passkeys can sign for smart accounts
+    fr: Les clés d’accès peuvent signer pour des comptes intelligents
+  - en: Live
+    fr: En service
+  - en: On Ethereum since 3 December 2025.
+    fr: Sur Ethereum depuis le 3 décembre 2025.
+  - en: Ordinary accounts can run contract code
+    fr: Les comptes ordinaires peuvent exécuter le code d’un contrat
+  - en: Since 7 May 2025. The original key keeps full control.
+    fr: Depuis le 7 mai 2025. La clé d’origine garde le contrôle total.
+  - en: Accounts choose how they sign
+    fr: Les comptes choisissent leur façon de signer
+  - en: Scheduled
+    fr: Programmée
+  - en: For the Bogotá upgrade. No confirmed date.
+    fr: Pour la mise à niveau Bogotá. Pas de date confirmée.
+  - en: Old keys can be switched off
+    fr: Les anciennes clés peuvent être désactivées
+  - en: For the Bogotá upgrade, since 17 December 2026. No confirmed date.
+    fr: Pour la mise à niveau Bogotá, depuis le 17 décembre 2026. Pas de date confirmée.
+  - en: Wallets show what you sign
+    fr: Les portefeuilles montrent ce que vous signez
+  - en: Draft
+    fr: Brouillon
+  - en: Wallets are starting to adopt clear signing. The proposed standard is not final.
+    fr: >-
+      Les portefeuilles commencent à adopter la signature lisible. La norme proposée n’est pas
+      définitive.
+  - en: One way to recover an account
+    fr: Une même façon de récupérer un compte
+  - en: Two proposals for the same need. Neither is final.
+    fr: Deux propositions pour le même besoin. Aucune n’est définitive.
