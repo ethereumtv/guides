@@ -1979,8 +1979,8 @@ claims:
   or.cur.24:
     type: current
     text: >-
-      Base reduced the finalization window of a dispute game with a single proof from 7 days
-      to 5.
+      Base's documentation for its Beryl upgrade says that the finalization window of a dispute game
+      with a single proof is reduced from 7 days to 5 days.
     source:
       url: https://docs.base.org/upgrades/beryl/reducing-canonical-withdrawal-delay
       passage: The single-proof dispute game finalization window is reduced from 7 days to 5 days.
@@ -2073,13 +2073,11 @@ claims:
   or.cur.31:
     type: current
     text: >-
-      Arbitrum's Censorship Timeout shortens the wait before a message can be force-included when
-      the sequencer has delayed messages for too long, down to as little as 30 minutes.
+      Arbitrum's Censorship Timeout shortens the force-inclusion window after the sequencer has
+      delayed messages for a long time. The shortest possible window is 30 minutes on Arbitrum One.
     source:
       url: >-
-        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/sequencer.mdx
-      also:
-      - https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
+        https://github.com/OffchainLabs/arbitrum-docs/blob/a5fc2519ea7c/content/docs/how-arbitrum-works/deep-dives/forced-transactions.mdx
       passage: >-
         So the shortest possible window is 30 minutes on Arbitrum One and 1 hour on Arbitrum Nova.
     as_of: '2027-01-01'
@@ -2225,9 +2223,8 @@ claims:
   or.cur.43:
     type: current
     text: >-
-      On Base, a registered, respected dispute game that is neither blacklisted nor retired
-      may nullify its verifier after establishing conflicting proofs of that type. No game may
-      accept a new proof through a nullified verifier.
+      Base's rules for its proof system say that no game may accept a new proof through a nullified
+      verifier.
     source:
       url: https://github.com/base/base/blob/7f94f84563b2/docs/invariants/proofs.md
       passage: No game may accept a new proof through a nullified verifier
@@ -2646,8 +2643,8 @@ claims:
   or.def.04:
     type: definition
     text: >-
-      After a rollup batch is submitted on Ethereum, there is a challenge period in which
-      anyone can challenge the results of a transaction by computing a fraud proof.
+      After an optimistic rollup's batch is submitted on Ethereum, there is a challenge period in
+      which anyone can challenge the results of a rollup transaction by computing a fraud proof.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/scaling/optimistic-rollups/index.md
