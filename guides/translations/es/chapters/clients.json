@@ -510,6 +510,22 @@
     "Today yes. Proofs could replace that work one day, but no upgrade has adopted them.": "Hoy, sí. Las pruebas criptográficas podrían reemplazar ese trabajo algún día, pero ninguna actualización las ha adoptado.",
     "A full node runs every transaction again and needs the whole state to do so. A **zero-knowledge proof** of the block would let it check a short proof instead. The time to check it wouldn't grow with the gas limit, and the node wouldn't need the state.": "Un nodo completo vuelve a ejecutar cada transacción y necesita todo el estado para hacerlo. Una **prueba de conocimiento cero** (zero-knowledge proof) del bloque le permitiría comprobar en su lugar una prueba corta. El tiempo de comprobación no crecería con el límite de gas, y el nodo no necesitaría el estado.",
     "EIP-8025 would be a first step. Nodes that want to could make and check such proofs, but they would still run every transaction themselves. Replacing that work would need a later proposal. EIP-8025 is a draft. Developers declined it in 2026 for Hegotá, a planned upgrade that has since been split into several. Older talks that promise it for that upgrade are out of date.": "EIP-8025 sería un primer paso. Los nodos que quisieran podrían crear y comprobar esas pruebas, pero seguirían ejecutando ellos mismos cada transacción. Reemplazar ese trabajo requeriría una propuesta posterior. EIP-8025 es un borrador. Los desarrolladores la rechazaron en 2026 para Hegotá, una actualización prevista que desde entonces se ha dividido en varias. Las charlas más antiguas que la prometen para esa actualización están desactualizadas.",
-    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "Hasta entonces, las listas de acceso de Glamsterdam recorren parte del camino. Un nodo puede tomar los valores nuevos de la lista y calcular la raíz de estado mientras las transacciones aún se ejecutan. Las ejecuta de todos modos, porque una lista incorrecta hace inválido el bloque y alguien tiene que darse cuenta."
+    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "Hasta entonces, las listas de acceso de Glamsterdam recorren parte del camino. Un nodo puede tomar los valores nuevos de la lista y calcular la raíz de estado mientras las transacciones aún se ejecutan. Las ejecuta de todos modos, porque una lista incorrecta hace inválido el bloque y alguien tiene que darse cuenta.",
+    "Pause in attester slashings": "Pausa del slashing de atestadores",
+    "Access lists and separate payloads": "Listas de acceso y cargas útiles separadas",
+    "snap/2 and sampled blob transactions": "snap/2 y transacciones de blobs muestreadas",
+    "Dropping all blocks after about nine weeks": "Descarte de todos los bloques tras unas nueve semanas",
+    "Optional execution proofs": "Pruebas de ejecución opcionales",
+    "Spencer Faber on choosing a drive": "Spencer Faber, sobre cómo elegir un disco",
+    "Lodestar team, on the most important lesson of a two-week test network failure": "El equipo de Lodestar, sobre la lección más importante de un fallo de dos semanas en una red de pruebas",
+    "Felix Lange on logs and archive nodes": "Felix Lange, sobre los registros (logs) y los nodos de archivo",
+    "Luca Winter on backup clients": "Luca Winter, sobre los clientes de respaldo",
+    "Luca Winter on asking several clients": "Luca Winter, sobre consultar a varios clientes",
+    "Nico Flaig on the optimistic trap": "Nico Flaig, sobre la trampa optimista",
+    "Mikel Cortes on the two separate networks": "Mikel Cortes, sobre las dos redes separadas",
+    "Nico Flaig on the surround vote problem": "Nico Flaig, sobre el problema del voto envolvente (surround vote)",
+    "Luca Winter, Serenita": "Luca Winter, Serenita",
+    "Protocol Berg 2025": "Protocol Berg 2025",
+    "EthCC[9], 2026": "EthCC[9], 2026"
   }
 }

@@ -510,6 +510,22 @@
     "Today yes. Proofs could replace that work one day, but no upgrade has adopted them.": "Aujourd’hui, oui. Des preuves pourraient un jour remplacer ce travail, mais aucune mise à niveau ne les a adoptées.",
     "A full node runs every transaction again and needs the whole state to do so. A **zero-knowledge proof** of the block would let it check a short proof instead. The time to check it wouldn't grow with the gas limit, and the node wouldn't need the state.": "Un nœud complet réexécute chaque transaction et a besoin de tout l’état pour cela. Une **preuve à divulgation nulle de connaissance** (zero-knowledge proof) du bloc lui permettrait de vérifier une courte preuve à la place. Le temps de vérification n’augmenterait pas avec la limite de gas, et le nœud n’aurait pas besoin de l’état.",
     "EIP-8025 would be a first step. Nodes that want to could make and check such proofs, but they would still run every transaction themselves. Replacing that work would need a later proposal. EIP-8025 is a draft. Developers declined it in 2026 for Hegotá, a planned upgrade that has since been split into several. Older talks that promise it for that upgrade are out of date.": "L’EIP-8025 serait une première étape. Les nœuds qui le souhaitent pourraient produire et vérifier de telles preuves, mais ils exécuteraient toujours eux-mêmes chaque transaction. Remplacer ce travail demanderait une proposition ultérieure. L’EIP-8025 est un brouillon. Les développeurs l’ont refusée en 2026 pour Hegotá, une mise à niveau prévue qui a depuis été divisée en plusieurs. Les conférences plus anciennes qui la promettent pour cette mise à niveau ne sont plus à jour.",
-    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "D’ici là, les listes d’accès de Glamsterdam font une partie du chemin. Un nœud peut prendre les nouvelles valeurs dans la liste et calculer la racine d’état pendant que les transactions s’exécutent encore. Il les exécute toujours, car une liste fausse rend le bloc invalide et il faut bien que quelqu’un s’en aperçoive."
+    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "D’ici là, les listes d’accès de Glamsterdam font une partie du chemin. Un nœud peut prendre les nouvelles valeurs dans la liste et calculer la racine d’état pendant que les transactions s’exécutent encore. Il les exécute toujours, car une liste fausse rend le bloc invalide et il faut bien que quelqu’un s’en aperçoive.",
+    "Pause in attester slashings": "Suspension du slashing pour votes contradictoires",
+    "Access lists and separate payloads": "Listes d’accès et charges utiles séparées",
+    "snap/2 and sampled blob transactions": "snap/2 et transactions de blobs échantillonnées",
+    "Dropping all blocks after about nine weeks": "Abandon de tous les blocs après environ neuf semaines",
+    "Optional execution proofs": "Preuves d’exécution facultatives",
+    "Spencer Faber on choosing a drive": "Spencer Faber, sur le choix d’un disque",
+    "Lodestar team, on the most important lesson of a two-week test network failure": "L’équipe Lodestar, sur la principale leçon d’une panne de deux semaines d’un réseau de test",
+    "Felix Lange on logs and archive nodes": "Felix Lange, sur les journaux (logs) et les nœuds d’archive",
+    "Luca Winter on backup clients": "Luca Winter, sur les clients de secours",
+    "Luca Winter on asking several clients": "Luca Winter, sur l’interrogation de plusieurs clients",
+    "Nico Flaig on the optimistic trap": "Nico Flaig, sur le piège du mode optimiste",
+    "Mikel Cortes on the two separate networks": "Mikel Cortes, sur les deux réseaux distincts",
+    "Nico Flaig on the surround vote problem": "Nico Flaig, sur le problème du vote englobant (surround vote)",
+    "Luca Winter, Serenita": "Luca Winter, Serenita",
+    "Protocol Berg 2025": "Protocol Berg 2025",
+    "EthCC[9], 2026": "EthCC[9], 2026"
   }
 }

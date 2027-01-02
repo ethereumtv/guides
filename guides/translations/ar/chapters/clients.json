@@ -510,6 +510,22 @@
     "Today yes. Proofs could replace that work one day, but no upgrade has adopted them.": "اليوم، نعم. قد تحل الإثباتات محل هذا العمل يومًا ما، لكن لم تعتمدها أي ترقية.",
     "A full node runs every transaction again and needs the whole state to do so. A **zero-knowledge proof** of the block would let it check a short proof instead. The time to check it wouldn't grow with the gas limit, and the node wouldn't need the state.": "تعيد العقدة الكاملة تنفيذ كل معاملة وتحتاج إلى الحالة كلها لفعل ذلك. ومن شأن **إثبات معرفة صفرية** (zero-knowledge proof) للكتلة أن يتيح لها التحقق من إثبات قصير بدلًا من ذلك. وعندئذ لن يزداد وقت التحقق مع حد الغاز، ولن تحتاج العقدة إلى الحالة.",
     "EIP-8025 would be a first step. Nodes that want to could make and check such proofs, but they would still run every transaction themselves. Replacing that work would need a later proposal. EIP-8025 is a draft. Developers declined it in 2026 for Hegotá, a planned upgrade that has since been split into several. Older talks that promise it for that upgrade are out of date.": "من شأن EIP-8025 أن يكون خطوة أولى. فبموجبه يمكن للعُقد التي ترغب في ذلك إنشاء هذه الإثباتات والتحقق منها، لكنها ستظل تنفّذ كل معاملة بنفسها. أما الاستغناء عن هذا العمل فسيحتاج إلى مقترح لاحق. وEIP-8025 مسودة. وقد رفضه المطورون في 2026 لترقية Hegotá، وهي ترقية كانت مخططة وقُسّمت منذ ذلك الحين إلى عدة ترقيات. والمحاضرات الأقدم التي تعِد به في تلك الترقية لم تعد محدّثة.",
-    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "وحتى ذلك الحين، تقطع قوائم الوصول في Glamsterdam جزءًا من الطريق. إذ تستطيع العقدة أن تأخذ القيم الجديدة من القائمة وتحسب جذر الحالة بينما لا تزال المعاملات قيد التنفيذ. وهي تنفّذها على أي حال، لأن القائمة الخاطئة تجعل الكتلة غير صالحة، ولا بد أن يلاحظ أحد ذلك."
+    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "وحتى ذلك الحين، تقطع قوائم الوصول في Glamsterdam جزءًا من الطريق. إذ تستطيع العقدة أن تأخذ القيم الجديدة من القائمة وتحسب جذر الحالة بينما لا تزال المعاملات قيد التنفيذ. وهي تنفّذها على أي حال، لأن القائمة الخاطئة تجعل الكتلة غير صالحة، ولا بد أن يلاحظ أحد ذلك.",
+    "Pause in attester slashings": "وقف مؤقت للاقتطاع بسبب التصويت المتناقض",
+    "Access lists and separate payloads": "قوائم الوصول والحمولات المنفصلة",
+    "snap/2 and sampled blob transactions": "بروتوكول snap/2 وأخذ العيّنات من معاملات blob",
+    "Dropping all blocks after about nine weeks": "التخلي عن كل الكتل بعد نحو تسعة أسابيع",
+    "Optional execution proofs": "إثباتات التنفيذ الاختيارية",
+    "Spencer Faber on choosing a drive": "حديث Spencer Faber عن اختيار القرص",
+    "Lodestar team, on the most important lesson of a two-week test network failure": "فريق Lodestar عن أهم درس من عطل دام أسبوعين في شبكة اختبار",
+    "Felix Lange on logs and archive nodes": "حديث Felix Lange عن السجلات (logs) وعُقد الأرشيف",
+    "Luca Winter on backup clients": "حديث Luca Winter عن برامج العميل الاحتياطية",
+    "Luca Winter on asking several clients": "حديث Luca Winter عن سؤال عدة برامج عميل",
+    "Nico Flaig on the optimistic trap": "حديث Nico Flaig عن فخ الوضع المتفائل",
+    "Mikel Cortes on the two separate networks": "حديث Mikel Cortes عن الشبكتين المنفصلتين",
+    "Nico Flaig on the surround vote problem": "حديث Nico Flaig عن مشكلة التصويت المحيط (surround vote)",
+    "Luca Winter, Serenita": "Luca Winter, Serenita",
+    "Protocol Berg 2025": "Protocol Berg 2025",
+    "EthCC[9], 2026": "EthCC[9], 2026"
   }
 }

@@ -510,6 +510,22 @@
     "Today yes. Proofs could replace that work one day, but no upgrade has adopted them.": "आज, हाँ। प्रूफ़ एक दिन इस काम की जगह ले सकते हैं, लेकिन किसी अपग्रेड ने इन्हें अपनाया नहीं है।",
     "A full node runs every transaction again and needs the whole state to do so. A **zero-knowledge proof** of the block would let it check a short proof instead. The time to check it wouldn't grow with the gas limit, and the node wouldn't need the state.": "फ़ुल नोड हर ट्रांज़ैक्शन फिर से चलाता है और इसके लिए उसे पूरा स्टेट चाहिए। ब्लॉक का **ज़ीरो-नॉलेज प्रूफ़** (zero-knowledge proof) होने पर वह इसके बजाय एक छोटा प्रूफ़ जाँच सकेगा। जाँच का समय gas लिमिट के साथ नहीं बढ़ेगा, और नोड को स्टेट की ज़रूरत नहीं होगी।",
     "EIP-8025 would be a first step. Nodes that want to could make and check such proofs, but they would still run every transaction themselves. Replacing that work would need a later proposal. EIP-8025 is a draft. Developers declined it in 2026 for Hegotá, a planned upgrade that has since been split into several. Older talks that promise it for that upgrade are out of date.": "लागू होने पर EIP-8025 पहला कदम होगा। जो नोड चाहें, वे ऐसे प्रूफ़ बना और जाँच सकेंगे, लेकिन हर ट्रांज़ैक्शन तब भी खुद चलाएँगे। उस काम की जगह लेने के लिए बाद का कोई प्रस्ताव चाहिए होगा। EIP-8025 ड्राफ़्ट है। डेवलपर ने 2026 में इसे Hegotá के लिए अस्वीकार कर दिया, जो एक नियोजित अपग्रेड था और तब से कई अपग्रेड में बँट चुका है। जो पुरानी टॉक उस अपग्रेड में इसका वादा करती हैं, वे पुरानी हो चुकी हैं।",
-    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "तब तक Glamsterdam की एक्सेस लिस्ट इस रास्ते का कुछ हिस्सा तय करती हैं। नोड नए मान सूची से ले सकता है और ट्रांज़ैक्शन चलते-चलते ही स्टेट रूट निकाल सकता है। वह उन्हें फिर भी चलाता है, क्योंकि गलत सूची से ब्लॉक अमान्य हो जाता है, और किसी को यह पकड़ना होगा।"
+    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "तब तक Glamsterdam की एक्सेस लिस्ट इस रास्ते का कुछ हिस्सा तय करती हैं। नोड नए मान सूची से ले सकता है और ट्रांज़ैक्शन चलते-चलते ही स्टेट रूट निकाल सकता है। वह उन्हें फिर भी चलाता है, क्योंकि गलत सूची से ब्लॉक अमान्य हो जाता है, और किसी को यह पकड़ना होगा।",
+    "Pause in attester slashings": "अटेस्टर स्लैशिंग पर अस्थायी रोक",
+    "Access lists and separate payloads": "एक्सेस लिस्ट और अलग पेलोड",
+    "snap/2 and sampled blob transactions": "snap/2 और सैंपल किए गए ब्लॉब ट्रांज़ैक्शन",
+    "Dropping all blocks after about nine weeks": "करीब नौ हफ़्ते बाद सभी ब्लॉक हटाना",
+    "Optional execution proofs": "वैकल्पिक एक्ज़ीक्यूशन प्रूफ़",
+    "Spencer Faber on choosing a drive": "Spencer Faber, ड्राइव चुनने के बारे में",
+    "Lodestar team, on the most important lesson of a two-week test network failure": "Lodestar टीम, दो हफ़्ते चली टेस्ट नेटवर्क की गड़बड़ी के सबसे अहम सबक के बारे में",
+    "Felix Lange on logs and archive nodes": "Felix Lange, लॉग और आर्काइव नोड के बारे में",
+    "Luca Winter on backup clients": "Luca Winter, बैकअप क्लाइंट के बारे में",
+    "Luca Winter on asking several clients": "Luca Winter, कई क्लाइंट से पूछने के बारे में",
+    "Nico Flaig on the optimistic trap": "Nico Flaig, ऑप्टिमिस्टिक मोड के जाल के बारे में",
+    "Mikel Cortes on the two separate networks": "Mikel Cortes, दो अलग नेटवर्क के बारे में",
+    "Nico Flaig on the surround vote problem": "Nico Flaig, सराउंड वोट की समस्या के बारे में",
+    "Luca Winter, Serenita": "Luca Winter, Serenita",
+    "Protocol Berg 2025": "Protocol Berg 2025",
+    "EthCC[9], 2026": "EthCC[9], 2026"
   }
 }
