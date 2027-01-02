@@ -5488,7 +5488,27 @@
     }
   ],
   "review": {
-    "claims": {},
-    "log": []
+    "claims": {
+      "cl.def.19": {
+        "fails": 1,
+        "last_failed": "2027-01-02T11:34:19Z",
+        "commit": "c92c7779711eb326275ea27b7f137edf56b3e5ce",
+        "reason": "The source says a node needn't be online all the time but should be online as much as possible. It then says \"This doesn't apply on consensus layer validator nodes\" without saying what \"this\" refers to, and it only recommends that staking nodes minimize downtime. So it's unclear whether validator nodes are the exception to \"doesn't have to be online all the time.\"",
+        "text": "A node doesn't have to be online all the time, except for a consensus layer validator node, but it should be online as much as possible.",
+        "hidden": false
+      }
+    },
+    "log": [
+      {
+        "at": "2027-01-02T11:34:19Z",
+        "commit": "c92c7779711eb326275ea27b7f137edf56b3e5ce",
+        "id": "cl.def.19",
+        "kind": "claim-failed",
+        "fails": 1,
+        "published": false,
+        "hidden": false,
+        "reason": "The source says a node needn't be online all the time but should be online as much as possible. It then says \"This doesn't apply on consensus layer validator nodes\" without saying what \"this\" refers to, and it only recommends that staking nodes minimize downtime. So it's unclear whether validator nodes are the exception to \"doesn't have to be online all the time.\""
+      }
+    ]
   }
 }
