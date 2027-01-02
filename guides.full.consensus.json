@@ -1,0 +1,3362 @@
+{
+  "source": {
+    "repo": "ethereumtv/guides",
+    "commit": "8edef4ed8b06d96a3c5db65591bd667a632fc601",
+    "verify": {
+      "conclusion": "success",
+      "completed_at": "2027-01-02T14:19:36Z"
+    }
+  },
+  "guide": {
+    "file": "guides/consensus.yaml",
+    "topic": "consensus",
+    "path": "/topics/protocol/consensus",
+    "name": "Consensus",
+    "title": "How Ethereum agrees on one chain",
+    "checked": "2027-01-01",
+    "seo": {
+      "title": "Ethereum Consensus Explained, From Basics to Fork Choice",
+      "description": "How Ethereum's validators agree on one chain: slots, votes, finality, slashing, fast confirmation and the exact fork choice rules, with sources.",
+      "claims": [
+        "co.def.01",
+        "co.def.05",
+        "co.def.10"
+      ]
+    },
+    "intro": [
+      {
+        "text": "Thousands of computers keep a copy of Ethereum. No one is in charge of them, some are slow and a few may lie. Consensus is how they still end up with the same list of transactions, in the same order.",
+        "claims": [
+          "co.def.01"
+        ]
+      },
+      {
+        "text": "Ethereum does it with votes. People lock up ETH, their computers take turns voting on new blocks, and anyone caught voting both ways can lose that ETH (this penalty is [about to be paused](#cost-of-attack)). This guide starts with what happens every 12 seconds and goes all the way down to the rules that node software runs.",
+        "claims": [
+          "co.def.04",
+          "co.def.05",
+          "co.def.06",
+          "co.cur.04"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "basics",
+        "name": "The basics",
+        "line": "What consensus is, what happens every 12 seconds, and when a payment is safe.",
+        "for": "For everyone. How the network agrees, and when a payment is safe.",
+        "action": "Start here",
+        "chapters": [
+          {
+            "id": "what-is-consensus",
+            "title": "What does consensus mean on a blockchain?",
+            "takeaway": "Everyone ends up with the same history, even though nobody is in charge.",
+            "blocks": [
+              {
+                "p": "Suppose you have 1 ETH and sign two payments of 0.8 ETH, one to each of two shops. Either payment, with its fee, fits on its own. Only one can count. A bank solves this easily, because the bank decides which came first. Ethereum has no bank, so its computers have to agree among themselves."
+              },
+              {
+                "p": "That is harder than it sounds. Messages arrive late or in a different order. Computers crash. Some people would gladly cheat. Computer scientists studied this long before blockchains. In 1982, Leslie Lamport, Robert Shostak and Marshall Pease described it as generals around a city who can only send messengers and must agree on one plan, while some of them are traitors.",
+                "claims": [
+                  "co.hist.01"
+                ]
+              },
+              {
+                "p": "A good answer needs two things. The network must never settle on two different histories. That is called **safety**. And it must keep accepting new transactions. That is called **liveness**. Either one alone is easy: a network that does nothing is perfectly safe.",
+                "source_talk": {
+                  "talk": "why-how-pos-ethereums-consensus-problem-neu",
+                  "at": 167,
+                  "who": "Joachim Neu"
+                }
+              }
+            ]
+          },
+          {
+            "id": "stake-and-votes",
+            "title": "Who gets to vote?",
+            "takeaway": "Anyone who locks up ETH. The ETH is what they lose if they cheat.",
+            "blocks": [
+              {
+                "p": "One vote per person doesn't work on the internet, because one person can pretend to be a million. So a vote has to cost something that can't be faked. Bitcoin uses computing power, which is called **proof of work**. Ethereum uses locked ETH, which is called **proof of stake**.",
+                "claims": [
+                  "co.def.03",
+                  "co.hist.02"
+                ]
+              },
+              {
+                "p": "To take part, you lock up at least 32 ETH and run software that is known as a **validator**. It checks new blocks and votes on them. The more ETH behind a validator, the more its vote weighs. The limit is 32 ETH, or 2,048 ETH if its owner lets rewards add up in it. If it breaks the rules in certain provable ways, some or all of that ETH is destroyed.",
+                "claims": [
+                  "co.def.04",
+                  "co.def.08",
+                  "co.def.17",
+                  "co.def.62"
+                ]
+              },
+              {
+                "p": "Ethereum used proof of work itself until 15 September 2022. The switch is known as [the Merge](https://ethereumtv.co/upgrades/the-merge), and it cut the network's energy use by about 99.95%.",
+                "claims": [
+                  "co.hist.06"
+                ]
+              },
+              {
+                "p": "You will often hear that proof of stake is a consensus system. Strictly speaking it is only half of one. It decides who has a say. A second set of rules turns all those votes into one chain, and most of this guide is about those rules.",
+                "claims": [
+                  "co.def.02"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "twelve-seconds",
+            "title": "What happens every 12 seconds?",
+            "takeaway": "One validator proposes a block, and a randomly chosen group votes on it.",
+            "blocks": [
+              {
+                "p": "Ethereum runs on a clock. Every 12 seconds is a **slot**, with room for one block. Thirty-two slots make an **epoch**, which lasts 6.4 minutes.",
+                "claims": [
+                  "co.def.05"
+                ],
+                "calc": "32 × 12 seconds = 384 seconds = 6.4 minutes."
+              },
+              {
+                "steps": [
+                  {
+                    "t": "One validator proposes",
+                    "d": "It was picked at random, a few minutes earlier. It sends out a block of transactions as the slot begins.",
+                    "claims": [
+                      "co.def.05",
+                      "co.def.45"
+                    ]
+                  },
+                  {
+                    "t": "Others check and vote",
+                    "d": "A group of validators, a different one in each slot, checks the block. Each member votes as soon as a good block arrives, or after 4 seconds if none has. From Glamsterdam, the upgrade due in January 2027, it will be 3.",
+                    "claims": [
+                      "co.def.06",
+                      "co.def.07",
+                      "co.cur.01",
+                      "co.cur.09"
+                    ]
+                  },
+                  {
+                    "t": "The votes are combined",
+                    "d": "Thousands of signatures are merged into a few small ones, so the next block has room to include them.",
+                    "claims": [
+                      "co.def.60"
+                    ]
+                  },
+                  {
+                    "t": "The next slot begins",
+                    "d": "The next proposer looks at the votes and builds on the block that has the most support.",
+                    "claims": [
+                      "co.def.13"
+                    ]
+                  }
+                ]
+              },
+              {
+                "p": "In one epoch, every validator votes exactly once. In November 2026 that meant close to 30,000 validators in every slot.",
+                "claims": [
+                  "co.def.06"
+                ],
+                "source_talk": {
+                  "talk": "fast-finality-update-damato",
+                  "at": 289,
+                  "who": "Francesco D'Amato"
+                }
+              },
+              {
+                "p": "If the chosen validator is offline, nothing dramatic happens. The slot stays empty and the chain continues 12 seconds later.",
+                "claims": [
+                  "co.def.47"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "when-is-it-final",
+            "title": "When is my transaction final?",
+            "takeaway": "After about 13 to 19 minutes. For most payments you can trust it much sooner.",
+            "blocks": [
+              {
+                "p": "A new block can still be replaced if most voters preferred another one. It gets harder with every vote. After two full rounds of voting, a block is **finalized**: undoing it takes conflicting votes from at least a third of all locked ETH, which can be destroyed for it. The one exception is a network split that lasts for weeks. In November 2026 a third was about 14.8 million ETH. From 7 January 2027 that penalty is [paused for a while](#cost-of-attack).",
+                "claims": [
+                  "co.def.09",
+                  "co.def.10",
+                  "co.cur.02",
+                  "co.cur.04"
+                ]
+              },
+              {
+                "p": "Say you pay a friend at noon. This is what follows if the network is healthy."
+              },
+              {
+                "table": {
+                  "head": [
+                    "Time",
+                    "What has happened",
+                    "What it means"
+                  ],
+                  "rows": [
+                    [
+                      "12:00:12",
+                      "Your payment is in a block",
+                      "Good enough for a coffee. It can still be replaced."
+                    ],
+                    [
+                      "At best 12:00:24 to 12:00:36",
+                      "Enough votes have been counted",
+                      "Safe if votes arrive on time and less than a quarter of the stake is dishonest."
+                    ],
+                    [
+                      "12:13 to 12:19",
+                      "The block is finalized",
+                      "Final. Short of a network split that lasts weeks, undoing it takes an attack by at least a third of all stake. For a large payment, wait until your wallet or a block explorer shows this status, not just for the time to pass."
+                    ]
+                  ]
+                },
+                "caption": "Assumes that your payment makes it into the first block after noon. The middle step is called [fast confirmation](#fast-confirmation) and has its own chapter. From Glamsterdam, apps will see the last two steps at least 12 seconds later.",
+                "claims": [
+                  "co.def.38",
+                  "co.def.66",
+                  "co.hist.24",
+                  "co.cur.30",
+                  "co.cur.32",
+                  "co.def.61",
+                  "co.def.37"
+                ],
+                "calc": "Finality takes 64 to 95 slots of 12 seconds: 12.8 to 19 minutes."
+              },
+              {
+                "p": "Why does it take that long? Because everyone gets to vote, and the votes are spread over an epoch so that the network can keep up. Finality needs two such rounds.",
+                "source_talk": {
+                  "talk": "solo-whys-behind-ethereums-consensus-design-zanolini",
+                  "at": 420,
+                  "who": "Luca Zanolini"
+                }
+              }
+            ]
+          },
+          {
+            "id": "what-can-go-wrong",
+            "title": "What if something goes wrong?",
+            "takeaway": "Blocks keep coming even when many validators disappear. Finality returns when enough of the stake votes again.",
+            "blocks": [
+              {
+                "quote": {
+                  "text": "Ethereum over 10 years never stopped producing blocks.",
+                  "talk": "solo-whys-behind-ethereums-consensus-design-zanolini",
+                  "at": 52,
+                  "who": "Luca Zanolini",
+                  "where": "BUIDL Asia, April 2026"
+                }
+              },
+              {
+                "qa": [
+                  {
+                    "q": "What if many validators go offline?",
+                    "a": "The rest keep adding blocks. If more than a third of the stake is missing, blocks stop becoming final until enough validators return. This happened twice in May 2023. Both times the network recovered within about an hour, without anyone stepping in.",
+                    "claims": [
+                      "co.def.11",
+                      "co.hist.08"
+                    ]
+                  },
+                  {
+                    "q": "What if the missing ones never come back?",
+                    "a": "Finality can return without them. The protocol slowly takes ETH from those who are absent. Their share shrinks until the ones who are present make up two thirds again, and finality returns.",
+                    "claims": [
+                      "co.def.11"
+                    ]
+                  },
+                  {
+                    "q": "Can someone rewrite my transactions?",
+                    "a": "Blocks that aren't final yet can change. Usually it is only the last one or two, when a block arrives late. A finalized block is different. Unless the network is split for weeks, replacing it takes conflicting votes from at least a third of all stake, and those votes are signed, so everyone can see who cast them.",
+                    "claims": [
+                      "co.def.10",
+                      "co.def.29"
+                    ]
+                  },
+                  {
+                    "q": "Could someone buy enough ETH to take over?",
+                    "a": "In theory. With more than half of the stake they could decide which blocks count from then on. They would put all of that ETH at risk, because the community could refuse to follow their chain. That last step is a decision by people. No code does it for them.",
+                    "claims": [
+                      "co.def.36",
+                      "co.def.12"
+                    ]
+                  },
+                  {
+                    "q": "Do I have to do anything?",
+                    "a": "No. For a large payment, wait until your wallet or a block explorer says the block is finalized."
+                  }
+                ]
+              },
+              {
+                "p": "That is all you need to follow the news about Ethereum's consensus. From here, the guide explains the same system with its real rules and numbers."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "deeper",
+        "name": "Going deeper",
+        "line": "Two voting systems in one, what cheating costs, and what is about to change.",
+        "for": "For the curious. Votes, finality, attacks and what is changing.",
+        "action": "Go deeper",
+        "chapters": [
+          {
+            "id": "two-systems",
+            "title": "Why does Ethereum use two voting systems at once?",
+            "takeaway": "No single system can both never stop and never be wrong. Ethereum runs one of each.",
+            "blocks": [
+              {
+                "p": "Imagine that half of the network goes silent. Maybe there was a power cut and those computers are off. Then you would like the rest to carry on. Or maybe a cable broke and the other half is fine, but can't reach you. Then carrying on is dangerous, because the other side does the same and you end up with two histories.",
+                "source_talk": {
+                  "talk": "why-how-pos-ethereums-consensus-problem-neu",
+                  "at": 84,
+                  "who": "Joachim Neu"
+                }
+              },
+              {
+                "quote": {
+                  "text": "All we see is somehow suddenly we cannot talk to half of the network.",
+                  "talk": "why-how-pos-ethereums-consensus-problem-neu",
+                  "at": 126,
+                  "who": "Joachim Neu",
+                  "where": "Devconnect Amsterdam 2022"
+                }
+              },
+              {
+                "p": "From the inside, the two cases look the same. It is proven that one chain can't handle both: it can't keep going whoever is online and also stay safe when the network splits. Bitcoin chose to keep going. Many other blockchains chose to stop.",
+                "claims": [
+                  "co.def.15"
+                ]
+              },
+              {
+                "p": "Ethereum gives you both answers and lets you pick. One system always extends the chain. It is called **LMD-GHOST**. The other follows behind and marks older blocks as final. It is called **Casper FFG**. Together they are known as **Gasper**. A coffee shop can trust the front of the chain. A car dealer can wait for the final part.",
+                "claims": [
+                  "co.def.14",
+                  "co.def.13"
+                ],
+                "source_talk": {
+                  "talk": "why-how-pos-ethereums-consensus-problem-neu",
+                  "at": 422,
+                  "who": "Joachim Neu"
+                }
+              },
+              {
+                "table": {
+                  "head": [
+                    "",
+                    "LMD-GHOST",
+                    "Casper FFG"
+                  ],
+                  "rows": [
+                    [
+                      "The question it answers",
+                      "Which chain should I build on now?",
+                      "Which blocks can never change?"
+                    ],
+                    [
+                      "How often it moves",
+                      "Every slot",
+                      "Every epoch"
+                    ],
+                    [
+                      "If half the voters vanish",
+                      "Keeps going",
+                      "Waits"
+                    ],
+                    [
+                      "If the network splits in two",
+                      "Both sides may continue apart",
+                      "Won't finalize both sides, unless a third of the stake cheats or the split lasts for weeks"
+                    ],
+                    [
+                      "What you rely on",
+                      "Votes arriving in time",
+                      "ETH that can be destroyed"
+                    ]
+                  ]
+                },
+                "caption": "Every validator serves both systems with a single message, which carries a vote for each. In a split that lasts for weeks, each side drains the ETH of the other until it has two thirds by itself, as the chapter on [absent voters](#when-voters-vanish) explains.",
+                "claims": [
+                  "co.def.10",
+                  "co.def.13",
+                  "co.def.53",
+                  "co.def.61"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choosing-the-head",
+            "title": "How do nodes choose between two competing blocks?",
+            "takeaway": "They follow the branch with the most stake behind it. A punctual new block gets a head start.",
+            "blocks": [
+              {
+                "p": "Two blocks can compete for the same place, usually because one arrived late. Every node then runs the same rule. Start at the last checkpoint that two thirds of the stake agreed on. At every fork, go down the side with the most stake voting for it or for anything built on it. Stop when there is nothing left to follow. That block is the **head**.",
+                "claims": [
+                  "co.def.16",
+                  "co.def.17"
+                ]
+              },
+              {
+                "p": "The name describes the rule. *Greedy heaviest observed subtree* means that you take the heavier side at every fork. *Latest message driven* means that only the most recent vote of each validator counts, so nobody adds weight by voting often.",
+                "claims": [
+                  "co.def.13"
+                ]
+              },
+              {
+                "p": "One addition matters a lot. A block that arrives in the first 4 seconds of its slot (3 from Glamsterdam) gets extra weight until the slot ends, worth 40% of the votes in one slot. This **proposer boost** stops an attacker from keeping a handful of votes secret and releasing them at the last second to push out an honest block.",
+                "claims": [
+                  "co.def.19",
+                  "co.def.20",
+                  "co.def.21",
+                  "co.cur.01",
+                  "co.cur.09"
+                ]
+              },
+              {
+                "widget": "fork",
+                "caption": "Block B came late, so part of its slot voted for the block before it, A. Now the next proposer decides whether to build on B or to skip it. The tool uses the protocol's limits and 44.4 million ETH of stake.",
+                "claims": [
+                  "co.def.25"
+                ]
+              },
+              {
+                "p": "With 44.4 million ETH staked, each slot has about 1.39 million ETH of votes, and the boost is worth about 555,000 ETH. The next proposer may skip a late block if it has fewer than about 277,500 ETH behind it and [a few other checks](#proposer-reorg) pass. That is why it is risky to publish a block late to earn a little more from it.",
+                "claims": [
+                  "co.cur.02",
+                  "co.def.19",
+                  "co.def.25"
+                ],
+                "calc": "44.4 million ÷ 32 = 1,387,500 ETH a slot. 40% of that is 555,000 and 20% is 277,500.",
+                "source_talk": {
+                  "talk": "time-ethereum-schwarz-schilling",
+                  "at": 1224,
+                  "who": "Caspar Schwarz-Schilling"
+                }
+              }
+            ]
+          },
+          {
+            "id": "becoming-final",
+            "title": "How does a block become final?",
+            "takeaway": "Two thirds of the stake vote for it, then two thirds vote for something built on top.",
+            "blocks": [
+              {
+                "p": "Validators don't finalize every block one by one. Instead they vote on links between **checkpoints**. A checkpoint stands for the start of an epoch: it is the block in the epoch's first slot or, if that slot is empty, the last block before it. When validators with at least two thirds of the stake vote for the same link, the new checkpoint is **justified**.",
+                "claims": [
+                  "co.def.30",
+                  "co.def.64",
+                  "co.def.27",
+                  "co.def.09"
+                ]
+              },
+              {
+                "p": "When the next checkpoint is justified as well, the earlier one becomes **finalized**, along with every block before it. The first round shows that enough voters support a checkpoint. The second shows that enough voters know that.",
+                "claims": [
+                  "co.def.09"
+                ]
+              },
+              {
+                "widget": "finality",
+                "caption": "Choose how much of the stake votes in each epoch. The boxes are checkpoints. This runs the protocol's rule for the usual case, where votes arrive in the epoch they belong to. It doesn't shrink the absent stake, so it can't show the leak bringing finality back. The tool for [absent voters](#when-voters-vanish) does.",
+                "claims": [
+                  "co.def.27",
+                  "co.def.28",
+                  "co.def.32"
+                ]
+              },
+              {
+                "p": "Why two thirds? Suppose two different checkpoints of the same epoch both reached that mark. Two thirds plus two thirds is four thirds, so at least one third of the stake must have voted for both. Voting twice is forbidden and leaves signed proof, even while the penalty for it is paused. That is where the promise about a third of all stake comes from. It assumes that both sides count the same total. In a split that lasts for weeks, each side shrinks the other's stake in its own records, so both can reach two thirds with nobody voting twice.",
+                "claims": [
+                  "co.def.10",
+                  "co.def.29",
+                  "co.cur.07",
+                  "co.def.61"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cost-of-attack",
+            "title": "What does cheating cost?",
+            "takeaway": "A small mistake costs little. A coordinated attack can cost everything, but part of that penalty is about to be paused.",
+            "blocks": [
+              {
+                "p": "Three things can get a validator **slashed**: proposing two blocks for one slot, casting two different votes for the same epoch, and casting a vote that wraps around an earlier one. All three are provable with the validator's own signatures.",
+                "claims": [
+                  "co.def.04",
+                  "co.def.29"
+                ]
+              },
+              {
+                "p": "The first penalty is small, 1/4096 of the stake. The validator is then forced to stop, and can't withdraw for at least 36 days. Halfway through comes the penalty that matters. It grows with how much other stake was slashed in the same period, and it is multiplied by three.",
+                "claims": [
+                  "co.def.31",
+                  "co.def.54"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "Share of all stake slashed in about 36 days",
+                    "What each slashed validator loses"
+                  ],
+                  "rows": [
+                    [
+                      "One validator on its own",
+                      "Close to nothing beyond the first penalty"
+                    ],
+                    [
+                      "1%",
+                      "About 3%"
+                    ],
+                    [
+                      "10%",
+                      "About 30%"
+                    ],
+                    [
+                      "A third or more",
+                      "Everything"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.def.31"
+                ],
+                "calc": "Share slashed × 3, capped at 100%. The first penalty and missed votes come on top."
+              },
+              {
+                "p": "So a person who runs the same key on two machines by accident gets a small fine. Outside the pause described next, a group large enough to finalize two histories, by voting for both, loses its entire stake."
+              },
+              {
+                "p": "This is about to be paused for two of the three. From 7 January 2027, 06:27 UTC, nodes will reject the proofs used to slash conflicting votes, whether double or surrounding. The signature scheme that validators use today, BLS, lets thousands of signatures be merged into one. If someone ever broke it, a single forged proof could slash up to 131,072 honest validators. The pause lasts until a later upgrade, called Izar, replaces those signatures. Proposing two blocks is still punished.",
+                "claims": [
+                  "co.cur.04",
+                  "co.cur.05"
+                ]
+              },
+              {
+                "p": "What does that change? Conflicting votes will still be signed and visible, but the protocol won't punish them by itself. Punishing an attack from that period would take a special change to the network that people have to agree on. [EIP-8560](https://eips.ethereum.org/EIPS/eip-8560) says so openly.",
+                "claims": [
+                  "co.cur.06",
+                  "co.cur.07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "attacker-shares",
+            "title": "What could an attacker do with a third, half or two thirds?",
+            "takeaway": "A third can delay. Half can censor. Two thirds can choose what becomes final.",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Share of the stake",
+                    "What becomes possible",
+                    "What stands in the way"
+                  ],
+                  "wide": true,
+                  "rows": [
+                    [
+                      "Very little",
+                      "Now and then, replacing one recent block, with luck and precise timing",
+                      "The boost for punctual blocks"
+                    ],
+                    [
+                      "More than one third",
+                      "Stop finality for a time by not voting",
+                      "Absent stake is drained until finality returns"
+                    ],
+                    [
+                      "At least one third",
+                      "Finalize two histories at once, if the attacker can also control who receives which messages",
+                      "At least a third of the stake can be destroyed, except during the pause"
+                    ],
+                    [
+                      "More than 50%",
+                      "Choose the head of the chain, and so leave out transactions or reorder them",
+                      "People can refuse to follow and keep an honest minority chain"
+                    ],
+                    [
+                      "At least two thirds",
+                      "Finalize any valid history they like over the next rounds of voting, even one that conflicts with a final one",
+                      "Running nodes don't drop a finalized block by themselves. Beyond that, only people"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.def.36",
+                  "co.def.12",
+                  "co.def.63",
+                  "co.cur.06"
+                ]
+              },
+              {
+                "p": "The last column shows something that code can't do. When a majority attacks, no rule can tell the attackers from the honest side, because the rule follows the majority. The documentation on ethereum.org calls people the last line of defence. It also warns that agreeing on such a step would be difficult, painful and unfair to some.",
+                "claims": [
+                  "co.def.12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "when-voters-vanish",
+            "title": "What happens when more than a third of the stake goes offline?",
+            "takeaway": "Finality stops, and those who are absent lose ETH faster and faster until it returns.",
+            "blocks": [
+              {
+                "p": "If there is no new finalized checkpoint for more than four epochs, about 26 minutes, the network enters the **inactivity leak**. Validators that don't vote for the right checkpoint lose ETH in every epoch. The loss grows with every epoch they miss. After a day, they have lost about 0.15%. After two weeks, about a quarter. If the network is split, each side does this to the other, so after about three weeks both could finalize. If attackers vote on both sides, it can go faster.",
+                "claims": [
+                  "co.def.32",
+                  "co.def.33",
+                  "co.def.34",
+                  "co.def.61"
+                ],
+                "calc": "Remaining share ≈ e^(−n² ÷ 2²⁵) after n missed epochs. One day is 225 epochs (0.15% lost), one week 1,575 (7.1%), two weeks 3,150 (25.6%)."
+              },
+              {
+                "widget": "leak",
+                "caption": "How long would finality be away if this share of the stake vanished and never came back? A smooth approximation of the protocol's penalty rule. It ignores rounding and new deposits.",
+                "claims": [
+                  "co.def.34"
+                ]
+              },
+              {
+                "p": "A very bad case is a bug in software that most validators use. If 70% of the stake finalized a wrong chain because of it, the correct chain would need about 32 days to finalize again.",
+                "calc": "The same formula, with 70% absent, gives 32.0 days.",
+                "source_talk": {
+                  "talk": "how-long-non-finality-could-kill-ethereum-dapplion",
+                  "at": 524,
+                  "who": "dapplion"
+                }
+              }
+            ]
+          },
+          {
+            "id": "real-incidents",
+            "title": "What has gone wrong in practice?",
+            "takeaway": "Finality stalled twice on the main network, for less than an hour or so. Both times the cause was software.",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "When",
+                    "What happened",
+                    "How it ended"
+                  ],
+                  "wide": true,
+                  "rows": [
+                    [
+                      "25 May 2022",
+                      "Seven blocks in a row were replaced on the Beacon Chain. It ran next to proof of work at the time, so users' transactions were not on it.",
+                      "Ended by itself"
+                    ],
+                    [
+                      "11 May 2023",
+                      "Finality was delayed by 4 epochs. About 47 blocks were missed.",
+                      "Recovered by itself"
+                    ],
+                    [
+                      "12 May 2023",
+                      "Finality was delayed by 9 epochs. About 149 blocks were missed. The inactivity leak started.",
+                      "Recovered by itself. Clients were fixed afterwards"
+                    ],
+                    [
+                      "February and March 2025",
+                      "The Holešky test network went two weeks without finality after an upgrade.",
+                      "Operators coordinated by hand. Final again on 10 March"
+                    ],
+                    [
+                      "4 December 2025",
+                      "Votes fell to 75%, and 248 of 1,344 slots stayed empty, about five hours after the Fusaka upgrade went live.",
+                      "Finality held"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.hist.23",
+                  "co.hist.05",
+                  "co.hist.08",
+                  "co.hist.10",
+                  "co.hist.11",
+                  "co.hist.14"
+                ],
+                "calc": "Fusaka went live at 21:49 UTC on 3 December and the trouble began around 02:45. 4 epochs are about 26 minutes and 9 epochs about 58 minutes."
+              },
+              {
+                "p": "The case of 2022 happened in the middle of an update. About half of the validators already used proposer boost and the rest did not, so they saw different heads. A bug made it last: proposers didn't run the fork choice again before they built their block.",
+                "claims": [
+                  "co.hist.23"
+                ]
+              },
+              {
+                "p": "In May 2023, old but valid votes forced Prysm to rebuild past states of the network again and again until it ran out of computing power. They caused problems in Teku too. In December 2025, a similar problem hit nearly all Prysm nodes.",
+                "claims": [
+                  "co.hist.09",
+                  "co.hist.10"
+                ]
+              },
+              {
+                "p": "Afterwards, the Prysm team wrote down the lesson themselves. A program used by more than a third of the network would have stopped finality. One used by more than two thirds could finalize an invalid chain. That is why it matters that validators don't all run the same software.",
+                "claims": [
+                  "co.hist.10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fast-confirmation",
+            "title": "Can I be sure before finality?",
+            "takeaway": "Yes, at best within about half a minute, if you accept stricter assumptions about the network and the voters.",
+            "blocks": [
+              {
+                "p": "Many apps used to wait for a number of blocks. But blocks prove little. What counts is votes. The **fast confirmation rule** adds up the votes for a block and works out whether any other branch could still overtake it. At best that takes 12 to 24 seconds.",
+                "claims": [
+                  "co.def.38",
+                  "co.hist.24",
+                  "co.hist.12"
+                ],
+                "source_talk": {
+                  "talk": "fast-confirmation-rule-13-second-cofirmations-ma",
+                  "at": 84,
+                  "who": "Julian Ma"
+                }
+              },
+              {
+                "table": {
+                  "head": [
+                    "",
+                    "Fast confirmation",
+                    "Finality"
+                  ],
+                  "rows": [
+                    [
+                      "How long",
+                      "Best case 12 to 24 seconds",
+                      "About 13 to 19 minutes"
+                    ],
+                    [
+                      "Assumes the network is",
+                      "On time: votes arrive within their slot",
+                      "Not split for weeks. Shorter delays only slow it down"
+                    ],
+                    [
+                      "Assumes attackers hold",
+                      "Less than 25% of the stake",
+                      "Less than a third of the stake"
+                    ],
+                    [
+                      "If that turns out wrong",
+                      "The block can be replaced, and nobody is punished",
+                      "If a third cheated, their signatures prove it. After a split of weeks, there may be nobody to blame"
+                    ]
+                  ]
+                },
+                "caption": "From Glamsterdam, apps will see both at least one block later, because a block's transactions become visible under these tags only through the next block.",
+                "claims": [
+                  "co.def.37",
+                  "co.def.38",
+                  "co.def.10",
+                  "co.def.66",
+                  "co.def.61",
+                  "co.cur.30",
+                  "co.cur.32"
+                ]
+              },
+              {
+                "p": "It needs no upgrade of the network. It is a calculation that a node does with votes it already has. On 27 December 2026 the project's own site listed it as available in Lighthouse, Prysm, Nimbus and Lodestar, and experimental in Teku. The site also says that Gnosis Chain has used it for deposits from Ethereum since 7 October 2026.",
+                "claims": [
+                  "co.hist.24",
+                  "co.hist.26"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "what-is-changing",
+            "title": "What is changing next?",
+            "takeaway": "A new way to vote on blocks in January, then new signatures, then faster finality.",
+            "blocks": [
+              {
+                "steps": [
+                  {
+                    "t": "7 January 2027: the pause",
+                    "d": "Slashing for conflicting votes stops until Izar, as described [above](#cost-of-attack).",
+                    "claims": [
+                      "co.cur.04"
+                    ]
+                  },
+                  {
+                    "t": "26 January 2027: Glamsterdam",
+                    "d": "A block is split in two. The proposer publishes the consensus part, and a separate **builder** publishes the transactions a few seconds later. Validators vote on each part. Voting moves from 4 to 3 seconds into the slot. See [EIP-7732](https://ethereumtv.co/eips/eip-7732).",
+                    "claims": [
+                      "co.cur.08",
+                      "co.cur.09",
+                      "co.cur.10"
+                    ]
+                  },
+                  {
+                    "t": "Izar, no date yet: signatures that resist quantum computers",
+                    "d": "The new signatures are far bigger and can't be merged the way today's are. The plan chosen on 22 December 2026, PQ Orbit, solves that by having fewer validators vote. A core of the largest ones votes in every epoch, and a small random sample of the others joins in.",
+                    "claims": [
+                      "co.cur.15",
+                      "co.cur.17",
+                      "co.cur.18"
+                    ]
+                  },
+                  {
+                    "t": "In research: faster finality",
+                    "d": "Decoupled consensus would let the two systems run at their own speed. A small group would vote on each block, while everyone votes on finality in parallel. It has a number, EIP-8453, and is in no upgrade.",
+                    "claims": [
+                      "co.cur.21",
+                      "co.def.67"
+                    ]
+                  }
+                ]
+              },
+              {
+                "p": "PQ Orbit has a price, and its authors say so. Only the core would count for finality, so less ETH would stand behind it: about 4.2 million in a conflict if every core seat holds 2,048 ETH, as in the draft's own example, compared with 14.8 million today. With less stake gathered in large validators it would be lower. The draft also lets one validator hold up to 8,192 ETH, so it could rise again. All validators could still propose blocks. The draft calls itself an interim design, and its numbers are provisional.",
+                "claims": [
+                  "co.cur.15",
+                  "co.cur.16",
+                  "co.cur.24",
+                  "co.cur.02",
+                  "co.cur.33"
+                ],
+                "source_talk": {
+                  "talk": "post-quantum-ethereum-consensus-pq-orbit-pq-downe-monnot",
+                  "at": 2621,
+                  "who": "Barnabé Monnot"
+                }
+              },
+              {
+                "p": "Two ideas you may have read about are not coming in the next upgrades. Ten-second slots were declined on 12 November 2026 for the upgrade then called Hegotá, which has since been split up. FOCIL, which would let a group of validators insist on including certain transactions, was declined for it on 10 December.",
+                "claims": [
+                  "co.cur.19",
+                  "co.cur.20",
+                  "co.cur.34"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hood",
+        "name": "Under the hood",
+        "line": "The exact rules, for people who build on consensus or work on it.",
+        "for": "For developers. The exact rules, with code, limits and open research.",
+        "action": "See the exact rules",
+        "chapters": [
+          {
+            "id": "fork-choice-code",
+            "title": "What exactly does the fork choice compute?",
+            "takeaway": "A walk down a filtered tree, by stake, with ties going to the higher block hash.",
+            "blocks": [
+              {
+                "code": "def get_head(store):\n    nodes = get_filtered_node_tree(store)\n    head = ForkChoiceNode(root=store.justified_checkpoint.root)\n    while True:\n        children = [c for c in get_node_children(store, head) if c in nodes]\n        if len(children) == 0:\n            return head\n        head = max(children, key=lambda c: (get_weight(store, c), c.root))\n",
+                "caption": "The rule in force until Glamsterdam. Shortened from the specification, without types and comments.",
+                "claims": [
+                  "co.def.16"
+                ]
+              },
+              {
+                "p": "A block's weight is the sum of the effective balances of validators whose latest message points to it or to a descendant, plus the proposer boost if it applies. Balances are read from the state of the *justified checkpoint*, not from the head. Validators that are slashed or inactive in that state count for nothing, and neither do known equivocators.",
+                "claims": [
+                  "co.def.17",
+                  "co.def.20"
+                ]
+              },
+              {
+                "qa": [
+                  {
+                    "q": "Which message is the latest?",
+                    "a": "Until Glamsterdam, the one with the higher target **epoch**. A second vote for the same epoch is ignored, so between two conflicting votes the first one a node sees wins on that node. From Glamsterdam, messages are compared by **slot**.",
+                    "claims": [
+                      "co.def.18",
+                      "co.cur.11"
+                    ]
+                  },
+                  {
+                    "q": "When does a vote start to count?",
+                    "a": "From the slot after the one it was cast in. The vote must also be consistent: its target checkpoint has to be an ancestor of the block it votes for.",
+                    "claims": [
+                      "co.def.55"
+                    ]
+                  },
+                  {
+                    "q": "Which branches are left out?",
+                    "a": "A leaf is viable only if it descends from the finalized checkpoint and its voting source is either as recent as the store's justified checkpoint or at most two epochs old. Branches without a viable leaf are removed before weights are compared, however heavy they are.",
+                    "claims": [
+                      "co.def.22"
+                    ]
+                  },
+                  {
+                    "q": "What is the voting source?",
+                    "a": "For a block of the current epoch, the justified checkpoint in its state. For an older block, the checkpoint that would be justified if the epoch ended there. The specification calls these *unrealized* justifications and computes them for every block with `compute_pulled_up_tip`.",
+                    "claims": [
+                      "co.def.23"
+                    ]
+                  },
+                  {
+                    "q": "Who gets the boost?",
+                    "a": "The first block of the slot that arrives before the voting deadline, and only if it agrees with the head on how the validators are shuffled for this epoch. The score also counts for all of its ancestors, because weight is summed over the subtree.",
+                    "claims": [
+                      "co.def.20",
+                      "co.def.21"
+                    ]
+                  },
+                  {
+                    "q": "What happens to validators that vote twice?",
+                    "a": "A node that sees the proof puts them in `equivocating_indices` and ignores their weight from then on, before any block includes the slashing. During the pause of [EIP-8560](https://eips.ethereum.org/EIPS/eip-8560) this step is skipped too. A validator that sends different votes to different nodes then keeps its weight on each of them.",
+                    "claims": [
+                      "co.def.26",
+                      "co.cur.06"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "proposer-reorg",
+            "title": "When may a proposer skip the previous block?",
+            "takeaway": "When it was late, has under 20% of a slot's votes behind it, and five other checks pass.",
+            "blocks": [
+              {
+                "p": "`get_proposer_head` lets an honest proposer build on the parent of the head instead of the head. Every one of these conditions must hold.",
+                "claims": [
+                  "co.def.24"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "Condition",
+                    "Meaning"
+                  ],
+                  "rows": [
+                    [
+                      "`head_late`",
+                      "The block missed the voting deadline"
+                    ],
+                    [
+                      "`head_weak`",
+                      "Its weight is below 20% of one slot's expected votes"
+                    ],
+                    [
+                      "`parent_strong`",
+                      "The parent's weight is above 160% of one slot's expected votes, so the missing votes went to the parent and are not being hidden"
+                    ],
+                    [
+                      "`single_slot_reorg`",
+                      "Parent, head and new block are in three consecutive slots"
+                    ],
+                    [
+                      "`ffg_competitive`",
+                      "Skipping the block doesn't lose any justification"
+                    ],
+                    [
+                      "`finalization_ok`",
+                      "The last finalized epoch is at most 2 epochs back"
+                    ],
+                    [
+                      "`proposing_on_time`",
+                      "The proposer is ready within the first 2 seconds of its slot"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.def.24",
+                  "co.def.25"
+                ],
+                "calc": "1,667 basis points of 12 seconds is 2.0 seconds."
+              },
+              {
+                "p": "The numbers fit together. The boost is worth 40% of one slot's expected votes, so a head below 20% loses with room to spare, even if some of its votes haven't been seen yet. There is a second, shorter path. If the previous proposer published two blocks for its slot, a weak head from the previous slot is enough.",
+                "claims": [
+                  "co.def.19",
+                  "co.def.24"
+                ]
+              },
+              {
+                "p": "`is_head_weak` has a detail that is easy to miss. It adds back the balance of equivocating validators that were assigned to that slot. An older check, which ruled out the first slot of an epoch, was removed with Fusaka in December 2025. The specification marks these helpers as optional, so a client may behave differently and still be correct.",
+                "claims": [
+                  "co.def.56",
+                  "co.def.24",
+                  "co.cur.29"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "finality-code",
+            "title": "What are the exact finality rules?",
+            "takeaway": "One comparison without fractions, a memory of four epochs, and four ways to finalize.",
+            "blocks": [
+              {
+                "p": "At each epoch boundary the state counts the balance that voted for the right target in the previous and in the current epoch. A checkpoint is justified if `balance * 3 >= total * 2`. Exactly two thirds is enough. The results go into four justification bits, newest first.",
+                "claims": [
+                  "co.def.27",
+                  "co.def.28"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "Case",
+                    "Epochs justified",
+                    "Link used",
+                    "Finalizes"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "2nd, 3rd and 4th most recent",
+                      "4th to 2nd",
+                      "The 4th"
+                    ],
+                    [
+                      "2",
+                      "2nd and 3rd",
+                      "3rd to 2nd",
+                      "The 3rd"
+                    ],
+                    [
+                      "3",
+                      "1st, 2nd and 3rd",
+                      "3rd to 1st",
+                      "The 3rd"
+                    ],
+                    [
+                      "4",
+                      "1st and 2nd",
+                      "2nd to 1st",
+                      "The 2nd"
+                    ]
+                  ]
+                },
+                "caption": "The 1st is the epoch that is just ending. In a healthy network, case 4 applies every time. The others catch up when votes arrive an epoch late.",
+                "claims": [
+                  "co.def.28"
+                ]
+              },
+              {
+                "code": "def is_slashable_attestation_data(data_1, data_2):\n    return (\n        # Double vote\n        (data_1 != data_2 and data_1.target.epoch == data_2.target.epoch)\n        or\n        # Surround vote\n        (data_1.source.epoch < data_2.source.epoch\n         and data_2.target.epoch < data_1.target.epoch)\n    )\n",
+                "caption": "The two forbidden votes. Proofs of them are rejected from 7 January 2027 until Izar. The first condition compares the whole message, so two different head votes with the same target are slashable too.",
+                "claims": [
+                  "co.def.29",
+                  "co.cur.04"
+                ]
+              },
+              {
+                "p": "The leak has its own bookkeeping. Each validator has an inactivity score. It rises by 4 for every epoch without a timely target vote and falls by 1 for every epoch with one. Outside a leak it also falls by 16. In each epoch, a validator that missed the target pays:",
+                "claims": [
+                  "co.def.33",
+                  "co.def.32"
+                ]
+              },
+              {
+                "formula": "effective balance × score ÷ (4 × 16,777,216)",
+                "claims": [
+                  "co.def.34",
+                  "co.def.33"
+                ]
+              },
+              {
+                "p": "The score grows in a straight line, so the total loss grows with the square of the time. A leak starts when the previous epoch is more than 4 ahead of the finalized one. Validators whose effective balance falls to 16 ETH are ejected.",
+                "claims": [
+                  "co.def.32",
+                  "co.def.35"
+                ]
+              },
+              {
+                "p": "Attestations earn rewards for three separate things: the source, if included within 5 slots; the target, whenever it is included in the time allowed; and the head, only if included in the very next slot. A vote with the wrong source can't be included at all.",
+                "claims": [
+                  "co.def.50"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "randomness",
+            "title": "Where does the randomness come from?",
+            "takeaway": "From signatures that each proposer adds in turn. The last one can only take part or stay silent.",
+            "blocks": [
+              {
+                "p": "Each block contains its proposer's signature over the epoch number. There is only one valid signature, so it can't be chosen freely. Its hash is mixed into a running value, called RANDAO, with an exclusive or.",
+                "claims": [
+                  "co.def.42"
+                ]
+              },
+              {
+                "code": "mix = xor(get_randao_mix(state, epoch), sha256(body.randao_reveal))\nstate.randao_mixes[epoch % EPOCHS_PER_HISTORICAL_VECTOR] = mix\n",
+                "caption": "From process_randao in the specification.",
+                "claims": [
+                  "co.def.42"
+                ]
+              },
+              {
+                "p": "The mix from the end of one epoch sets the committees and proposers two epochs later. The remaining freedom is small but real. A proposer near the end of an epoch can withhold its block, give up the reward and get a different result. That is one bit of influence for each such slot in a row.",
+                "claims": [
+                  "co.def.43",
+                  "co.def.46"
+                ]
+              },
+              {
+                "p": "Proposers are drawn by weight. Candidates are shuffled, and each is accepted with a probability of its effective balance divided by 2,048 ETH. A validator with 2,048 ETH is therefore 64 times as likely to be picked as one with 32. Since the Fusaka upgrade of December 2025 the list for the current and next epoch is stored in the state, so contracts can prove who proposes next ([EIP-7917](https://ethereumtv.co/eips/eip-7917)).",
+                "claims": [
+                  "co.def.44",
+                  "co.def.45",
+                  "co.hist.14"
+                ]
+              },
+              {
+                "p": "A public list has a downside. An attacker who knows the next proposer can try to knock that computer offline. Hiding the choice until the block appears is a research topic and not part of the protocol.",
+                "claims": [
+                  "co.def.47"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "joining-late",
+            "title": "How does a new node know which chain is real?",
+            "takeaway": "It needs one recent checkpoint from a source it trusts. Everything after that it checks itself.",
+            "blocks": [
+              {
+                "p": "Under proof of work, a new node can compare how much work each chain contains. Under proof of stake, old votes prove less. People who withdrew their ETH long ago still have their keys. They have nothing left to lose and could sign a second history.",
+                "claims": [
+                  "co.def.51",
+                  "co.def.48"
+                ]
+              },
+              {
+                "p": "So a node starts from a recent block it got from a trusted place, and rejects any chain that conflicts with it. This is called **weak subjectivity**. How recent depends on how fast the set of validators can change.",
+                "claims": [
+                  "co.def.48"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "ETH staked",
+                    "Until Glamsterdam",
+                    "From Glamsterdam"
+                  ],
+                  "rows": [
+                    [
+                      "4,194,304",
+                      "1,894 epochs, 8.4 days",
+                      "1,348 epochs, 6.0 days"
+                    ],
+                    [
+                      "33,554,432",
+                      "3,532 epochs, 15.7 days",
+                      "1,566 epochs, 7.0 days"
+                    ]
+                  ]
+                },
+                "caption": "Longest safe age of a checkpoint, chosen so that a conflicting history would still cost at least about 23% of all stake instead of the usual 33%. The period gets shorter because Glamsterdam lets stake leave faster. The tables have no row for exactly 44.4 million ETH.",
+                "claims": [
+                  "co.def.49",
+                  "co.cur.25",
+                  "co.def.68",
+                  "co.cur.36"
+                ],
+                "calc": "Epochs × 384 seconds."
+              },
+              {
+                "p": "This period also relies on slashing. EIP-8560 points out that during the pause, the cost behind it is not enforced by the protocol.",
+                "claims": [
+                  "co.cur.06"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fcr-math",
+            "title": "How does fast confirmation reach its verdict?",
+            "takeaway": "It asks whether a rival could still win if every missing vote and every attacker went against you.",
+            "blocks": [
+              {
+                "code": "return (maximum_support + proposer_score\n        + 2 * adversarial_weight - support_discount) // 2\n",
+                "caption": "The threshold from compute_safety_threshold. A block passes if its support is greater than this.",
+                "claims": [
+                  "co.def.39"
+                ]
+              },
+              {
+                "p": "`maximum_support` is all the weight that could have voted since the parent. Half of it is a simple majority. The boost is added because a rival could still receive it. The attackers count twice, because they may support your block now and move to the rival later. The discount covers empty slots before the block.",
+                "claims": [
+                  "co.def.39"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "Slots of votes counted",
+                    "Support needed"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "95%"
+                    ],
+                    [
+                      "2",
+                      "85%"
+                    ],
+                    [
+                      "3",
+                      "81.7%"
+                    ],
+                    [
+                      "4",
+                      "80%"
+                    ],
+                    [
+                      "Many",
+                      "Approaches 75%"
+                    ]
+                  ]
+                },
+                "caption": "Share of all the stake that was due to vote since the block, not of the votes that arrived. Without empty slots or known cheaters.",
+                "claims": [
+                  "co.def.38",
+                  "co.def.39",
+                  "co.def.19"
+                ],
+                "calc": "For k slots, (k + 0.4 + 2 × 0.25 × k) ÷ 2k. Independent of the amount staked."
+              },
+              {
+                "p": "The full rule checks more. Every ancestor has to pass as well, and no conflicting checkpoint may be about to be justified, because the filter of the fork choice could otherwise remove a confirmed block.",
+                "claims": [
+                  "co.hist.12",
+                  "co.def.57"
+                ]
+              },
+              {
+                "p": "The rule hands its result to the execution client as the **safe** block, so an app can use it with a tag it may already know. Whether you get it depends on your node or provider. Ask, because a node without the rule can return an older block for the same tag. From Glamsterdam, `safe` stops at the transactions that the confirmed block builds on, and `finalized` at those that the finalized block builds on. Neither includes that block's own transactions, so yours show up at least one block later.",
+                "claims": [
+                  "co.def.40",
+                  "co.def.41",
+                  "co.cur.30",
+                  "co.cur.32"
+                ],
+                "source_talk": {
+                  "talk": "fast-confirmation-rule-13-second-cofirmations-ma",
+                  "at": 289,
+                  "who": "Julian Ma"
+                }
+              },
+              {
+                "table": {
+                  "head": [
+                    "Tag in JSON-RPC",
+                    "What you get",
+                    "Use it for"
+                  ],
+                  "rows": [
+                    [
+                      "`latest`",
+                      "The current head",
+                      "Showing balances. Be ready for it to change"
+                    ],
+                    [
+                      "`safe`",
+                      "The fast confirmed block, where supported",
+                      "Deposits, if you accept that votes arrive on time and that less than 25% of the stake is dishonest"
+                    ],
+                    [
+                      "`finalized`",
+                      "The last finalized block",
+                      "Anything you can't reverse yourself"
+                    ]
+                  ]
+                },
+                "caption": "The suggested uses are ours.",
+                "claims": [
+                  "co.def.41",
+                  "co.def.40",
+                  "co.def.37",
+                  "co.def.38"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "glamsterdam-fork-choice",
+            "title": "How does Glamsterdam change the fork choice?",
+            "takeaway": "The tree gets a second question at every block. Did its transactions arrive or not?",
+            "blocks": [
+              {
+                "p": "From epoch 505600, a beacon block carries only a commitment to its transactions. The builder reveals them as a separate **payload**. So a block can be on the chain while its payload is missing, and each block becomes three possible nodes in the fork choice.",
+                "claims": [
+                  "co.cur.08",
+                  "co.cur.10",
+                  "co.cur.11"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "Status",
+                    "Meaning"
+                  ],
+                  "rows": [
+                    [
+                      "`PENDING`",
+                      "The block exists. Nothing is decided about its payload"
+                    ],
+                    [
+                      "`FULL`",
+                      "The payload was revealed and the chain builds on it"
+                    ],
+                    [
+                      "`EMPTY`",
+                      "The chain builds on the block without its payload"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.cur.11",
+                  "co.cur.26"
+                ]
+              },
+              {
+                "table": {
+                  "head": [
+                    "Moment in the slot",
+                    "Until Glamsterdam",
+                    "From Glamsterdam"
+                  ],
+                  "rows": [
+                    [
+                      "Votes on the block due",
+                      "4 s",
+                      "3 s"
+                    ],
+                    [
+                      "Aggregated votes due",
+                      "8 s",
+                      "6 s"
+                    ],
+                    [
+                      "Payload must have arrived",
+                      "With the block",
+                      "6 s"
+                    ],
+                    [
+                      "Payload committee votes",
+                      "None",
+                      "9 s"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.cur.01",
+                  "co.cur.09"
+                ],
+                "calc": "Basis points of 12 seconds: 3333, 6667, 2500, 5000, 5000 and 7500."
+              },
+              {
+                "p": "A new committee of 512 validators reports whether the payload arrived in time and whether its data is available. For the slot that just ended, ordinary votes don't decide between full and empty. Both have a weight of zero then, and a tiebreaker decides. A node picks full if it has checked the payload itself, and either more than half of the committee called it on time and available, or no boosted new block has built on the empty version. Votes from later slots settle the question by weight.",
+                "claims": [
+                  "co.cur.12",
+                  "co.cur.26",
+                  "co.cur.31"
+                ]
+              },
+              {
+                "qa": [
+                  {
+                    "q": "How does a vote say which one it supports?",
+                    "a": "Through the `index` field of an attestation, which has been unused since Pectra. A value of 1 means that the payload was present. A vote cast in the block's own slot supports the block only and says nothing about its payload.",
+                    "claims": [
+                      "co.cur.11",
+                      "co.cur.27"
+                    ]
+                  },
+                  {
+                    "q": "Does the proposer boost change?",
+                    "a": "It stays at 40%, but can be withheld. If the parent is weak, comes from the slot before, and its proposer published another block in time, the new block gets no boost.",
+                    "claims": [
+                      "co.cur.13"
+                    ]
+                  },
+                  {
+                    "q": "Can slashed validators still be chosen to propose?",
+                    "a": "Until now yes, although their blocks are invalid, so the slot is lost. [EIP-8045](https://ethereumtv.co/eips/eip-8045) leaves them out.",
+                    "claims": [
+                      "co.cur.14"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "attacks",
+            "title": "Which attacks shaped the rules?",
+            "takeaway": "Most of the odd details in the fork choice are repairs, and one repair is about to be paused.",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Attack",
+                    "How it works",
+                    "What answers it today"
+                  ],
+                  "wide": true,
+                  "rows": [
+                    [
+                      "Selfish mining, 2013",
+                      "Under proof of work, miners keep new blocks secret and publish them when it hurts others most",
+                      "No longer applies to Ethereum, which has no miners"
+                    ],
+                    [
+                      "Bouncing, 2019",
+                      "Votes are held back and released so that justification jumps between two branches",
+                      "The first repair let the start point switch only early in an epoch. That rule is gone from the specification. We could not confirm what answers this attack today"
+                    ],
+                    [
+                      "Balancing, 2020",
+                      "A few votes, released at the right moments, keep two branches equally heavy",
+                      "Proposer boost breaks the tie"
+                    ],
+                    [
+                      "Ex ante reorg, 2021",
+                      "A proposer hides a block and its votes, then reveals them to push out the next honest block",
+                      "Proposer boost outweighs a small number of hidden votes"
+                    ],
+                    [
+                      "Balancing with double votes, 2022",
+                      "Attackers send one vote to half the network and another to the other half",
+                      "Known double voters lose their weight. Paused from 7 January 2027"
+                    ],
+                    [
+                      "Avalanche, 2022",
+                      "Withheld blocks are released together, with many conflicting versions, to outweigh the honest chain",
+                      "Only the latest message of each validator counts"
+                    ],
+                    [
+                      "Long range, always",
+                      "Old keys sign a second history",
+                      "Running nodes never drop a finalized block, and new nodes start from a recent checkpoint"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.hist.13",
+                  "co.hist.15",
+                  "co.hist.16",
+                  "co.hist.17",
+                  "co.hist.18",
+                  "co.def.58",
+                  "co.cur.06",
+                  "co.def.48",
+                  "co.def.63"
+                ]
+              },
+              {
+                "p": "Ethereum.org still describes the old repair for bouncing as if it were in force. We checked the specification itself: the rule and its constant, `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`, no longer appear in it.",
+                "claims": [
+                  "co.def.59"
+                ]
+              },
+              {
+                "p": "Each repair answers one attack. That is not the same as a proof. The researchers who work on it say that the known attacks can't bring the network down, but that they make it hard to prove the protocol secure in the usual models. This is one reason for the redesign described next.",
+                "source_talk": {
+                  "talk": "fast-finality-update-damato",
+                  "at": 172,
+                  "who": "Francesco D'Amato"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "title": "Where is the research going?",
+            "takeaway": "Towards two separate protocols, each with a proof, and finality in minutes or less.",
+            "blocks": [
+              {
+                "p": "Today the same votes serve both systems, so they hold each other back. About one in 32 validators votes in each slot, divided into up to 64 committees. Let fewer vote per slot and slots can be faster, but a full round takes longer. Let more vote and finality is faster, but every slot is slower.",
+                "claims": [
+                  "co.def.67",
+                  "co.def.65"
+                ],
+                "source_talk": {
+                  "talk": "fast-finality-update-damato",
+                  "at": 289,
+                  "who": "Francesco D'Amato"
+                }
+              },
+              {
+                "table": {
+                  "head": [
+                    "Proposal",
+                    "Year",
+                    "Idea"
+                  ],
+                  "rows": [
+                    [
+                      "[Ebb-and-Flow](https://arxiv.org/abs/2009.04987)",
+                      "2020",
+                      "The theory behind a chain that always grows, with a final part that follows"
+                    ],
+                    [
+                      "[Goldfish](https://arxiv.org/abs/2209.03255)",
+                      "2022",
+                      "Votes expire after one slot, which removes most room for hidden votes"
+                    ],
+                    [
+                      "[RLMD-GHOST](https://arxiv.org/abs/2302.11326)",
+                      "2023",
+                      "Votes expire later, to survive short network problems"
+                    ],
+                    [
+                      "[3-Slot Finality](https://arxiv.org/abs/2411.00558)",
+                      "2024",
+                      "Finality within three slots after a block is proposed"
+                    ],
+                    [
+                      "[Decoupled consensus](https://ethresear.ch/t/24527)",
+                      "2026",
+                      "A small committee for blocks, and finality on its own track"
+                    ]
+                  ]
+                },
+                "claims": [
+                  "co.def.15",
+                  "co.hist.19",
+                  "co.hist.20",
+                  "co.def.66",
+                  "co.def.67",
+                  "co.hist.25",
+                  "co.cur.21"
+                ]
+              },
+              {
+                "p": "In November 2026 Yann Vonlanthen described the path for decoupled consensus: about four minutes to finality in the first stage, and about two after removing the justification step. These are goals. No upgrade includes them, and PQ Orbit was chosen a few weeks later as the next step.",
+                "claims": [
+                  "co.cur.18",
+                  "co.cur.21"
+                ],
+                "source_talk": {
+                  "talk": "from-16-minutes-to-seconds-a-roadmap-to-fast-finality-on-ethereum",
+                  "at": 123,
+                  "who": "Yann Vonlanthen"
+                }
+              },
+              {
+                "p": "If you want to read the rules yourself, start with [the fork choice](https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/fork-choice.md) in the specification. It is executable Python and shorter than you might expect. Then read the versions for Gloas, which is the consensus side of Glamsterdam.",
+                "claims": [
+                  "co.def.16",
+                  "co.cur.11"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "limits": "What we left out: how to run a validator and what it earns, which is in our [staking guide](https://ethereumtv.co/topics/protocol/staking); the finality of rollups, which depends on each rollup; and the consensus of other blockchains. The size of the core in PQ Orbit differs between the proposal and the specification, so we give neither as settled.",
+    "start_here": [
+      {
+        "talk": "solo-whys-behind-ethereums-consensus-design-zanolini",
+        "title": "Why Ethereum's consensus works the way it does",
+        "speaker": "Luca Zanolini",
+        "event": "BUIDL Asia",
+        "recorded": "2026-04-17",
+        "minutes": 18,
+        "level": "Start with this one",
+        "why": "One of the researchers behind the protocol explains its goals without any formulas.",
+        "moments": [
+          {
+            "at": 94,
+            "label": "A chain that never halts"
+          },
+          {
+            "at": 298,
+            "label": "Why you can't have everything"
+          },
+          {
+            "at": 375,
+            "label": "The two systems inside"
+          },
+          {
+            "at": 807,
+            "label": "What happens to those who stay away"
+          }
+        ],
+        "note": "The one-minute finality mentioned here is a research goal."
+      },
+      {
+        "talk": "time-ethereum-schwarz-schilling",
+        "title": "What happens inside a slot",
+        "speaker": "Caspar Schwarz-Schilling",
+        "event": "Ethereum Berlin Meetup",
+        "recorded": "2023-03-06",
+        "minutes": 35,
+        "level": "One step further",
+        "why": "Shows the 4-second deadline, the fork choice and why some proposers publish late on purpose.",
+        "moments": [
+          {
+            "at": 390,
+            "label": "The timetable of a slot"
+          },
+          {
+            "at": 519,
+            "label": "The fork choice in one minute"
+          },
+          {
+            "at": 606,
+            "label": "Why publishing late can pay"
+          },
+          {
+            "at": 1181,
+            "label": "Proposer boost"
+          }
+        ],
+        "note": "Recorded in 2023. Each slot had about 15,000 voters then. From Glamsterdam the deadline moves to 3 seconds."
+      },
+      {
+        "talk": "how-long-non-finality-could-kill-ethereum-dapplion",
+        "title": "How long can Ethereum live without finality?",
+        "speaker": "dapplion",
+        "event": "Devcon 7",
+        "recorded": "2024-11-15",
+        "minutes": 16,
+        "level": "Engineering",
+        "why": "A client developer plays through the worst case step by step, from one bug to a month without finality.",
+        "moments": [
+          {
+            "at": 87,
+            "label": "How a bug splits the chain"
+          },
+          {
+            "at": 392,
+            "label": "What happened in 2023"
+          },
+          {
+            "at": 480,
+            "label": "How one failure causes the next"
+          },
+          {
+            "at": 524,
+            "label": "The worst case: 32 days"
+          }
+        ],
+        "note": "Recorded before the Holešky test network went two weeks without finality in 2025."
+      },
+      {
+        "talk": "fast-confirmation-rule-13-second-cofirmations-ma",
+        "title": "Sure after seconds instead of minutes",
+        "speaker": "Julian Ma",
+        "event": "Devcon 8",
+        "recorded": "2026-11-04",
+        "minutes": 7,
+        "level": "For app developers",
+        "why": "What fast confirmation promises, what it assumes and how to turn it on, in seven minutes.",
+        "moments": [
+          {
+            "at": 84,
+            "label": "The two assumptions"
+          },
+          {
+            "at": 125,
+            "label": "A year of blocks replayed"
+          },
+          {
+            "at": 168,
+            "label": "Why counting blocks isn't enough"
+          },
+          {
+            "at": 289,
+            "label": "How to use it"
+          }
+        ],
+        "note": "The speaker works at Ethlabs, one of the teams that developed the rule."
+      },
+      {
+        "talk": "fast-finality-update-damato",
+        "title": "The road to faster finality",
+        "speaker": "Francesco D'Amato",
+        "event": "Devcon 8",
+        "recorded": "2026-11-04",
+        "minutes": 27,
+        "level": "Research",
+        "why": "The clearest explanation of what holds today's design back and how to take it apart.",
+        "moments": [
+          {
+            "at": 87,
+            "label": "What is wrong with Gasper"
+          },
+          {
+            "at": 289,
+            "label": "Why finality is slow"
+          },
+          {
+            "at": 402,
+            "label": "The problem with big signatures"
+          },
+          {
+            "at": 858,
+            "label": "What the new protocol looks like"
+          }
+        ],
+        "note": "Recorded seven weeks before PQ Orbit was chosen as the next step. This design is a longer-term plan now."
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1982-07-01",
+        "text": "Lamport, Shostak and Pease publish the Byzantine Generals Problem.",
+        "claims": [
+          "co.hist.01"
+        ]
+      },
+      {
+        "date": "2017-10-25",
+        "text": "Vitalik Buterin and Virgil Griffith publish Casper FFG, a finality system meant to sit on top of proof of work.",
+        "claims": [
+          "co.hist.03"
+        ]
+      },
+      {
+        "date": "2020-03-06",
+        "text": "Gasper, which combines Casper FFG with LMD-GHOST, is published.",
+        "claims": [
+          "co.hist.04"
+        ]
+      },
+      {
+        "date": "2020-12-01",
+        "text": "The Beacon Chain starts. Validators practise consensus next to the proof-of-work chain.",
+        "claims": [
+          "co.hist.05"
+        ]
+      },
+      {
+        "date": "2022-09-15",
+        "text": "The Merge. Ethereum drops proof of work.",
+        "claims": [
+          "co.hist.06"
+        ]
+      },
+      {
+        "date": "2023-05-11",
+        "text": "Finality stalls twice, for 4 and 9 epochs.",
+        "claims": [
+          "co.hist.08"
+        ]
+      },
+      {
+        "date": "2025-05-07",
+        "text": "Pectra raises the largest effective balance from 32 to 2,048 ETH, so one validator can carry more weight.",
+        "claims": [
+          "co.hist.21",
+          "co.hist.22"
+        ]
+      },
+      {
+        "date": "2025-12-03",
+        "text": "Fusaka fixes the list of proposers one epoch ahead.",
+        "claims": [
+          "co.hist.14",
+          "co.def.45"
+        ]
+      },
+      {
+        "date": "2026-12-22",
+        "text": "PQ Orbit is scheduled as the main change of Izar.",
+        "claims": [
+          "co.cur.18"
+        ]
+      },
+      {
+        "date": "2027-01-07",
+        "text": "Slashing for conflicting votes is paused.",
+        "claims": [
+          "co.cur.04"
+        ],
+        "upcoming": true
+      },
+      {
+        "date": "2027-01-26",
+        "text": "Glamsterdam is scheduled, with separate votes for blocks and payloads.",
+        "claims": [
+          "co.cur.08"
+        ],
+        "upcoming": true
+      }
+    ],
+    "status": [
+      {
+        "name": "Pause of attester slashings (EIP-8560)",
+        "what": "No automatic penalty for conflicting votes",
+        "status": "Scheduled",
+        "text": "From 7 January 2027, 06:27 UTC, until Izar. The proposal is in its last call for comments until 6 January.",
+        "link": "https://eips.ethereum.org/EIPS/eip-8560",
+        "claims": [
+          "co.cur.04",
+          "co.cur.28"
+        ]
+      },
+      {
+        "name": "Separate builders and payload votes (EIP-7732)",
+        "what": "Blocks and transactions arrive separately",
+        "status": "Scheduled",
+        "text": "Part of Glamsterdam, 26 January 2027, 14:40 UTC.",
+        "link": "https://eips.ethereum.org/EIPS/eip-7732",
+        "claims": [
+          "co.cur.08",
+          "co.cur.10",
+          "co.cur.35"
+        ]
+      },
+      {
+        "name": "Slashed validators no longer propose (EIP-8045)",
+        "what": "No more blocks lost to slashed proposers",
+        "status": "Scheduled",
+        "text": "Also part of Glamsterdam.",
+        "link": "https://eips.ethereum.org/EIPS/eip-8045",
+        "claims": [
+          "co.cur.14",
+          "co.cur.35"
+        ]
+      },
+      {
+        "name": "PQ Orbit (EIP-8558)",
+        "what": "Signatures that resist quantum computers",
+        "status": "Draft, chosen for Izar",
+        "text": "Scheduled on 22 December 2026. The text is a draft, sizes may change and Izar has no date.",
+        "link": "https://eips.ethereum.org/EIPS/eip-8558",
+        "claims": [
+          "co.cur.16",
+          "co.cur.17",
+          "co.cur.18"
+        ]
+      },
+      {
+        "name": "Decoupled consensus (EIP-8453)",
+        "what": "Faster finality",
+        "status": "Research",
+        "text": "Tracked by Forkcast, in no upgrade.",
+        "link": "https://forkcast.org/eips/8453/",
+        "claims": [
+          "co.cur.21"
+        ]
+      },
+      {
+        "name": "Ten-second slots (EIP-8198)",
+        "what": "Shorter slots",
+        "status": "Declined",
+        "text": "Declined on 12 November 2026 for the upgrade then called Hegotá.",
+        "link": "https://eips.ethereum.org/EIPS/eip-8198",
+        "claims": [
+          "co.cur.20",
+          "co.cur.34"
+        ]
+      },
+      {
+        "name": "FOCIL inclusion lists (EIP-7805)",
+        "what": "A say in which transactions go in",
+        "status": "Declined",
+        "text": "Declined on 10 December 2026 for the upgrade then called Hegotá.",
+        "link": "https://eips.ethereum.org/EIPS/eip-7805",
+        "claims": [
+          "co.cur.19",
+          "co.cur.34"
+        ]
+      }
+    ],
+    "sources": [
+      "https://ethereum.org/developers/docs/consensus-mechanisms/pos/",
+      "https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/",
+      "https://github.com/ethereum/consensus-specs",
+      "https://fastconfirm.it/",
+      "https://eips.ethereum.org/EIPS/eip-8560",
+      "https://eips.ethereum.org/EIPS/eip-7732",
+      "https://eips.ethereum.org/EIPS/eip-8558",
+      "https://eips.ethereum.org/EIPS/eip-7917"
+    ],
+    "claims": {
+      "co.cur.01": {
+        "type": "current",
+        "text": "The mainnet configuration sets attestations due at 3,333 basis points of a slot and aggregates at 6,667, which is about one third and two thirds of the slot.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "passage": "ATTESTATION_DUE_BPS: 3333"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.02": {
+        "type": "current",
+        "text": "In November 2026 about 44.4 million ETH was staked, and a third is about 14.8 million.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/gasper/index.md",
+          "passage": "As of November 2026, with about 44.4 million ETH staked, this means an attacker would lose about 14.8 million ETH"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.04": {
+        "type": "current",
+        "text": "EIP-8560, in Last Call, specifies that attester slashings are disabled on mainnet from epoch 501248, on 7 January 2027 at 06:27:35 UTC, until the Izar upgrade.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+          "passage": "| Ethereum mainnet | 501248 | 2027-01-07 06:27:35 |"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.05": {
+        "type": "current",
+        "text": "According to EIP-8560, an adversary able to afford a single key recovery could slash up to 131,072 honest validators with it.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+          "passage": "An adversary able to afford a single key recovery could slash up to 131,072 honest validators with it"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.06": {
+        "type": "current",
+        "text": "While EIP-8560 applies, validators that sign conflicting attestations are neither slashed nor removed from the fork choice.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+          "passage": "Validators that do so are neither slashed nor removed from the fork choice, so the cost of an attack on finality is not imposed by the protocol"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.07": {
+        "type": "current",
+        "text": "Offenses committed while EIP-8560 applies are not punished by an attester slashing later. Penalizing them takes an irregular state change.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+          "passage": "They remain attributable, because attestations are still included in blocks, and penalizing them takes an irregular state change."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.08": {
+        "type": "current",
+        "text": "The mainnet configuration sets the Gloas fork for epoch 505600, on 26 January 2027 at 14:40:23 UTC.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.09": {
+        "type": "current",
+        "text": "The mainnet configuration for Gloas sets attestations due at 25% of the slot, aggregates and the payload at 50%, and payload attestations at 75%.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "passage": "ATTESTATION_DUE_BPS_GLOAS: 2500"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.10": {
+        "type": "current",
+        "text": "EIP-7732 separates the check of a block's transactions from consensus and introduces builders.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md",
+          "passage": "This EIP fundamentally changes the way an Ethereum block is validated by decoupling the execution validation from the consensus validation both logically as well as temporally."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.11": {
+        "type": "current",
+        "text": "In the Gloas fork choice, latest messages are compared by slot and record whether the payload was present.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/fork-choice.md",
+          "passage": "if i not in store.latest_messages or slot > store.latest_messages[i].slot:"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.12": {
+        "type": "current",
+        "text": "EIP-7732 specifies a payload timeliness committee of 512 validators, whose votes on whether the payload was timely and the blob data available feed the tiebreaker on the previous slot's payload.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md",
+          "passage": "The decision of whether the previous slot's payload is part of the canonical chain is not taken by attestation weight but by a tiebreaker"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.13": {
+        "type": "current",
+        "text": "In the Gloas fork choice, proposer boost is not applied when the parent is weak, from the previous slot, and its proposer equivocated with another early block.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/fork-choice.md",
+          "passage": "# If `parent` is weak and from the previous slot, apply # proposer boost if there are no early equivocations"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.14": {
+        "type": "current",
+        "text": "EIP-8045 leaves slashed validators out of proposer selection.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8045.md",
+          "passage": "Currently, slashed validators can still be selected as proposers, though their blocks are considered invalid by the state transition function, resulting in missed slots."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.15": {
+        "type": "current",
+        "text": "In PQ Orbit, a core of validators chosen by effective balance and a smaller group drawn at random from the others, the orbit, attest in each epoch. Only the votes of the core count for justification, finality and fork choice. Every active, unslashed validator can still be selected to propose.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md",
+          "passage": "Justification, finalization and fork choice count the votes of the core only."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.16": {
+        "type": "current",
+        "text": "EIP-8558 is a draft. It describes an interim design, and says that its values are provisional.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md",
+          "passage": "This EIP is intended as an interim design that can ship before proof aggregation is ready and is to be replaced once it is."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.17": {
+        "type": "current",
+        "text": "The mainnet configuration gives the Izar fork epoch as 18446744073709551615.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "passage": "IZAR_FORK_EPOCH: 18446744073709551615"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.18": {
+        "type": "current",
+        "text": "PQ Orbit was scheduled as the headline change of Izar on 22 December 2026.",
+        "source": {
+          "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8558.json",
+          "passage": "\"forkName\": \"Izar\", \"statusHistory\": [ { \"status\": \"Scheduled\", \"call\": \"acdc/194\", \"date\": \"2026-12-22\" } ], \"isHeadliner\": true"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.19": {
+        "type": "current",
+        "text": "Core developers declined FOCIL (EIP-7805) for Hegotá on 10 December 2026. Forkcast records this under Heze, the consensus part of Hegotá.",
+        "source": {
+          "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/7805.json",
+          "also": [
+            "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md"
+          ],
+          "passage": "\"status\": \"Declined\", \"call\": \"acdc/193\", \"date\": \"2026-12-10\""
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.20": {
+        "type": "current",
+        "text": "Quick Slots (EIP-8198) would reduce the slot duration from twelve to ten seconds. Forkcast lists it as declined for Heze, the consensus part of Hegotá, on 12 November 2026.",
+        "source": {
+          "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8198.json",
+          "also": [
+            "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8198.md",
+            "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md"
+          ],
+          "passage": "\"status\": \"Declined\", \"call\": \"acdc/191\", \"date\": \"2026-11-12\""
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.21": {
+        "type": "current",
+        "text": "Decoupled consensus (EIP-8453) is a draft that would separate the voting on the available chain from the voting on finality. Forkcast lists it in no upgrade.",
+        "source": {
+          "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8453.json",
+          "passage": "\"forkRelationships\": []"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.24": {
+        "type": "current",
+        "text": "According to EIP-8558, if all core seats hold MAX_EFFECTIVE_BALANCE_ELECTRA, which is 2,048 ETH, two conflicting finalized checkpoints make at least about 4.2 million ETH slashable, less what entered or left the core between them.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md"
+          ],
+          "passage": "two conflicting finalized checkpoints make at least about 4.2 million ETH slashable"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.25": {
+        "type": "current",
+        "text": "In the Gloas specification, the table of sample values gives, for a safety decay of 10, a weak subjectivity period of 1,348 epochs at 4,194,304 ETH and 1,566 epochs at 33,554,432 ETH.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/weak-subjectivity.md",
+          "passage": "| 10 | 33,554,432 | 1,566 |"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.26": {
+        "type": "current",
+        "text": "In the Gloas fork choice, the full and empty versions of the previous slot's block have no weight. A tiebreaker decides between them.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/fork-choice.md",
+          "passage": "if is_previous_slot_payload_decision(store, node): return Gwei(0)"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.27": {
+        "type": "current",
+        "text": "In the Gloas validator guide, the index field of an attestation signals the payload status of the block voted for. 1 signals that the payload is present and 0 that it is not. A validator that votes for a block of the same slot should always set it to 0. In Electra, the field had to be 0.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/validator.md",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md"
+          ],
+          "passage": "If `block.slot == current_slot` (i.e., `data.slot`), then always set `data.index = 0`."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.28": {
+        "type": "current",
+        "text": "EIP-8560 is in last call until 6 January 2027.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+          "passage": "last-call-deadline: 2027-01-06"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.29": {
+        "type": "current",
+        "text": "The Fulu fork choice is modified to allow proposer re-orgs at epoch boundaries.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/fork-choice.md",
+          "passage": "The function is modified to allow proposer re-orgs at epoch boundaries."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.30": {
+        "type": "current",
+        "text": "In Gloas, only the parent payload of a confirmed beacon block is safe.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/fast-confirmation.md",
+          "passage": "In Gloas, only the parent payload of a confirmed beacon block is safe."
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.31": {
+        "type": "current",
+        "text": "In the Gloas fork choice, a node extends the previous slot's payload only if it has verified it. Even then it doesn't if the boosted block builds on that block without its payload, unless more than half of the payload committee voted that the payload was timely and that its data was available.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/fork-choice.md",
+          "passage": "(payload_is_timely and payload_data_is_available) or proposer_root == Root() or store.blocks[proposer_root].parent_root != root or is_parent_node_full(store, store.blocks[proposer_root])"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.32": {
+        "type": "current",
+        "text": "In the Gloas fork choice, the finalized block hash is the parent block hash in the bid of the finalized block.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/fork-choice.md",
+          "passage": "`finalized_block_hash = finalized_block_bid.parent_block_hash`"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.33": {
+        "type": "current",
+        "text": "In the draft of PQ Orbit the largest effective balance can rise to 8,192 ETH, and with it the stake behind finality.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md",
+          "passage": "With `MAX_EFFECTIVE_BALANCE_PQ` per seat, it can hold about 50 million ETH"
+        },
+        "as_of": "2027-01-01",
+        "checked": "2027-01-01",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.34": {
+        "type": "current",
+        "text": "Hegotá was the original plan for a single upgrade combining Heze and Bogotá. On 29 December 2026, core developers agreed to separate validator key registration from frame transactions. The revised plan has several upgrades.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md",
+          "passage": "Hegotá was originally planned as a single [Ethereum](/) network upgrade combining Heze and Bogotá."
+        },
+        "as_of": "2027-01-02",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.35": {
+        "type": "current",
+        "text": "EIP-7773 lists EIP-7732 and EIP-8045 among the EIPs scheduled for inclusion in Glamsterdam.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md",
+          "passage": "* [EIP-8045](./eip-8045.md): Exclude Slashed Validators from Proposing"
+        },
+        "as_of": "2027-01-02",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.cur.36": {
+        "type": "current",
+        "text": "In Gloas, the calculation of the weak subjectivity period changes because of EIP-8061, which has the title Increase Exit and Consolidation Churn.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/gloas/weak-subjectivity.md",
+          "also": [
+            "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md"
+          ],
+          "passage": "The Weak Subjectivity Period (WSP) calculations have changed in Gloas due to EIP-8061, which separates activation, exit, and consolidation churn into independently tunable parameters."
+        },
+        "as_of": "2027-01-02",
+        "checked": "2027-01-02",
+        "next_review": "2027-01-26",
+        "status": "verified"
+      },
+      "co.def.01": {
+        "type": "definition",
+        "text": "A consensus mechanism is the whole set of ideas, protocols and incentives that lets nodes agree on the state of a blockchain.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md",
+          "passage": "Consensus mechanisms are the complete stack of ideas, protocols and incentives that enable a distributed set of nodes to agree on the state of a blockchain."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.02": {
+        "type": "definition",
+        "text": "Proof of work and proof of stake alone are not consensus protocols. They protect against Sybil attacks and decide who is the author of the latest block.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md",
+          "passage": "Proof-of-work and proof-of-stake alone are not consensus protocols, but they are often referred to as such for simplicity. They are actually Sybil resistance mechanisms and block author selectors"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.03": {
+        "type": "definition",
+        "text": "Proof of work and proof of stake protect against Sybil attacks by making users spend a lot of energy or put up a lot of collateral.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md",
+          "passage": "Proof-of-work and proof-of-stake protect against this by making users expend a lot of energy or put up a lot of collateral."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.04": {
+        "type": "definition",
+        "text": "Validators stake ETH, check and vote on blocks, and can lose some or all of it for proposing multiple blocks when they ought to send one, or for sending conflicting votes.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+          "passage": "If they try to defraud the network (for example by proposing multiple blocks when they ought to send one or sending conflicting attestations), some or all of their staked ETH can be destroyed."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.05": {
+        "type": "definition",
+        "text": "Time is divided into slots of 12 seconds and epochs of 32 slots, with one randomly selected proposer in every slot.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+          "passage": "Time in proof-of-stake Ethereum is divided into slots (12 seconds) and epochs (32 slots). One validator is randomly selected to be a block proposer in every slot."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.06": {
+        "type": "definition",
+        "text": "Every active validator votes in every epoch, but not in every slot.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+          "passage": "Committees divide up the validator set so that every active validator attests in every epoch, but not in every slot."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.07": {
+        "type": "definition",
+        "text": "A validator should publish its attestation when it has received a valid block from the expected proposer of the slot or when the attestation deadline passes, whichever comes first.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/validator.md",
+          "passage": "when either (a) the validator has received a valid block from the expected block proposer for the assigned `slot` or (b) `get_attestation_due_ms()` milliseconds has transpired since the start of the slot -- whichever comes first."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.08": {
+        "type": "definition",
+        "text": "Becoming a validator takes a deposit of at least 32 ETH.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7251.md",
+          "passage": "while keeping the minimum staking balance `32 ETH`"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.09": {
+        "type": "definition",
+        "text": "A checkpoint block is finalized in two steps. Votes from two thirds of all staked ETH make it justified, and another justified block on top makes it finalized.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/gasper/index.md",
+          "passage": "When another block is justified on top of a justified block, it is upgraded to \"finalized\"."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.10": {
+        "type": "definition",
+        "text": "According to ethereum.org, a finalized block can't be reverted unless there has been a critical consensus failure and an attacker has destroyed at least a third of all staked ETH.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/gasper/index.md",
+          "passage": "Finality is a property of certain blocks that means they cannot be reverted unless there has been a critical consensus failure and an attacker has destroyed at least 1/3 of the total staked ether."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.11": {
+        "type": "definition",
+        "text": "After more than four epochs without finality, absent validators lose stake until the others hold two thirds again.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/gasper/index.md",
+          "passage": "This mechanism activates when the chain has failed to finalize for more than four epochs. The validators that are not actively attesting to the majority chain have their stake gradually drained away until the majority regains two-thirds of the total stake"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.12": {
+        "type": "definition",
+        "text": "Resolving an attack with 34%, 51% or 66% of the stake would likely need people to coordinate outside the protocol, and this would be painful and challenging. Ethereum.org calls this social layer the ultimate backstop.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/attack-and-defense/index.md",
+          "passage": "34%, 51% or 66% attacks would likely require out-of-band social coordination to resolve. While this would likely be painful for the community, the ability for a community to respond out-of-band is a strong disincentive for an attacker. The Ethereum social layer is the ultimate backstop"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.13": {
+        "type": "definition",
+        "text": "LMD-GHOST follows the fork whose votes have the greatest accumulated weight, and counts only the latest message of each validator.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/gasper/index.md",
+          "passage": "selects the fork with the greatest accumulated weight of attestations as the canonical one (greedy heaviest subtree) and that if multiple messages are received from a validator, only the latest one is considered (latest-message driven)"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.14": {
+        "type": "definition",
+        "text": "Ethereum's consensus is called Gasper and combines Casper FFG with the GHOST fork choice.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md",
+          "passage": "Ethereum uses a consensus mechanism known as [Gasper](/developers/docs/consensus-mechanisms/pos/gasper/) that combines [Casper FFG proof-of-stake](https://arxiv.org/abs/1710.09437) with the [GHOST fork-choice rule](https://arxiv.org/abs/2003.03052)."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.15": {
+        "type": "definition",
+        "text": "No blockchain can be live under changing participation and also safe when the network splits. Ebb-and-flow protocols combine a chain that always grows with a finalized part.",
+        "source": {
+          "url": "https://arxiv.org/abs/2009.04987",
+          "passage": "The CAP theorem says that no blockchain can be live under dynamic participation and safe under temporary network partitions."
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.16": {
+        "type": "definition",
+        "text": "The fork choice starts at the justified checkpoint and takes the heaviest viable child at each step. Ties go to the higher root.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "head = max(children, key=lambda child: (get_weight(store, child), child.root))"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.17": {
+        "type": "definition",
+        "text": "A block's attestation score is the effective balance of active, unslashed validators whose latest message supports it, read from the justified state. Known equivocators are left out. Its weight is that score plus proposer boost, if it applies.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "state.validators[index].effective_balance for index in unslashed_and_active_indices if ( index in store.latest_messages and index not in store.equivocating_indices"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.18": {
+        "type": "definition",
+        "text": "In the Phase 0 fork choice specification, a new latest message replaces the old one only if its target epoch is higher.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "if i not in store.latest_messages or target.epoch > store.latest_messages[i].epoch:"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.19": {
+        "type": "definition",
+        "text": "Proposer boost is 40% of one slot's committee weight.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md"
+          ],
+          "passage": "PROPOSER_SCORE_BOOST: 40"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.20": {
+        "type": "definition",
+        "text": "Proposer boost counts for the boosted block and its ancestors.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "if is_ancestor(store, proposer_boost_node, node): proposer_score = get_proposer_score(store)"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.21": {
+        "type": "definition",
+        "text": "Proposer boost goes to the first block of the slot that arrives before the attestation deadline, if it has the same shuffling dependent root as the head.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "if is_timely and is_first_block and is_same_dependent_root: store.proposer_boost_root = root"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.22": {
+        "type": "definition",
+        "text": "Once the store's justified and finalized checkpoints are both past the genesis epoch, a leaf of the block tree is viable only if it descends from the finalized checkpoint and its voting source is from the same epoch as the store's justified checkpoint, or at most two epochs old.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "or voting_source.epoch == store.justified_checkpoint.epoch or voting_source.epoch + 2 >= current_epoch"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.23": {
+        "type": "definition",
+        "text": "The voting source of a block from an earlier epoch is its unrealized justification.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "# The block is from a prior epoch, the voting source will be pulled-up return store.unrealized_justifications[block_root]"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.24": {
+        "type": "definition",
+        "text": "In the Fulu fork choice, a proposer may build on the parent of the head if the head is late and weak, the parent is strong, and the checks on justification, finalization, timing and consecutive slots pass. A weak head from the previous slot is also enough if the store holds more than one block from its proposer for that slot.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/fork-choice.md",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md"
+          ],
+          "passage": "ffg_competitive, finalization_ok, proposing_on_time, single_slot_reorg, head_weak, parent_strong, ]): # We can re-org the current head by building upon its parent node. return parent_node elif all([head_weak, current_time_ok, proposer_equivocation]):"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.25": {
+        "type": "definition",
+        "text": "The proposer reorg helpers treat a head as weak below 20% of one slot's committee weight and a parent as strong above 160%. They accept a last finalized epoch at most 2 epochs back, and a proposer that is ready within 1,667 basis points of the slot.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md"
+          ],
+          "passage": "REORG_HEAD_WEIGHT_THRESHOLD: 20"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.26": {
+        "type": "definition",
+        "text": "Validators proven to have cast conflicting votes are added to the list of equivocators and no longer count.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "indices = set(attestation_1.attesting_indices).intersection(attestation_2.attesting_indices) for index in indices: store.equivocating_indices.add(index)"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.27": {
+        "type": "definition",
+        "text": "A checkpoint is justified when the balance that voted for it, times three, is at least the total active balance times two.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "if current_epoch_target_balance * 3 >= total_active_balance * 2:"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.28": {
+        "type": "definition",
+        "text": "In the beacon chain specification, there are four cases in which a checkpoint is finalized. They look at which of the last four epochs are justified.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "# The 2nd/3rd/4th most recent epochs are justified, the 2nd using the 4th as source if all(bits[1:4]) and old_previous_justified_checkpoint.epoch + 3 == current_epoch:"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.29": {
+        "type": "definition",
+        "text": "Two different votes for the same target epoch are slashable, and so are two votes of which one surrounds the other.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "(data_1 != data_2 and data_1.target.epoch == data_2.target.epoch) or # Surround vote (data_1.source.epoch < data_2.source.epoch and data_2.target.epoch < data_1.target.epoch)"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.30": {
+        "type": "definition",
+        "text": "Validators vote for pairs of checkpoints, one for each epoch.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+          "passage": "The first block in each epoch is a checkpoint. Validators vote for pairs of checkpoints that it considers to be valid."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.31": {
+        "type": "definition",
+        "text": "The later slashing penalty takes a share of a validator's effective balance. The share is the total in the slashings record times three, divided by the total active balance, and at most everything. It is applied half a slashings period (EPOCHS_PER_SLASHINGS_VECTOR) before the validator can withdraw.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/beacon-chain.md"
+          ],
+          "passage": "Gwei(sum(state.slashings)) * PROPORTIONAL_SLASHING_MULTIPLIER_BELLATRIX, total_balance"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.32": {
+        "type": "definition",
+        "text": "The leak is on when finality lags by more than 4 epochs.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "return get_finality_delay(state) > MIN_EPOCHS_TO_INACTIVITY_PENALTY"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.33": {
+        "type": "definition",
+        "text": "In Altair's inactivity update, which skips the genesis epoch, an eligible validator's inactivity score falls by 1 if the validator is unslashed and had a timely target vote in the previous epoch. Otherwise it rises by 4. Outside a leak it then also falls by up to 16. It never goes below zero.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/altair/beacon-chain.md",
+          "passage": "state.inactivity_scores[index] = saturating_sub(state.inactivity_scores[index], 1) else: state.inactivity_scores[index] += INACTIVITY_SCORE_BIAS"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.34": {
+        "type": "definition",
+        "text": "Since Bellatrix, an eligible validator without an unslashed timely target vote in the previous epoch pays an inactivity penalty of its effective balance times its inactivity score, divided by 4 times 16,777,216 and rounded down.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/beacon-chain.md",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/altair/beacon-chain.md"
+          ],
+          "passage": "penalty_denominator = INACTIVITY_SCORE_BIAS * INACTIVITY_PENALTY_QUOTIENT_BELLATRIX"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.35": {
+        "type": "definition",
+        "text": "An active validator is made to exit when its effective balance is 16 ETH or less.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md"
+          ],
+          "passage": "EJECTION_BALANCE: 16000000000"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.36": {
+        "type": "definition",
+        "text": "Ethereum.org lists what an attacker can reach with a share of the staked ETH. 33% can delay finality, 34% can also cause double finality, 51% can also censor and control the chain's future, and 66% can also control its past.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/attack-and-defense/index.md",
+          "passage": "51%: finality delay, double finality, censorship, control over blockchain future"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.37": {
+        "type": "definition",
+        "text": "Fast confirmation assumes that votes arrive within their slot. If not, confirmed blocks can be replaced with nobody slashed.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fast-confirmation.md",
+          "passage": "If this assumption is broken, confirmed blocks can be reorged without any adversarial behavior and without slashing."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.38": {
+        "type": "definition",
+        "text": "The fast confirmation rule assumes that at most 25% of the validators are Byzantine.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fast-confirmation.md"
+          ],
+          "passage": "CONFIRMATION_BYZANTINE_THRESHOLD: 25"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.39": {
+        "type": "definition",
+        "text": "In the fast confirmation specification, the safety threshold of a block is the maximum support, plus the proposer score, plus twice the adversarial weight, minus the support discount, all divided by two.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fast-confirmation.md",
+          "passage": "return (maximum_support + proposer_score + 2 * adversarial_weight - support_discount) // 2"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.40": {
+        "type": "definition",
+        "text": "The Bellatrix fast confirmation specification gives the execution engine the hash of the payload in the most recent confirmed block as the hash of a safe block.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/bellatrix/fast-confirmation.md",
+          "passage": "safe_block = fcr_store.store.blocks[fcr_store.confirmed_root]"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.41": {
+        "type": "definition",
+        "text": "JSON-RPC has the block tags latest, safe and finalized.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/apis/json-rpc/index.md",
+          "passage": "- `String \"safe\"` - for the latest safe head block - `String \"finalized\"` - for the latest finalized block"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.42": {
+        "type": "definition",
+        "text": "Each proposer signs the epoch number, and the hash of that signature is mixed into RANDAO.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "mix = xor(get_randao_mix(state, epoch), sha256(body.randao_reveal))"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.43": {
+        "type": "definition",
+        "text": "The seed of an epoch uses the RANDAO mix from two epochs before.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "state, epoch + EPOCHS_PER_HISTORICAL_VECTOR - MIN_SEED_LOOKAHEAD - 1"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.44": {
+        "type": "definition",
+        "text": "Proposers are sampled by effective balance, measured against 2,048 ETH.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md",
+          "passage": "if effective_balance * MAX_RANDOM_VALUE >= MAX_EFFECTIVE_BALANCE_ELECTRA * random_value:"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.45": {
+        "type": "definition",
+        "text": "The proposers of the current and next epoch are calculated ahead and stored in the state.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7917.md",
+          "passage": "At the start of each epoch, pre-calculate and store in the `beacon_state` a deterministic `proposer_lookahead` for the next `MIN_SEED_LOOKAHEAD + 1` epochs."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.46": {
+        "type": "definition",
+        "text": "A proposer can't choose its reveal, but can withhold its block to change the seed.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md",
+          "passage": "A proposer cannot grind its reveal but can withhold its block to change the seed, as it can for committee selection today."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.47": {
+        "type": "definition",
+        "text": "An adversary can identify the next block proposer slightly in advance and could attack it to stop it from communicating. The slot would then go empty. Ethereum.org describes secret leader election as a possible defense that has not been implemented.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/attack-and-defense/index.md",
+          "passage": "it would appear that the block proposer was offline and the slot would simply go empty"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.48": {
+        "type": "definition",
+        "text": "If 33% of validators withdraw their stake but keep signing, they might create a fork that conflicts with the canonical chain. A node rejects any block that conflicts with its weak subjectivity checkpoint.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/weak-subjectivity/index.md",
+          "passage": "if 33% of validators withdraw their stake but continue to attest and produce blocks, they might generate an alternative fork that conflicts with the canonical chain"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.49": {
+        "type": "definition",
+        "text": "In the Electra specification, the table of sample values gives, for a safety decay of 10, a weak subjectivity period of 1,894 epochs at 4,194,304 ETH and 3,532 epochs at 33,554,432 ETH.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/weak-subjectivity.md",
+          "passage": "| 10 | 33,554,432 | 3,532 |"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.50": {
+        "type": "definition",
+        "text": "An attestation with the right votes earns the source flag if it is included within 5 slots, the target flag whenever it is included, and the head flag only in the next slot. It can be included only if its target is in the current or previous epoch and its source is right.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/deneb/beacon-chain.md",
+          "also": [
+            "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md"
+          ],
+          "passage": "if is_matching_source and inclusion_delay <= integer_squareroot(SLOTS_PER_EPOCH): participation_flag_indices.append(TIMELY_SOURCE_FLAG_INDEX)"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.51": {
+        "type": "definition",
+        "text": "Under proof of work, the chain with the most work wins.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md",
+          "passage": "The canonical chain is then determined by a fork-choice rule that selects the set of blocks that have had the most work done to mine them."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.53": {
+        "type": "definition",
+        "text": "One attestation carries both an LMD GHOST vote and a Casper FFG vote.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7549.md",
+          "passage": "Participants cast two votes at once: LMD GHOST vote and Casper-FFG vote."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.54": {
+        "type": "definition",
+        "text": "A slashed validator first loses 1/4096 of its effective balance. On day 18 a second penalty follows, which is larger when more validators are slashed around the same time and can take the entire stake. The process takes 36 days.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/gasper/index.md",
+          "passage": "This process takes 36 days. On Day 1, there is a small initial penalty of 1/4096 of the validator's effective balance."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.55": {
+        "type": "definition",
+        "text": "In the fork choice specification, an attestation can only affect the fork choice of later slots, and its LMD vote must be consistent with its FFG target.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "# Attestations can only affect the fork choice of subsequent slots. # Delay consideration in the fork choice until their slot is in the past."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.56": {
+        "type": "definition",
+        "text": "In the fork choice specification, is_head_weak also counts the balance of equivocating validators in the head slot's committees. Implementing the proposer head and reorg helpers is optional.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "# Compute head weight including equivocations"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.57": {
+        "type": "definition",
+        "text": "Fast confirmation requires every ancestor of a block to pass the same support check. For a block from the previous epoch, except in the first slot of an epoch, it also checks that no conflicting checkpoint can be justified. Before it moves on to blocks of the current epoch, it checks that the current target will be justified.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fast-confirmation.md",
+          "passage": "Return ``True`` if and only if no checkpoint conflicting with the current target can ever be justified."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.58": {
+        "type": "definition",
+        "text": "According to ethereum.org, the fork choice was updated to discard equivocating validators, which closed a balancing attack on the latest-message rule. Avalanche attacks are mitigated by the latest-message rule.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/attack-and-defense/index.md",
+          "passage": "so that it discards equivocating validators from the fork choice consideration altogether"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.59": {
+        "type": "definition",
+        "text": "Ethereum.org says the fork choice was updated against bouncing attacks, so that the latest justified checkpoint can switch to that of another chain only in the first third of the slots of each epoch.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/attack-and-defense/index.md",
+          "passage": "To defend against bouncing attacks the fork-choice algorithm was updated so that the latest justified checkpoint can only switch to that of an alternative chain during the [first 1/3 of the slots in each epoch]"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.60": {
+        "type": "definition",
+        "text": "One attestation can combine the votes of all 64 committees of a slot.",
+        "source": {
+          "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+          "passage": "an attestation can aggregate the votes of all 64 committees of a slot"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.61": {
+        "type": "definition",
+        "text": "If the network stays split in two, the inactivity leak can finalize two conflicting chains without anyone being slashed. A 2024 paper calculates that this takes about three weeks when all validators are honest and split evenly, and less when attackers take part.",
+        "source": {
+          "url": "https://arxiv.org/html/2404.16363v2",
+          "also": [
+            "https://arxiv.org/html/1710.09437v4"
+          ],
+          "passage": "The inactivity leak introduces the possibility of two conflicting checkpoints being finalized without any validator getting slashed"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.62": {
+        "type": "definition",
+        "text": "Only validators with compounding credentials can have more than 32 ETH of weight, up to 2,048.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/electra/beacon-chain.md",
+          "passage": "if has_compounding_withdrawal_credential(validator): return MAX_EFFECTIVE_BALANCE_ELECTRA else: return MIN_ACTIVATION_BALANCE"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.63": {
+        "type": "definition",
+        "text": "A node accepts only blocks that descend from its finalized checkpoint.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md",
+          "passage": "assert store.finalized_checkpoint.root == finalized_checkpoint_block"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.64": {
+        "type": "definition",
+        "text": "The block root of an epoch is the one recorded for its first slot. If that slot has no block, the root of the last block before it is recorded.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "Return the block root at the start of a recent ``epoch``."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.65": {
+        "type": "definition",
+        "text": "The validators that vote in a slot are divided into committees.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/beacon-chain.md",
+          "passage": "Return the number of committees in each slot for the given ``epoch``."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.66": {
+        "type": "definition",
+        "text": "Finality typically takes 64 to 95 slots.",
+        "source": {
+          "url": "https://arxiv.org/abs/2411.00558",
+          "passage": "typically requires 64 to 95 slots"
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.67": {
+        "type": "definition",
+        "text": "In the current consensus protocol, the timelines of block production and finality are coupled, and a committee of 1/32 of all validators attests in every slot, in the critical path.",
+        "source": {
+          "url": "https://ethresear.ch/t/24527",
+          "passage": "In the current consensus protocol, the timelines of block production and finality are coupled . A large committee (consisting of 1/32 of the whole validator set) attests in every slot, in the critical path."
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.def.68": {
+        "type": "definition",
+        "text": "An attack that exploits the weak subjectivity period still has a safety margin of at least one third minus the safety decay, which is set to 10%.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/weak-subjectivity.md",
+          "passage": "Thus, any attack exploiting the Weak Subjectivity Period has a safety margin of at least `1/3 - SAFETY_DECAY/100`."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.01": {
+        "type": "history",
+        "text": "Leslie Lamport, Robert E. Shostak and Marshall C. Pease published the paper \"The Byzantine Generals Problem\" in 1982.",
+        "source": {
+          "url": "https://arxiv.org/html/1803.05069v6",
+          "passage": "Leslie Lamport, Robert E. Shostak, and Marshall C. Pease. The byzantine generals problem. ACM Trans. Program. Lang. Syst. , 4(3):382–401, 1982."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.02": {
+        "type": "history",
+        "text": "In Bitcoin's proof of work, the weight of a node in the consensus voting process is directly proportional to the computing power that the node brings.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/whitepaper/index.md",
+          "passage": "the weight of a single node in the consensus voting process is directly proportional to the computing power that the node brings"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.03": {
+        "type": "history",
+        "text": "Casper FFG was published on 25 October 2017 as a finality system on top of proof of work.",
+        "source": {
+          "url": "https://arxiv.org/abs/1710.09437",
+          "passage": "We introduce Casper, a proof of stake-based finality system which overlays an existing proof of work blockchain."
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.04": {
+        "type": "history",
+        "text": "Gasper was published on 6 March 2020.",
+        "source": {
+          "url": "https://arxiv.org/abs/2003.03052",
+          "passage": "The protocol combines Casper FFG, a finality tool, with LMD GHOST, a fork-choice rule."
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.05": {
+        "type": "history",
+        "text": "The Beacon Chain started on 1 December 2020 and ran next to proof of work.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/beacon-chain/index.md",
+          "passage": "The Beacon Chain shipped on December 1, 2020"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.06": {
+        "type": "history",
+        "text": "The Merge took place on 15 September 2022 and cut energy use by about 99.95%.",
+        "source": {
+          "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/merge/index.md",
+          "passage": "The Merge was executed on September 15, 2022. This completed Ethereum's transition to proof-of-stake consensus, officially deprecating proof-of-work and reducing energy consumption by ~99.95%."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.08": {
+        "type": "history",
+        "text": "In May 2023 finality was delayed by 4 epochs, with about 47 blocks missed. The next day it was delayed by 9 epochs, with about 149 blocks missed, and an inactivity penalty applied. Both times the chain recovered without intervention.",
+        "source": {
+          "url": "https://github.com/OffchainLabs/prysm-documentation/blob/68fa06c080114b212a4078106c3e8eb62d3459c9/docs/resources/mainnet-postmortems.mdx",
+          "passage": "The same incident occurred the following day for slightly longer (9 epochs) and incurred an inactivity penalty. In both incidents, the blockchain recovered without any intervention."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.09": {
+        "type": "history",
+        "text": "In May 2023, valid attestations with an old target forced Prysm to recompute earlier states until it ran out of resources. Prysm's report says that blocks with old attestations could trigger the issues in Prysm and Teku.",
+        "source": {
+          "url": "https://github.com/OffchainLabs/prysm-documentation/blob/68fa06c080114b212a4078106c3e8eb62d3459c9/docs/resources/mainnet-postmortems.mdx",
+          "passage": "Some consensus clients, including Prysm, could not process valid attestations with an old target checkpoint in an optimal way."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.10": {
+        "type": "history",
+        "text": "On 4 December 2025, nearly all Prysm nodes ran out of resources while processing certain attestations. 248 blocks were missing out of 1,344 slots, and participation was as low as 75%. Prysm's report says that a client with more than a third of the network would have caused a temporary loss of finality, and that a buggy client with more than two thirds could finalize an invalid chain.",
+        "source": {
+          "url": "https://github.com/OffchainLabs/prysm-documentation/blob/68fa06c080114b212a4078106c3e8eb62d3459c9/docs/resources/mainnet-postmortems.mdx",
+          "passage": "A client with more than 1/3 of the network would have caused a temporary loss in finality and more missed blocks. A buggy client with more than 2/3 could finalize an invalid chain."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.11": {
+        "type": "history",
+        "text": "The Holešky testnet finalized again on 10 March 2025 after two weeks.",
+        "source": {
+          "url": "https://github.com/ethereum/pm/blob/b710f935dd8c/Network-Upgrade-Archive/Pectra/holesky-postmortem.md",
+          "passage": "After 2 weeks of running without finality, the chain finalized again on Mar 10 at 19:21 UTC at epoch `119090`."
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.12": {
+        "type": "history",
+        "text": "The fast confirmation paper describes a rule that, under its assumptions, confirms a block in 12 seconds at best, which is one slot. A block confirmed this way must not be filtered out by the finality rules.",
+        "source": {
+          "url": "https://arxiv.org/abs/2405.00549",
+          "passage": "so that a block confirmed by LMD-GHOST cannot be filtered out by FFG-Casper's rules"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.13": {
+        "type": "history",
+        "text": "A 2013 paper presents an attack with which colluding miners obtain a revenue larger than their fair share.",
+        "source": {
+          "url": "https://arxiv.org/abs/1311.0243",
+          "passage": "We present an attack with which colluding miners obtain a revenue larger than their fair share."
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.14": {
+        "type": "history",
+        "text": "The mainnet configuration sets the Fulu fork for 3 December 2025 at 21:49:11 UTC.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "passage": "FULU_FORK_EPOCH: 411392 # December 3, 2025, 09:49:11pm UTC"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.15": {
+        "type": "history",
+        "text": "A 2019 proposal against the bouncing attack lets the start point of the fork choice switch to a different chain only in the first k slots of every epoch. In a bouncing attack, withheld votes are used to justify checkpoints that alternate between two forks.",
+        "source": {
+          "url": "https://ethresear.ch/t/6114",
+          "also": [
+            "https://arxiv.org/html/2110.10086v1",
+            "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/attack-and-defense/index.md"
+          ],
+          "passage": "We modify this so that the start point switches to a different chain only in the first k slots of every epoch."
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.16": {
+        "type": "history",
+        "text": "A 2021 paper describes a malicious reorg, in which an attacker withholds blocks and attestations and releases them at a chosen time to force a chain reorganization.",
+        "source": {
+          "url": "https://arxiv.org/abs/2102.02247",
+          "passage": "In a malicious reorg, an attacker withholds their blocks and attestations before releasing them at an opportune time in order to force a chain reorganization"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.17": {
+        "type": "history",
+        "text": "The Ebb-and-Flow paper, first submitted in 2020, describes a balancing attack on Gasper that splits the votes between two parallel chains. A 2021 paper refines earlier attacks on proof-of-stake Ethereum so that they need less stake and less control over network timing.",
+        "source": {
+          "url": "https://arxiv.org/abs/2110.10086",
+          "also": [
+            "https://arxiv.org/abs/2009.04987",
+            "https://arxiv.org/html/2009.04987v3"
+          ],
+          "passage": "We provide refined variants of these attacks, considerably relaxing the requirements on adversarial stake and network timing"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.18": {
+        "type": "history",
+        "text": "A 2022 paper presents two attacks on proof-of-stake Ethereum. The avalanche attack uses equivocating blocks against GHOST. The other uses equivocating votes and the latest-message rule for a new variant of the balancing attack.",
+        "source": {
+          "url": "https://arxiv.org/abs/2203.01315",
+          "also": [
+            "https://arxiv.org/html/2203.01315v1"
+          ],
+          "passage": "our second attack shows how LMD specifically can be exploited to obtain a new variant of the balancing attack"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.19": {
+        "type": "history",
+        "text": "Goldfish, proposed in 2022 as a replacement for LMD-GHOST, uses vote expiry. In each slot, only votes from the slot immediately before influence the validators.",
+        "source": {
+          "url": "https://arxiv.org/abs/2209.03255",
+          "also": [
+            "https://arxiv.org/html/2209.03255v4"
+          ],
+          "passage": "We propose Goldfish, a new protocol that satisfies key properties required of a drop-in replacement for LMD GHOST"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.20": {
+        "type": "history",
+        "text": "RLMD-GHOST, proposed in 2023, uses only the votes of a set number of recent slots, and stays safe during bounded periods of asynchrony.",
+        "source": {
+          "url": "https://arxiv.org/abs/2302.11326",
+          "also": [
+            "https://arxiv.org/html/2302.11326v3"
+          ],
+          "passage": "also maintains safety during bounded periods of asynchrony"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.21": {
+        "type": "history",
+        "text": "The mainnet configuration sets the Electra fork for 7 May 2025 at 10:05:11 UTC.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+          "passage": "ELECTRA_FORK_EPOCH: 364032 # May 7, 2025, 10:05:11am UTC"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.22": {
+        "type": "history",
+        "text": "The Electra preset sets the maximum effective balance to 2,048 ETH.",
+        "source": {
+          "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/presets/mainnet/electra.yaml",
+          "passage": "MAX_EFFECTIVE_BALANCE_ELECTRA: 2048000000000"
+        },
+        "checked": "2027-01-01",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.23": {
+        "type": "history",
+        "text": "On the developers' call of 2 June 2022, the seven-block reorg of 25 May was explained by two things. Validators were split roughly in half between running proposer boost and not running it, and a known bug made proposers not rerun the fork choice before proposing.",
+        "source": {
+          "url": "https://github.com/ethereum/pm/blob/b710f935dd8c/AllCoreDevs-CL-Meetings/call_088.md",
+          "passage": "the validators were roughly split in half between running the proposal boost fork choice and the slightly less than half not running it"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.24": {
+        "type": "history",
+        "text": "The site of the fast confirmation project lists the rule as shipped in Lighthouse, Prysm, Nimbus and Lodestar, and experimental in Teku.",
+        "source": {
+          "url": "https://fastconfirm.it/llms.txt",
+          "passage": "Client support: shipped in Lighthouse, Prysm, Nimbus (on by default) and Lodestar; experimental in Teku."
+        },
+        "checked": "2026-12-27",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.26": {
+        "type": "history",
+        "text": "The fast confirmation project's site says that Gnosis Chain has used the rule for deposits from Ethereum since 7 October 2026.",
+        "source": {
+          "url": "https://fastconfirm.it/llms.txt",
+          "passage": "Gnosis Chain has used FCR for deposits from Ethereum since 7 October 2026"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      },
+      "co.hist.25": {
+        "type": "history",
+        "text": "The 3-Slot Finality paper, published in 2024, describes a protocol that achieves finality within three slots after a proposal.",
+        "source": {
+          "url": "https://arxiv.org/abs/2411.00558",
+          "passage": "achieving finality within three slots after a proposal and realizing 3-slot finality"
+        },
+        "checked": "2027-01-02",
+        "next_review": "2027-06-25",
+        "status": "verified"
+      }
+    }
+  }
+}

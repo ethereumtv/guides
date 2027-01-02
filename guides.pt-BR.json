@@ -2,10 +2,10 @@
   "language": "pt-BR",
   "source": {
     "repo": "ethereumtv/guides",
-    "commit": "bbaef6ee75d249ec697cc066aef36546bf4e4289",
+    "commit": "8edef4ed8b06d96a3c5db65591bd667a632fc601",
     "verify": {
       "conclusion": "success",
-      "completed_at": "2027-01-02T11:41:22Z"
+      "completed_at": "2027-01-02T14:19:36Z"
     }
   },
   "guides": [
@@ -970,6 +970,677 @@
           "source": {
             "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/das-core.md",
             "passage": "| `CUSTODY_REQUIREMENT`      | `Uint64(4)`   | Minimum number of custody groups an honest node custodies and serves samples from |"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "file": "guides/consensus.yaml",
+      "topic": "consensus",
+      "path": "/topics/protocol/consensus",
+      "name": "Consenso",
+      "title": "Como o Ethereum chega a um acordo sobre uma única cadeia",
+      "checked": "2027-01-01",
+      "intro": [
+        {
+          "text": "Milhares de computadores guardam uma cópia do Ethereum. Ninguém os comanda, alguns são lentos e uns poucos podem mentir. O consenso é o que faz com que, mesmo assim, todos terminem com a mesma lista de transações, na mesma ordem.",
+          "claims": [
+            "co.def.01"
+          ]
+        },
+        {
+          "text": "O Ethereum faz isso com votos. Pessoas bloqueiam ETH, seus computadores se revezam para votar em novos blocos, e quem for pego votando nos dois lados pode perder esse ETH (essa penalidade está [prestes a ser suspensa](#cost-of-attack)). Este guia começa pelo que acontece a cada 12 segundos e vai até as regras que o software dos nós executa.",
+          "claims": [
+            "co.def.04",
+            "co.def.05",
+            "co.def.06",
+            "co.cur.04"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "solo-whys-behind-ethereums-consensus-design-zanolini",
+          "title": "Por que o consenso do Ethereum funciona assim",
+          "speaker": "Luca Zanolini",
+          "event": "BUIDL Asia",
+          "recorded": "2026-04-17",
+          "minutes": 18,
+          "level": "Start with this one",
+          "why": "Uma das pessoas da equipe de pesquisa que criou o protocolo explica os objetivos dele sem nenhuma fórmula.",
+          "moments": [
+            {
+              "at": 94,
+              "label": "Uma cadeia que nunca para"
+            },
+            {
+              "at": 298,
+              "label": "Por que não dá para ter tudo"
+            },
+            {
+              "at": 375,
+              "label": "Os dois sistemas lá dentro"
+            },
+            {
+              "at": 807,
+              "label": "O que acontece com quem fica de fora"
+            }
+          ],
+          "note": "A finalidade em um minuto mencionada aqui é um objetivo de pesquisa."
+        },
+        {
+          "talk": "time-ethereum-schwarz-schilling",
+          "title": "O que acontece dentro de um slot",
+          "speaker": "Caspar Schwarz-Schilling",
+          "event": "Ethereum Berlin Meetup",
+          "recorded": "2023-03-06",
+          "minutes": 35,
+          "level": "One step further",
+          "why": "Mostra o prazo de 4 segundos, a escolha de fork e por que alguns proponentes publicam tarde de propósito.",
+          "moments": [
+            {
+              "at": 390,
+              "label": "O cronograma de um slot"
+            },
+            {
+              "at": 519,
+              "label": "A escolha de fork em um minuto"
+            },
+            {
+              "at": 606,
+              "label": "Por que publicar tarde pode compensar"
+            },
+            {
+              "at": 1181,
+              "label": "O reforço ao proponente (proposer boost)"
+            }
+          ],
+          "note": "Gravado em 2023. Cada slot tinha então cerca de 15.000 votantes. A partir da Glamsterdam, o prazo passa para 3 segundos."
+        },
+        {
+          "talk": "how-long-non-finality-could-kill-ethereum-dapplion",
+          "title": "Quanto tempo o Ethereum consegue viver sem finalidade?",
+          "speaker": "dapplion",
+          "event": "Devcon 7",
+          "recorded": "2024-11-15",
+          "minutes": 16,
+          "level": "Engineering",
+          "why": "Uma pessoa que desenvolve um cliente percorre o pior caso passo a passo, de um único bug até um mês sem finalidade.",
+          "moments": [
+            {
+              "at": 87,
+              "label": "Como um bug divide a cadeia"
+            },
+            {
+              "at": 392,
+              "label": "O que aconteceu em 2023"
+            },
+            {
+              "at": 480,
+              "label": "Como uma falha causa a próxima"
+            },
+            {
+              "at": 524,
+              "label": "O pior caso: 32 dias"
+            }
+          ],
+          "note": "Gravado antes de a rede de testes Holešky passar duas semanas sem finalidade em 2025."
+        },
+        {
+          "talk": "fast-confirmation-rule-13-second-cofirmations-ma",
+          "title": "Certeza em segundos em vez de minutos",
+          "speaker": "Julian Ma",
+          "event": "Devcon 8",
+          "recorded": "2026-11-04",
+          "minutes": 7,
+          "level": "For app developers",
+          "why": "O que a confirmação rápida promete, o que ela supõe e como ativá-la, em sete minutos.",
+          "moments": [
+            {
+              "at": 84,
+              "label": "As duas suposições"
+            },
+            {
+              "at": 125,
+              "label": "Um ano de blocos reproduzido"
+            },
+            {
+              "at": 168,
+              "label": "Por que contar blocos não basta"
+            },
+            {
+              "at": 289,
+              "label": "Como usar"
+            }
+          ],
+          "note": "Quem fala trabalha na Ethlabs, uma das equipes que desenvolveram a regra."
+        },
+        {
+          "talk": "fast-finality-update-damato",
+          "title": "O caminho para uma finalidade mais rápida",
+          "speaker": "Francesco D'Amato",
+          "event": "Devcon 8",
+          "recorded": "2026-11-04",
+          "minutes": 27,
+          "level": "Research",
+          "why": "A explicação mais clara do que trava o modelo atual e de como desmontá-lo.",
+          "moments": [
+            {
+              "at": 87,
+              "label": "O que há de errado com o Gasper"
+            },
+            {
+              "at": 289,
+              "label": "Por que a finalidade é lenta"
+            },
+            {
+              "at": 402,
+              "label": "O problema das assinaturas grandes"
+            },
+            {
+              "at": 858,
+              "label": "Como é o novo protocolo"
+            }
+          ],
+          "note": "Gravado sete semanas antes de o PQ Orbit ser escolhido como próximo passo. Este modelo agora é um plano de prazo mais longo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1982-07-01",
+          "text": "Lamport, Shostak e Pease publicam o problema dos generais bizantinos.",
+          "claims": [
+            "co.hist.01"
+          ]
+        },
+        {
+          "date": "2017-10-25",
+          "text": "Vitalik Buterin e Virgil Griffith publicam o Casper FFG, um sistema de finalidade pensado para funcionar sobre a prova de trabalho.",
+          "claims": [
+            "co.hist.03"
+          ]
+        },
+        {
+          "date": "2020-03-06",
+          "text": "É publicado o Gasper, que combina o Casper FFG com o LMD-GHOST.",
+          "claims": [
+            "co.hist.04"
+          ]
+        },
+        {
+          "date": "2020-12-01",
+          "text": "A Beacon Chain começa. Os validadores praticam o consenso ao lado da cadeia de prova de trabalho.",
+          "claims": [
+            "co.hist.05"
+          ]
+        },
+        {
+          "date": "2022-09-15",
+          "text": "The Merge. O Ethereum abandona a prova de trabalho.",
+          "claims": [
+            "co.hist.06"
+          ]
+        },
+        {
+          "date": "2023-05-11",
+          "text": "A finalidade trava duas vezes, por 4 e 9 épocas.",
+          "claims": [
+            "co.hist.08"
+          ]
+        },
+        {
+          "date": "2025-05-07",
+          "text": "A Pectra eleva o saldo efetivo máximo de 32 para 2.048 ETH, e um único validador passa a poder ter mais peso.",
+          "claims": [
+            "co.hist.21",
+            "co.hist.22"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "A Fusaka fixa a lista de proponentes com uma época de antecedência.",
+          "claims": [
+            "co.hist.14",
+            "co.def.45"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "text": "O PQ Orbit é programado como a principal mudança de Izar.",
+          "claims": [
+            "co.cur.18"
+          ]
+        },
+        {
+          "date": "2027-01-07",
+          "text": "O slashing por votos conflitantes é suspenso.",
+          "claims": [
+            "co.cur.04"
+          ],
+          "upcoming": true
+        },
+        {
+          "date": "2027-01-26",
+          "text": "A Glamsterdam está programada, com votos separados para blocos e payloads.",
+          "claims": [
+            "co.cur.08"
+          ],
+          "upcoming": true
+        }
+      ],
+      "status": [
+        {
+          "name": "Pause of attester slashings (EIP-8560)",
+          "what": "Sem penalidade automática para votos conflitantes",
+          "status": "Programada",
+          "text": "De 7 de janeiro de 2027, 06:27 UTC, até Izar. A proposta está na última chamada para comentários até 6 de janeiro.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8560",
+          "claims": [
+            "co.cur.04",
+            "co.cur.28"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "Separate builders and payload votes (EIP-7732)",
+          "what": "Blocos e transações chegam separados",
+          "status": "Programada",
+          "text": "Faz parte da Glamsterdam, em 26 de janeiro de 2027, às 14:40 UTC.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7732",
+          "claims": [
+            "co.cur.08",
+            "co.cur.10",
+            "co.cur.35"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "Slashed validators no longer propose (EIP-8045)",
+          "what": "Fim dos blocos perdidos por causa de proponentes que sofreram slashing",
+          "status": "Programada",
+          "text": "Também faz parte da Glamsterdam.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8045",
+          "claims": [
+            "co.cur.14",
+            "co.cur.35"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "PQ Orbit (EIP-8558)",
+          "what": "Assinaturas que resistem a computadores quânticos",
+          "status": "Rascunho, escolhido para Izar",
+          "text": "Programado em 22 de dezembro de 2026. O texto é um rascunho, os tamanhos podem mudar e Izar não tem data.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8558",
+          "claims": [
+            "co.cur.16",
+            "co.cur.17",
+            "co.cur.18"
+          ],
+          "status_en": "Draft, chosen for Izar"
+        },
+        {
+          "name": "Decoupled consensus (EIP-8453)",
+          "what": "Finalidade mais rápida",
+          "status": "Pesquisa",
+          "text": "Acompanhado pelo Forkcast, em nenhuma atualização.",
+          "link": "https://forkcast.org/eips/8453/",
+          "claims": [
+            "co.cur.21"
+          ],
+          "status_en": "Research"
+        },
+        {
+          "name": "Ten-second slots (EIP-8198)",
+          "what": "Slots mais curtos",
+          "status": "Recusada",
+          "text": "Recusada em 12 de novembro de 2026 para a atualização então chamada Hegotá.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8198",
+          "claims": [
+            "co.cur.20",
+            "co.cur.34"
+          ],
+          "status_en": "Declined"
+        },
+        {
+          "name": "FOCIL inclusion lists (EIP-7805)",
+          "what": "Voz sobre quais transações entram",
+          "status": "Recusada",
+          "text": "Recusada em 10 de dezembro de 2026 para a atualização então chamada Hegotá.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7805",
+          "claims": [
+            "co.cur.19",
+            "co.cur.34"
+          ],
+          "status_en": "Declined"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/consensus-mechanisms/pos/",
+        "https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/",
+        "https://github.com/ethereum/consensus-specs",
+        "https://fastconfirm.it/",
+        "https://eips.ethereum.org/EIPS/eip-8560",
+        "https://eips.ethereum.org/EIPS/eip-7732",
+        "https://eips.ethereum.org/EIPS/eip-8558",
+        "https://eips.ethereum.org/EIPS/eip-7917"
+      ],
+      "claims": {
+        "co.cur.04": {
+          "type": "current",
+          "text": "EIP-8560, in Last Call, specifies that attester slashings are disabled on mainnet from epoch 501248, on 7 January 2027 at 06:27:35 UTC, until the Izar upgrade.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+            "passage": "| Ethereum mainnet | 501248 | 2027-01-07 06:27:35 |"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.08": {
+          "type": "current",
+          "text": "The mainnet configuration sets the Gloas fork for epoch 505600, on 26 January 2027 at 14:40:23 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.10": {
+          "type": "current",
+          "text": "EIP-7732 separates the check of a block's transactions from consensus and introduces builders.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7732.md",
+            "passage": "This EIP fundamentally changes the way an Ethereum block is validated by decoupling the execution validation from the consensus validation both logically as well as temporally."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.14": {
+          "type": "current",
+          "text": "EIP-8045 leaves slashed validators out of proposer selection.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8045.md",
+            "passage": "Currently, slashed validators can still be selected as proposers, though their blocks are considered invalid by the state transition function, resulting in missed slots."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.16": {
+          "type": "current",
+          "text": "EIP-8558 is a draft. It describes an interim design, and says that its values are provisional.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8558.md",
+            "passage": "This EIP is intended as an interim design that can ship before proof aggregation is ready and is to be replaced once it is."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.17": {
+          "type": "current",
+          "text": "The mainnet configuration gives the Izar fork epoch as 18446744073709551615.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "IZAR_FORK_EPOCH: 18446744073709551615"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.18": {
+          "type": "current",
+          "text": "PQ Orbit was scheduled as the headline change of Izar on 22 December 2026.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8558.json",
+            "passage": "\"forkName\": \"Izar\", \"statusHistory\": [ { \"status\": \"Scheduled\", \"call\": \"acdc/194\", \"date\": \"2026-12-22\" } ], \"isHeadliner\": true"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.19": {
+          "type": "current",
+          "text": "Core developers declined FOCIL (EIP-7805) for Hegotá on 10 December 2026. Forkcast records this under Heze, the consensus part of Hegotá.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/7805.json",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md"
+            ],
+            "passage": "\"status\": \"Declined\", \"call\": \"acdc/193\", \"date\": \"2026-12-10\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-02",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.20": {
+          "type": "current",
+          "text": "Quick Slots (EIP-8198) would reduce the slot duration from twelve to ten seconds. Forkcast lists it as declined for Heze, the consensus part of Hegotá, on 12 November 2026.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8198.json",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8198.md",
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md"
+            ],
+            "passage": "\"status\": \"Declined\", \"call\": \"acdc/191\", \"date\": \"2026-11-12\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-02",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.21": {
+          "type": "current",
+          "text": "Decoupled consensus (EIP-8453) is a draft that would separate the voting on the available chain from the voting on finality. Forkcast lists it in no upgrade.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8453.json",
+            "passage": "\"forkRelationships\": []"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-02",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.28": {
+          "type": "current",
+          "text": "EIP-8560 is in last call until 6 January 2027.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8560.md",
+            "passage": "last-call-deadline: 2027-01-06"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.34": {
+          "type": "current",
+          "text": "Hegotá was the original plan for a single upgrade combining Heze and Bogotá. On 29 December 2026, core developers agreed to separate validator key registration from frame transactions. The revised plan has several upgrades.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md",
+            "passage": "Hegotá was originally planned as a single [Ethereum](/) network upgrade combining Heze and Bogotá."
+          },
+          "as_of": "2027-01-02",
+          "checked": "2027-01-02",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.cur.35": {
+          "type": "current",
+          "text": "EIP-7773 lists EIP-7732 and EIP-8045 among the EIPs scheduled for inclusion in Glamsterdam.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md",
+            "passage": "* [EIP-8045](./eip-8045.md): Exclude Slashed Validators from Proposing"
+          },
+          "as_of": "2027-01-02",
+          "checked": "2027-01-02",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "co.def.01": {
+          "type": "definition",
+          "text": "A consensus mechanism is the whole set of ideas, protocols and incentives that lets nodes agree on the state of a blockchain.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/index.md",
+            "passage": "Consensus mechanisms are the complete stack of ideas, protocols and incentives that enable a distributed set of nodes to agree on the state of a blockchain."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.def.04": {
+          "type": "definition",
+          "text": "Validators stake ETH, check and vote on blocks, and can lose some or all of it for proposing multiple blocks when they ought to send one, or for sending conflicting votes.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "If they try to defraud the network (for example by proposing multiple blocks when they ought to send one or sending conflicting attestations), some or all of their staked ETH can be destroyed."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.def.05": {
+          "type": "definition",
+          "text": "Time is divided into slots of 12 seconds and epochs of 32 slots, with one randomly selected proposer in every slot.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "Time in proof-of-stake Ethereum is divided into slots (12 seconds) and epochs (32 slots). One validator is randomly selected to be a block proposer in every slot."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.def.06": {
+          "type": "definition",
+          "text": "Every active validator votes in every epoch, but not in every slot.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/index.md",
+            "passage": "Committees divide up the validator set so that every active validator attests in every epoch, but not in every slot."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.def.45": {
+          "type": "definition",
+          "text": "The proposers of the current and next epoch are calculated ahead and stored in the state.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7917.md",
+            "passage": "At the start of each epoch, pre-calculate and store in the `beacon_state` a deterministic `proposer_lookahead` for the next `MIN_SEED_LOOKAHEAD + 1` epochs."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.01": {
+          "type": "history",
+          "text": "Leslie Lamport, Robert E. Shostak and Marshall C. Pease published the paper \"The Byzantine Generals Problem\" in 1982.",
+          "source": {
+            "url": "https://arxiv.org/html/1803.05069v6",
+            "passage": "Leslie Lamport, Robert E. Shostak, and Marshall C. Pease. The byzantine generals problem. ACM Trans. Program. Lang. Syst. , 4(3):382–401, 1982."
+          },
+          "checked": "2027-01-02",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.03": {
+          "type": "history",
+          "text": "Casper FFG was published on 25 October 2017 as a finality system on top of proof of work.",
+          "source": {
+            "url": "https://arxiv.org/abs/1710.09437",
+            "passage": "We introduce Casper, a proof of stake-based finality system which overlays an existing proof of work blockchain."
+          },
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.04": {
+          "type": "history",
+          "text": "Gasper was published on 6 March 2020.",
+          "source": {
+            "url": "https://arxiv.org/abs/2003.03052",
+            "passage": "The protocol combines Casper FFG, a finality tool, with LMD GHOST, a fork-choice rule."
+          },
+          "checked": "2026-12-27",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.05": {
+          "type": "history",
+          "text": "The Beacon Chain started on 1 December 2020 and ran next to proof of work.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/beacon-chain/index.md",
+            "passage": "The Beacon Chain shipped on December 1, 2020"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.06": {
+          "type": "history",
+          "text": "The Merge took place on 15 September 2022 and cut energy use by about 99.95%.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/merge/index.md",
+            "passage": "The Merge was executed on September 15, 2022. This completed Ethereum's transition to proof-of-stake consensus, officially deprecating proof-of-work and reducing energy consumption by ~99.95%."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.08": {
+          "type": "history",
+          "text": "In May 2023 finality was delayed by 4 epochs, with about 47 blocks missed. The next day it was delayed by 9 epochs, with about 149 blocks missed, and an inactivity penalty applied. Both times the chain recovered without intervention.",
+          "source": {
+            "url": "https://github.com/OffchainLabs/prysm-documentation/blob/68fa06c080114b212a4078106c3e8eb62d3459c9/docs/resources/mainnet-postmortems.mdx",
+            "passage": "The same incident occurred the following day for slightly longer (9 epochs) and incurred an inactivity penalty. In both incidents, the blockchain recovered without any intervention."
+          },
+          "checked": "2027-01-02",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.14": {
+          "type": "history",
+          "text": "The mainnet configuration sets the Fulu fork for 3 December 2025 at 21:49:11 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "FULU_FORK_EPOCH: 411392 # December 3, 2025, 09:49:11pm UTC"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.21": {
+          "type": "history",
+          "text": "The mainnet configuration sets the Electra fork for 7 May 2025 at 10:05:11 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "ELECTRA_FORK_EPOCH: 364032 # May 7, 2025, 10:05:11am UTC"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "co.hist.22": {
+          "type": "history",
+          "text": "The Electra preset sets the maximum effective balance to 2,048 ETH.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/presets/mainnet/electra.yaml",
+            "passage": "MAX_EFFECTIVE_BALANCE_ELECTRA: 2048000000000"
           },
           "checked": "2027-01-01",
           "next_review": "2027-06-25",
@@ -1991,6 +2662,649 @@
       },
       "timeline": [],
       "status": []
+    },
+    {
+      "file": "guides/gas.yaml",
+      "topic": "gas",
+      "path": "/topics/protocol/gas",
+      "name": "Gas e taxas",
+      "title": "Como funcionam o gas e as taxas no Ethereum",
+      "checked": "2027-01-01",
+      "intro": [
+        {
+          "text": "Toda ação no Ethereum usa parte da capacidade da rede: enviar ETH, trocar tokens, lançar um contrato. Gas é a unidade que mede quanto. A taxa que você paga é o gas que sua transação usou, multiplicado pelo preço do gas naquele momento.",
+          "claims": [
+            "ga.def.01"
+          ]
+        },
+        {
+          "text": "Esse preço tem duas partes. A taxa base é definida pelo protocolo, varia com a demanda e é destruída. A gorjeta é opcional e vai para o endereço indicado no bloco, que pertence ao validador ou ao construtor que montou o bloco. Este guia começa aí e vai até o custo de cada gravação no armazenamento dentro da EVM, a máquina virtual do Ethereum.",
+          "claims": [
+            "ga.def.02",
+            "ga.def.03"
+          ]
+        }
+      ],
+      "start_here": [
+        {
+          "talk": "eip-1559-overview-beiko",
+          "title": "O sistema de taxas, explicado antes do lançamento",
+          "speaker": "Tim Beiko",
+          "event": "ETHOnline 2020",
+          "recorded": "2020-10-23",
+          "minutes": 24,
+          "level": "Start with this one",
+          "why": "Uma explicação tranquila da taxa base, da gorjeta e da queima, com os mal-entendidos comuns no final.",
+          "moments": [
+            {
+              "at": 299,
+              "label": "Três objetivos da mudança"
+            },
+            {
+              "at": 552,
+              "label": "Com que velocidade o preço pode subir"
+            },
+            {
+              "at": 809,
+              "label": "Por que a taxa é queimada"
+            },
+            {
+              "at": 893,
+              "label": "O que a mudança não faz"
+            }
+          ],
+          "note": "Gravada dez meses antes do lançamento. Os “mineradores” hoje são validadores, e os tamanhos de bloco citados são antigos."
+        },
+        {
+          "talk": "2016-shanghai-attacks-history-technical-deep-dive-jameson",
+          "title": "Os ataques que ensinaram o Ethereum a precificar o gas",
+          "speaker": "Hudson Jameson",
+          "event": "DeFi Security Summit 2024",
+          "recorded": "2024-11-09",
+          "minutes": 25,
+          "level": "A good story",
+          "why": "Contado por alguém que foi acordado às 3 da manhã para resolver o problema. A melhor forma de ver por que os preços do gas importam.",
+          "moments": [
+            {
+              "at": 480,
+              "label": "Opcodes em dois minutos"
+            },
+            {
+              "at": 654,
+              "label": "O primeiro ataque"
+            },
+            {
+              "at": 779,
+              "label": "A redução do limite de gas"
+            },
+            {
+              "at": 909,
+              "label": "19 milhões de contas vazias"
+            }
+          ],
+          "note": "O palestrante chama a instrução de EXTCODEHASH. Ela não existia em 2016. A correção, a EIP-150, lista EXTCODESIZE."
+        },
+        {
+          "talk": "mechanism-design-ethereum-beyond-roughgarden",
+          "title": "Por que o design funciona, pelo economista que o provou",
+          "speaker": "Tim Roughgarden",
+          "event": "ETHconomics at Devconnect Amsterdam 2022",
+          "recorded": "2022-04-21",
+          "minutes": 60,
+          "level": "Theory",
+          "why": "Constrói o sistema de taxas a partir dos problemas que ele precisa resolver. Sem necessidade de fórmulas.",
+          "moments": [
+            {
+              "at": 460,
+              "label": "Por que é mais difícil em blockchains"
+            },
+            {
+              "at": 1086,
+              "label": "Um preço anunciado em vez de um lance"
+            },
+            {
+              "at": 1171,
+              "label": "Por que a taxa não pode ir para o produtor"
+            },
+            {
+              "at": 1512,
+              "label": "Para que serve a gorjeta"
+            }
+          ],
+          "note": "Gravada antes do The Merge, quando mineradores ainda produziam blocos a cada 13 segundos, mais ou menos."
+        },
+        {
+          "talk": "30m-300m-engineering-behind-ethereums-gas-limit-wahrstatter",
+          "title": "Como o limite de gas chegou a 60 milhões",
+          "speaker": "Toni Wahrstätter",
+          "event": "EthCC[9]",
+          "recorded": "2026-04-01",
+          "minutes": 19,
+          "level": "Engineering",
+          "why": "O que precisou ser corrigido antes que os blocos pudessem crescer, e por que executar transações em paralelo é o próximo passo.",
+          "moments": [
+            {
+              "at": 154,
+              "label": "Quando um bloco grande dividiu uma rede de teste"
+            },
+            {
+              "at": 295,
+              "label": "De 30 para 36 milhões"
+            },
+            {
+              "at": 374,
+              "label": "De 36 para 60 milhões"
+            },
+            {
+              "at": 668,
+              "label": "O que impede a execução em paralelo"
+            }
+          ],
+          "note": "O palestrante é coautor da proposta de listas de acesso apresentada aqui."
+        },
+        {
+          "talk": "glamsterdam-hard-fork-out-gas-still-running-sachinoglou",
+          "title": "Sem gas, e ainda em execução",
+          "speaker": "Ioannis Sachinoglou",
+          "event": "Devcon 8",
+          "recorded": "2026-11-04",
+          "minutes": 20,
+          "level": "For contract developers",
+          "why": "Mostra com pequenos exemplos como os dois tipos de gas da Glamsterdam podem quebrar verificações que hoje são seguras.",
+          "moments": [
+            {
+              "at": 214,
+              "label": "A regra dos 63/64"
+            },
+            {
+              "at": 460,
+              "label": "O reservatório"
+            },
+            {
+              "at": 621,
+              "label": "Uma falha que não é definitiva"
+            },
+            {
+              "at": 827,
+              "label": "Gas que aumenta"
+            },
+            {
+              "at": 1035,
+              "label": "O que verificar"
+            }
+          ],
+          "note": "O palestrante trabalha na ChainSecurity, que encontrou o problema. No fim de novembro, os desenvolvedores mantiveram as regras como estavam."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015-07-30",
+          "text": "O Ethereum é lançado com um limite de 5.000 unidades de gas por bloco.",
+          "claims": [
+            "ga.hist.20"
+          ]
+        },
+        {
+          "date": "2016-10-18",
+          "text": "A Tangerine Whistle aumenta o preço de ler o estado após os ataques de Xangai.",
+          "claims": [
+            "ga.hist.07",
+            "ga.hist.22"
+          ]
+        },
+        {
+          "date": "2021-04-15",
+          "text": "A Berlin introduz preços de acesso a frio e a quente.",
+          "claims": [
+            "ga.hist.06",
+            "ga.def.30"
+          ]
+        },
+        {
+          "date": "2021-08-05",
+          "text": "A London traz a taxa base, a gorjeta e a queima (EIP-1559).",
+          "claims": [
+            "ga.hist.03",
+            "ga.def.12"
+          ]
+        },
+        {
+          "date": "2024-03-13",
+          "text": "A Dencun dá aos rollups blobs com preço próprio.",
+          "claims": [
+            "ga.hist.02",
+            "ga.def.16"
+          ]
+        },
+        {
+          "date": "2025-05-07",
+          "text": "A Pectra adiciona um preço mínimo para transações compostas principalmente de dados.",
+          "claims": [
+            "ga.hist.08",
+            "ga.hist.21",
+            "ga.def.42"
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "text": "A Fusaka limita cada transação a 16.777.216 unidades de gas, restringe quanto o preço dos blobs pode cair e define o limite padrão em 60 milhões.",
+          "claims": [
+            "ga.hist.04",
+            "ga.cur.05",
+            "ga.def.21",
+            "ga.def.23"
+          ]
+        },
+        {
+          "date": "2026-01-07",
+          "text": "A capacidade de blobs sobe para 14 por bloco em média e 21 no máximo.",
+          "claims": [
+            "ga.cur.14"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "text": "A Glamsterdam está programada, com novos preços para dados permanentes.",
+          "claims": [
+            "ga.cur.08"
+          ],
+          "upcoming": true
+        }
+      ],
+      "status": [
+        {
+          "name": "Glamsterdam gas prices",
+          "what": "Novos preços para dados permanentes",
+          "status": "Programada",
+          "text": "Marcada para 26 de janeiro de 2027, às 14h40 UTC, na configuração da rede principal da especificação de consenso. Em funcionamento na Sepolia desde 6 de outubro e na Hoodi desde 15 de dezembro de 2026. Quando verificamos, o documento da própria atualização ainda não tinha data para a rede principal.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8037",
+          "claims": [
+            "ga.cur.08",
+            "ga.cur.15",
+            "ga.cur.29"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "200 million gas limit",
+          "what": "Mais espaço em cada bloco",
+          "status": "Programada",
+          "text": "Recomendado pela configuração da rede principal da especificação de consenso a partir do mesmo momento. Cada validador ainda pode escolher outro valor.",
+          "link": "https://eips.ethereum.org/EIPS/eip-8261",
+          "claims": [
+            "ga.cur.06",
+            "ga.cur.07"
+          ],
+          "status_en": "Scheduled"
+        },
+        {
+          "name": "Separate price for each resource (EIP-7999)",
+          "what": "Uma taxa base para cada tipo de trabalho",
+          "status": "Rascunho",
+          "text": "Retirada da Glamsterdam em 29 de outubro de 2025. Hoje não está em nenhuma atualização.",
+          "link": "https://eips.ethereum.org/EIPS/eip-7999",
+          "claims": [
+            "ga.cur.28"
+          ],
+          "status_en": "Draft"
+        },
+        {
+          "name": "Ending the refund for emptied storage (EIP-3298)",
+          "what": "Sem devolução de gas ao esvaziar um slot",
+          "status": "Recusada",
+          "text": "Recusada em 17 de dezembro de 2026 para a atualização então chamada Hegotá, que desde então foi dividida.",
+          "link": "https://eips.ethereum.org/EIPS/eip-3298",
+          "claims": [
+            "ga.cur.30"
+          ],
+          "status_en": "Declined"
+        }
+      ],
+      "sources": [
+        "https://ethereum.org/developers/docs/gas/",
+        "https://eips.ethereum.org/EIPS/eip-1559",
+        "https://eips.ethereum.org/EIPS/eip-2929",
+        "https://eips.ethereum.org/EIPS/eip-3529",
+        "https://eips.ethereum.org/EIPS/eip-4844",
+        "https://eips.ethereum.org/EIPS/eip-7623",
+        "https://eips.ethereum.org/EIPS/eip-7918",
+        "https://eips.ethereum.org/EIPS/eip-8037",
+        "https://eips.ethereum.org/EIPS/eip-2780"
+      ],
+      "claims": {
+        "ga.cur.05": {
+          "type": "current",
+          "text": "EIP-7935 recommends a gas limit of 60 million for Fusaka, as the value in the default configurations of execution clients.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7935.md",
+            "passage": "They should all update the gas limit value generated in their default configurations to 60M."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.06": {
+          "type": "current",
+          "text": "The mainnet configuration schedules a gas limit of 200,000,000 from epoch 505600, on 26 January 2027.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "GAS_LIMIT: 200000000"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.07": {
+          "type": "current",
+          "text": "The gas limit schedule in EIP-8261 is recommended client behavior. The EIP changes no consensus rules, and a block whose gas limit differs from the scheduled value remains valid.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8261.md",
+            "passage": "This EIP changes no consensus rules."
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.08": {
+          "type": "current",
+          "text": "The mainnet configuration sets the Gloas fork for epoch 505600, on 26 January 2027 at 14:40:23 UTC.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "passage": "GLOAS_FORK_EPOCH: 505600 # January 26, 2027, 02:40:23pm UTC"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.14": {
+          "type": "current",
+          "text": "The mainnet configuration sets a maximum of 21 blobs per block from 7 January 2026. Ethereum's execution specification for BPO2 sets a target of 14 blobs per block, a maximum of 21 and a blob price update fraction of 11,684,671.",
+          "source": {
+            "url": "https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml",
+            "also": [
+              "https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/vm/gas.py",
+              "https://github.com/ethereum/execution-specs/blob/3708c44a5ce2/src/ethereum/forks/bpo2/__init__.py"
+            ],
+            "passage": "MAX_BLOBS_PER_BLOCK: 21"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.15": {
+          "type": "current",
+          "text": "On call ACDC #192 on 26 November 2026, execution-layer developers decided that Glamsterdam ships with EIP-8037 as it is, with no specification change to that proposal. The upgrade of the Hoodi test network was set for 15 December 2026.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acdc/2026-11-26_192/tldr.json",
+            "passage": "EL green light: Glamsterdam ships as-is with EIP-8037; no spec change"
+          },
+          "as_of": "2026-12-27",
+          "checked": "2026-12-27",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.28": {
+          "type": "current",
+          "text": "EIP-7999 is a draft, withdrawn from Glamsterdam on 29 October 2025.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/7999.json",
+            "passage": "\"status\": \"Withdrawn\", \"call\": null, \"date\": \"2025-10-29\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.29": {
+          "type": "current",
+          "text": "The activation table of the Glamsterdam meta EIP gives 6 October 2026 for Sepolia and 15 December 2026 for Hoodi. Its row for mainnet is empty.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7773.md",
+            "passage": "| Hoodi        | 143616           | 1797361944 (2026-12-15 19:12:24 UTC) |"
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.cur.30": {
+          "type": "current",
+          "text": "Core developers declined EIP-3298 on 17 December 2026 for the upgrade then called Hegotá. On 29 December 2026 they separated its two parts, Bogotá and Heze.",
+          "source": {
+            "url": "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/3298.json",
+            "also": [
+              "https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/public/artifacts/acde/2026-12-17_251/tldr.json",
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md"
+            ],
+            "passage": "\"status\": \"Declined\", \"call\": \"acde/251\", \"date\": \"2026-12-17\""
+          },
+          "as_of": "2027-01-01",
+          "checked": "2027-01-01",
+          "next_review": "2027-01-26",
+          "status": "verified"
+        },
+        "ga.def.01": {
+          "type": "definition",
+          "text": "Gas measures computational effort; the fee is gas used times price and is paid whether or not the transaction succeeds.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md",
+            "passage": "The gas fee is **the amount of gas used to do some operation, multiplied by the cost per unit gas**. The fee is paid regardless of whether a transaction succeeds or fails."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.02": {
+          "type": "definition",
+          "text": "The price per gas is a base fee set by the protocol plus a tip. A transfer of 21,000 gas at 10 + 2 gwei costs 0.000252 ETH.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md",
+            "passage": "When Jordan sends the money, 1.000252 ETH will be deducted from Jordan's account. Taylor will be credited 1.0000 ETH. The validator receives the tip of 0.000042 ETH. The `base fee` of 0.00021 ETH is burned."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.03": {
+          "type": "definition",
+          "text": "A transaction paying only the base fee is valid but unlikely to be included.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/gas/index.md",
+            "passage": "A transaction that only pays the `base fee` is technically valid but unlikely to be included because it offers no incentive to the validators"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.12": {
+          "type": "definition",
+          "text": "The gas limit is paid up front, unused gas is returned, the fee recipient gets only the tip and the base fee is credited to nobody.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-1559.md",
+            "passage": "miner only receives the priority fee; note that the base fee is not given to anyone (it is burned)"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.16": {
+          "type": "definition",
+          "text": "Blob gas is a separate kind of gas with its own price rule.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-4844.md",
+            "passage": "It is independent of normal gas and follows its own targeting rule, similar to EIP-1559."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.21": {
+          "type": "definition",
+          "text": "A transaction may use at most 16,777,216 gas.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7825.md",
+            "passage": "This proposal introduces a protocol-level cap on the maximum gas usage per transaction to 16,777,216 (2^24) gas."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.23": {
+          "type": "definition",
+          "text": "EIP-7918 ties a reserve price for blob gas to 1/16 of the base fee.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7918.md",
+            "passage": "This ratio is `1/16` with the proposed constant."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.30": {
+          "type": "definition",
+          "text": "Touched accounts and slots stay warm for the transaction, unless the scope that touched them reverts.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2929.md",
+            "passage": "if a scope reverts, the access lists should be in the state they were in before that scope was entered"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.def.42": {
+          "type": "definition",
+          "text": "A transaction whose gas limit is below its intrinsic cost or below the data floor, whichever is higher, is invalid.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7623.md",
+            "passage": "Any transaction with a gas limit below `21000 + TOTAL_COST_FLOOR_PER_TOKEN * tokens_in_calldata` or below its intrinsic gas cost (take the maximum of these two calculations) is considered invalid."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.02": {
+          "type": "history",
+          "text": "The Dencun upgrade activated on 13 March 2024 and included EIP-4844.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md"
+            ],
+            "passage": "dateTimeAsString: \"2024-03-13T13:55:35.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.03": {
+          "type": "history",
+          "text": "The London upgrade activated on 5 August 2021 and included EIP-1559 and EIP-3529.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md"
+            ],
+            "passage": "dateTimeAsString: \"2021-08-05T12:33:42.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.04": {
+          "type": "history",
+          "text": "The Fusaka upgrade activated on 3 December 2025. It included EIP-7825, EIP-7918 and EIP-7935.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7607.md"
+            ],
+            "passage": "dateTimeAsString: \"2025-12-03T21:49:11.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.06": {
+          "type": "history",
+          "text": "The Berlin upgrade activated on 15 April 2021 and included EIP-2929.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md"
+            ],
+            "passage": "dateTimeAsString: \"2021-04-15T10:07:03.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.07": {
+          "type": "history",
+          "text": "The Tangerine Whistle upgrade activated on 18 October 2016 and included EIP-150.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md"
+            ],
+            "passage": "dateTimeAsString: \"2016-10-18T13:19:31.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.08": {
+          "type": "history",
+          "text": "According to EIP-7623, calldata pricing before its change permitted execution payloads of up to 7.15 MB, while the average size was around 100 KB.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7623.md",
+            "passage": "The current calldata pricing permits EL payloads of up to 7.15 MB, while the average size is much smaller at around 100 KB."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.20": {
+          "type": "history",
+          "text": "Frontier blocks had a gas limit of 5,000.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md",
+            "passage": "had a [gas](/glossary/#gas) limit of 5,000"
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.21": {
+          "type": "history",
+          "text": "The Pectra upgrade activated on 7 May 2025 and included EIP-7623.",
+          "source": {
+            "url": "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts",
+            "also": [
+              "https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/ethereum-forks/index.md"
+            ],
+            "passage": "dateTimeAsString: \"2025-05-07T10:05:11.000Z\""
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        },
+        "ga.hist.22": {
+          "type": "history",
+          "text": "EIP-150, the Tangerine Whistle upgrade, raised the gas cost of EXTCODESIZE from 20 to 700, of SLOAD from 50 to 200 and of CALL from 40 to 700, after denial-of-service attacks had shown that reading state was priced too low.",
+          "source": {
+            "url": "https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-150.md",
+            "passage": "Increase the gas cost of SLOAD to 200 (from 50)."
+          },
+          "checked": "2027-01-01",
+          "next_review": "2027-06-25",
+          "status": "verified"
+        }
+      }
     },
     {
       "file": "guides/institutions.yaml",
