@@ -827,6 +827,7 @@ parts:
         when that creates an account.
       claims:
       - ga.def.34
+      - ga.def.35
       - ga.cur.01
       - ga.cur.31
     - p: >-
@@ -1545,8 +1546,8 @@ claims:
     type: current
     text: >-
       The mainnet configuration sets a maximum of 21 blobs per block from 7 January 2026. Ethereum's
-      execution specification for BPO2, which activated on mainnet that day, sets a target of 14
-      blobs, a maximum of 21 and a price update fraction of 11,684,671.
+      execution specification for BPO2 sets a target of 14 blobs per block, a maximum of 21 and a
+      blob price update fraction of 11,684,671.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/configs/mainnet.yaml
       also:
@@ -2165,8 +2166,9 @@ claims:
   ga.def.34:
     type: definition
     text: >-
-      A call that asks for more gets all but one 64th, rounded down, of the gas that remains after
-      the cost of the call and of memory expansion. A call that sends ETH gets a stipend on top.
+      EIP-150 takes the gas that remains in the calling contract after the cost of the call and of
+      memory expansion. If a call asks for more than all but one 64th of that amount, it gets all but
+      one 64th of it, where the 64th held back is rounded down.
     source:
       url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-150.md
       passage: call with all but one 64th of the maximum allowed amount of gas
