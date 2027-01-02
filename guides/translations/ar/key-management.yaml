@@ -1,0 +1,158 @@
+# Translation of guides/key-management.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: key-management
+language: ar
+reviewed: '2027-01-01'
+strings:
+  - en: Key Management
+    ar: إدارة المفاتيح
+  - en: How to keep your Ethereum keys safe
+    ar: كيف تحافظ على أمان مفاتيحك على إيثيريوم
+  - en: Ethereum Key Management, From Seed Phrases to Multisig
+    ar: 'إدارة مفاتيح إيثيريوم: من عبارة الاسترداد إلى multisig'
+  - en: >-
+      How keys and recovery phrases work, how to back them up, when to use several keys, and how
+      signing really goes wrong, down to ECDSA nonces and Safe internals.
+    ar: >-
+      كيف تعمل المفاتيح وعبارات الاسترداد، وكيف تحفظ نسخًا منها، ومتى تستخدم عدة مفاتيح، وكيف يسوء
+      التوقيع فعلًا، وصولًا إلى قيم nonce في ECDSA وداخل Safe.
+  - en: >-
+      On Ethereum you never hold coins. You hold a key, and whoever has the key can move everything
+      it controls. Nobody can reverse that, and nobody can give you a new key if you lose yours.
+    ar: >-
+      على إيثيريوم لا تملك في يدك عملات أبدًا. تملك مفتاحًا، ومن معه المفتاح يستطيع نقل كل ما يتحكم
+      فيه. لا أحد يستطيع عكس ذلك، ولا أحد يستطيع أن يعطيك مفتاحًا جديدًا إن فقدت مفتاحك.
+  - en: >-
+      So every way of managing keys has to answer two questions. What if I lose it? And what if
+      someone else gets it? Most advice helps with one and makes the other a little worse. This
+      guide starts with a piece of paper and ends inside the contracts and the mathematics, and asks
+      those two questions all the way down.
+    ar: >-
+      لذلك على كل طريقة لإدارة المفاتيح أن تجيب عن سؤالين. ماذا لو فقدته؟ وماذا لو حصل عليه شخص آخر؟
+      معظم النصائح تفيد في أحدهما وتزيد الآخر سوءًا قليلًا. يبدأ هذا الدليل بورقة وينتهي داخل العقود
+      والرياضيات، ويطرح هذين السؤالين طوال الطريق.
+  - en: What a hardware wallet does and doesn't do
+    ar: ما الذي تفعله محفظة العتاد وما الذي لا تفعله
+  - en: >-
+      A tour of the threats, from fake emails to a thief at the door, by one of the people who built
+      the Ledger wallet.
+    ar: >-
+      جولة في التهديدات، من رسائل البريد الإلكتروني المزيفة إلى لص عند الباب، مع أحد الذين بنوا
+      محفظة Ledger.
+  - en: What a hardware wallet is
+    ar: ما هي محفظة العتاد
+  - en: Phishing for your words
+    ar: التصيد للحصول على كلماتك
+  - en: Swapped addresses
+    ar: عناوين مبدّلة
+  - en: When someone forces you
+    ar: حين يجبرك أحدهم
+  - en: Signing what you can read
+    ar: وقّع ما تستطيع قراءته
+  - en: Recorded a year before the tampered devices of 2026. The speaker used to work at Ledger.
+    ar: سُجّل قبل عام من الأجهزة التي جرى العبث بها في 2026. كان المتحدث يعمل سابقًا في Ledger.
+  - en: When recovery is the way in
+    ar: حين يكون الاسترداد هو باب الدخول
+  - en: Three real break-ins through recovery, and what thresholds and delays would have changed.
+    ar: ثلاثة اختراقات حقيقية عبر الاسترداد، وما الذي كانت العتبات والمهل ستغيّره.
+  - en: Not too hard and not too easy
+    ar: ليس صعبًا جدًا ولا سهلًا جدًا
+  - en: The help desk
+    ar: مكتب المساعدة
+  - en: A guardian is taken over
+    ar: السيطرة على أحد الأوصياء
+  - en: Thresholds and delays
+    ar: العتبات والمهل
+  - en: The speaker works at Turnkey, which sells wallet infrastructure.
+    ar: يعمل المتحدث في Turnkey التي تبيع بنية تحتية للمحافظ.
+  - en: Where a passkey really lives
+    ar: أين يوجد مفتاح المرور حقًا
+  - en: Explains why synced passkeys and device passkeys are different things under one name.
+    ar: يشرح لماذا مفاتيح المرور المتزامنة ومفاتيح المرور المرتبطة بالجهاز شيئان مختلفان تحت اسم واحد.
+  - en: Where the key is stored
+    ar: أين يُخزَّن المفتاح
+  - en: Passkeys that sync
+    ar: مفاتيح مرور تتزامن
+  - en: What malware can and can't do
+    ar: ما الذي تستطيعه البرمجيات الخبيثة وما الذي لا تستطيعه
+  - en: Less power for synced keys
+    ar: صلاحيات أقل للمفاتيح المتزامنة
+  - en: Recorded before Ethereum had its own check for passkey signatures (December 2025).
+    ar: سُجّل قبل أن يكون لإيثيريوم فحص خاص به لتواقيع مفاتيح المرور (ديسمبر 2025).
+  - en: From words to addresses, step by step
+    ar: من الكلمات إلى العناوين، خطوة بخطوة
+  - en: The full derivation at a pace you can follow, including the weakness of extended public keys.
+    ar: الاشتقاق الكامل بإيقاع يمكنك متابعته، بما في ذلك نقطة ضعف المفاتيح العامة الموسّعة.
+  - en: BIP-32
+    ar: BIP-32
+  - en: The leak from child to parent
+    ar: التسرب من المفتاح الفرعي إلى المفتاح الأصل
+  - en: BIP-39
+    ar: BIP-39
+  - en: Paths
+    ar: المسارات
+  - en: The whole chain
+    ar: السلسلة كاملة
+  - en: The speaker sometimes says HMAC-SHA256. The standard uses HMAC-SHA512.
+    ar: يقول المتحدث أحيانًا HMAC-SHA256. يستخدم المعيار HMAC-SHA512.
+  - en: Assume the key is already stolen
+    ar: افترض أن المفتاح سُرق بالفعل
+  - en: Eight minutes on rules that still hold when attackers have enough keys to sign.
+    ar: ثماني دقائق عن قواعد تظل صامدة حين يملك المهاجمون مفاتيح تكفي للتوقيع.
+  - en: Start from the worst case
+    ar: ابدأ من أسوأ الحالات
+  - en: Rules after the signatures
+    ar: قواعد بعد التواقيع
+  - en: The whole threshold is gone
+    ar: ضاعت العتبة كلها
+  - en: The deadlock and the exit
+    ar: الطريق المسدود والمخرج
+  - en: The speaker works at Safe, whose contracts are the example.
+    ar: يعمل المتحدث في Safe، وعقودها هي المثال هنا.
+  - en: BIP-32 describes how one seed can produce a tree of keys.
+    ar: يصف BIP-32 كيف يمكن لبذرة واحدة أن تنتج شجرة من المفاتيح.
+  - en: BIP-39 describes how random bits become words, and how the words become a seed.
+    ar: يصف BIP-39 كيف تتحول بتات عشوائية إلى كلمات، وكيف تتحول الكلمات إلى بذرة.
+  - en: Spurious Dragon puts the chain ID into signatures (EIP-155).
+    ar: تضع ترقية Spurious Dragon معرّف السلسلة في التواقيع (EIP-155).
+  - en: SLIP-39 proposes shares instead of one phrase.
+    ar: يقترح SLIP-39 حصصًا بدل عبارة واحدة.
+  - en: Bybit's signers approve a transaction they can't read. About 1.5 billion dollars are stolen.
+    ar: يوافق موقّعو Bybit على معاملة لا يستطيعون قراءتها. يُسرق نحو 1.5 مليار دولار.
+  - en: Pectra lets ordinary accounts run contract code (EIP-7702).
+    ar: تتيح ترقية Pectra للحسابات العادية تشغيل شيفرة العقود (EIP-7702).
+  - en: Fusaka adds a check for passkey signatures (EIP-7951).
+    ar: تضيف ترقية Fusaka فحصًا لتواقيع مفاتيح المرور (EIP-7951).
+  - en: Weak randomness in Coldcard phrases is exploited.
+    ar: يُستغل ضعف العشوائية في عبارات Coldcard.
+  - en: Two proposals that retire old account keys are scheduled, now for the Bogotá upgrade.
+    ar: أُدرج في الجدول مقترحان يُنهيان العمل بمفاتيح الحسابات القديمة، وهما الآن لترقية Bogotá.
+  - en: Passkeys can sign for smart accounts
+    ar: يمكن لمفاتيح المرور التوقيع عن الحسابات الذكية
+  - en: Live
+    ar: مفعّل
+  - en: On Ethereum since 3 December 2025.
+    ar: على إيثيريوم منذ 3 ديسمبر 2025.
+  - en: Ordinary accounts can run contract code
+    ar: يمكن للحسابات العادية تشغيل شيفرة العقود
+  - en: Since 7 May 2025. The original key keeps full control.
+    ar: منذ 7 مايو 2025. يحتفظ المفتاح الأصلي بالتحكم الكامل.
+  - en: Accounts choose how they sign
+    ar: الحسابات تختار كيف توقّع
+  - en: Scheduled
+    ar: مجدول
+  - en: For the Bogotá upgrade. No confirmed date.
+    ar: لترقية Bogotá. لا موعد مؤكد.
+  - en: Old keys can be switched off
+    ar: يمكن إيقاف المفاتيح القديمة
+  - en: For the Bogotá upgrade, since 17 December 2026. No confirmed date.
+    ar: لترقية Bogotá، منذ 17 ديسمبر 2026. لا موعد مؤكد.
+  - en: Wallets show what you sign
+    ar: المحافظ تعرض ما توقّعه
+  - en: Draft
+    ar: مسودة
+  - en: Wallets are starting to adopt clear signing. The proposed standard is not final.
+    ar: بدأت المحافظ تعتمد التوقيع المقروء (clear signing). المعيار المقترح ليس نهائيًا.
+  - en: One way to recover an account
+    ar: طريقة واحدة مشتركة لاسترداد حساب
+  - en: Two proposals for the same need. Neither is final.
+    ar: مقترحان للحاجة نفسها. ليس أي منهما نهائيًا.

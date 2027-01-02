@@ -1,0 +1,3535 @@
+# Key Management: topic guide. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: key-management
+path: /topics/security/key-management
+name: Key Management
+title: How to keep your Ethereum keys safe
+checked: '2027-01-01'
+seo:
+  title: Ethereum Key Management, From Seed Phrases to Multisig
+  description: >-
+    How keys and recovery phrases work, how to back them up, when to use several keys, and how signing
+    really goes wrong, down to ECDSA nonces and Safe internals.
+  claims:
+  - km.def.01
+  - km.def.06
+  - km.def.13
+  - km.def.64
+intro:
+- text: >-
+    On Ethereum you never hold coins. You hold a key, and whoever has the key can move everything it controls.
+    Nobody can reverse that, and nobody can give you a new key if you lose yours.
+  claims:
+  - km.def.01
+  - km.def.05
+  - km.def.16
+- text: >-
+    So every way of managing keys has to answer two questions. What if I lose it? And what if someone
+    else gets it? Most advice helps with one and makes the other a little worse. This guide starts with
+    a piece of paper and ends inside the contracts and the mathematics, and asks those two questions all
+    the way down.
+  claims: []
+parts:
+- id: basics
+  name: The basics
+  line: What a key is, how to keep it, and what to do when something goes wrong.
+  for: For everyone. Keep a phrase safe, and know what to do when it goes wrong.
+  action: Start here
+  chapters:
+  - id: what-is-a-key
+    title: What does a wallet actually hold?
+    takeaway: Keys, not coins. A wallet is closer to a key ring than to a purse.
+    blocks:
+    - p: >-
+        Your ETH and your tokens are entries in a ledger that every Ethereum node keeps. A wallet is an
+        app or a device that holds the key to your entries. If you delete the app, the coins are still
+        there. If you lose the key, they are still there too, and nobody can move them.
+      claims:
+      - km.def.01
+      - km.def.02
+      source_talk:
+        talk: can-hardware-wallets-keep-up-crypto-security-bacca
+        at: 42
+        who: Nicolas Bacca
+    - p: 'Four words get mixed up all the time:'
+    - table:
+        head:
+        - Word
+        - What it is
+        - Can you share it?
+        rows:
+        - - Private key
+          - A secret number that signs for one account.
+          - Never
+        - - Recovery phrase
+          - >-
+            Usually 12 or 24 words from which a wallet can rebuild the keys it made. Accounts you imported
+            need their own backup. Also called a seed phrase.
+          - Never
+        - - Address
+          - The public name of an account, starting with 0x. Others need it to pay you.
+          - Yes, but everyone can then see what it holds
+        - - Wallet
+          - The app or device that keeps the keys and asks you to sign.
+          - ''
+      claims:
+      - km.def.02
+      - km.def.03
+      - km.def.06
+    - p: >-
+        Some accounts have no private key at all. They are contracts, and their own code decides who may
+        move the funds. Shared accounts and accounts with recovery work that way. They come back in the
+        second part.
+      claims:
+      - km.def.04
+  - id: recovery-phrase
+    title: How do I keep a recovery phrase safe?
+    takeaway: On paper or metal, never on a screen. And nobody honest will ever ask you for it.
+    blocks:
+    - p: >-
+        The phrase can rebuild your wallet. Anyone who reads it can do that on their own device and take
+        everything, without your phone, your password or your fingerprint. The exception is an extra
+        passphrase, if you set one. Then you need the phrase and its exact spelling, so write the
+        passphrase down too and keep it apart from the words. Five habits prevent most of the trouble.
+      claims:
+      - km.def.06
+    - steps:
+      - t: Write it down by hand
+        d: >-
+          Paper works, metal survives fire and water. No photo, no screenshot, no notes app, no email,
+          no password manager.
+        claims:
+        - km.def.08
+      - t: Keep a second copy somewhere else
+        d: >-
+          One fire or one burst pipe should not be enough to lose it. Remember that each copy is also
+          one more thing that can be found.
+        claims:
+        - km.def.23
+        - kn.def.13
+      - t: Practise once, early
+        d: >-
+          Check your backup before you put serious money in the wallet. With a hardware wallet, use the
+          maker's backup check on the device itself, or restore on a second device you trust. Never type
+          those words into the companion app, a computer or a website. With a software wallet, use its
+          own restore screen. Compare an address you know, and don't erase your only working copy to practise.
+        claims:
+        - km.def.10
+      - t: Type it in one place only
+        d: >-
+          A hardware wallet's words belong on a hardware wallet. An app wallet's words belong in that
+          app, when you restore it. Never on a website, and never in a chat with an AI assistant.
+        claims:
+        - km.def.09
+        - km.def.07
+      - t: Hang up on anyone who asks
+        d: >-
+          No real wallet, app, exchange or support agent will ever ask you to tell them your phrase. Fake
+          wallet apps steal phrases too, so download a wallet only through a link on its official website.
+        claims:
+        - km.def.07
+        - kn.def.05
+  - id: which-setup
+    title: Which setup fits what I hold?
+    takeaway: Judge by what losing it would mean to you, not by a number.
+    blocks:
+    - table:
+        head:
+        - If you lost it
+        - A setup that fits
+        - Why
+        rows:
+        - - It would be annoying
+          - A wallet app on your phone or in your browser, with the phrase on paper
+          - Easy to use every day. The key sits on a device that is online, so keep little in it.
+        - - It would hurt
+          - A hardware wallet for savings, next to a small everyday wallet
+          - The key stays on a device that is offline. You confirm each payment on its own screen.
+        - - It would change your life
+          - An account that needs several keys
+          - One mistake or one theft is not enough to lose it.
+      claims:
+      - km.def.11
+      - km.def.13
+    - p: >-
+        Three rules for hardware wallets. Buy from the maker, never second-hand. Run the maker's
+        authenticity check before the first use, and read the maker's latest security notices, because a
+        fake can sometimes pass that check: ethereum.org warns of this for older-batch Keystone devices
+        received on or after 20 October 2026. And let the device create the phrase in front of you: if a
+        phrase comes printed in the box, someone else knows it.
+      claims:
+      - km.def.12
+      - km.cur.36
+    - p: >-
+        The first rule is not theoretical. In October 2026 Ledger reported that a criminal group had bought
+        genuine devices, hidden a component inside that recorded the phrase during setup, and brought
+        them back to buyers through resellers in South East Asia. Ledger says its chip, operating system
+        and servers had no flaw in that attack. The devices were changed after they left the maker.
+      claims:
+      - km.hist.08
+      - km.hist.09
+    - p: >-
+        If an AI agent pays or trades for you, give it an account of its own that holds only what it needs.
+        Never your main phrase.
+      claims:
+      - km.def.26
+  - id: how-people-lose
+    title: How do people really lose their funds?
+    takeaway: Rarely because someone broke the mathematics. Mostly because someone was tricked.
+    blocks:
+    - table:
+        wide: true
+        head:
+        - What happens
+        - What stops it
+        - What doesn't
+        rows:
+        - - Someone poses as support and asks for the phrase
+          - Never giving it to anyone
+          - A hardware wallet, if you read the phrase out
+        - - You approve something you did not understand
+          - Refusing what the wallet can't explain
+          - A perfect backup
+        - - A lookalike address in your history ends like your friend's
+          - Checking the whole address, or using saved contacts
+          - Checking the first and last four characters
+        - - A fake recruiter sends you a coding test that installs malware
+          - Keys on a separate device
+          - An antivirus you trust blindly
+        - - The paper burns, or nobody can find it
+          - A second copy, and a rehearsal
+          - A stronger password
+        - - The wallet made a phrase that can be guessed
+          - Hard to see from outside. Read the maker's notices
+          - Hiding the paper well
+        - - Someone forces you
+          - Privacy, delays, several keys
+          - Any secret that you alone can give up
+      claims:
+      - km.def.07
+      - km.def.18
+      - km.def.17
+      - km.def.20
+      - km.def.10
+      - km.def.28
+    - p: >-
+        When you send to a new address, send a small amount first. Check that it arrived before you send
+        the rest. If the address belongs to someone else, ask them through a channel you already trust.
+        It costs one extra fee, and it is the only rehearsal you get, because a confirmed transaction
+        can't be called back. For the second payment, take the address from where you first got it, never
+        from your transaction history.
+      claims:
+      - km.def.16
+      - kn.def.08
+      - kn.def.01
+  - id: when-it-goes-wrong
+    title: What do I do if something went wrong?
+    takeaway: If the key itself may be known, don't repair the wallet. Leave it.
+    blocks:
+    - qa:
+      - q: Someone may have seen my phrase, or I typed it into a website.
+        a: >-
+          Treat it as stolen. On a device you trust, create a new wallet with a new phrase, and move
+          everything there. Changing a password doesn't help, because the phrase can't be changed.
+        claims:
+        - km.def.21
+        - km.def.23
+      - q: I approved something suspicious, but my phrase is safe.
+        a: >-
+          Move the affected tokens to another account first. That helps whether you sent a transaction
+          or only signed a message. A signed permission may not show up in any list until someone uses
+          it, and removing one that you can see doesn't always cancel a signature that hasn't been used
+          yet. Then remove the permission, in your wallet or with a tool that you open yourself, never
+          through a link someone sent you. Don't receive those tokens on the old account again.
+        claims:
+        - km.def.19
+        - km.def.21
+        - kn.def.02
+      - q: My account says it is "delegated" and I never did that.
+        a: >-
+          A delegation lets a contract act for your account. It can only be made with your key. First
+          check whether your own wallet set it up. Some do when you turn on a "smart account" feature,
+          and the wallet should then recognise the contract. If you can't explain it, assume that the
+          key is known: removing the delegation won't help while someone else still has it. Move what
+          you can to a new wallet with a new phrase. Don't send ETH to the old account to pay for that,
+          because the contract can take it the moment it arrives. Check every network you use, and never
+          remove a delegation through a website that asks you to sign.
+        claims:
+        - km.def.24
+        - kn.def.09
+        - km.def.25
+        - km.def.96
+      - q: I lost the phrase, but the wallet still opens.
+        a: >-
+          Then you still have the key, for now. Don't reset or uninstall anything. If you're sure that
+          the paper was destroyed, and the app can show you the phrase, write it down again. If you don't
+          know where the paper went, or the app can't show the phrase, create a new wallet with a new
+          phrase on a different device, test its backup, and move everything there. Wipe the old one only
+          when it is empty on every network you use, imported accounts included.
+        claims:
+        - km.def.10
+      - q: Someone offers to get my money back for a fee.
+        a: >-
+          That is the second scam. Nobody can reverse a transaction, and people who have just lost money
+          are looked for on purpose.
+        claims:
+        - km.def.22
+  - id: quantum-ai-news
+    title: Do I have to act on the quantum and AI news?
+    takeaway: Most people, no. What you should expect is scams that use the headlines.
+    blocks:
+    - p: >-
+        As of 27 December 2026, no publicly known quantum computer can break Ethereum's keys, and no publicly
+        known AI technique can either. The site pq.ethereum.org, which follows this work, says that most
+        individual holders have nothing to do today, and that people who hold a significant amount should
+        review their practices. What that means for them is [near the end](#next).
+      claims:
+      - km.cur.01
+      - km.cur.02
+      - km.cur.04
+    - p: >-
+        One warning was real and sounded frightening. On 6 December 2026 Ethereum Foundation researchers
+        called a curve named BN254 insecure. Some privacy apps and proof systems use it. Ordinary
+        wallets don't, and the warning says they need no action. If you have money in a privacy app, it
+        does concern you: the warning recommends that Tornado Cash users calmly withdraw in the coming
+        weeks, and ethereum.org says that users of other apps that rely on BN254 should follow the
+        guidance of those apps. Never give your Tornado Cash note to anyone, and enter it only into an
+        interface you trust. Expect fake sites and fake recovery services.
+      claims:
+      - km.cur.18
+      - km.cur.27
+      - km.cur.30
+      - km.cur.37
+      - km.def.22
+    - p: >-
+        The network is preparing new kinds of signatures. When your account can use them, your own wallet
+        app will tell you. Ignore every message that asks you to "migrate" or "register" your wallet keys.
+      claims:
+      - km.cur.03
+    - p: >-
+        If that is all you needed, you can stop here with a safe setup. From here the guide looks at the
+        same two questions with more than one key.
+- id: deeper
+  name: Going deeper
+  line: Several keys, recovery, passkeys, and how a safe key can still sign the wrong thing.
+  for: For the curious. Several keys, recovery, passkeys and signing.
+  action: Go deeper
+  chapters:
+  - id: more-than-one-key
+    title: Is one key enough?
+    takeaway: One key fails in two ways. With a setup like 2-of-3, one loss or one theft is not the end.
+    blocks:
+    - p: >-
+        Copies protect you from loss, and each copy makes theft easier. Requiring every one of several
+        keys does the reverse. What you want lies in between: enough keys to spare one, but no single
+        key that is enough. This is written M-of-N, for example 2-of-3.
+      claims:
+      - km.def.13
+    - widget: thresholds
+      caption: >-
+        Pick a setup, then lose some keys and let a thief copy others. A copied key still works for you
+        as well.
+    - p: >-
+        When you use several keys, avoid the two edges. With 1-of-N, any thief wins. Two copies of one
+        phrase work like that too, which is why each copy needs a safe place. With N-of-N, any loss is
+        final. And keys only count as separate if they are kept apart. Three keys in one drawer are one
+        key.
+      claims:
+      - km.def.34
+      - km.def.35
+      - km.def.37
+    - table:
+        wide: true
+        head:
+        - Method
+        - If a part is lost for good
+        - If a part is stolen
+        - What it does not solve
+        rows:
+        - - '**One key**'
+          - ''
+          - ''
+          - ''
+        - - One phrase
+          - Everything is lost
+          - Everything is lost
+          - Both questions
+        - - Phrase plus passphrase
+          - Everything is lost, whichever of the two it was
+          - Safe as long as the passphrase is hard to guess
+          - You now have two things to lose
+        - - Phrase in Shamir shares (SLIP-39)
+          - Fine, down to the threshold
+          - Reveals nothing useful below the threshold
+          - To sign, the whole key comes together on one device
+        - - Passkey
+          - Depends on whether it was synced
+          - Depends on your phone or cloud account
+          - Needs a smart account to use it
+        - - '**Several keys**'
+          - ''
+          - ''
+          - ''
+        - - Multisig
+          - Fine, down to the threshold
+          - Safe below the threshold
+          - Signers can all approve the same bad transaction
+        - - Smart account with guardians
+          - Guardians can replace the key
+          - The thief can act until you react
+          - Guardians become a way in
+        - - Threshold signing (MPC)
+          - Fine, down to the threshold
+          - Safe below the threshold
+          - Who may ask for a signature
+        - - '**No key of your own**'
+          - ''
+          - ''
+          - ''
+        - - Exchange or custodian
+          - You reset your login
+          - Your login is what a thief needs
+          - You depend on the company
+      caption: >-
+        Lost for good means that no copy is left and no wallet still opens with it. If yours still opens,
+        you have time to move. The owners and rules of a multisig are visible onchain. The inside of a
+        threshold signing setup is not.
+      claims:
+      - km.def.13
+      - km.def.14
+      - km.def.15
+      - km.def.29
+      - km.def.57
+      - km.def.85
+  - id: splitting
+    title: Can I cut my phrase into pieces?
+    takeaway: >-
+      You can, but each piece gives a thief a head start. Real secret sharing gives none that matters.
+    blocks:
+    - p: >-
+        A popular trick writes the phrase on three cards so that any two contain all the words. It looks
+        like 2-of-3. It isn't quite, because someone who finds one card no longer has to guess the whole
+        phrase, only the missing words. How much is left depends on the length.
+    - widget: split
+      caption: >-
+        How much a finder still has to guess, if they know the position of the words they hold. The checksum
+        rules out some of the combinations.
+      claims:
+      - km.def.33
+    - p: >-
+        With 12 words, one card holds 8. The remaining 4 leave about 2⁴⁰ possibilities, a number a determined
+        attacker can search. **Never cut a 12-word phrase this way.** With 24 words, a card holds 16,
+        and the remaining 8 leave about 2⁸⁰. That is far out of ordinary reach, and the Security Alliance
+        describes this version as an option. It is still much less than the 2²⁵⁶ you started with.
+      claims:
+      - km.def.32
+      - km.def.33
+      calc: >-
+        Each word carries 11 bits. 4 words: 44 bits, minus 4 checksum bits = 40. 8 words: 88 bits, minus
+        8 = 80.
+    - p: >-
+        Real secret sharing works differently. In Shamir's method the secret is a point on a curve, and
+        each share is another point. Below the threshold every possible secret still fits, so a share
+        tells a thief nothing.
+        [SLIP-39](https://github.com/satoshilabs/slips/blob/07252a959b14c9892a5c48935a00f06dce25df0f/slip-0039.md)
+        turns this into word lists of 20 or 33 words per share, and some hardware wallets support it. It
+        adds a short check value, which in theory lets someone who is just one share short rule out all
+        but about one in four billion of the possible secrets. To do that they would have to try every
+        one of them, at least 2¹²⁸, which is far beyond anyone's reach.
+      claims:
+      - km.def.29
+      - km.def.31
+      - km.def.97
+    - p: >-
+        The two formats don't mix. An existing 12-word or 24-word phrase can only be turned into shares
+        of 59 words each. The authors advise making a new wallet with shares and moving the funds.
+      claims:
+      - km.def.30
+  - id: recovery
+    title: Is recovery a safety net or a second door?
+    takeaway: Both. A recovery path has to be at least as hard to use as the front door.
+    blocks:
+    - quote:
+        text: >-
+          if you make it too easy to recover access to an account, an attacker is going to use that as
+          their mechanism for taking over the account and stealing the funds
+        talk: recovery-attack-lewellen
+        at: 43
+        who: Michael Lewellen
+        where: DeFi Security Summit 2026
+    - p: >-
+        Lewellen's talk goes through three cases. Support staff leaked customer details, which callers
+        then used to talk people through a fake recovery. A wallet backup in the cloud was emptied after
+        the cloud account was phished. And a wallet company that acted as the default guardian for its
+        users was itself broken into.
+      source_talk:
+        talk: recovery-attack-lewellen
+        at: 199
+        who: Michael Lewellen
+    - p: >-
+        If you use guardians, meaning people or devices that together can replace your key, four rules
+        help:
+    - steps:
+      - t: More than half must agree
+        d: >-
+          2-of-3 for one person, 3-of-5 for more value. Not 1-of-N, where any guardian can take over,
+          and not N-of-N, where one lost guardian ends it.
+        claims:
+        - km.def.35
+      - t: Make it slow
+        d: >-
+          A recovery should wait before it takes effect, for longer than you need to notice and react.
+          Test how long that really is, holidays included.
+        claims:
+        - km.def.36
+      - t: Make it loud
+        d: Get an alert the moment a recovery starts, on a channel the attacker does not control.
+        claims:
+        - km.def.36
+      - t: Keep a way to cancel
+        d: And make sure it still works when your main key is lost or stolen.
+        claims:
+        - km.def.36
+  - id: passkeys
+    title: Are passkeys safer than a phrase?
+    takeaway: They can't be read out to a scammer. But find out where yours is stored.
+    blocks:
+    - p: >-
+        A passkey is a key that your phone, computer or security key creates and uses for you after a
+        fingerprint, a face or a PIN. There are no words to write down, so there are none to give away.
+        Ordinary Ethereum accounts can't use one directly. A passkey wallet is a smart account whose code
+        checks the passkey's signature.
+      claims:
+      - km.def.14
+      - km.def.69
+    - p: >-
+        The important question is whether the key can leave the device. Most passkeys are copied to your
+        other devices through Apple, Google or a password manager. That helps against loss. It also means
+        that whoever takes over that account may get the key. A passkey that never leaves its device can't
+        be stolen that way, but it is gone when the device is gone.
+      claims:
+      - km.def.15
+      - km.def.41
+      source_talk:
+        talk: passkeys-good-bad-ugly-bacca
+        at: 557
+        who: Nicolas Bacca
+    - p: >-
+        So protect the cloud account as if it were the wallet, and register a second way in before you
+        need it. A passkey also works only for the website or app it was made for. If that disappears,
+        a second passkey for the same site doesn't help. So the second way in should work without the
+        site, such as a hardware wallet that is also an owner of the account. For people who build wallets,
+        Bacca suggests giving synced passkeys less power, such as a daily limit, and keeping large amounts
+        behind a key that can't be copied.
+      claims:
+      - km.def.15
+      - kn.def.03
+      source_talk:
+        talk: passkeys-good-bad-ugly-bacca
+        at: 1155
+        who: Nicolas Bacca
+  - id: people
+    title: What if I die, or someone threatens me?
+    takeaway: Leave instructions, not secrets. And be honestly unable to hand over everything at once.
+    blocks:
+    - p: >-
+        **Inheritance.** Your family needs to know that something exists, where the parts are and whom
+        to ask. They don't need access today. A 2-of-3 setup fits well: one key with you, one with a person
+        you trust, one with a lawyer or in a bank. Know what this means: the other two can also act together
+        while you are alive. Choose people who are unlikely to do that, or an account in which any move
+        without you has to wait and alerts you. Write the instructions in plain words, without any secret
+        in them, and have them read by someone you trust who knows nothing about crypto. Even without
+        secrets they tell a thief where to look, so store them as carefully as the parts.
+      claims:
+      - km.def.27
+      - km.def.13
+    - p: >-
+        **Threats.** Robberies and kidnappings of crypto holders have risen sharply. The best defence
+        is that nobody knows. Don't talk about amounts, and don't tie your name to your address. The second
+        defence is a setup in which you can't move everything alone or quickly, such as several keys in
+        several places, or a delay on large amounts. That lowers what pressure can achieve.
+      claims:
+      - km.def.28
+      - km.def.38
+      - km.def.39
+    - p: >-
+        The Security Alliance, a group of security specialists, also suggests one small wallet that you
+        really can hand over. Your safety comes before any of this. Money is what you give up first.
+      claims:
+      - km.def.38
+  - id: wrong-signature
+    title: How can a safe key sign the wrong thing?
+    takeaway: At Bybit nobody had to steal a key. The signers were shown a lie.
+    blocks:
+    - p: >-
+        On 21 February 2025 about 1.5 billion dollars left the exchange Bybit. The funds sat in a multisig,
+        and the signers used hardware wallets. Attackers had changed the web page on which the staff approved
+        transactions. The page showed a routine transfer. The devices were asked to sign something else
+        and couldn't show what it was. The FBI attributes the theft to North Korea.
+      claims:
+      - km.hist.01
+      - km.hist.02
+    - p: >-
+        The transaction asked the multisig to run a stranger's code as if it were its own. That code replaced
+        the multisig's program, and from then on the attackers were in charge.
+      claims:
+      - km.def.50
+      source_talk:
+        talk: lessons-bybit-hack-jchetrit-eth
+        at: 440
+        who: jchetrit.eth
+    - quote:
+        text: >-
+          the signers are not signing the transaction that the safe will execute. They are signing a
+          permission for the safe to execute that transaction. And that permission is a hash.
+        talk: signers-blind-spot-what-safe-decoders-dont-show-you-kirstein
+        at: 517
+        who: Uri Kirstein
+        where: DeFi Security Summit 2026
+    - p: >-
+        Signing something you can't read is called **blind signing**. The answer in progress is **clear
+        signing**: the wallet shows "send 100 USDC to Anna" instead of a string of letters. The proposed
+        standard for it,
+        [ERC-7730](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-7730.md),
+        is still a draft. Its authors warn that the descriptions themselves can be forged, so a wallet
+        has to know who wrote them.
+      claims:
+      - km.cur.05
+      - kn.def.14
+    - p: 'If you sign for a multisig, four checks make this kind of attack much harder:'
+    - steps:
+      - t: Know what you expect
+        d: >-
+          Someone sends the plan first, through another channel: which contract, which function, which
+          amounts.
+      - t: Compute the hash yourself
+        d: >-
+          Use a second tool on a second computer, and compare the entire hash with the one on your device,
+          not only its ends.
+        claims:
+        - km.def.53
+      - t: Read what the hash stands for
+        d: >-
+          A matching hash proves that you sign what was proposed, not that the proposal is good. If the
+          service behind the interface is compromised, both tools can agree on the wrong transaction.
+          Simulations can be fooled too.
+        claims:
+        - km.def.51
+        - km.def.52
+      - t: Look at two easy fields
+        d: >-
+          `operation` should be 0. A 1 hands the wallet to other code, which is normal only for a few
+          known helper contracts. The gas refund fields are normally zero. They can move money too.
+        claims:
+        - km.def.49
+        - km.def.50
+        - km.def.54
+  - id: kinds-of-signature
+    title: What can each kind of signature do?
+    takeaway: >-
+      A signature that costs nothing can cost everything. Look at what it allows, and until when.
+    blocks:
+    - table:
+        wide: true
+        head:
+        - What you sign
+        - What it can do
+        - Where it works
+        - When it ends
+        rows:
+        - - '**Transaction**'
+          - One action, now
+          - One chain, for a transaction that names its chain
+          - Used once. A permission it grants stays until you remove it
+        - - '**Plain message**, for example to log in'
+          - >-
+            Usually only proves that you control the address. But a contract can accept it as approval,
+            and a Safe does. Never sign a bare string of letters you can't read, unless you sign for a
+            multisig and computed that exact hash yourself
+          - Wherever someone accepts it
+          - Up to the app
+        - - '**Typed data** (EIP-712)'
+          - Whatever the contract that checks it allows, such as an order
+          - What the data names, if it names a chain and a contract
+          - Up to the contract. The standard has no protection against reuse
+        - - '**Permit** (ERC-2612, Permit2)'
+          - Lets someone else spend your tokens
+          - The token it names. With Permit2, one signature can name several tokens
+          - >-
+            The deadline only limits when the signature can be used. With ERC-2612 the permission then
+            stays until it is spent or removed. A Permit2 permission has an end date of its own, or is
+            for one transfer only
+        - - '**Delegation** (EIP-7702)'
+          - Puts code in charge of the whole account
+          - One chain, or with chain ID 0 every chain where the account's counter matches
+          - When you replace or remove it
+      claims:
+      - km.def.67
+      - km.def.44
+      - km.def.43
+      - km.def.42
+      - km.def.45
+      - km.def.46
+      - km.def.47
+      - kn.def.06
+      - kn.def.07
+    - p: >-
+        The last row is the most powerful. An app should never ask you for a delegation: the standard
+        says that apps must not count on suggesting one, because there is no safe way to offer it.
+        Accept only what your own wallet offers as one of its features.
+      claims:
+      - km.def.47
+      - kn.def.12
+- id: hood
+  name: Under the hood
+  line: Derivation, signatures, multisig internals and threshold signing, for people who build.
+  for: For developers. Derivation, ECDSA, Safe, MPC and EIP-7702.
+  action: See the exact rules
+  chapters:
+  - id: derivation
+    title: How do twelve words become an address?
+    takeaway: Six steps, all public. The only secret is the randomness at the start.
+    blocks:
+    - p: >-
+        Below is the whole path for the most famous test phrase, eleven times "abandon" and then "about".
+        Everyone knows this phrase. **Never send anything to it.** We computed every value with our own
+        script and compared the addresses with a second library.
+    - steps:
+      - t: 'Entropy: 128 random bits'
+        d: For the test phrase, 128 zeros. A real wallet must draw them at random.
+        claims:
+        - km.def.33
+      - t: Checksum and words
+        d: >-
+          The first 4 bits of the SHA-256 hash are added, here `0011`. The 132 bits are cut into 12 groups
+          of 11, and each group is the number of a word in a list of 2,048. The last group is 3, which
+          is "about".
+        claims:
+        - km.def.55
+        - km.def.33
+      - t: 'Seed: PBKDF2'
+        d: >-
+          2,048 rounds of HMAC-SHA512, with the phrase as password and "mnemonic" plus the optional passphrase
+          as salt. The result is 512 bits.
+        claims:
+        - km.def.56
+      - t: Master key
+        d: >-
+          HMAC-SHA512 of the seed with the key "Bitcoin seed". The left half is the master private key,
+          the right half the chain code.
+        claims:
+        - km.def.58
+      - t: 'Path: m/44''/60''/0''/0/0'
+        d: >-
+          Purpose, coin (60 is Ether), account, change, index. The apostrophe marks hardened steps. Each
+          step mixes the parent key and its chain code through HMAC-SHA512 again.
+        claims:
+        - km.def.59
+        - km.def.60
+      - t: Address
+        d: >-
+          Multiply the curve's base point by the private key, hash the 64-byte public key with Keccak-256,
+          keep the last 20 bytes.
+        claims:
+        - km.def.03
+    - code: |
+        phrase       abandon abandon abandon abandon abandon abandon
+                     abandon abandon abandon abandon abandon about
+        seed         5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc1
+                     9a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4
+        master key   1837c1be8e2995ec11cda2b066151be2cfb48adf9e47b151d46adab3a21cdf67
+        chain code   7923408dadd3c7b56eed15567707ae5e5dca089de972e07f3b860450e2a3b70e
+        private key  1ab42cc412b618bdea3a599e3c9bae199ebf030895b039e9db1e30dafb12b727
+        keccak(pub)  515249c905300cbdd29f91a49858effd232b4033e47d90003d41ec34ecaeda94
+        address      0x9858EfFD232B4033E47d90003D41EC34EcaEda94
+      caption: >-
+        The last 40 digits of the Keccak hash are the address. Capital letters in the address are a checksum.
+      claims:
+      - km.def.03
+    - widget: derive
+      caption: >-
+        The same test phrase with other settings. The addresses were computed beforehand, and nothing
+        here asks for a phrase of yours.
+    - p: >-
+        Two things to remember for a restore. A different path gives different addresses, so an empty
+        wallet after a restore often means another path, not a lost fund. And every passphrase is valid.
+        A typing error gives no message, just an empty wallet.
+      claims:
+      - km.def.57
+    - p: >-
+        The checksum is short. With 24 words, one wrong phrase in 256 still passes, and with 12 words
+        one in 16.
+      claims:
+      - km.def.63
+      - km.def.33
+      calc: '4 checksum bits: 1 in 2⁴ = 16. 8 bits: 1 in 2⁸ = 256.'
+  - id: weak-randomness
+    title: What happens when the randomness is weak?
+    takeaway: The phrase looks normal and works normally, and someone can compute it from anywhere.
+    blocks:
+    - p: >-
+        In the summer of 2026 funds disappeared from Coldcard wallets, and the thieves did not need the
+        devices. A firmware bug had made the phrases far less random than they looked. Attackers
+        generated the possible phrases on their own computers and looked for the ones with money.
+      claims:
+      - km.hist.07
+    - table:
+        head:
+        - Device
+        - Phrases made with
+        - How random
+        rows:
+        - - Mk2, Mk3
+          - Firmware 4.0.1 (March 2021) to 4.1.9
+          - Not given in the maker's notice. A panel at Devcon 8 put it at 40 bits
+        - - Mk4, Mk5, Q
+          - Firmware before the fixed release
+          - About 72 bits instead of 128
+      claims:
+      - km.hist.03
+      - km.hist.04
+    - p: >-
+        According to that panel, going through all 40-bit phrases took the attackers about 15 days. Each
+        extra bit doubles the work, so 72 bits is four billion times harder. It is still far below what
+        a phrase should offer.
+      calc: 72 − 40 = 32 bits, and 2³² is about 4.3 billion.
+      source_talk:
+        talk: top-hacks-since-devcon-sea-what-did-we-learn
+        at: 2648
+        who: Panel at Devcon 8
+    - p: >-
+        **An update doesn't repair a phrase.** New firmware makes good new phrases, but the old one
+        stays guessable. The careful way out is to check that the old backup is correct, install the
+        fixed firmware, make a new phrase and test its backup, send a small amount, and only then move
+        the rest. The old backup stays until everything has arrived.
+      claims:
+      - km.hist.05
+      - km.def.10
+      - km.def.23
+      - kn.def.08
+    - p: >-
+        What helped were dice. Coldcard lets you mix your own dice rolls into the phrase. The maker says
+        that on the affected firmware, 50 or more independent, private rolls added this way gave at least
+        128 bits on their own.
+      claims:
+      - km.hist.06
+      calc: 'One roll of a fair die is log₂(6) = 2.585 bits. 50 rolls: 129 bits.'
+  - id: hardened
+    title: Why must an extended public key stay private?
+    takeaway: Together with one leaked child key it gives away the parent, and every sibling with it.
+    blocks:
+    - p: >-
+        An extended public key (xpub) lets a server create fresh deposit addresses without any private
+        key. That is convenient, and often treated as harmless. BIP-32 contains a trap: an xpub plus the
+        private key of any ordinary child is as good as the parent's private key.
+      claims:
+      - km.def.61
+      source_talk:
+        talk: seed-phrases-derivation-paths-private-keys-robinson
+        at: 609
+        who: Peter Robinson
+    - code: |
+        # ordinary child i: the hash uses only public data
+        I     = HMAC_SHA512(chain_code, parent_pub || i)
+        child = (int(I[:32]) + parent) % n
+
+        # so whoever knows parent_pub, chain_code and one child key computes
+        parent = (child - int(I[:32])) % n
+
+        # hardened child i >= 2^31: the hash needs the parent private key
+        I     = HMAC_SHA512(chain_code, 0x00 || parent || i)
+      caption: Simplified from BIP-32. We ran it on the test phrase, and the parent key came back.
+      claims:
+      - km.def.61
+      - km.def.62
+    - p: >-
+        On the usual Ethereum path the last two steps are ordinary. Exporting a single account's private
+        key into some app, while a watch-only tool holds the xpub of the same account, is therefore enough
+        to expose all addresses under that account. The step above is hardened, so the leak stops there.
+      claims:
+      - km.def.59
+      - km.def.62
+  - id: ecdsa
+    title: What can go wrong inside a signature?
+    takeaway: >-
+      Every ECDSA signature uses a one-time secret. Repeat it once and the key is out. Make it slightly
+      predictable, and enough signatures reveal it.
+    blocks:
+    - formula: s = k⁻¹ · (z + r · d) mod n
+    - p: >-
+        Here `d` is the private key, `z` the hash of the message, `k` a secret number used once, and `r`
+        comes from the point k·G. Anyone sees r, s and z. Only k hides d.
+      claims:
+      - km.def.64
+    - code: |
+        # two signatures by the same key with the same k share the same r
+        k = (z1 - z2) * inverse(s1 - s2, n) % n
+        d = (s1 * k - z1) * inverse(r, n) % n
+      caption: Two lines of school algebra return the private key. Tested with our own signatures.
+      calc: >-
+        Subtracting the two signature equations removes d and leaves k. If the result is a wrong key,
+        one of the signatures had its s flipped to keep it low: replace one of the two s values with n
+        − s and run it again.
+    - p: >-
+        It doesn't take a full repeat. In December 2026 it emerged that a function in Ledger's operating
+        system had returned random numbers whose six lowest bits were always the same. Some Bitcoin and
+        other apps used them as `k`, and with enough signatures the private key could be computed. Those
+        apps used Schnorr signatures, a relative of ECDSA. Recovery phrases weren't affected. Ordinary
+        Ethereum transactions are signed with ECDSA, not Schnorr. Addresses that had already signed with
+        one of the affected apps stay at risk after the update, and Ledger asks their owners to move the
+        funds.
+      claims:
+      - km.def.64
+      - km.hist.10
+      - km.hist.11
+      - km.hist.12
+      - kn.def.15
+    - p: >-
+        [RFC 6979](https://www.rfc-editor.org/rfc/rfc6979) removes the dependence on luck: it derives
+        `k` from the private key and the message. The same message then always gives the same signature.
+      claims:
+      - km.def.65
+    - p: 'Three more details that matter in contracts and wallets:'
+    - steps:
+      - t: Every signature has a twin
+        d: >-
+          If (r, s) is valid, so is (r, n − s). Since EIP-2 transactions must use the low one, but the
+          `ecrecover` precompile still accepts both. Never use the bytes of a signature as a unique ID.
+        claims:
+        - km.def.66
+      - t: The chain is part of the message
+        d: >-
+          EIP-155 puts the chain ID into the hash, so a payment on one chain can't be replayed on another.
+          The old form without a chain ID remains valid, and it works on every chain.
+        claims:
+        - km.def.67
+      - t: A signature reveals the public key
+        d: >-
+          An address is only a hash of it. The first signature that anyone sees uncovers the key itself,
+          even a login or an order that never reaches the chain. This is why long-exposed keys matter
+          in the quantum debate.
+        claims:
+        - km.def.68
+  - id: contract-signatures
+    title: How do contracts check passkeys and other keys?
+    takeaway: With their own code. That gives freedom, and moves every check onto you.
+    blocks:
+    - p: >-
+        A contract account can't sign, so it answers questions instead. Under ERC-1271 an app calls
+        `isValidSignature(hash, signature)`, and the account returns `0x1626ba7e` if it agrees. What
+        "agrees" means is up to its code: two of three owners, a passkey, or a key that expires.
+        ERC-7913 adds a format for signers that have no Ethereum address at all.
+      claims:
+      - km.def.71
+      - km.def.72
+    - p: >-
+        Phones sign with another curve, P-256. Since the Fusaka upgrade of 3 December 2025 Ethereum checks
+        it with a precompile at address `0x100`: 160 bytes in, 6,900 gas. Two traps remain. P-256 signatures
+        have twins as well, and the standard doesn't forbid the high one. And a passkey doesn't sign your
+        transaction directly. It signs data from the browser or phone that contains your challenge, which
+        the contract has to check too.
+      claims:
+      - km.def.69
+      - km.def.70
+      - km.def.95
+      - km.hist.17
+    - p: >-
+        When a passkey is created, two flags tell you what you're dealing with. BE says whether it may
+        ever be copied to other devices, and never changes. BS says whether it is backed up right now.
+        Store both, and update BS at every sign-in, because it can change. Base a lower limit on BE, because
+        a passkey that may be copied can be copied after you last looked. BS helps you tell people whether
+        losing the device would lock them out.
+      claims:
+      - km.def.40
+      - km.def.41
+  - id: validator-keys
+    title: Why do validators have two kinds of keys?
+    takeaway: The key that works all day can't touch the money.
+    blocks:
+    - p: >-
+        A validator signs every few minutes, so its signing key has to be online. It is a BLS key, on
+        a different curve from account keys. The staked ETH can only be paid to the address in the withdrawal
+        credentials. Old validators name a second BLS key there instead, and can't withdraw until they
+        replace it with an address. Whoever steals the signing key can get the validator slashed or force
+        it to exit, but the balance still goes to the withdrawal side.
+      claims:
+      - km.def.73
+      - km.def.74
+    - p: >-
+        Both can come from one phrase. Validator `i` signs with `m/12381/3600/i/0/0` and withdraws with
+        `m/12381/3600/i/0`. Credentials that start with `0x00` still depend on a BLS withdrawal key. If
+        yours does, change it to an address now. The address can be set only once, so make sure that you
+        control it. Heze, a planned upgrade, refuses deposits that would create new validators of this
+        kind, and the ETH in a refused deposit is lost. Don't send one. If you have one waiting, assume
+        that it is lost if the upgrade comes first: the published rules disagree about that case. Izar,
+        the upgrade after it, is drafted without the message that changes these credentials. By then,
+        ETH behind an old credential could stay locked. Neither upgrade has a confirmed date. The [Staking
+        guide](https://ethereumtv.co/topics/protocol/staking) covers the rest.
+      claims:
+      - km.def.75
+      - km.cur.23
+      - km.def.99
+      - km.cur.31
+      - km.cur.32
+      - km.cur.33
+  - id: inside-safe
+    title: How does a Safe count its owners?
+    takeaway: A loop over sorted signatures. The dangerous paths are the ones that skip it.
+    blocks:
+    - p: >-
+        Safe is a widely used multisig contract. Its owners sign one hash, and `execTransaction` checks
+        the signatures one after the other. Each takes 65 bytes, and the last byte says how to read the
+        rest.
+    - table:
+        wide: true
+        head:
+        - Last byte
+        - Kind
+        - What is checked
+        rows:
+        - - '0'
+          - Another contract
+          - The contract is asked through ERC-1271. The signature data sits behind the fixed part
+        - - '1'
+          - Approved hash
+          - The owner sends the transaction, or called `approveHash` before
+        - - 27, 28
+          - ECDSA
+          - '`ecrecover` on the hash'
+        - - 31, 32
+          - ECDSA through `eth_sign`
+          - '`ecrecover` on the hash with a message prefix, after subtracting 4'
+      claims:
+      - km.def.76
+      - km.def.71
+    - code: |
+        for each of the first `threshold` signatures:
+            owner = recover(signature)
+            require(owner > lastOwner)      # sorted, so nobody counts twice
+            require(isOwner(owner))
+            lastOwner = owner
+      caption: >-
+        Simplified from checkNSignatures in Safe.sol. Signature twins are accepted on purpose, because
+        the order and the nonce already prevent reuse.
+      claims:
+      - km.def.77
+      - km.def.78
+    - p: 'What an auditor looks at first is everything around this loop:'
+    - steps:
+      - t: DELEGATECALL
+        d: >-
+          With `operation` 1 the target's code runs with the Safe's own storage. It can change owners,
+          threshold and the implementation itself. This was the step [at Bybit](#wrong-signature).
+        claims:
+        - km.def.49
+        - km.def.50
+      - t: Modules
+        d: >-
+          A module moves funds without any owner signature, and its transactions don't pass the transaction
+          guard. Since version 1.5.0 a separate module guard can check them. List the enabled modules
+          before you trust a threshold.
+        claims:
+        - km.def.79
+        - kn.def.04
+      - t: Guards
+        d: >-
+          A guard can block transactions, which helps until it breaks. A broken guard can lock the Safe.
+        claims:
+        - km.def.80
+      - t: Messages
+        d: >-
+          Owners can also sign messages offchain in the Safe's name. These never pass the guard. A service
+          that checks contract signatures, such as Permit2, can accept one and let someone spend the Safe's
+          tokens. A token that only recognises the signatures of ordinary accounts can't.
+        claims:
+        - km.def.81
+        - kn.def.10
+  - id: mpc
+    title: What does threshold signing really protect?
+    takeaway: It makes the key hard to steal. It does not make the machine hard to fool.
+    blocks:
+    - p: >-
+        In threshold signing, often called MPC, several machines each hold a share and compute one signature
+        together. If the shares are also generated together, the whole key never exists in one place,
+        not even at the start. Onchain you see one ordinary address.
+      claims:
+      - km.def.85
+      source_talk:
+        talk: coinbases-cb-mpc-open-source-library-lindell
+        at: 125
+        who: Yehuda Lindell
+    - table:
+        head:
+        - ''
+        - Multisig contract
+        - Threshold signing
+        rows:
+        - - Who signed
+          - Visible onchain
+          - Known only to the operators
+        - - Rules
+          - Public code
+          - Software on the operators' machines
+        - - Changing signers
+          - An onchain transaction, same address
+          - New shares, same address and same key
+        - - Old shares after a change
+          - Useless
+          - Still dangerous if enough of them are kept
+        - - Works on
+          - Chains with that contract
+          - Any chain with that signature type
+      claims:
+      - km.def.85
+      - km.def.83
+    - quote:
+        text: in order to steal all of your money I don't need to actually steal your key
+        talk: coinbases-cb-mpc-open-source-library-lindell
+        at: 167
+        who: Yehuda Lindell
+        where: EthCC 8
+    - p: >-
+        One fraudulent transaction is enough. So the real question is who may ask for a signature. The
+        library Lindell presents says plainly that it does not decide when a signature should be allowed.
+        That is your part: each machine should check the request on its own, against rules that no single
+        administrator can change.
+      claims:
+      - km.def.82
+    - p: >-
+        Two rules for the cryptography. Refreshing the shares doesn't change the key, so if enough old
+        shares have leaked, you need a new key and a new address. And one-time numbers matter here as
+        well: in FROST, a threshold scheme for Schnorr signatures, a participant must never use a nonce
+        twice.
+      claims:
+      - km.def.83
+      - km.def.84
+      - kn.def.11
+  - id: building-7702
+    title: What do wallet builders get wrong with EIP-7702?
+    takeaway: The old key still opens everything, and setup is a race you can lose.
+    blocks:
+    - p: >-
+        Since May 2025 an ordinary account can point to a contract and behave like one. Its code is then
+        exactly 23 bytes, `0xef0100` and the address of the contract.
+      claims:
+      - km.hist.16
+      - km.def.89
+    - steps:
+      - t: It is not a multisig
+        d: >-
+          Delegating to a Safe adds rules for the contract path, but the original private key can still
+          sign ordinary transactions and replace the code.
+        claims:
+        - km.def.48
+      - t: Setup can be front-run
+        d: >-
+          No constructor runs. If the first setup call isn't signed by the account's key, whoever is faster
+          can enter themselves as owner.
+        claims:
+        - km.def.86
+      - t: Old storage stays
+        d: >-
+          A new delegate finds what the old one left behind. Use a storage location of its own, as in
+          ERC-7201, or one contract's owner list may become another's counter.
+        claims:
+        - km.def.87
+      - t: Failure doesn't undo it
+        d: If the transaction reverts, the delegation still stands.
+        claims:
+        - km.def.88
+      - t: Sign everything that matters
+        d: >-
+          Nonce, value, gas, target and calldata all have to be covered by a signature, and your code
+          has to check it. The protocol does this for ordinary transactions, not for you.
+        claims:
+        - km.def.90
+    - code: |
+        cast code $ACCOUNT --rpc-url $RPC
+        # 0x                      no delegation
+        # 0xef0100<20 bytes>      delegated to this address
+      caption: >-
+        Check one account on one chain with Foundry. Repeat for every chain you use, because a delegation
+        on one doesn't show on another.
+      claims:
+      - km.def.89
+  - id: compromised-signer
+    title: What if a signer is already compromised?
+    takeaway: >-
+      Design so that a stolen threshold still can't empty the account. Then rehearse the day it happens.
+    blocks:
+    - p: >-
+        A threshold is a promise about how many people are tricked, not about what happens afterwards.
+        The next layer is rules that hold even against valid signatures: limits per day, a list of allowed
+        destinations, a delay for everything else. Put them onchain, where a compromised server can't
+        skip them. Dev Pramoth shows this with a list of allowed destinations.
+      source_talk:
+        talk: design-compromised-signer-bounding-blast-radius-pramoth
+        at: 126
+        who: Dev Pramoth
+    - p: >-
+        The rules have to protect themselves too. In a plain Safe, a stolen threshold can switch the guard
+        off in one transaction. So everything that could get around a rule must have to wait, for long
+        enough that you can cancel it: changing or removing the guard, enabling a module, changing the
+        owners or the threshold, and any `DELEGATECALL`.
+      claims:
+      - km.def.98
+    - p: >-
+        Test the worst case. If attackers hold as many keys as you do, both sides can cancel each other's
+        proposals and nothing moves. Dev Pramoth's answer is one exit defined in advance: a second account
+        that you control, always on the allowed list. Give it other keys.
+      source_talk:
+        talk: design-compromised-signer-bounding-blast-radius-pramoth
+        at: 295
+        who: Dev Pramoth
+    - p: 'For the day itself, a short runbook:'
+    - steps:
+      - t: Confirm
+        d: >-
+          Reach the key holder over a channel the attacker can't be on. When in doubt, treat it as real.
+        claims:
+        - km.def.93
+      - t: List what the key can do
+        d: Accounts, contracts, roles, approvals, delegations, servers. On every chain.
+        claims:
+        - km.def.93
+      - t: Revoke, then replace
+        d: Swap the signer in multisigs, transfer admin roles, move what sits in hot wallets.
+        claims:
+        - km.def.93
+      - t: Look for what survives
+        d: >-
+          The same address after a recovery proves nothing. Check modules, session keys, pending recoveries
+          and token approvals.
+        claims:
+        - km.def.91
+      - t: Check the chains you don't use
+        d: >-
+          If your contract account isn't deployed on some chain yet, anyone may still deploy it there
+          with its original owner, meaning the stolen key. Don't send funds there before you have deployed
+          it and changed the signers.
+        claims:
+        - km.def.92
+    - p: Only after that should anyone say that it's over.
+      claims:
+      - km.def.93
+  - id: next
+    title: What comes after permanent keys?
+    takeaway: >-
+      Accounts that can change or retire their key are planned. How urgent it is for large holders is
+      disputed.
+    blocks:
+    - p: >-
+        Today the key of an ordinary account can never be replaced. Three proposals planned for an
+        upgrade called Bogotá change that. In December 2026 core developers split the upgrade once
+        called Hegotá into several, and Bogotá comes after two others. They have a working target of
+        late in the first quarter or early in the second quarter of 2027, which is not a confirmed date.
+        The documents themselves still carry the status Draft.
+      claims:
+      - km.cur.06
+      - km.cur.07
+      - km.cur.08
+      - km.cur.11
+      - km.cur.25
+    - steps:
+      - t: 'EIP-8141: the account decides what a valid signature is'
+        d: >-
+          A transaction becomes a sequence of frames: one checks it, one approves the payment, the others
+          do the work. An account could then use a new kind of signature.
+        claims:
+        - km.cur.12
+      - t: 'EIP-7851: the old key can be switched off'
+        d: >-
+          Wallet code could permanently stop the original key from sending transactions or changing the
+          delegation. This is what EIP-7702 leaves open. It can't be undone. Contracts that check
+          signatures themselves, such as token permits, could still accept the old key.
+        claims:
+        - km.cur.09
+      - t: 'EIP-8151: ecRecover respects it'
+        d: >-
+          `ecRecover` would still work for accounts without code and for accounts with an ordinary EIP-7702
+          delegation. For an address with any other code it would return nothing. That includes accounts
+          that used EIP-7851. Without this, an old key could still sign token permits for an account that
+          has moved on. Contracts that check ECDSA with code of their own aren't covered.
+        claims:
+        - km.cur.10
+    - p: >-
+        **For custodians and large holders.** Here the sources differ in tone, so we name them. On 2 December
+        2026 US agencies said that recent discoveries affect some cryptography in use but pose no immediate
+        and widespread threat. On 8 December the Foundation's blog said that the urgency of the network's
+        own upgrade had substantially increased. Coinbase's signing library now says that 256-bit curve
+        keys should not be used, although ordinary Ethereum accounts have no other kind yet.
+      claims:
+      - km.cur.16
+      - km.cur.29
+      - km.cur.17
+    - p: >-
+        One researcher goes further. Justin Drake of the Ethereum Foundation [wrote on 3
+        December](https://x.com/drakefjustin/status/2128545577956782355) that an improved attack on
+        elliptic curves had been found that needs no quantum computer. Its running time isn't public,
+        and Drake calls the estimates in the post "speculative best guesses". Drake asks people who hold
+        less than 10 million dollars to do nothing. The post urges custodians to use a fresh address
+        after every spend, so that no public key with money behind it stays visible, and to move within
+        8 to 12 weeks.
+    - p: >-
+        No practical attack on Ethereum's account keys is publicly known. We give no estimate of our
+        own. The guidance for custodians on pq.ethereum.org is calmer in tone: list the keys that are
+        exposed and long-lived. It also warns that specialist setups can lock you out, and doesn't
+        recommend them to most people yet.
+      claims:
+      - km.cur.02
+      - km.cur.20
+      - km.cur.19
+    - p: >-
+        **For wallet teams.** The shared format for post-quantum accounts wasn't final in December, and
+        teams were asked to wait for it. Safe's development code already contains an owner type with
+        hash-based signatures. One such signature is 6,772 bytes long. Checking it costs about 87,000
+        gas, and sending those bytes costs extra. Changing one owner isn't enough: every owner that
+        still uses ECDSA counts for a quantum attacker.
+      claims:
+      - km.cur.21
+      - km.cur.22
+      - km.def.94
+    - p: >-
+        The move itself, with its schemes and dates, is in the [Post-Quantum
+        guide](https://ethereumtv.co/topics/security/post-quantum).
+limits: >-
+  What we left out: recommendations for particular wallets, and dollar amounts as our own advice. Totals
+  for the Coldcard losses, because reports disagree. The theft from Binance in October 2026, because we
+  could not read the company's own report. Quantum-safe signatures, staking and account abstraction only
+  appear where keys are concerned, because they have guides of their own.
+start_here:
+- talk: can-hardware-wallets-keep-up-crypto-security-bacca
+  title: What a hardware wallet does and doesn't do
+  speaker: Nicolas Bacca
+  event: ETHSofia 2025
+  recorded: 2025-09
+  recorded_precision: month
+  minutes: 19
+  level: Start with this one
+  why: >-
+    A tour of the threats, from fake emails to a thief at the door, by one of the people who built the
+    Ledger wallet.
+  moments:
+  - at: 42
+    label: What a hardware wallet is
+  - at: 171
+    label: Phishing for your words
+  - at: 255
+    label: Swapped addresses
+  - at: 679
+    label: When someone forces you
+  - at: 1008
+    label: Signing what you can read
+  note: Recorded a year before the tampered devices of 2026. The speaker used to work at Ledger.
+- talk: recovery-attack-lewellen
+  title: When recovery is the way in
+  speaker: Michael Lewellen
+  event: DeFi Security Summit 2026
+  recorded: '2026-11-02'
+  minutes: 11
+  level: Short and practical
+  why: Three real break-ins through recovery, and what thresholds and delays would have changed.
+  moments:
+  - at: 43
+    label: Not too hard and not too easy
+  - at: 199
+    label: The help desk
+  - at: 360
+    label: A guardian is taken over
+  - at: 487
+    label: Thresholds and delays
+  note: The speaker works at Turnkey, which sells wallet infrastructure.
+- talk: passkeys-good-bad-ugly-bacca
+  title: Where a passkey really lives
+  speaker: Nicolas Bacca
+  event: Devcon 7
+  recorded: '2024-11-13'
+  minutes: 25
+  level: Going deeper
+  why: Explains why synced passkeys and device passkeys are different things under one name.
+  moments:
+  - at: 173
+    label: Where the key is stored
+  - at: 303
+    label: Passkeys that sync
+  - at: 557
+    label: What malware can and can't do
+  - at: 1155
+    label: Less power for synced keys
+  note: Recorded before Ethereum had its own check for passkey signatures (December 2025).
+- talk: seed-phrases-derivation-paths-private-keys-robinson
+  title: From words to addresses, step by step
+  speaker: Peter Robinson
+  event: Online talk
+  recorded: '2024-12-11'
+  minutes: 53
+  level: For developers
+  why: >-
+    The full derivation at a pace you can follow, including the weakness of extended public keys.
+  moments:
+  - at: 262
+    label: BIP-32
+  - at: 609
+    label: The leak from child to parent
+  - at: 1043
+    label: BIP-39
+  - at: 1454
+    label: Paths
+  - at: 1719
+    label: The whole chain
+  note: The speaker sometimes says HMAC-SHA256. The standard uses HMAC-SHA512.
+- talk: design-compromised-signer-bounding-blast-radius-pramoth
+  title: Assume the key is already stolen
+  speaker: Dev Pramoth
+  event: Devcon 8
+  recorded: '2026-11-04'
+  minutes: 8
+  level: For teams
+  why: Eight minutes on rules that still hold when attackers have enough keys to sign.
+  moments:
+  - at: 44
+    label: Start from the worst case
+  - at: 126
+    label: Rules after the signatures
+  - at: 252
+    label: The whole threshold is gone
+  - at: 295
+    label: The deadlock and the exit
+  note: The speaker works at Safe, whose contracts are the example.
+timeline:
+- date: '2012-02-11'
+  text: BIP-32 describes how one seed can produce a tree of keys.
+  claims:
+  - km.hist.13
+- date: '2013-09-10'
+  text: BIP-39 describes how random bits become words, and how the words become a seed.
+  claims:
+  - km.hist.14
+- date: '2016-11-22'
+  text: Spurious Dragon puts the chain ID into signatures (EIP-155).
+  claims:
+  - km.hist.15
+  - km.def.67
+- date: '2017-12-18'
+  text: SLIP-39 proposes shares instead of one phrase.
+  claims:
+  - km.hist.18
+- date: '2025-02-21'
+  text: >-
+    Bybit's signers approve a transaction they can't read. About 1.5 billion dollars are stolen.
+  claims:
+  - km.hist.01
+  - km.hist.02
+- date: '2025-05-07'
+  text: Pectra lets ordinary accounts run contract code (EIP-7702).
+  claims:
+  - km.hist.16
+- date: '2025-12-03'
+  text: Fusaka adds a check for passkey signatures (EIP-7951).
+  claims:
+  - km.hist.17
+- date: '2026-07-30'
+  text: Weak randomness in Coldcard phrases is exploited.
+  claims:
+  - km.hist.07
+- date: '2026-12-17'
+  text: Two proposals that retire old account keys are scheduled, now for the Bogotá upgrade.
+  claims:
+  - km.cur.07
+  - km.cur.08
+status:
+- name: Passkey signature check (EIP-7951)
+  what: Passkeys can sign for smart accounts
+  status: Live
+  text: On Ethereum since 3 December 2025.
+  link: https://eips.ethereum.org/EIPS/eip-7951
+  claims:
+  - km.cur.34
+- name: Delegation for ordinary accounts (EIP-7702)
+  what: Ordinary accounts can run contract code
+  status: Live
+  text: Since 7 May 2025. The original key keeps full control.
+  link: https://eips.ethereum.org/EIPS/eip-7702
+  claims:
+  - km.cur.35
+- name: Accounts that choose their signature (EIP-8141)
+  what: Accounts choose how they sign
+  status: Scheduled
+  text: For the Bogotá upgrade. No confirmed date.
+  link: https://eips.ethereum.org/EIPS/eip-8141
+  claims:
+  - km.cur.06
+  - km.cur.11
+- name: Retiring the original key (EIP-7851, EIP-8151)
+  what: Old keys can be switched off
+  status: Scheduled
+  text: For the Bogotá upgrade, since 17 December 2026. No confirmed date.
+  link: https://eips.ethereum.org/EIPS/eip-7851
+  claims:
+  - km.cur.07
+  - km.cur.08
+- name: Clear signing (ERC-7730)
+  what: Wallets show what you sign
+  status: Draft
+  text: Wallets are starting to adopt clear signing. The proposed standard is not final.
+  link: https://github.com/ethereum/ERCs/blob/master/ERCS/erc-7730.md
+  claims:
+  - km.cur.05
+  - km.cur.26
+- name: Common recovery interfaces (ERC-7093, ERC-7947)
+  what: One way to recover an account
+  status: Draft
+  text: Two proposals for the same need. Neither is final.
+  link: https://github.com/ethereum/ERCs/blob/master/ERCS/erc-7947.md
+  claims:
+  - km.cur.24
+sources:
+- https://ethereum.org/security/
+- https://github.com/security-alliance/frameworks
+- https://pq.ethereum.org/for-you/
+- https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
+- https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
+- https://github.com/satoshilabs/slips/blob/master/slip-0039.md
+- https://github.com/safe-global/safe-smart-account
+- https://eips.ethereum.org/EIPS/eip-7702
+- https://eips.ethereum.org/EIPS/eip-7851
+claims:
+  km.cur.01:
+    type: current
+    text: >-
+      Most individual holders need to do nothing today; significant holders should review best practices.
+    source:
+      url: https://pq.ethereum.org/
+      passage: >-
+        For most individual holders, there is nothing you need to do today. If you hold a significant
+        amount of assets, you should review best practices.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.02:
+    type: current
+    text: >-
+      Ethereum.org says that no publicly known AI technique can break the signatures that
+      protect Ethereum accounts.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/ai-resilience/index.md
+      passage: No publicly known AI technique can break the signatures that protect Ethereum accounts
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.03:
+    type: current
+    text: >-
+      pq.ethereum.org says to ignore anyone who asks you to "migrate" or "register" your wallet
+      keys.
+    source:
+      url: https://pq.ethereum.org/
+      passage: Ignore anyone asking you to “migrate” or “register” your wallet keys.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.04:
+    type: current
+    text: >-
+      The FAQ on pq.ethereum.org says that no publicly known quantum computer can break
+      Ethereum's cryptography.
+    source:
+      url: https://pq.ethereum.org/faq/
+      passage: no publicly known quantum computer can break Ethereum’s cryptography.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.05:
+    type: current
+    text: ERC-7730, clear signing, is a draft.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7730.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.06:
+    type: current
+    text: EIP-8141, frame transactions, is planned for the Bogotá upgrade.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
+      passage: >-
+        brings [frame transactions](#frame-transactions) and related account changes to the execution
+        layer.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.07:
+    type: current
+    text: EIP-7851 is scheduled for the Bogotá upgrade, since 17 December 2026.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/7851.json
+      passage: '"status": "Scheduled", "call": "acde/251", "date": "2026-12-17"'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.08:
+    type: current
+    text: EIP-8151 is scheduled for the Bogotá upgrade, since 17 December 2026.
+    source:
+      url: https://github.com/ethereum/forkcast/blob/69cdc4c1b97b/src/data/eips/8151.json
+      passage: '"status": "Scheduled", "call": "acde/251", "date": "2026-12-17"'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.09:
+    type: current
+    text: >-
+      EIP-7851 would let wallet code permanently stop the original key from authorising transactions
+      and EIP-7702 delegations. Contracts that check ECDSA signatures directly, such as token
+      permits, would not automatically reject it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7851.md
+      passage: >-
+        This EIP only invalidates protocol-level ECDSA-authenticated transactions and
+        [EIP-7702](./eip-7702.md) authorizations. Contracts that verify ECDSA signatures directly,
+        such as token `permit` functions, will not automatically reject signatures from an
+        ECDSA-disabled authority.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.10:
+    type: current
+    text: >-
+      EIP-8151, a draft, would make the ecRecover precompile return the address only for
+      accounts with no code or an EIP-7702 delegation.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8151.md
+      passage: >-
+        the precompile returns the recovered address only if its current raw account code is empty, or
+        exactly an EIP-7702 delegation indicator.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.11:
+    type: current
+    text: >-
+      Core developers split Hegotá into several upgrades on 29 December 2026. Bogotá has a working target
+      of late in the first or early in the second quarter of 2027, not a confirmed date.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
+      passage: >-
+        core developers kept a working target of late in the first quarter or early in the second quarter
+        of 2027. That is not a confirmed date.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.12:
+    type: current
+    text: >-
+      EIP-8141, a draft, would split a transaction into frames that check it, approve payment
+      and run it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md
+      passage: >-
+        This is achieved by decomposing the transaction into a sequence of *frames* which are contract
+        calls that validate the transaction, approve gas payment, and execute standard user operations.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.16:
+    type: current
+    text: >-
+      On 2 December 2026 US agencies said that recent advances affect some cryptography in use but
+      do not present an immediate and widespread threat to it.
+    source:
+      url: >-
+        https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+      also:
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/ai-resilience/index.md
+      passage: do not present an immediate and widespread threat to that cryptography.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.17:
+    type: current
+    text: Coinbase's MPC library says that 256-bit elliptic curve keys should not be used.
+    source:
+      url: https://github.com/coinbase/cb-mpc/blob/08420400664f/README.md
+      passage: '**256-bit elliptic curve keys should not be used.**'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.18:
+    type: current
+    text: >-
+      In December 2026 Ethereum Foundation researchers warned that BN254, a curve used by some
+      privacy apps and proof systems, should be treated as insecure. ETH and tokens in ordinary
+      wallets are not affected and need no action.
+    source:
+      url: https://blog.ethereum.org/en/2026/12/06/bn254-security-warning
+      also:
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/ai-resilience/index.md
+      passage: ETH and tokens held in ordinary wallets are not affected and need no action.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.19:
+    type: current
+    text: >-
+      The FAQ on pq.ethereum.org says that specialist post-quantum setups carry their own
+      risks, such as being locked out of your own account, and are not a recommended path for
+      most users yet.
+    source:
+      url: https://pq.ethereum.org/faq/
+      passage: >-
+        They carry their own risks, such as being locked out of your own account, and are not a recommended
+        path for most users yet.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.20:
+    type: current
+    text: >-
+      The site pq.ethereum.org advises custodians to map which of their keys are exposed and
+      long-lived.
+    source:
+      url: https://pq.ethereum.org/for-you/
+      passage: Map which of your keys are exposed and long-lived.
+    as_of: '2026-12-29'
+    checked: '2027-01-02'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.21:
+    type: current
+    text: >-
+      The community call of 15 December asked wallet teams to wait until the shared
+      post-quantum account standard is final.
+    source:
+      url: https://pq.ethereum.org/for-you/
+      passage: >-
+        The 15 December community call asked wallet teams to wait until the shared standard is final.
+    as_of: '2026-12-29'
+    checked: '2027-01-02'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.22:
+    type: current
+    text: >-
+      Safe's code supports owners that sign with leanSPHINCS, a hash-based scheme. A signature is
+      6,772 bytes, and verifying it costs about 87,000 gas of execution plus the calldata cost.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/post_quantum.md
+      passage: >-
+        Verifying a leanSPHINCS signature costs about 87,000 gas of execution, in addition to the
+        calldata cost of the 6,772-byte signature
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.23:
+    type: current
+    text: >-
+      Ethereum.org says that validators still on 0x00 withdrawal credentials should convert
+      now.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/keys/index.md
+      passage: so validators still on `0x00` should convert now.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.24:
+    type: current
+    text: >-
+      ERC-7093 and ERC-7947, interfaces for account recovery, both have Draft status.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7947.md
+      also:
+      - https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7093.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.25:
+    type: current
+    text: >-
+      EIP-7851, EIP-8141 and EIP-8151 each have Draft status as documents.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7851.md
+      also:
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8151.md
+      passage: 'status: Draft'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.26:
+    type: current
+    text: >-
+      Ethereum.org says that wallets are now adopting clear signing, which turns raw
+      transaction data into plain language.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: which turns raw transaction data into plain language
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.27:
+    type: current
+    text: >-
+      The Ethereum Foundation's BN254 warning recommends that Tornado Cash users calmly
+      withdraw their funds in the coming weeks.
+    source:
+      url: https://blog.ethereum.org/en/2026/12/06/bn254-security-warning
+      passage: Tornado Cash users are recommended to calmly withdraw their funds in the coming weeks.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.29:
+    type: current
+    text: >-
+      On 8 Dec 2026 the Foundation said the urgency of post-quantum security for Ethereum had increased.
+    source:
+      url: https://blog.ethereum.org/en/2026/12/08/pqai-2
+      passage: >-
+        have substantially increased the urgency of Ethereum reaching post-quantum and post-AI security
+        (PQAI).
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.30:
+    type: current
+    text: >-
+      The BN254 warning says to enter a Tornado Cash note only into an interface you trust.
+    source:
+      url: https://blog.ethereum.org/en/2026/12/06/bn254-security-warning
+      passage: Only enter your note into a Tornado Cash interface you trust.
+    as_of: '2026-12-27'
+    checked: '2026-12-27'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.31:
+    type: current
+    text: >-
+      EIP-8365, planned for Heze, stops deposits from creating new validators with 0x00 credentials.
+      Under the current specification, ETH in a rejected deposit is not recoverable. No Mainnet date
+      is set.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/hegota/index.md
+      passage: >-
+        Under the current specification, ETH in a rejected deposit is not recoverable.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.32:
+    type: current
+    text: >-
+      EIP-8365 says that a 0x00 deposit made before activation that would create a validator is
+      rejected if it is processed after activation. The draft Heze consensus specification instead
+      exempts deposits whose slot is before the fork.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8365.md
+      also:
+      - https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/heze/beacon-chain.md
+      passage: >-
+        Thus, a pre-fork `0x00` deposit that would create a validator is rejected if it is processed
+        after activation.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.33:
+    type: current
+    text: >-
+      The work-in-progress Izar specification removes the `process_bls_to_execution_change`
+      operation, which replaces a validator's BLS withdrawal credentials with an execution address.
+    source:
+      url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/izar/beacon-chain.md
+      also:
+      - https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/capella/beacon-chain.md
+      passage: '# Removed `process_bls_to_execution_change`'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.34:
+    type: current
+    text: >-
+      EIP-7951 has Final status and has been live on Ethereum since the Fusaka upgrade on 3 December
+      2025.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7951.md
+      also:
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7607.md
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      passage: 'status: Final'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.35:
+    type: current
+    text: >-
+      EIP-7702 has Final status and has been live on Ethereum since the Pectra upgrade on 7 May
+      2025. The original private key of a delegated account keeps control.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      also:
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7600.md
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/pectra/7702/index.md
+      passage: 'status: Final'
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.36:
+    type: current
+    text: >-
+      After a breach that Keystone reported in October 2026, an older-batch Keystone device received
+      on or after 20 October 2026 could be counterfeit even if it passes the maker's authenticity
+      check.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        An older-batch Keystone received on or after October 20, 2026 could be counterfeit even if
+        it passes that check, so contact Keystone support before using one.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.cur.37:
+    type: current
+    text: >-
+      Ethereum.org says that people who use apps that rely on BN254 should follow the guidance
+      of those apps.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/security/ai-resilience/index.md
+      passage: >-
+        People who use apps that rely on BN254 should follow those apps' guidance.
+    as_of: '2027-01-01'
+    checked: '2027-01-01'
+    next_review: '2027-01-26'
+    status: verified
+  km.def.01:
+    type: definition
+    text: >-
+      You hold private keys, not the cryptocurrency itself. The funds are always on Ethereum's
+      ledger.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/accounts/index.md
+      passage: >-
+        You never really hold cryptocurrency, you hold private keys – the funds are always on Ethereum's
+        ledger.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.02:
+    type: definition
+    text: A wallet is an app for using an account, not the account itself.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/accounts/index.md
+      passage: >-
+        An account is not a wallet. A wallet is an interface or application that lets you interact with
+        your Ethereum account
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.03:
+    type: definition
+    text: >-
+      An ordinary account's address is the last 20 bytes of the Keccak-256 hash of its public key.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/accounts/index.md
+      passage: >-
+        You get a public address for your account by taking the last 20 bytes of the Keccak-256 hash of
+        the public key and adding `0x` to the beginning.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.04:
+    type: definition
+    text: Contract accounts have no private key; code controls them.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/accounts/index.md
+      passage: >-
+        Contract accounts don't have private keys. Instead, they are controlled by the logic of the smart
+        contract code
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.05:
+    type: definition
+    text: >-
+      On Ethereum, no help desk can reverse a mistake or recover a stolen wallet.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        No bank can freeze your account, but no help desk can reverse a mistake or recover a stolen wallet
+        either.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.06:
+    type: definition
+    text: >-
+      A recovery phrase, usually 12 or 24 words, restores a wallet on any device and controls every account
+      in it.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: is a list of words, usually 12 or 24, that can restore your wallet on any device.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.07:
+    type: definition
+    text: >-
+      No real wallet, app, exchange or support agent asks for the phrase, and it should never go into
+      a chatbot.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        No real wallet, app, exchange or support agent will ever ask you to share your recovery phrase.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.08:
+    type: definition
+    text: >-
+      Write a recovery phrase on paper or stamp it into metal. Never take a photo of it or
+      store it in notes, email, password managers or other apps that sync to the cloud.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Write it on paper or stamp it into metal. Never take a photo or screenshot of it, and don't store
+        it in notes, email, password managers or other apps that sync to the cloud.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.09:
+    type: definition
+    text: >-
+      Type the phrase only into your own wallet app or device when restoring, never on a website.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Type your recovery phrase only into your own wallet app or hardware wallet when restoring it.
+        Never enter it on a website.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.10:
+    type: definition
+    text: >-
+      Before you store serious money, practise restoring your wallet from the backup.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Before you store serious money, practice restoring your wallet from the backup so you know it
+        works.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.01:
+    type: definition
+    text: >-
+      Never copy an address from your transaction history.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json
+      passage: Never copy an address from your transaction history.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.02:
+    type: definition
+    text: >-
+      A relayer that holds a signed ERC-2612 permit can choose to submit or withhold it. The owner
+      can limit how long it stays valid with the deadline.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-2612.md
+      passage: the relaying party is essentially given a free option to submit or withhold the `Permit`.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.03:
+    type: definition
+    text: >-
+      Each passkey is scoped to a WebAuthn Relying Party, which is the site or app it was made
+      for.
+    source:
+      url: https://www.w3.org/TR/webauthn-3/
+      passage: each scoped to a given WebAuthn Relying Party
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.04:
+    type: definition
+    text: Safe 1.5.0 added a separate guard for module transactions.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/CHANGELOG.md
+      passage: >-
+        The `IModuleGuard` interface was added to check the module transactions before and after execution.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.05:
+    type: definition
+    text: >-
+      Fake versions of popular wallets work like the real thing until you add funds or enter
+      your recovery phrase. Download wallets only through links on the official website.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json
+      passage: Download wallets only through links on the official website
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.06:
+    type: definition
+    text: A Permit2 allowance carries its own expiry, apart from the signature deadline.
+    source:
+      url: >-
+        https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/protocols/permit2/concepts/allowance-transfer.mdx
+      passage: timestamp at which a spender's token allowances become invalid
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.07:
+    type: definition
+    text: Permit2 also has permits for a single transfer, which leave no lasting allowance.
+    source:
+      url: >-
+        https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/protocols/permit2/concepts/signature-transfer.mdx
+      passage: enables one-time, signature-based token movement without long-lived ERC-20 allowances.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.08:
+    type: definition
+    text: >-
+      When sending to a new address, send a small amount first and confirm that it arrived before
+      sending the rest.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: send a small amount first and confirm it arrived before sending the rest.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.09:
+    type: definition
+    text: >-
+      If you knowingly turned on a smart account feature in your wallet, the wallet should
+      recognize the contract it set up.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md
+      passage: If so, your wallet should recognize the contract it set up.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.10:
+    type: definition
+    text: Permit2 accepts signatures of contracts that follow EIP-1271.
+    source:
+      url: >-
+        https://github.com/Uniswap/docs/blob/87ffacf3b01a/content/protocols/permit2/concepts/signature-transfer.mdx
+      passage: and contract signatures defined by [EIP-1271]
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.11:
+    type: definition
+    text: >-
+      If enough shares of an MPC guardian to reach its threshold may have leaked, refreshing the
+      shares cannot contain the compromise. The guardian has to be replaced onchain.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/account-abstraction.mdx
+      passage: >-
+        If `t` or more shares may have leaked, share refresh cannot contain the compromise; replace
+        the guardian on-chain.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.12:
+    type: definition
+    text: >-
+      Only accept an EIP-7702 delegation that your wallet itself offers, as part of a feature you
+      chose to turn on.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Only accept delegations your wallet itself offers, as part of a feature you chose to turn
+        on.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.13:
+    type: definition
+    text: >-
+      To reduce the risk of losing a written recovery phrase to fire or water, store several copies
+      in secure, separate locations.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/seed-phrase-management.mdx
+      passage: >-
+        store multiple copies in secure, geographically separate locations
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.14:
+    type: definition
+    text: >-
+      ERC-7730 warns that malicious actors could abuse its formatting to make unsafe transactions
+      look harmless, for example with misleading entries in a registry.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7730.md
+      passage: >-
+        ERC-7730 creates a risk surface where malicious actors could abuse formatting to make unsafe
+        transactions appear benign.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  kn.def.15:
+    type: definition
+    text: >-
+      An ordinary Ethereum account, one without code, sends its transactions today with an ECDSA
+      key.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-8141.md
+      passage: >-
+        its ECDSA key keeps every power it has today: it sends transactions of other types
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.11:
+    type: definition
+    text: >-
+      A hardware wallet is a small device that keeps your keys offline. You approve
+      transactions on the device itself.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        A hardware wallet is a small device that keeps your keys offline. You approve transactions on
+        the device itself
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.12:
+    type: definition
+    text: >-
+      Buy hardware wallets directly from the maker, never second-hand, and run the maker's authenticity
+      check before first use.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        buy directly from the maker, never second-hand, check the packaging hasn't been tampered with,
+        and run the maker's authenticity check before first use
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.13:
+    type: definition
+    text: >-
+      A multisig wallet can require approval from several keys, such as 2 of 3, before funds
+      can move.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Require approval from several keys, such as 2 of 3, before funds can move. Losing one key, or
+        having one stolen, isn't a disaster.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.14:
+    type: definition
+    text: Smart accounts can add spending limits and trusted contacts for recovery.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Accounts powered by code, which can add protections like spending limits and trusted contacts
+        who can help you recover access if you lose your keys.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.15:
+    type: definition
+    text: Most passkeys sync through an Apple, Google or password manager account.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Most passkeys sync through your Apple, Google or password manager account, so protect that account
+        well.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.16:
+    type: definition
+    text: "Once an Ethereum transaction is confirmed, no one can reverse it."
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: Once it's confirmed, no one can reverse it.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.17:
+    type: definition
+    text: >-
+      Scammers create lookalike addresses that match the first and last few characters of ones
+      you use. Check the whole address, or use saved contacts or ENS names.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Scammers create lookalike addresses that match the first and last few characters of ones you use.
+        Check the whole address, or use saved contacts or ENS names.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.18:
+    type: definition
+    text: >-
+      If your wallet can't explain a request, don't sign it.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: If your wallet can't explain a request, don't sign it.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.19:
+    type: definition
+    text: Token permissions stay active until removed, and many apps ask for unlimited amounts.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: These permissions stay active until you remove them
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.20:
+    type: definition
+    text: >-
+      Scammers pose as recruiters and ask people to open a file or run a coding test.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-online.json
+      passage: >-
+        Scammers pose as recruiters or collaborators and ask you to open a file, run a coding test or
+        join a call through a special app.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.21:
+    type: definition
+    text: >-
+      After a theft, move the remaining funds to a new wallet with a new recovery phrase,
+      created on a device you trust, and revoke token approvals.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json
+      passage: >-
+        move remaining funds to a new wallet with a new recovery phrase, created on a device you trust,
+        revoke token approvals, and report what happened.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.22:
+    type: definition
+    text: >-
+      No one can reverse a blockchain transaction. People who have just lost money are often contacted
+      by fake recovery experts who promise to get funds back for a fee.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json
+      passage: No one can reverse a blockchain transaction.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.23:
+    type: definition
+    text: >-
+      If you suspect that your seed phrase has been seen by another person or exposed
+      digitally, consider it compromised. Create a new, secure wallet and transfer all assets
+      to it.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/seed-phrase-management.mdx
+      passage: Immediately create a new, secure wallet and transfer all assets to it.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.24:
+    type: definition
+    text: >-
+      Removing a delegation does not help while an attacker has the key; remove it only inside your wallet.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md
+      passage: Removing the delegation won't help while an attacker still has your key.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.25:
+    type: definition
+    text: A website that offers to remove a delegation by asking for a signature is a scam.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md
+      passage: >-
+        Only remove a delegation from inside your wallet: a website that offers to do it by asking for
+        a signature is a scam.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.26:
+    type: definition
+    text: >-
+      If you let an AI agent trade or pay for you, give it a separate account that holds only
+      what it needs.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        if you let an AI agent trade or pay for you, give it a separate account that holds only what it
+        needs
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.27:
+    type: definition
+    text: >-
+      Think about how someone you trust could reach your crypto if something happened to you,
+      without giving anyone access today.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        Think about how someone you trust could reach your crypto if something happened to you, without
+        giving anyone access today.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.28:
+    type: definition
+    text: >-
+      Ethereum.org says that physical attacks on crypto holders have risen sharply. It advises
+      people not to discuss their holdings publicly and to consider a multisig wallet.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: Physical attacks on crypto holders, such as robberies and kidnappings, have risen sharply.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.29:
+    type: definition
+    text: >-
+      In SLIP-39, knowing fewer than the required number of shares does not leak information
+      about the master secret.
+    source:
+      url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0039.md
+      passage: >-
+        Knowledge of fewer than the required number of parts does not leak information about the master
+        secret.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.30:
+    type: definition
+    text: >-
+      Turning a BIP-39 phrase into SLIP-39 shares is possible, but it makes every share 59
+      words long. The SLIP-39 document advises moving to a new wallet instead.
+    source:
+      url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0039.md
+      passage: >-
+        This is possible, but only at the price of all SLIP-0039 shares being 59 words long regardless
+        of the length of the original BIP-0039 mnemonic.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.31:
+    type: definition
+    text: A SLIP-39 share is 20 words for 128-bit and 33 for 256-bit security.
+    source:
+      url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0039.md
+      passage: 128 bits | 130 bits                  | 200 bits = 20 words
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.32:
+    type: definition
+    text: The Security Alliance suggests overlapping pieces of a 24-word phrase, two of three.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/seed-phrase-management.mdx
+      passage: '- **Piece 2**: Words 9-24'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.33:
+    type: definition
+    text: A 12-word phrase holds 128 random bits and a 4-bit checksum; 24 words hold 256 and 8.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
+      passage: '|  128  |  4 |   132  |  12  |'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.34:
+    type: definition
+    text: >-
+      In a multisig, avoid N-of-N schemes, because losing a single key means permanently
+      losing access to all funds.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/secure-multisig-best-practices.mdx
+      passage: >-
+        Avoid `N-of-N` schemes, as the loss of a single key would result in a permanent loss of access
+        to all funds.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.35:
+    type: definition
+    text: >-
+      The Security Alliance recommends a guardian recovery threshold above half, such as
+      2-of-3 or 3-of-5, and advises against 1-of-N and N-of-N setups.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/account-abstraction.mdx
+      passage: >-
+        A recovery threshold `M` above `N/2` prevents minority takeover, while `N - M` guardians can be
+        lost without lockout.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.36:
+    type: definition
+    text: >-
+      For a smart contract account, set the recovery delay longer than your tested response time,
+      get an alert when a recovery starts, and keep a way to cancel that still works if the main key
+      is lost or compromised.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/account-abstraction.mdx
+      passage: >-
+        Set the recovery timelock longer than your tested response time, alert on
+        recovery-initiation events, and keep a cancellation role that stays available if the primary
+        key is lost or compromised.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.37:
+    type: definition
+    text: >-
+      Keeping several signer keys of a multisig on the same device or in the same physical
+      location negates its security benefits.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/secure-multisig-best-practices.mdx
+      passage: >-
+        multiple signer keys on the same device or in the same physical location negates the security
+        benefits.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.38:
+    type: definition
+    text: >-
+      The Security Alliance suggests tiered wallets combined with multisig or MPC, keys in different
+      places, one small wallet that can be handed over under duress, and key rotation, so that no
+      single coerced person can drain strategic reserves.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/physical-security/coercion-and-duress/wallet-and-key-architecture.mdx
+      passage: >-
+        Tiered wallet structures (hot, warm, cold, deep-cold) combined with multisig or MPC,
+        geographic key distribution, controlled-surrender wallets, and rotation policies ensure no
+        single coerced individual can drain strategic reserves under pressure.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.39:
+    type: definition
+    text: >-
+      Measures that show that larger amounts cannot be moved quickly reduce the incentive of
+      an attacker to keep coercing.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/physical-security/coercion-and-duress/wallet-and-key-architecture.mdx
+      passage: >-
+        so larger amounts demonstrably cannot be moved quickly, reducing the attacker's incentive to keep
+        coercing.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.40:
+    type: definition
+    text: >-
+      Whether a passkey may be backed up is fixed at creation; whether it is backed up now can change.
+    source:
+      url: https://www.w3.org/TR/webauthn-3/
+      passage: >-
+        The value of the BE flag is set during authenticatorMakeCredential operation and MUST NOT change.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.41:
+    type: definition
+    text: >-
+      A single-device passkey is not resilient to the loss of that device.
+    source:
+      url: https://www.w3.org/TR/webauthn-3/
+      passage: A single-device credential is not resilient to single device loss.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.42:
+    type: definition
+    text: A signed permit gives the same power to spend tokens as an approval, without gas.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        It costs no gas and looks harmless, but gives the same power to spend your tokens, sometimes with
+        no real expiry.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.43:
+    type: definition
+    text: EIP-712 typed data has no replay protection of its own.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-712.md
+      passage: It does not include replay protection.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.44:
+    type: definition
+    text: >-
+      Messages encoded as EIP-712 describes start with the byte 0x19, and an RLP-encoded transaction
+      does not.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-712.md
+      passage: (`RLP_encode(transaction)` does not start with `\x19`.)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.45:
+    type: definition
+    text: An ERC-2612 permit can be made to effectively never expire.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-2612.md
+      passage: >-
+        The `deadline` argument can be set to `uint(-1)` to create `Permit`s that effectively never expire.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.46:
+    type: definition
+    text: >-
+      A delegation signed with chain ID 0 is not limited to one chain; it takes effect only where
+      the account's nonce matches.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        Verify the nonce of `authority` is equal to `nonce`.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.47:
+    type: definition
+    text: >-
+      Delegated code has unrestricted access to the account. EIP-7702 says apps must not expect to
+      be able to suggest a delegation for signing, and that there is no safe way for a wallet to
+      provide an interface for it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        Applications **must not** expect that they can suggest the user sign an authorization, and
+        therefore it is the duty of the wallet to not provide an interface to do so.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.48:
+    type: definition
+    text: >-
+      After a delegation the original private key keeps full control, so delegating to a Safe does not
+      create a multisig.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/roadmap/pectra/7702/index.md
+      passage: >-
+        For example delegating to a Safe doesn't make the account a multisig because there's still a single
+        key that can bypass any signing policy.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.49:
+    type: definition
+    text: 'A Safe transaction has an operation field: 0 is CALL, 1 is DELEGATECALL.'
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/overview.md
+      passage: 'operation: type of operation (0: CALL, 1: DELEGATECALL)'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.50:
+    type: definition
+    text: >-
+      When a Safe transaction uses DELEGATECALL, it gives another contract full control over
+      the wallet's storage.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/signing-and-verification/secure-multisig-signing-process.mdx
+      passage: This opcode gives another contract full control
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.51:
+    type: definition
+    text: A matching hash alone is not enough if Safe's infrastructure is compromised.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/signing-and-verification/secure-multisig-safe-verification.mdx
+      passage: >-
+        If Safe infrastructure is compromised, it's possible the tool will show a hash that matches the
+        UI, but the transaction is still not what you intend to sign.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.52:
+    type: definition
+    text: >-
+      The Security Alliance warns that transaction simulations can be spoofed.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/signing-and-verification/secure-multisig-safe-verification.mdx
+      passage: Simulations can be spoofed
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.53:
+    type: definition
+    text: >-
+      When signing for a Safe, check the entire hash on your hardware wallet, not just the first and
+      last few characters. For extra security, calculate the hash on several devices.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/signing-and-verification/secure-multisig-safe-verification.mdx
+      passage: verify the **entire** hash displayed on your hardware wallet, not just the first and last
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.54:
+    type: definition
+    text: >-
+      The gas price in a Safe transaction's gas refund fields should be 0 unless a refund was
+      approved. These fields can move funds that the calldata does not show.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/signing-and-verification/secure-multisig-safe-verification.mdx
+      passage: check the gas refund fields, which can move funds that the calldata does not show
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.55:
+    type: definition
+    text: >-
+      BIP-39: the checksum is the first ENT/32 bits of the SHA-256 hash; groups of 11 bits pick the words.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
+      passage: A checksum is generated by taking the first <code>ENT / 32</code> bits of its SHA256 hash.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.56:
+    type: definition
+    text: >-
+      BIP-39: PBKDF2, 2048 rounds of HMAC-SHA512, salt "mnemonic" plus the passphrase, 512 bits out.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
+      passage: >-
+        The iteration count is set to 2048 and HMAC-SHA512 is used as the pseudo-random function. The
+        length of the derived key is 512 bits (= 64 bytes).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.57:
+    type: definition
+    text: >-
+      In BIP-39 every passphrase gives a valid seed and so a wallet, but only the correct one gives
+      the wallet you want.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
+      passage: >-
+        because every passphrase generates a valid seed (and thus a deterministic wallet) but only the
+        correct one will make the desired wallet available.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.58:
+    type: definition
+    text: 'BIP-32: the master key is HMAC-SHA512 of the seed with the key "Bitcoin seed".'
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0032.mediawiki
+      passage: Calculate I = HMAC-SHA512(Key = "Bitcoin seed", Data = S)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.59:
+    type: definition
+    text: >-
+      BIP-44: purpose, coin type, account, change, index, with an apostrophe for hardened levels.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0044.mediawiki
+      passage: m / purpose' / coin_type' / account' / change / address_index
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.60:
+    type: definition
+    text: >-
+      SLIP-44 registers 60 as the coin type of Ether.
+    source:
+      url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0044.md
+      passage: '| 60         | ETH     | Ether'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.61:
+    type: definition
+    text: >-
+      A parent extended public key plus one ordinary child private key gives the parent private key.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0032.mediawiki
+      passage: >-
+        knowledge of a parent extended public key plus any non-hardened private key descending from it
+        is equivalent to knowing the parent extended private key
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.62:
+    type: definition
+    text: Hardened keys exist to stop a leak from travelling up.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0032.mediawiki
+      passage: >-
+        It is also the reason for the existence of hardened keys, and why they are used for the account
+        level in the tree.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.63:
+    type: definition
+    text: >-
+      A BIP-39 phrase has a checksum of 4 bits with 12 words and 8 bits with 24 words. The
+      BIP-39 document says that the checksum gives only modest odds of catching random errors,
+      as 1 in 256 will be missed.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
+      passage: >-
+        This means it only gives modest odds of catching random errors (1-in-256 errors will be missed).
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.64:
+    type: definition
+    text: >-
+      ECDSA needs a fresh random value per signature; even slight biases can be turned into attacks.
+    source:
+      url: https://www.rfc-editor.org/rfc/rfc6979
+      passage: Even slight biases in that process may be turned into attacks on the signature schemes.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.65:
+    type: definition
+    text: >-
+      RFC 6979 uses a deterministic process to generate the value k of an ECDSA signature from
+      the private key and the message, instead of a random one.
+    source:
+      url: https://www.rfc-editor.org/rfc/rfc6979
+      passage: using a deterministic process for generating the "random" value k.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.66:
+    type: definition
+    text: >-
+      Since EIP-2, transaction signatures with a high s are invalid, but ecrecover still accepts them.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-2.md
+      passage: >-
+        The ECDSA recover precompiled contract remains unchanged and will keep accepting high s-values
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.67:
+    type: definition
+    text: >-
+      EIP-155 adds the chain ID to the hash that is signed; the older form without it remains valid.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-155.md
+      passage: >-
+        you **SHOULD** hash nine rlp encoded elements `(nonce, gasprice, startgas, to, value, data, chainid,
+        0, 0)`
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.68:
+    type: definition
+    text: >-
+      Anyone who sees a signature can recover the public key, including from messages that never reach
+      the chain.
+    source:
+      url: https://pq.ethereum.org/faq/
+      passage: >-
+        Signing on your own device reveals nothing by itself, but anyone who sees a signature can recover
+        the public key from it.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.69:
+    type: definition
+    text: >-
+      EIP-7951 introduces a precompile at address 0x100 that verifies ECDSA signatures over
+      the secp256r1 curve. Its input is 160 bytes and it costs 6,900 gas.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7951.md
+      passage: >-
+        We introduce `P256VERIFY` a precompile at the address `0x100` which performs ECDSA signature verification
+        over the secp256r1 curve with a gas cost of `6900` gas
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.70:
+    type: definition
+    text: >-
+      EIP-7951 notes that secp256r1 ECDSA signatures are not required to be non-malleable.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7951.md
+      passage: >-
+        secp256r1 ECDSA signatures are not required to be non-malleable per NIST FIPS 186-5 standard
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.71:
+    type: definition
+    text: 'ERC-1271: a contract says a signature is valid by returning 0x1626ba7e.'
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-1271.md
+      passage: MUST return the bytes4 magic value 0x1626ba7e when function passes.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.72:
+    type: definition
+    text: ERC-7913 describes signers that have no Ethereum address of their own.
+    source:
+      url: https://github.com/ethereum/ERCs/blob/8f62dd9d0762/ERCS/erc-7913.md
+      passage: Interface for the verification of signatures by address-less keys
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.73:
+    type: definition
+    text: >-
+      A validator's signing key must be held in a hot wallet. Its separate withdrawal credentials
+      determine where its ETH can be withdrawn, and 0x00 credentials must be changed to point to an
+      execution address before any withdrawal.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/keys/index.md
+      also:
+      - https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/index.md
+      passage: >-
+        Validators with `0x00` BLS keys must update these credentials to point to an execution
+        address in order to activate excess balance payments or full withdrawal from staking.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.74:
+    type: definition
+    text: >-
+      A stolen validator key can get the validator slashed or force an exit whose balance goes to the
+      withdrawal key owner.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/keys/index.md
+      passage: >-
+        Force a voluntary exit, which stops the validator from staking, and grants access to its ETH balance
+        to the withdrawal key owner
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.75:
+    type: definition
+    text: Validator i signs with m/12381/3600/i/0/0 and withdraws with m/12381/3600/i/0.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/developers/docs/consensus-mechanisms/pos/keys/index.md
+      passage: >-
+        validator `i` gets its withdrawal key at `m/12381/3600/i/0` and its signing key at `m/12381/3600/i/0/0`
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.76:
+    type: definition
+    text: 'Safe signature types: 0 contract, 1 approved hash, 27 to 30 ECDSA, above 30 eth_sign.'
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/signatures.md
+      passage: '`signature type > 30`'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.77:
+    type: definition
+    text: >-
+      Safe signatures must be sorted by signer address, and the contract checks each against the last.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/contracts/Safe.sol
+      passage: >-
+        if (currentOwner <= lastOwner || owners[currentOwner] == address(0) || currentOwner == SENTINEL_OWNERS)
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.78:
+    type: definition
+    text: >-
+      Safe deliberately allows high-s signatures because owner order and the nonce prevent reuse.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/contracts/Safe.sol
+      passage: >-
+        Since we have other mechanisms to prevent duplicated signatures (ordered owners array) and replay
+        protection (nonce),
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.79:
+    type: definition
+    text: >-
+      Transactions from a Safe module don't go through the Safe's transaction guard, and they
+      need no owner signatures.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/post_quantum.md
+      passage: Module transactions don't go through the transaction guard
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.80:
+    type: definition
+    text: >-
+      A broken transaction guard can cause a denial of service for a Safe.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/overview.md
+      passage: a broken guard can cause a denial of service for the Safe.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.81:
+    type: definition
+    text: >-
+      Signatures that Safe owners make offchain bypass any checks that the Safe enforces on
+      its transactions.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/overview.md
+      passage: >-
+        Offchain owner signatures never go through a Safe transaction, so they bypass any checks the Safe
+        enforces on its transactions
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.82:
+    type: definition
+    text: >-
+      Coinbase's MPC library, cb-mpc, does not decide when a signature should be allowed.
+    source:
+      url: https://github.com/coinbase/cb-mpc/blob/08420400664f/README.md
+      passage: >-
+        Decide when a signature should be allowed, what transaction should be signed, or how operational
+        recovery and incident handling should work in your environment.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.83:
+    type: definition
+    text: >-
+      In Coinbase's cb-mpc library, a refresh gives fresh shares for the same key. Replacing the key
+      entirely needs a new key generation.
+    source:
+      url: https://github.com/coinbase/cb-mpc/blob/08420400664f/README.md
+      passage: >-
+        Use the corresponding `refresh*` APIs when you want fresh shares for the same (combined) key;
+        if your operational policy requires replacing the key entirely, run a new `dkg*` flow
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.84:
+    type: definition
+    text: >-
+      In FROST, a participant must not use a nonce more than once to sign.
+    source:
+      url: https://www.rfc-editor.org/rfc/rfc9591
+      passage: MUST NOT use the nonce as input more than once to sign.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.85:
+    type: definition
+    text: >-
+      A guardian run with multi-party computation (MPC) appears onchain as one address, and its
+      inner threshold is invisible there.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/account-abstraction.mdx
+      passage: >-
+        A Multi-Party Computation (MPC) guardian appears on-chain as one guardian address; its
+        internal `t-of-n` share threshold is invisible on-chain.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.86:
+    type: definition
+    text: >-
+      A 7702 wallet must check that setup data is signed by the account's key, or an observer can initialise
+      it first.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        smart contract wallet developers must verify the initial calldata to the account for setup purposes
+        be signed by the EOA's key using ecrecover.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.87:
+    type: definition
+    text: >-
+      When an account changes its EIP-7702 delegation from one contract to another, their
+      storage can collide unless the contracts avoid it.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: >-
+        it's important for these contracts to use storage in a way that avoids accidental collisions among
+        them.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.88:
+    type: definition
+    text: >-
+      Under EIP-7702, a processed delegation is not rolled back when the execution of the
+      transaction fails.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: the processed delegation indicators is *not rolled back*.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.89:
+    type: definition
+    text: 'A delegated account''s code is 23 bytes: 0xef0100 and an address.'
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md
+      passage: >-
+        a delegated account's code is 23 bytes long, `0xef0100` followed by the 20-byte address of the
+        contract it delegates to.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.90:
+    type: definition
+    text: >-
+      EIP-7702 says delegate contracts should require the account's signature over a nonce, value,
+      gas, target and calldata.
+    source:
+      url: https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7702.md
+      passage: Replay protection (e.g., a nonce) should be implemented by the delegate and signed over.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.91:
+    type: definition
+    text: >-
+      For a smart account, keeping the same address after recovery does not prove that earlier
+      authorizations were revoked.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/account-abstraction.mdx
+      passage: >-
+        Keeping the same address after recovery never proves that previous authorization was revoked.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.92:
+    type: definition
+    text: >-
+      After a smart account is recovered, the original CREATE2 inputs can still deploy it with
+      the owner from before the recovery on a chain where it has no code yet.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/wallet-security/account-abstraction.mdx
+      passage: the original `CREATE2` inputs can still deploy the account with the pre-recovery owner.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.93:
+    type: definition
+    text: >-
+      The Security Alliance's example runbook for a compromised key says to confirm with the
+      key holder directly, list what the key controls, revoke and rotate fast, and assess the
+      blast radius before declaring the environment clean.
+    source:
+      url: >-
+        https://github.com/security-alliance/frameworks/blob/1a6bc8bc342a/docs/pages/incident-management/incident-response-template/runbooks/key-compromise.mdx
+      passage: >-
+        On suspected key or signer compromise, inventory what the key controls, revoke and rotate
+        fast, and assess blast radius before declaring the environment clean.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.94:
+    type: definition
+    text: >-
+      If one owner of a Safe uses an ECDSA key, it counts towards the threshold for an
+      attacker with a quantum computer.
+    source:
+      url: https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/docs/post_quantum.md
+      passage: they count towards the threshold for the attacker.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.95:
+    type: definition
+    text: >-
+      A passkey signature covers the authenticator data together with a hash of the client data.
+    source:
+      url: https://www.w3.org/TR/webauthn-3/
+      passage: verify that sig is a valid signature over the binary concatenation of authData and hash.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.96:
+    type: definition
+    text: >-
+      When an account is delegated to a malicious contract, that contract runs every time the
+      account receives ETH, so it can be written to take the ETH straight away.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md
+      passage: >-
+        A malicious delegate contract runs every time your account receives ETH, so it can be written
+        to take that ETH straight away.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.97:
+    type: definition
+    text: >-
+      With SLIP-39's digest, an attacker who knows one share value fewer than the threshold
+      can reduce the entropy of the secret by 32 bits, but only by searching all possible
+      values of the secret.
+    source:
+      url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0039.md
+      passage: >-
+        is that an attacker who has knowledge of *T* &minus; 1 share values can reduce the entropy of
+        the shared secret to *m* &minus; 32 bits
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.98:
+    type: definition
+    text: >-
+      A Safe's transaction guard can be changed or set to the zero address with `setGuard`, which
+      only the Safe itself can call.
+    source:
+      url: >-
+        https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/contracts/base/GuardManager.sol
+      also:
+      - https://github.com/safe-global/safe-smart-account/blob/beb51a4d0184/contracts/common/SelfAuthorized.sol
+      passage: function setGuard(address guard) external override authorized {
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.def.99:
+    type: definition
+    text: A validator's withdrawal address can be set only once.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/public/content/staking/withdrawals/index.md
+      passage: >-
+        Once an address is chosen and submitted to the consensus layer, this cannot be undone or changed
+        again.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.01:
+    type: history
+    text: >-
+      On or about 21 Feb 2025 about $1.5 billion was stolen from Bybit; the FBI attributes it to North
+      Korea.
+    source:
+      url: https://www.ic3.gov/PSA/2025/PSA250226
+      passage: >-
+        was responsible for the theft of approximately $1.5 billion USD in virtual assets from cryptocurrency
+        exchange, Bybit, on or about February 21, 2025.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.02:
+    type: history
+    text: >-
+      Attackers changed the page Bybit's staff used; the staff approved on devices that couldn't show
+      what the transaction did.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-ethereum.json
+      passage: >-
+        The staff saw what looked like a routine transfer and approved it on hardware wallets that couldn't
+        show what the transaction really did.
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.03:
+    type: history
+    text: >-
+      Funds controlled by a seed generated on a Coldcard Mk2 or Mk3 with firmware 4.0.1 (March 2021)
+      through 4.1.9 are at risk if the seed was created without at least 50 fair, independent,
+      private dice rolls and the wallet is not protected by a strong, unique passphrase.
+    source:
+      url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+      passage: >-
+        Funds controlled by a seed generated on Mk2 or Mk3 version 4.0.1 (March 2021) through 4.1.9 inclusive
+        are at risk
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.04:
+    type: history
+    text: >-
+      Coldcard Mk4, Q and Mk5 seeds generated before the fixed firmware have about 72 bits of
+      entropy instead of 128.
+    source:
+      url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+      passage: with about 72 bits of entropy rather than the expected 128 bits.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.05:
+    type: history
+    text: >-
+      Updating a Coldcard's firmware does not change or repair a seed that already exists.
+    source:
+      url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+      passage: Updating the firmware does not change or repair an existing seed.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.06:
+    type: history
+    text: >-
+      According to Coinkite, for Coldcard seeds made on affected firmware with dice rolls
+      added, 50 to 98 independent, private rolls contributed at least 128 bits of entropy on
+      their own.
+    source:
+      url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+      passage: >-
+        50 to 98 independent, private rolls: the dice input alone contributed at least 128 bits of entropy.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.07:
+    type: history
+    text: >-
+      According to Coinkite, attackers exploited weak Coldcard seeds offline by regenerating
+      the private keys and stealing funds.
+    source:
+      url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+      passage: >-
+        Attackers exploited those weak seeds offline by regenerating the corresponding private keys and
+        stealing funds.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.08:
+    type: history
+    text: >-
+      According to Ledger, a group fitted hidden components into genuine Ledger devices and
+      put them back into distribution through resellers in South East Asia.
+    source:
+      url: https://www.ledger.com/blog-response-hardware-implant-attack
+      passage: >-
+        fitted custom-built hidden components designed to capture the recovery phrase during setup, and
+        put them back into distribution through resellers in South East Asia.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.09:
+    type: history
+    text: >-
+      Ledger said that the hardware implant attack involved no flaw in its chip, operating
+      system or servers.
+    source:
+      url: https://www.ledger.com/blog-response-hardware-implant-attack
+      passage: There was no flaw in Ledger’s chip, operating system or servers.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.10:
+    type: history
+    text: >-
+      According to Ledger, a function in its operating system returned random numbers whose
+      six lowest bits were always the same.
+    source:
+      url: https://www.ledger.com/blog-os-randomness-signatures-technical-report
+      passage: >-
+        Its six lowest bits were always the same, so with enough signatures from the same address, an
+        attacker could recover the private key.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.11:
+    type: history
+    text: >-
+      According to Ledger, its randomness flaw affected only apps that use Schnorr signatures
+      with random nonces, including Bitcoin Taproot. Recovery phrases were not affected.
+    source:
+      url: https://www.ledger.com/blog-os-randomness-signatures-technical-report
+      passage: >-
+        Only apps that use Schnorr signatures in random-nonce mode were affected, including Bitcoin Taproot.
+        Secret Recovery Phrases were not affected.
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.12:
+    type: history
+    text: >-
+      Ledger's fix came on 11 December 2026. Addresses that signed with an affected app before the
+      update are still exposed, and Ledger asks their owners to move the funds.
+    source:
+      url: https://www.ledger.com/blog-os-randomness-signatures-technical-report
+      passage: >-
+        Addresses that signed transactions before the update are still exposed, which is why we ask you
+        to migrate your funds
+    checked: '2026-12-27'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.13:
+    type: history
+    text: >-
+      BIP-32 was assigned its number on 11 February 2012.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0032.mediawiki
+      passage: 'Assigned: 2012-02-11'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.14:
+    type: history
+    text: BIP-39 dates from 10 Sep 2013.
+    source:
+      url: https://github.com/bitcoin/bips/blob/242abfcffd4c/bip-0039.mediawiki
+      passage: 'Assigned: 2013-09-10'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.15:
+    type: history
+    text: >-
+      EIP-155 took effect with the Spurious Dragon upgrade on 22 November 2016.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-607.md
+      passage: >-
+        spuriousDragon: { dateTimeAsString: "2016-11-22T16:15:44.000Z"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.16:
+    type: history
+    text: >-
+      EIP-7702 went live with the Pectra upgrade on 7 May 2025.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7600.md
+      passage: >-
+        pectra: { dateTimeAsString: "2025-05-07T10:05:11.000Z"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.17:
+    type: history
+    text: >-
+      EIP-7951, a precompile that checks signatures on the P-256 (secp256r1) curve, went live with
+      the Fusaka upgrade on 3 December 2025.
+    source:
+      url: >-
+        https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/data/networkUpgradeSummaryData.ts
+      also:
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7607.md
+      - https://github.com/ethereum/EIPs/blob/13161a65002e/EIPS/eip-7951.md
+      passage: >-
+        fusaka: { dateTimeAsString: "2025-12-03T21:49:11.000Z"
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified
+  km.hist.18:
+    type: history
+    text: SLIP-39 dates from 18 Dec 2017.
+    source:
+      url: https://github.com/satoshilabs/slips/blob/7823506b1f38/slip-0039.md
+      passage: 'Created: 2017-12-18'
+    checked: '2027-01-01'
+    next_review: '2027-06-25'
+    status: verified

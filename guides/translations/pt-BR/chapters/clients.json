@@ -510,6 +510,22 @@
     "Today yes. Proofs could replace that work one day, but no upgrade has adopted them.": "Hoje, sim. Provas criptográficas poderiam substituir esse trabalho um dia, mas nenhuma atualização as adotou.",
     "A full node runs every transaction again and needs the whole state to do so. A **zero-knowledge proof** of the block would let it check a short proof instead. The time to check it wouldn't grow with the gas limit, and the node wouldn't need the state.": "Um nó completo executa cada transação de novo e precisa de todo o estado para isso. Uma **prova de conhecimento zero** (zero-knowledge proof) do bloco permitiria que ele verificasse uma prova curta em vez disso. O tempo de verificação não cresceria com o limite de gas, e o nó não precisaria do estado.",
     "EIP-8025 would be a first step. Nodes that want to could make and check such proofs, but they would still run every transaction themselves. Replacing that work would need a later proposal. EIP-8025 is a draft. Developers declined it in 2026 for Hegotá, a planned upgrade that has since been split into several. Older talks that promise it for that upgrade are out of date.": "A EIP-8025 seria um primeiro passo. Os nós que quisessem poderiam criar e verificar essas provas, mas ainda executariam eles mesmos cada transação. Substituir esse trabalho exigiria uma proposta posterior. A EIP-8025 é um rascunho. Os desenvolvedores a recusaram em 2026 para a Hegotá, uma atualização planejada que desde então foi dividida em várias. Palestras mais antigas que a prometem para essa atualização estão desatualizadas.",
-    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "Até lá, as listas de acesso da Glamsterdam já percorrem parte do caminho. Um nó pode pegar os novos valores na lista e calcular a raiz de estado enquanto as transações ainda são executadas. Ele as executa mesmo assim, porque uma lista errada torna o bloco inválido, e alguém precisa perceber."
+    "Until then the access lists of Glamsterdam go part of the way. A node can take the new values from the list and compute the state root while the transactions are still running. It still runs them, because a wrong list makes the block invalid and someone has to notice.": "Até lá, as listas de acesso da Glamsterdam já percorrem parte do caminho. Um nó pode pegar os novos valores na lista e calcular a raiz de estado enquanto as transações ainda são executadas. Ele as executa mesmo assim, porque uma lista errada torna o bloco inválido, e alguém precisa perceber.",
+    "Pause in attester slashings": "Pausa do slashing de atestadores",
+    "Access lists and separate payloads": "Listas de acesso e payloads separados",
+    "snap/2 and sampled blob transactions": "snap/2 e transações de blobs com amostragem",
+    "Dropping all blocks after about nine weeks": "Descarte de todos os blocos após cerca de nove semanas",
+    "Optional execution proofs": "Provas de execução opcionais",
+    "Spencer Faber on choosing a drive": "Spencer Faber, sobre a escolha do disco",
+    "Lodestar team, on the most important lesson of a two-week test network failure": "Equipe do Lodestar, sobre a lição mais importante de uma falha de duas semanas em uma rede de testes",
+    "Felix Lange on logs and archive nodes": "Felix Lange, sobre logs e nós de arquivo",
+    "Luca Winter on backup clients": "Luca Winter, sobre clientes reserva",
+    "Luca Winter on asking several clients": "Luca Winter, sobre consultar vários clientes",
+    "Nico Flaig on the optimistic trap": "Nico Flaig, sobre a armadilha otimista",
+    "Mikel Cortes on the two separate networks": "Mikel Cortes, sobre as duas redes separadas",
+    "Nico Flaig on the surround vote problem": "Nico Flaig, sobre o problema do voto envolvente (surround vote)",
+    "Luca Winter, Serenita": "Luca Winter, Serenita",
+    "Protocol Berg 2025": "Protocol Berg 2025",
+    "EthCC[9], 2026": "EthCC[9], 2026"
   }
 }
