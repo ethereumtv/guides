@@ -1,0 +1,189 @@
+# Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: clients
+language: es
+reviewed: '2027-01-02'
+strings:
+  - en: Clients & Nodes
+    es: Clientes y nodos
+  - en: How Ethereum nodes and clients work
+    es: Cómo funcionan los nodos y clientes de Ethereum
+  - en: Ethereum Nodes and Clients Explained, From Basics to Code
+    es: 'Nodos y clientes de Ethereum: de lo básico al código'
+  - en: >-
+      What a node does, what it takes to run one, why Ethereum has many clients, and how they sync,
+      store state and talk to each other, with dates and sources.
+    es: >-
+      Qué hace un nodo, qué hace falta para operarlo, por qué Ethereum tiene muchos clientes y cómo
+      se sincronizan, guardan el estado y se comunican. Con fuentes.
+  - en: >-
+      Ethereum has no central server. It exists on thousands of separate computers, called nodes,
+      that each keep a copy, check every new block and pass it on. The software they run is called a
+      client, and several independent teams write one.
+    es: >-
+      Ethereum no tiene un servidor central. Existe en miles de computadoras distintas, llamadas
+      nodos, que guardan cada una una copia, comprueban cada bloque nuevo y lo transmiten. El
+      software que ejecutan se llama cliente, y varios equipos independientes desarrollan uno.
+  - en: >-
+      This guide starts with what a node does for you and how to run one. It then explains how nodes
+      catch up, what they store and what happens when two clients disagree. It ends with the exact
+      messages, rules and storage layouts, for people who build on them.
+    es: >-
+      Esta guía empieza por lo que un nodo hace por ti y cómo operar uno. Después explica cómo se
+      ponen al día los nodos, qué almacenan y qué pasa cuando dos clientes no coinciden. Termina con
+      los mensajes, las reglas y los formatos de almacenamiento exactos, para quienes desarrollan
+      sobre ellos.
+  - en: 'Run Your Own Ethereum Node in One Command: The BuidlGuidl Client'
+    es: 'Pon en marcha tu propio nodo de Ethereum con un solo comando: el cliente BuidlGuidl'
+  - en: What a node does and which computer to buy, from someone who helps people set them up.
+    es: >-
+      Qué hace un nodo y qué computadora comprar, explicado por alguien que ayuda a otras personas a
+      configurarlos.
+  - en: Why nodes matter
+    es: Por qué importan los nodos
+  - en: The execution client
+    es: El cliente de ejecución
+  - en: The consensus client
+    es: El cliente de consenso
+  - en: Which drives to avoid
+    es: Qué discos evitar
+  - en: >-
+      The speaker presents their own tool. They recommend at least 2 TB, which leaves little room
+      today. The archive size mentioned is out of date.
+    es: >-
+      Quien da la charla presenta su propia herramienta. Recomienda al menos 2 TB, lo que hoy deja
+      poco margen. El tamaño del nodo de archivo que menciona está desactualizado.
+  - en: 'When Clients Disagree: Picking a Side Safely'
+    es: 'Cuando los clientes no coinciden: cómo elegir bando sin riesgos'
+  - en: >-
+      What a chain split costs validators, and how to set up clients so that you end up on the right
+      side.
+    es: >-
+      Qué les cuesta a los validadores una división de la cadena y cómo configurar los clientes para
+      acabar en el lado correcto.
+  - en: What voting for the wrong chain costs
+    es: Lo que cuesta votar por la cadena equivocada
+  - en: Why a backup pair can mislead you
+    es: Por qué un par de clientes de respaldo puede engañarte
+  - en: Asking several clients at once
+    es: Consultar a varios clientes a la vez
+  - en: The speaker makes Vero, one of the tools of this kind. The loss figures are the speaker's own.
+    es: >-
+      Quien da la charla desarrolla Vero, una de las herramientas de este tipo. Las cifras de
+      pérdidas son suyas.
+  - en: 'How client diversity saved Holesky: Lessons for the future'
+    es: 'Cómo la diversidad de clientes salvó Holesky: lecciones para el futuro'
+  - en: Two developers of the Lodestar client tell how the test network was rescued, hour by hour.
+    es: >-
+      Dos desarrolladores del cliente Lodestar cuentan, hora a hora, cómo se rescató la red de
+      pruebas.
+  - en: Why memory ran out
+    es: Por qué se agotó la memoria
+  - en: The optimistic trap
+    es: La trampa optimista
+  - en: The surround vote problem
+    es: El problema del voto envolvente (surround vote)
+  - en: Why different clients helped
+    es: Por qué ayudó tener clientes distintos
+  - en: Given before Fusaka and Glamsterdam.
+    es: Charla anterior a Fusaka y Glamsterdam.
+  - en: devp2p, libp2p, ethp2p - Untangling Ethereum's Networking Stack
+    es: 'devp2p, libp2p, ethp2p: cómo desenredar las redes de Ethereum'
+  - en: Why every node takes part in two networks, and where the bandwidth goes.
+    es: Por qué cada nodo participa en dos redes y en qué se va el ancho de banda.
+  - en: Two separate networks
+    es: Dos redes separadas
+  - en: devp2p, since 2015
+    es: devp2p, desde 2015
+  - en: libp2p
+    es: libp2p
+  - en: The bandwidth limit
+    es: El límite del ancho de banda
+  - en: The last part is about research that isn't in any upgrade.
+    es: La última parte trata de investigación que no está en ninguna actualización.
+  - en: Geth Roadmap
+    es: La hoja de ruta de Geth
+  - en: >-
+      The lead of the Geth team on dropping history and on how the archive shrank from 20 TB to 2
+      TB.
+    es: >-
+      El responsable del equipo de Geth habla de descartar el historial y de cómo el nodo de archivo
+      se redujo de 20 TB a 2 TB.
+  - en: History expiry
+    es: La expiración del historial
+  - en: The new archive
+    es: El nuevo nodo de archivo
+  - en: Logs don't need an archive node
+    es: Los registros (logs) no necesitan un nodo de archivo
+  - en: Plans and dates for Glamsterdam in this talk are out of date.
+    es: Los planes y las fechas de Glamsterdam de esta charla están desactualizados.
+  - en: The first version of Ethereum, Frontier, goes live.
+    es: Se pone en marcha Frontier, la primera versión de Ethereum.
+  - en: A Geth bug splits the chain at block 2,686,351.
+    es: Un error de Geth divide la cadena en el bloque 2.686.351.
+  - en: The Merge. Every node now needs two clients.
+    es: The Merge. Ahora cada nodo necesita dos clientes.
+  - en: Geth, Nethermind and Besu accept an invalid block on the Holesky test network.
+    es: Geth, Nethermind y Besu aceptan un bloque inválido en la red de pruebas Holesky.
+  - en: Execution clients can drop the blocks from before the Merge.
+    es: Los clientes de ejecución pueden descartar los bloques anteriores a The Merge.
+  - en: Fusaka. Nodes keep only a sample of the blob data.
+    es: Fusaka. Los nodos guardan solo una muestra de los datos de blobs.
+  - en: >-
+      Blocks with attester slashings become invalid for a while. Every node needs an updated
+      consensus client.
+    es: >-
+      Los bloques con slashing de atestadores pasan a ser inválidos durante un tiempo. Cada nodo
+      necesita un cliente de consenso actualizado.
+  - en: Glamsterdam is due. Both clients need to be ready for it.
+    es: Está prevista Glamsterdam. Ambos clientes deben estar listos.
+  - en: Pause in attester slashings
+    es: Pausa del slashing de atestadores
+  - en: Attester slashings are paused
+    es: El slashing de atestadores queda en pausa
+  - en: Scheduled · 7 January 2027
+    es: Programada · 7 de enero de 2027
+  - en: >-
+      Temporary, until the Izar upgrade. Proposing two blocks is still punished, and validators
+      should keep their protection on. EIP-8560 is in Last Call.
+    es: >-
+      Temporal, hasta la actualización Izar. Proponer dos bloques se sigue castigando, y los
+      validadores deben mantener activada su protección. EIP-8560 está en Last Call (última llamada
+      a comentarios).
+  - en: Parallel checks and more time
+    es: Comprobaciones en paralelo y más tiempo
+  - en: Scheduled · Glamsterdam
+    es: Programada · Glamsterdam
+  - en: >-
+      Due on 26 January 2027. Each block will list what it touches, and its transactions will arrive
+      separately.
+    es: >-
+      Previsto para el 26 de enero de 2027. Cada bloque indicará qué toca, y sus transacciones
+      llegarán por separado.
+  - en: Faster joining and less blob traffic
+    es: Incorporación más rápida y menos tráfico de blobs
+  - en: >-
+      Network changes, not chain rules. Clients can ship them earlier, but snap/2 works only for
+      blocks after the upgrade.
+    es: >-
+      Son cambios de la red, no reglas de la cadena. Los clientes pueden publicarlos antes, pero
+      snap/2 solo funciona para bloques posteriores a la actualización.
+  - en: A moving window of history
+    es: Una ventana móvil de historial
+  - en: Draft
+    es: Borrador
+  - en: >-
+      EIP-4444 would make it the rule for all nodes. Some clients already offer a moving window as
+      an option.
+    es: >-
+      EIP-4444 lo convertiría en la regla para todos los nodos. Algunos clientes ya ofrecen una
+      ventana móvil como opción.
+  - en: Checking a proof as well as running the block
+    es: Comprobar una prueba además de ejecutar el bloque
+  - en: Declined
+    es: Rechazado
+  - en: >-
+      EIP-8025 was declined in 2026 and remains a draft. It may be proposed again for a later
+      upgrade.
+    es: >-
+      EIP-8025 fue rechazada en 2026 y sigue siendo un borrador. Puede volver a proponerse para una
+      actualización posterior.

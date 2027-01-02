@@ -1,0 +1,182 @@
+# Translation of guides/clients.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: clients
+language: hi
+reviewed: '2027-01-02'
+strings:
+  - en: Clients & Nodes
+    hi: क्लाइंट और नोड
+  - en: How Ethereum nodes and clients work
+    hi: Ethereum के नोड और क्लाइंट कैसे काम करते हैं
+  - en: Ethereum Nodes and Clients Explained, From Basics to Code
+    hi: 'Ethereum नोड और क्लाइंट: बुनियादी बातों से कोड तक'
+  - en: >-
+      What a node does, what it takes to run one, why Ethereum has many clients, and how they sync,
+      store state and talk to each other, with dates and sources.
+    hi: >-
+      नोड क्या करता है, उसे चलाने के लिए क्या चाहिए, Ethereum के कई क्लाइंट क्यों हैं, और वे सिंक,
+      स्टोरेज और आपसी बातचीत कैसे करते हैं। तारीखों और स्रोतों के साथ।
+  - en: >-
+      Ethereum has no central server. It exists on thousands of separate computers, called nodes,
+      that each keep a copy, check every new block and pass it on. The software they run is called a
+      client, and several independent teams write one.
+    hi: >-
+      Ethereum का कोई केंद्रीय सर्वर नहीं है। यह हज़ारों अलग-अलग कंप्यूटरों पर मौजूद है, जिन्हें नोड
+      कहते हैं। हर नोड एक कॉपी रखता है, हर नए ब्लॉक की जाँच करता है और उसे आगे भेजता है। वे जो
+      सॉफ़्टवेयर चलाते हैं उसे क्लाइंट कहते हैं, और कई स्वतंत्र टीमें अपना-अपना क्लाइंट बनाती हैं।
+  - en: >-
+      This guide starts with what a node does for you and how to run one. It then explains how nodes
+      catch up, what they store and what happens when two clients disagree. It ends with the exact
+      messages, rules and storage layouts, for people who build on them.
+    hi: >-
+      यह गाइड इस बात से शुरू होती है कि नोड आपके लिए क्या करता है और उसे कैसे चलाएँ। फिर यह समझाती
+      है कि नोड बाकी नेटवर्क की बराबरी पर कैसे आते हैं, क्या स्टोर करते हैं और दो क्लाइंट असहमत हों
+      तो क्या होता है। आखिर में, इन पर कुछ बनाने वालों के लिए, सटीक मैसेज, नियम और स्टोरेज के ढाँचे
+      दिए गए हैं।
+  - en: 'Run Your Own Ethereum Node in One Command: The BuidlGuidl Client'
+    hi: 'एक कमांड में अपना Ethereum नोड चलाएँ: BuidlGuidl क्लाइंट'
+  - en: What a node does and which computer to buy, from someone who helps people set them up.
+    hi: >-
+      नोड क्या करता है और कौन-सा कंप्यूटर खरीदें, ऐसे व्यक्ति से जो लोगों को नोड लगाने में मदद करता
+      है।
+  - en: Why nodes matter
+    hi: नोड क्यों मायने रखते हैं
+  - en: The execution client
+    hi: एक्ज़ीक्यूशन क्लाइंट
+  - en: The consensus client
+    hi: कंसेंसस क्लाइंट
+  - en: Which drives to avoid
+    hi: किन ड्राइव से बचें
+  - en: >-
+      The speaker presents their own tool. They recommend at least 2 TB, which leaves little room
+      today. The archive size mentioned is out of date.
+    hi: >-
+      वक्ता अपना ही टूल पेश करते हैं। वे कम से कम 2 TB की सलाह देते हैं, जिसमें आज बहुत कम जगह बचती
+      है। आर्काइव का जो आकार बताया गया है, वह पुराना हो चुका है।
+  - en: 'When Clients Disagree: Picking a Side Safely'
+    hi: 'जब क्लाइंट असहमत हों: सुरक्षित तरीके से पक्ष चुनना'
+  - en: >-
+      What a chain split costs validators, and how to set up clients so that you end up on the right
+      side.
+    hi: चेन बँटने पर वैलिडेटर को कितना नुकसान होता है, और क्लाइंट कैसे सेट करें कि आप सही तरफ़ रहें।
+  - en: What voting for the wrong chain costs
+    hi: गलत चेन के लिए वोट देने की कीमत
+  - en: Why a backup pair can mislead you
+    hi: बैकअप जोड़ी आपको गुमराह क्यों कर सकती है
+  - en: Asking several clients at once
+    hi: एक साथ कई क्लाइंट से पूछना
+  - en: The speaker makes Vero, one of the tools of this kind. The loss figures are the speaker's own.
+    hi: वक्ता Vero बनाते हैं, जो इसी तरह का एक टूल है। नुकसान के आँकड़े वक्ता के अपने हैं।
+  - en: 'How client diversity saved Holesky: Lessons for the future'
+    hi: 'क्लाइंट की विविधता ने Holesky को कैसे बचाया: भविष्य के लिए सबक'
+  - en: Two developers of the Lodestar client tell how the test network was rescued, hour by hour.
+    hi: Lodestar क्लाइंट के दो डेवलपर घंटे-दर-घंटे बताते हैं कि टेस्ट नेटवर्क को कैसे बचाया गया।
+  - en: Why memory ran out
+    hi: मेमोरी क्यों खत्म हो गई
+  - en: The optimistic trap
+    hi: ऑप्टिमिस्टिक मोड का जाल
+  - en: The surround vote problem
+    hi: सराउंड वोट की समस्या
+  - en: Why different clients helped
+    hi: अलग-अलग क्लाइंट होने से मदद क्यों मिली
+  - en: Given before Fusaka and Glamsterdam.
+    hi: यह टॉक Fusaka और Glamsterdam से पहले दी गई थी।
+  - en: devp2p, libp2p, ethp2p - Untangling Ethereum's Networking Stack
+    hi: 'devp2p, libp2p, ethp2p: Ethereum के नेटवर्किंग स्टैक को सुलझाना'
+  - en: Why every node takes part in two networks, and where the bandwidth goes.
+    hi: हर नोड दो नेटवर्क में हिस्सा क्यों लेता है, और बैंडविड्थ कहाँ खर्च होती है।
+  - en: Two separate networks
+    hi: दो अलग नेटवर्क
+  - en: devp2p, since 2015
+    hi: devp2p, 2015 से
+  - en: libp2p
+    hi: libp2p
+  - en: The bandwidth limit
+    hi: बैंडविड्थ की सीमा
+  - en: The last part is about research that isn't in any upgrade.
+    hi: आखिरी हिस्सा ऐसी रिसर्च के बारे में है जो किसी अपग्रेड में शामिल नहीं है।
+  - en: Geth Roadmap
+    hi: Geth का रोडमैप
+  - en: >-
+      The lead of the Geth team on dropping history and on how the archive shrank from 20 TB to 2
+      TB.
+    hi: >-
+      Geth टीम के प्रमुख बताते हैं कि पुराना इतिहास कैसे हटाया जा रहा है और आर्काइव 20 TB से घटकर 2
+      TB कैसे हुआ।
+  - en: History expiry
+    hi: इतिहास की समाप्ति (history expiry)
+  - en: The new archive
+    hi: नया आर्काइव
+  - en: Logs don't need an archive node
+    hi: लॉग के लिए आर्काइव नोड ज़रूरी नहीं
+  - en: Plans and dates for Glamsterdam in this talk are out of date.
+    hi: इस टॉक में Glamsterdam की योजनाएँ और तारीखें पुरानी हो चुकी हैं।
+  - en: The first version of Ethereum, Frontier, goes live.
+    hi: Ethereum का पहला संस्करण, Frontier, लाइव हुआ।
+  - en: A Geth bug splits the chain at block 2,686,351.
+    hi: Geth के एक बग से ब्लॉक 26,86,351 पर चेन बँट गई।
+  - en: The Merge. Every node now needs two clients.
+    hi: The Merge। अब हर नोड को दो क्लाइंट चाहिए।
+  - en: Geth, Nethermind and Besu accept an invalid block on the Holesky test network.
+    hi: Geth, Nethermind और Besu ने Holesky टेस्ट नेटवर्क पर एक अमान्य ब्लॉक स्वीकार कर लिया।
+  - en: Execution clients can drop the blocks from before the Merge.
+    hi: एक्ज़ीक्यूशन क्लाइंट The Merge से पहले के ब्लॉक हटा सकते हैं।
+  - en: Fusaka. Nodes keep only a sample of the blob data.
+    hi: Fusaka। नोड ब्लॉब डेटा का सिर्फ़ एक सैंपल रखते हैं।
+  - en: >-
+      Blocks with attester slashings become invalid for a while. Every node needs an updated
+      consensus client.
+    hi: >-
+      अटेस्टर स्लैशिंग वाले ब्लॉक कुछ समय के लिए अमान्य हो जाएँगे। हर नोड को अपडेट किया हुआ कंसेंसस
+      क्लाइंट चाहिए।
+  - en: Glamsterdam is due. Both clients need to be ready for it.
+    hi: Glamsterdam आने वाला है। दोनों क्लाइंट इसके लिए तैयार होने चाहिए।
+  - en: Pause in attester slashings
+    hi: अटेस्टर स्लैशिंग में विराम
+  - en: Attester slashings are paused
+    hi: अटेस्टर स्लैशिंग पर रोक
+  - en: Scheduled · 7 January 2027
+    hi: शेड्यूल में · 7 जनवरी 2027
+  - en: >-
+      Temporary, until the Izar upgrade. Proposing two blocks is still punished, and validators
+      should keep their protection on. EIP-8560 is in Last Call.
+    hi: >-
+      यह Izar अपग्रेड तक के लिए अस्थायी है। दो ब्लॉक प्रपोज़ करने की सज़ा अब भी मिलेगी, और वैलिडेटर
+      को अपनी सुरक्षा चालू रखनी चाहिए। EIP-8560 अंतिम रिव्यू (Last Call) में है।
+  - en: Parallel checks and more time
+    hi: साथ-साथ जाँच और ज़्यादा समय
+  - en: Scheduled · Glamsterdam
+    hi: शेड्यूल में · Glamsterdam
+  - en: >-
+      Due on 26 January 2027. Each block will list what it touches, and its transactions will arrive
+      separately.
+    hi: >-
+      26 जनवरी 2027 के लिए शेड्यूल में है। हर ब्लॉक में सूची होगी कि वह किन चीज़ों को छूता है, और
+      उसके ट्रांज़ैक्शन अलग से आएँगे।
+  - en: Faster joining and less blob traffic
+    hi: तेज़ी से जुड़ना और कम ब्लॉब ट्रैफ़िक
+  - en: >-
+      Network changes, not chain rules. Clients can ship them earlier, but snap/2 works only for
+      blocks after the upgrade.
+    hi: >-
+      ये नेटवर्क के बदलाव हैं, चेन के नियम नहीं। क्लाइंट इन्हें पहले भी जारी कर सकते हैं, लेकिन
+      snap/2 सिर्फ़ अपग्रेड के बाद के ब्लॉक के लिए काम करता है।
+  - en: A moving window of history
+    hi: इतिहास की खिसकती विंडो
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: >-
+      EIP-4444 would make it the rule for all nodes. Some clients already offer a moving window as
+      an option.
+    hi: >-
+      लागू होने पर EIP-4444 इसे सभी नोड के लिए नियम बना देगा। कुछ क्लाइंट खिसकती विंडो का विकल्प
+      पहले से देते हैं।
+  - en: Checking a proof as well as running the block
+    hi: ब्लॉक चलाने के साथ-साथ प्रूफ़ की जाँच
+  - en: Declined
+    hi: अस्वीकृत
+  - en: >-
+      EIP-8025 was declined in 2026 and remains a draft. It may be proposed again for a later
+      upgrade.
+    hi: >-
+      EIP-8025 को 2026 में अस्वीकार कर दिया गया था और यह अब भी ड्राफ़्ट है। इसे बाद के किसी अपग्रेड
+      के लिए फिर से प्रस्तावित किया जा सकता है।
