@@ -269,8 +269,8 @@ parts:
         - km.def.10
       - q: Someone offers to get my money back for a fee.
         a: >-
-          That is the second scam. Nobody can reverse a transaction, and people who have just lost money
-          are looked for on purpose.
+          Treat it as a second scam. Nobody can reverse a transaction, whoever they say they are. Don't
+          pay, and don't share your recovery phrase.
         claims:
         - km.def.22
   - id: quantum-ai-news
@@ -293,7 +293,8 @@ parts:
         does concern you: the warning recommends that Tornado Cash users calmly withdraw in the coming
         weeks, and ethereum.org says that users of other apps that rely on BN254 should follow the
         guidance of those apps. Never give your Tornado Cash note to anyone, and enter it only into an
-        interface you trust. Expect fake sites and fake recovery services.
+        interface you trust. Be wary of anybody who offers to recover your money: nobody can reverse a
+        transaction.
       claims:
       - km.cur.18
       - km.cur.27
@@ -2381,8 +2382,7 @@ claims:
   km.def.22:
     type: definition
     text: >-
-      No one can reverse a blockchain transaction. People who have just lost money are often contacted
-      by fake recovery experts who promise to get funds back for a fee.
+      No one can reverse a blockchain transaction.
     source:
       url: >-
         https://github.com/ethereum/ethereum-org-website/blob/15f4813ed6b2/src/intl/en/page-security-scams.json

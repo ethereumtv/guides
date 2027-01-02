@@ -1,0 +1,182 @@
+# Translation of guides/optimistic-rollups.yaml. Licence: CC BY-SA 4.0. Format: see README.md.
+topic: optimistic-rollups
+language: hi
+reviewed: '2027-01-01'
+strings:
+  - en: Optimistic Rollups
+    hi: ऑप्टिमिस्टिक rollup
+  - en: How optimistic rollups work
+    hi: ऑप्टिमिस्टिक rollup कैसे काम करते हैं
+  - en: Optimistic Rollups Explained, From Basics to Fault Proofs
+    hi: 'ऑप्टिमिस्टिक rollup: बुनियाद से फ़ॉल्ट प्रूफ़ तक'
+  - en: >-
+      What an optimistic rollup is, why withdrawals take days, and how disputes on Optimism,
+      Arbitrum and Base work, down to the last instruction.
+    hi: >-
+      ऑप्टिमिस्टिक rollup क्या है, पैसे निकालने में दिन क्यों लगते हैं, और Optimism, Arbitrum और
+      Base पर विवाद कैसे चलते हैं, आख़िरी इंस्ट्रक्शन तक।
+  - en: >-
+      An optimistic rollup is a network that does its work outside Ethereum and reports the results
+      back. Nobody proves that those results are right. They are believed unless somebody shows that
+      they are wrong.
+    hi: >-
+      ऑप्टिमिस्टिक rollup ऐसा नेटवर्क है जो अपना काम Ethereum के बाहर करता है और नतीजे उसे बताता है।
+      कोई यह साबित नहीं करता कि वे नतीजे सही हैं। उन्हें सही माना जाता है, जब तक कोई यह न दिखा दे कि
+      वे गलत हैं।
+  - en: >-
+      That sounds careless. This guide shows why it can work, what it asks of you, and where it can
+      fail. Read the first part and you know how to use such a network sensibly. Keep going and you
+      will follow a dispute down to the single instruction that Ethereum checks.
+    hi: >-
+      यह लापरवाही जैसा लगता है। यह गाइड दिखाती है कि यह क्यों काम कर सकता है, आपसे क्या माँगता है और
+      कहाँ विफल हो सकता है। पहला हिस्सा पढ़ें और आप ऐसे नेटवर्क का समझदारी से इस्तेमाल करना जान
+      जाएँगे। आगे पढ़ते रहें तो आप एक विवाद को उस इकलौते इंस्ट्रक्शन तक देखेंगे जिसकी जाँच Ethereum
+      करता है।
+  - en: Rollups in 17 minutes, with drawings
+    hi: 17 मिनट में rollup, चित्रों के साथ
+  - en: The clearest first look at both kinds of rollup, for people who have never read about them.
+    hi: दोनों तरह के rollup की सबसे साफ़ पहली झलक, उनके लिए जिन्होंने इनके बारे में कभी नहीं पढ़ा।
+  - en: What a rollup is
+    hi: Rollup क्या है
+  - en: Assume it is right
+    hi: सही मान लेना
+  - en: One honest watcher
+    hi: एक ईमानदार निगरानीकर्ता
+  - en: Compared with ZK rollups
+    hi: ZK rollup से तुलना
+  - en: >-
+      From 2021. It describes replaying a whole transaction on Ethereum. Today's disputes go down to
+      one instruction.
+    hi: >-
+      2021 की रिकॉर्डिंग। इसमें पूरे ट्रांज़ैक्शन को Ethereum पर दोबारा चलाने की बात है। आज के विवाद
+      एक इंस्ट्रक्शन तक जाते हैं।
+  - en: Why fraud proofs are harder than they look
+    hi: फ़्रॉड प्रूफ़ जितने दिखते हैं उससे मुश्किल क्यों हैं
+  - en: Compares the designs by what an attacker can do to them, with small numbers anyone can follow.
+    hi: >-
+      डिज़ाइनों की तुलना इस आधार पर कि हमलावर उनके साथ क्या कर सकता है, छोटी संख्याओं से जिन्हें कोई
+      भी समझ सके।
+  - en: Why one honest party isn't enough
+    hi: एक ईमानदार पक्ष काफ़ी क्यों नहीं है
+  - en: 800 weeks of delay
+    hi: 800 हफ़्तों की देरी
+  - en: Why seven days
+    hi: सात दिन क्यों
+  - en: The attempt to steal 8 dollars
+    hi: 8 डॉलर चुराने की कोशिश
+  - en: Recorded before BoLD went live on Arbitrum. The speaker works for L2BEAT.
+    hi: यह रिकॉर्डिंग Arbitrum पर BoLD चालू होने से पहले की है। वक्ता L2BEAT के लिए काम करते हैं।
+  - en: Cannon, the machine behind Optimism's disputes
+    hi: Cannon, Optimism के विवादों के पीछे की मशीन
+  - en: >-
+      One of its engineers explains the program, the machine and the game, with a bisection played
+      out step by step.
+    hi: >-
+      इसके इंजीनियरों में से एक प्रोग्राम, मशीन और गेम समझाते हैं, साथ में कदम-दर-कदम खेला गया
+      बाइसेक्शन।
+  - en: What the dispute is about
+    hi: विवाद किस बारे में है
+  - en: Only one instruction
+    hi: सिर्फ़ एक इंस्ट्रक्शन
+  - en: A game played through
+    hi: शुरू से अंत तक एक गेम
+  - en: Swapping the parts
+    hi: पुर्ज़े बदलना
+  - en: >-
+      Recorded a year before the system went live. Cannon was a 32-bit machine then. It is 64-bit
+      and multithreaded now.
+    hi: >-
+      यह रिकॉर्डिंग सिस्टम चालू होने से एक साल पहले की है। तब Cannon 32-बिट मशीन थी। अब यह 64-बिट और
+      मल्टीथ्रेडेड है।
+  - en: What it costs to silence the defender
+    hi: बचाव करने वाले को चुप कराने की कीमत
+  - en: >-
+      The model behind our calculator, from one of its authors, including the versions with several
+      proposers.
+    hi: हमारे कैलकुलेटर के पीछे का मॉडल, इसके एक लेखक से, कई प्रपोज़रों वाले संस्करणों समेत।
+  - en: How a dispute works
+    hi: विवाद कैसे चलता है
+  - en: Why one week
+    hi: एक हफ़्ता क्यों
+  - en: The 12 million dollars
+    hi: 12 मिलियन डॉलर
+  - en: Several proposers
+    hi: कई प्रपोज़र
+  - en: The speaker works for Offchain Labs, which builds Arbitrum.
+    hi: वक्ता Offchain Labs के लिए काम करते हैं, जो Arbitrum बनाता है।
+  - en: How to make withdrawals faster safely
+    hi: निकासी को सुरक्षित ढंग से तेज़ कैसे करें
+  - en: Takes the waiting time apart and asks which piece could go, and what would have to replace it.
+    hi: >-
+      इंतज़ार के समय को हिस्सों में बाँटकर पूछता है कि कौन सा हिस्सा हट सकता है, और उसकी जगह क्या
+      लेना होगा।
+  - en: Why faster is better
+    hi: तेज़ होना बेहतर क्यों है
+  - en: Kinds of proof
+    hi: प्रूफ़ के प्रकार
+  - en: Why wait after the proof
+    hi: प्रूफ़ के बाद इंतज़ार क्यों
+  - en: Two out of three
+    hi: तीन में से दो
+  - en: The sound is poor in places. Recorded before the December 2026 warning about the BN254 curve.
+    hi: कहीं-कहीं आवाज़ ख़राब है। यह रिकॉर्डिंग BN254 कर्व पर दिसंबर 2026 की चेतावनी से पहले की है।
+  - en: >-
+      A paper by Mustafa Al-Bassam, Alberto Sonnino and Vitalik Buterin describes fraud proofs for
+      blockchains.
+    hi: >-
+      Mustafa Al-Bassam, Alberto Sonnino और Vitalik Buterin का एक पेपर ब्लॉकचेन के लिए फ़्रॉड प्रूफ़
+      का वर्णन करता है।
+  - en: Optimism removes its first fraud proofs and runs without any.
+    hi: Optimism अपने पहले फ़्रॉड प्रूफ़ हटा देता है और बिना किसी प्रूफ़ के चलता है।
+  - en: Arbitrum One and OP Mainnet begin to post their data in blobs.
+    hi: Arbitrum One और OP Mainnet अपना डेटा ब्लॉब में डालना शुरू करते हैं।
+  - en: Fault proofs go live on OP Mainnet.
+    hi: OP Mainnet पर फ़ॉल्ट प्रूफ़ चालू होते हैं।
+  - en: They are switched off for 26 days because of a bug.
+    hi: एक बग की वजह से वे 26 दिन बंद रहते हैं।
+  - en: Base gets fault proofs.
+    hi: Base को फ़ॉल्ट प्रूफ़ मिलते हैं।
+  - en: Arbitrum's BoLD goes live and opens validation to everyone.
+    hi: Arbitrum का BoLD चालू होता है और वैलिडेशन सबके लिए खुल जाता है।
+  - en: Base replaces bisection with enclave and ZK proofs.
+    hi: Base बाइसेक्शन की जगह एन्क्लेव और ZK प्रूफ़ लाता है।
+  - en: OP Mainnet's move to ZK disputes is postponed after the BN254 warning.
+    hi: BN254 चेतावनी के बाद OP Mainnet का ZK विवादों पर जाना टल जाता है।
+  - en: OP Mainnet and Unichain move to shared dispute contracts.
+    hi: OP Mainnet और Unichain साझा विवाद कॉन्ट्रैक्ट पर जाते हैं।
+  - en: The Lagoon upgrade is scheduled to connect OP Mainnet and Unichain.
+    hi: OP Mainnet और Unichain को जोड़ने के लिए Lagoon अपग्रेड शेड्यूल में है।
+  - en: One accused step, checked on Ethereum
+    hi: एक विवादित कदम, Ethereum पर जाँचा गया
+  - en: Live
+    hi: लाइव
+  - en: Game type 9 is the one accepted for withdrawals.
+    hi: निकासी के लिए गेम टाइप 9 ही स्वीकार होता है।
+  - en: Everyone defends the same history
+    hi: सब एक ही इतिहास का बचाव करते हैं
+  - en: Open to anyone, with no list of approved validators.
+    hi: सबके लिए खुला, मंज़ूरशुदा वैलिडेटरों की कोई सूची नहीं।
+  - en: An enclave proof or a ZK proof
+    hi: एन्क्लेव प्रूफ़ या ZK प्रूफ़
+  - en: One is enough. With both, the wait falls to a day after the second.
+    hi: एक काफ़ी है। दोनों हों तो इंतज़ार दूसरे के बाद एक दिन रह जाता है।
+  - en: A ZK proof, only when challenged
+    hi: ZK प्रूफ़, सिर्फ़ चुनौती मिलने पर
+  - en: Postponed
+    hi: टाला गया
+  - en: Written and specified. Not registered on any chain by Upgrade 22, and without a new date.
+    hi: >-
+      लिखा और निर्दिष्ट किया जा चुका है। Upgrade 22 ने इसे किसी चेन पर रजिस्टर नहीं किया, और नई
+      तारीख नहीं है।
+  - en: Ethereum checks rollup blocks itself
+    hi: Ethereum खुद rollup के ब्लॉक जाँचता है
+  - en: Draft
+    hi: ड्राफ़्ट
+  - en: In no upgrade today.
+    hi: आज किसी अपग्रेड में नहीं।
+  - en: A say in which transactions go in
+    hi: कौन से ट्रांज़ैक्शन शामिल हों, इसमें आवाज़
+  - en: Declined
+    hi: अस्वीकृत
+  - en: Declined on 10 December 2026 for the upgrade then called Hegotá.
+    hi: 10 दिसंबर 2026 को उस अपग्रेड के लिए अस्वीकार हुआ जिसका नाम तब Hegotá था।
