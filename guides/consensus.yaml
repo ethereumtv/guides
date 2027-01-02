@@ -2233,9 +2233,10 @@ claims:
   co.def.22:
     type: definition
     text: >-
-      After genesis, a leaf of the block tree is viable only if it descends from the finalized
-      checkpoint and its voting source is from the same epoch as the store's justified checkpoint,
-      or at most two epochs old.
+      Once the store's justified and finalized checkpoints are both past the genesis epoch, a
+      leaf of the block tree is viable only if it descends from the finalized checkpoint and
+      its voting source is from the same epoch as the store's justified checkpoint, or at most
+      two epochs old.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md
       passage: >-
@@ -2257,12 +2258,14 @@ claims:
   co.def.24:
     type: definition
     text: >-
-      In the Fulu fork choice, a proposer may build on the parent of the head if the head is late
-      and weak, the parent is strong, and the checks on justification, finalization, timing and
-      consecutive slots pass. A weak head from the previous slot is also enough if its proposer
-      published more than one block for that slot.
+      In the Fulu fork choice, a proposer may build on the parent of the head if the head is
+      late and weak, the parent is strong, and the checks on justification, finalization,
+      timing and consecutive slots pass. A weak head from the previous slot is also enough if
+      the store holds more than one block from its proposer for that slot.
     source:
       url: https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/fulu/fork-choice.md
+      also:
+        - https://github.com/ethereum/consensus-specs/blob/96c24f0bf94b/specs/phase0/fork-choice.md
       passage: >-
         ffg_competitive, finalization_ok, proposing_on_time, single_slot_reorg, head_weak,
         parent_strong, ]): # We can re-org the current head by building upon its parent node. return
